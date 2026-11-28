@@ -946,14 +946,14 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <div class="card">
   <span class="tag v">🪄 Quiz personnalisé</span>
   <h2>Transforme ton cours en quiz</h2>
-  <p class="sub">Colle ton texte de cours ou ajoute une photo de tes notes. Yaya analyse le document et prépare trois niveaux de quiz. Le contenu fourni sera transmis à l’API Google Gemini via le service sécurisé de Zest.</p>
+  <p class="sub">Colle ton texte de cours ou ajoute une photo de tes notes. Yaya analyse le document et prépare trois niveaux de quiz. Ton contenu sera utilisé par l’assistant de Zest pour créer les questions.</p>
   <label for="ai-cours-photo" class="sub" style="display:block;margin:12px 0 6px"><b>📷 Photo de ton cours</b></label>
   <input class="inp" id="ai-cours-photo" type="file" accept="image/*" capture="environment">
   <div class="box center hide" id="ai-cours-photo-preview-box">
    <img id="ai-cours-photo-preview" alt="Aperçu de la photo du cours" style="display:block;max-width:100%;max-height:380px;object-fit:contain;margin:0 auto">
    <p class="sub" id="ai-cours-photo-name" style="margin:8px 0 0"></p>
   </div>
-  <p class="sub">La photo et le texte du cours sont envoyés à Gemini pour analyse. Tu peux aussi coller le texte ci-dessous.</p>
+  <p class="sub">La photo et le texte du cours sont envoyés à l’assistant de Zest pour analyse. Tu peux aussi coller le texte ci-dessous.</p>
   <button class="btn sm violet" id="ai-cours-photo-analyze" type="button" onclick="analyzeAICoursePhoto()" disabled>Analyser la photo 📄</button>
   <label for="ai-cours-text" class="sub" style="display:block;margin-bottom:6px"><b>Ton texte de cours</b></label>
   <textarea class="inp" id="ai-cours-text" rows="8" placeholder="Colle ici ton cours…" style="resize:vertical"></textarea>
@@ -994,7 +994,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <label for="quiz-mode" style="display:block;margin:15px 0">
     <strong>🧠 Mode de Quiz :</strong>
     <select id="quiz-mode" class="inp" style="margin:5px 0 0;background:var(--bg);border-color:var(--accent)">
-     <option value="recap">Récapitulatif (Banque locale aléatoire)</option>
+     <option value="recap">Récapitulatif (Questions aléatoires)</option>
      <option value="ai">Généré (variantes inédites locales)</option>
     </select>
    </label>
@@ -1683,26 +1683,26 @@ async function generateMistakeAnalysis(){
  var button=$('mistakes-ai-analyze'),feedback=$('mistakes-ai-feedback'),active=loadMistakeHistory().filter(function(entry){return entry.active;});
  if(!active.length){alert('Aucune erreur active à analyser pour le moment.');return;}
  if(!isGeminiProxyConfigured()){
-  var missing='Le service d’analyse IA n’est pas configuré. Réessaie plus tard.';
+  var missing='Cette analyse n’est pas disponible pour le moment. Réessaie plus tard.';
   if(feedback){feedback.textContent=missing;feedback.className='msg';}
   alert(missing);return;
  }
  if(button){button.disabled=true;button.textContent='Analyse en cours…';}
- if(feedback){feedback.textContent='Envoi du résumé des erreurs au service IA…';feedback.className='msg ok';feedback.dataset.pending='true';}
+ if(feedback){feedback.textContent='Yaya analyse tes erreurs…';feedback.className='msg ok';feedback.dataset.pending='true';}
  try{
   var summary=active.slice().sort(function(a,b){return Number(b.lastSeenAt||0)-Number(a.lastSeenAt||0);}).slice(0,40).map(function(entry){return {subject:entry.subject,topic:entry.topic,question:entry.question,userAnswer:entry.userAnswer,correctAnswer:entry.correctAnswer,ruleExplanation:entry.ruleExplanation,occurrences:entry.occurrences};});
   var requestBody=JSON.stringify({systemInstruction:{parts:[{text:'Tu es un assistant pédagogique spécialisé en néerlandais pour des élèves du secondaire belge. À partir des erreurs réelles fournies, formule un diagnostic concis, explique les règles, puis propose un plan en 2 ou 3 étapes avec 3 exercices courts et leurs corrigés. N’invente pas de faits sur l’élève et réponds en français.'}]},contents:[{role:'user',parts:[{text:'Analyse ces erreurs de l’élève et propose une remédiation personnalisée :\n'+JSON.stringify(summary)}]}],generationConfig:{temperature:0.35}});
   var response;
   try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:requestBody});}
-  catch(networkError){console.error('Le proxy d’analyse des erreurs est injoignable :',networkError);throw new Error('Impossible de joindre le service IA. Vérifie ta connexion Internet et réessaie.');}
+  catch(networkError){console.error('Le proxy d’analyse des erreurs est injoignable :',networkError);throw new Error('Impossible d’analyser tes erreurs. Vérifie ta connexion et réessaie.');}
   var result=null;try{result=await response.json();}catch(parseError){result=null;}
   if(!response.ok)throw new Error(describeGeminiProxyError(response.status));
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
-  if(!text)throw new Error('Le service IA a renvoyé une réponse vide ou illisible.');
+  if(!text)throw new Error('Yaya n’a pas pu analyser tes erreurs. Réessaie dans quelques instants.');
   if(feedback){feedback.textContent=text;feedback.className='msg ok';feedback.dataset.pending='';}
  }catch(error){
   console.error('Échec de l’analyse IA des erreurs :',error);
-  var message='L’analyse IA détaillée a échoué : '+error.message;
+  var message='Yaya n’a pas pu terminer l’analyse : '+error.message;
   if(feedback){feedback.textContent=message;feedback.className='msg';feedback.dataset.pending='';}
   alert(message);
  }finally{
@@ -1751,7 +1751,7 @@ function applyYayaProfileState(state){
 }
 async function spendYayaEnergy(amount,reason){
  if(window.zestFirebaseUser){
-  if(typeof window.zestFirebaseSpendYayaEnergy!=='function')throw new Error('Le service Firestore de Yaya est indisponible.');
+  if(typeof window.zestFirebaseSpendYayaEnergy!=='function')throw new Error('Yaya ne peut pas vérifier son énergie pour le moment.');
   var state=await window.zestFirebaseSpendYayaEnergy(amount,reason);
   applyYayaProfileState(state);
   return;
@@ -1841,7 +1841,7 @@ async function fetchBrusselsWeather(){
   var response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.8503&longitude=4.3517&current_weather=true');
   if(!response.ok)throw new Error('Open-Meteo a répondu avec le statut '+response.status+'.');
   var data=await response.json(),code=data&&data.current_weather&&Number(data.current_weather.weathercode);
-  if(!Number.isFinite(code))throw new Error('La réponse Open-Meteo ne contient pas de code météo valide.');
+  if(!Number.isFinite(code))throw new Error('Impossible de lire les informations météo reçues.');
   brusselsWeather=describeWeatherCode(code);
   renderZestWeather();
   renderHeaderProfile();
@@ -1887,7 +1887,7 @@ function openYayaShop(){
  if(window.zestFirebaseUser&&window.zestFirebaseGetYayaState){
   window.zestFirebaseGetYayaState().then(applyYayaProfileState).then(function(){renderYayaShop(true);}).catch(function(error){
    console.error('Impossible de charger le solde XP de Yaya :',error);
-   var status=$('yaya-shop-status');if(status)status.textContent='Le solde Firestore n’a pas pu être actualisé. Vérifie ta connexion puis réessaie.';
+   var status=$('yaya-shop-status');if(status)status.textContent='Impossible d’actualiser ton solde. Vérifie ta connexion puis réessaie.';
   });
  }
 }
@@ -2497,13 +2497,13 @@ function isGeminiProxyConfigured(){
 }
 
 function describeGeminiProxyError(status){
- if(status===400)return 'La demande n’a pas pu être traitée. Essaie avec une autre photo ou un autre texte.';
- if(status===403)return 'Le service d’analyse n’accepte pas les demandes depuis cette page.';
+ if(status===400)return 'Impossible d’analyser ce document. Essaie une autre photo ou un texte différent.';
+ if(status===403)return 'L’analyse n’est pas disponible depuis cette page.';
  if(status===413)return 'Le document est trop volumineux. Utilise une photo plus légère ou un texte plus court.';
- if(status===429)return 'Le service d’analyse est très sollicité en ce moment. Réessaie dans quelques minutes.';
- if(status===404||status===500)return 'Le service d’analyse n’est pas disponible pour le moment. Réessaie plus tard.';
- if(status>=500)return 'Le service d’analyse est momentanément indisponible. Réessaie dans quelques instants.';
- return 'Le service d’analyse a rencontré un problème (code '+status+'). Réessaie dans quelques instants.';
+ if(status===429)return 'L’analyse est très demandée en ce moment. Réessaie dans quelques minutes.';
+ if(status===404||status===500)return 'L’analyse n’est pas disponible pour le moment. Réessaie plus tard.';
+ if(status>=500)return 'L’analyse est momentanément indisponible. Réessaie dans quelques instants.';
+ return 'L’analyse a rencontré un problème. Réessaie dans quelques instants.';
 }
 
 function loadImageForCanvas(file){
@@ -2566,7 +2566,7 @@ async function analyserFeuilleCours(imageFile){
    response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:requestBody});
   }catch(networkError){
    console.error('Le proxy d’analyse est injoignable :',networkError);
-   throw new Error('Impossible de joindre le service d’analyse. Vérifie ta connexion Internet et réessaie.');
+   throw new Error('Impossible de lancer l’analyse. Vérifie ta connexion et réessaie.');
   }
   var result=null;
   try{result=await response.json();}catch(parseError){result=null;}
@@ -2574,18 +2574,18 @@ async function analyserFeuilleCours(imageFile){
    console.error('Réponse d’erreur du proxy d’analyse (HTTP '+response.status+') :',result);
    throw new Error(describeGeminiProxyError(response.status));
   }
-  if(!result)throw new Error('Le service d’analyse a renvoyé une réponse illisible. Réessaie dans quelques instants.');
+  if(!result)throw new Error('Yaya n’a pas pu lire ton cours. Réessaie dans quelques instants.');
   var generatedText=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('');
-  if(!generatedText)throw new Error('Gemini n’a retourné aucun contenu de quiz.');
-  var modes=JSON.parse(generatedText);
+  if(!generatedText)throw new Error('Yaya n’a pas pu préparer de quiz. Réessaie dans quelques instants.');
+  var modes;try{modes=JSON.parse(generatedText);}catch(parseError){throw new Error('Yaya n’a pas pu préparer ce quiz. Réessaie dans quelques instants.');}
   ['rapide','moyen','difficile'].forEach(function(key){
    var expected=key==='difficile'?2:3;
-   if(!Array.isArray(modes[key])||modes[key].length!==expected)throw new Error('La réponse Gemini doit fournir '+expected+' questions pour le mode '+key+'.');
+   if(!Array.isArray(modes[key])||modes[key].length!==expected)throw new Error('Yaya n’a pas préparé les questions attendues. Réessaie.');
    modes[key]=modes[key].map(function(item){
     var answer=item&&String(item.reponse||item.answer||'').trim();
     var question=item&&String(item.question||item.prompt||'').trim();
     var options=item&&Array.isArray(item.options)?item.options.map(function(option){return String(option);}):[];
-    if(!question||!answer)throw new Error('Une question Gemini ne contient pas de texte ou de bonne réponse.');
+    if(!question||!answer)throw new Error('Une question est incomplète. Réessaie.');
     if(options.length>1&&!options.some(function(option){return option.trim().toLowerCase()===answer.toLowerCase();}))throw new Error('La bonne réponse ne correspond à aucune option générée.');
     return {prompt:question,answer:answer,options:options};
    });
@@ -3013,7 +3013,7 @@ function saveYayaScannedCourse(modes,sourceText){
 function renderYayaScanHistory(){
  var holder=$('yaya-scan-history');if(!holder)return;
  var history=readYayaScanHistory();holder.textContent='';
- if(!history.length){var empty=document.createElement('p');empty.className='sub';empty.textContent='Tes quiz scannés apparaîtront ici après une analyse Gemini réussie.';holder.appendChild(empty);return;}
+ if(!history.length){var empty=document.createElement('p');empty.className='sub';empty.textContent='Tes quiz scannés apparaîtront ici après une analyse de cours réussie.';holder.appendChild(empty);return;}
  history.forEach(function(scan){
   var card=document.createElement('article'),details=document.createElement('div'),title=document.createElement('b'),meta=document.createElement('p'),actions=document.createElement('div'),button=document.createElement('button');
   card.className='yaya-scan-card';title.textContent=scan.title;meta.className='sub';meta.textContent=scan.source+' · '+new Date(scan.savedAt).toLocaleString('fr-BE');
@@ -3130,7 +3130,7 @@ function syncTeacherClass(classRecord){
  saveLocalTeacherClass(pending);
  renderTeacherSchoolTree();
  if(typeof window.zestFirebaseSaveClass!=='function'){
-  say('teacher-class-msg','Classe enregistrée sur cet appareil; la synchronisation Firebase sera disponible après la connexion.',false);
+  say('teacher-class-msg','Classe enregistrée sur cet appareil. Connecte-toi pour la sauvegarder en ligne.',false);
   return;
  }
  function saveWithUniqueCode(record,retries){
@@ -3145,11 +3145,11 @@ function syncTeacherClass(classRecord){
  }
  saveWithUniqueCode(classRecord,3).then(function(saved){
   saveLocalTeacherClass(Object.assign({},saved,{_syncPending:false}));
-  say('teacher-class-msg','Classe synchronisée avec Firestore.',true);
+  say('teacher-class-msg','Classe sauvegardée en ligne.',true);
   renderTeacher();
  }).catch(function(error){
   console.error('[Zest] Synchronisation de la classe :',error);
-  say('teacher-class-msg','Classe conservée localement, mais sa synchronisation a échoué. Vérifie la connexion et les règles Firestore.',false);
+  say('teacher-class-msg','Classe conservée sur cet appareil, mais la sauvegarde en ligne a échoué. Vérifie ta connexion puis réessaie.',false);
   renderTeacherSchoolTree();
  });
 }
@@ -3181,7 +3181,7 @@ function renderTeacherSchoolTree(){
   html='<button class="btn sm" type="button" data-school-action="back-classes">← '+schoolYearLabel(selected.annee)+'</button>';
   html+='<div class="row"><div><h4>Classe '+esc(selected.name)+'</h4><span class="tag g">'+schoolDegreeLabel(selected.degre)+' · '+schoolYearLabel(selected.annee)+'</span></div><div class="row"><button class="btn sm" type="button" data-school-action="copy-code" data-class-id="'+esc(selected.id)+'">Copier le code</button><button class="btn sm" type="button" data-school-action="rename-class" data-class-id="'+esc(selected.id)+'">Renommer</button><button class="btn red sm" type="button" data-school-action="delete-class" data-class-id="'+esc(selected.id)+'">Supprimer</button></div></div>';
   html+='<p class="box"><b>Code de classe :</b> <code>'+esc(selected.code)+'</code></p>';
-  if(selected._syncPending)html+='<p class="msg">Synchronisation en attente <button class="btn sm" type="button" data-school-action="sync-class" data-class-id="'+esc(selected.id)+'">Réessayer</button></p>';
+  if(selected._syncPending)html+='<p class="msg">Sauvegarde en attente <button class="btn sm" type="button" data-school-action="sync-class" data-class-id="'+esc(selected.id)+'">Réessayer</button></p>';
   html+='<h4>Chapitres de '+schoolYearLabel(selected.annee)+'</h4><p class="sub">Active uniquement les chapitres à rendre visibles dans cette classe.</p>';
   html+=chapters.length?chapters.map(function(chapter){
    var topic=topics.filter(function(item){return item.id===chapter.topicId;})[0];
@@ -3217,7 +3217,7 @@ function createTeacherClass(){
  var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:degree,teacherId:teacher&&teacher.uid||'',teacherCode:tch,chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),_isNew:true};
  saveLocalTeacherClass(Object.assign({},record,{_syncPending:true}));
  teacherSchoolNav.classId=record.id;
- say('teacher-class-msg','Classe créée sur cet appareil; synchronisation avec Firestore en cours…',true);
+ say('teacher-class-msg','Classe créée sur cet appareil; sauvegarde en ligne en cours…',true);
  renderTeacher();
  syncTeacherClass(record);
 }
@@ -3236,7 +3236,7 @@ async function deleteTeacherClass(classId){
  if(!record||!confirm('Supprimer la classe '+record.name+' ? Les profils des élèves ne seront pas supprimés.'))return;
  try{
   if(!record._isNew){
-   if(typeof window.zestFirebaseDeleteClass!=='function')throw new Error('La suppression Firestore n’est pas disponible.');
+   if(typeof window.zestFirebaseDeleteClass!=='function')throw new Error('La suppression de classe n’est pas disponible pour le moment.');
    await window.zestFirebaseDeleteClass(record);
   }
   window.zestLocal.setTeacherClasses(tch,teacherClassList().filter(function(item){return item.id!==classId;}));
@@ -3246,7 +3246,7 @@ async function deleteTeacherClass(classId){
   renderTeacher();
  }catch(error){
   console.error('[Zest] Suppression de classe :',error);
-  say('teacher-class-msg','La classe n’a pas été supprimée. Vérifie la connexion et les règles Firestore.',false);
+  say('teacher-class-msg','La classe n’a pas été supprimée. Vérifie ta connexion puis réessaie.',false);
  }
 }
 function updateTeacherClass(classId,change){
@@ -3375,7 +3375,7 @@ function loadTeacherStudents(classId){
   if(teacherSchoolNav.classId===classId)renderTeacherStudents(classId);
  }).catch(function(error){
   console.error('[Zest] Lecture du roster :',error);
-  say('teacher-class-msg','La liste des élèves n’a pas pu être chargée. Vérifie la connexion et les règles Firestore.',false);
+  say('teacher-class-msg','Impossible de charger la liste des élèves. Vérifie ta connexion puis réessaie.',false);
  });
 }
 window.joinStudentClass=async function(){
@@ -3386,7 +3386,7 @@ window.joinStudentClass=async function(){
  if(button)button.disabled=true;
  say(message,'Vérification du code de classe…',true);
  try{
-  if(typeof window.zestFirebaseJoinClass!=='function')throw new Error('Le service de classe n’est pas disponible.');
+  if(typeof window.zestFirebaseJoinClass!=='function')throw new Error('Impossible de rejoindre la classe pour le moment.');
   var membership=await window.zestFirebaseJoinClass(value);
   if(!window.zestLocal.applyStudentClass(membership))throw new Error('Le rattachement n’a pas pu être enregistré sur cet appareil.');
   if(code)code.value='';
@@ -3394,7 +3394,7 @@ window.joinStudentClass=async function(){
   renderAll();
  }catch(error){
   console.error('[Zest] Rattachement à une classe :',error);
-  say(message,error&&error.message?error.message:'Code invalide ou classe indisponible. Vérifie le code et réessaie.',false);
+  say(message,'Impossible de rejoindre la classe. Vérifie le code et ta connexion puis réessaie.',false);
  }finally{
   if(button)button.disabled=false;
  }
@@ -3705,11 +3705,11 @@ async function endQuiz(){
  show('live-game', false); show('live-end', true);
  if($('l-res')) $('l-res').textContent = '🏆 ' + player + ' : ' + score + ' points !';
  if($('l-streak-rec')) $('l-streak-rec').textContent = '🔥 Meilleure série : ' + maxStreak;
- if($('l-saved')) $('l-saved').textContent = stu ? '✅ Score enregistré dans ton profil et pour ton clan.' : '💡 Mode invité.';
+ if($('l-saved')) $('l-saved').textContent = stu ? '' : '💡 Mode invité.';
  var quizBaseXp=Math.min(10,quizCorrectCount)*20,quizPenalty=quizWrongCount*2,sessionNetXP=Math.max(0,quizBaseXp-quizPenalty);
  var breakdown=$('l-xp-breakdown'),saveStatus=$('l-xp-save-status');
  if(breakdown)breakdown.textContent='Gain de base : '+quizCorrectCount+' × 20 = '+quizBaseXp+' XP · Fautes : '+quizWrongCount+' = -'+quizPenalty+' XP · Total net remporté : '+sessionNetXP+' XP.';
- if(saveStatus)saveStatus.textContent=window.zestFirebaseUser?'Enregistrement de tes XP dans Firestore…':'Connecte-toi avec ton compte élève pour enregistrer ces XP dans Firestore.';
+ if(saveStatus)saveStatus.textContent=window.zestFirebaseUser?'Enregistrement de tes XP…':'Connecte-toi avec ton compte élève pour enregistrer tes XP.';
  if($('quiz-share-feedback'))$('quiz-share-feedback').textContent='';
  var resultArea=$('live-end'),oldRing=$('quiz-xp-ring');
  if(resultArea){
@@ -3730,13 +3730,13 @@ async function endQuiz(){
   try{
    var award=await window.zestFirebaseAwardQuizXp(sessionNetXP);
    applyYayaProfileState(award);
-   if(saveStatus)saveStatus.textContent='✅ '+sessionNetXP+' XP crédités dans ton profil Firestore.';
+   if(saveStatus)saveStatus.textContent='✅ '+sessionNetXP+' XP ajoutés à ton profil. Ton score est aussi enregistré pour ton clan !';
   }catch(error){
    console.error('Échec du crédit XP de la session :',error);
    if(saveStatus)saveStatus.textContent='Le crédit XP n’a pas pu être confirmé. Cette session est verrouillée pour éviter une seconde tentative.';
   }
  }else if(saveStatus){
-  saveStatus.textContent='XP calculés, mais non crédités : une session élève Firestore vérifiée est requise.';
+  saveStatus.textContent='XP calculés, mais non enregistrés. Connecte-toi à ton compte élève pour les garder.';
  }
 }
 
@@ -5821,16 +5821,16 @@ try{
  console.info('Le mode hors ligne est désactivé dans ce contexte sandboxé.',error);
 }
 if(location.protocol==='file:'){
- if(offlineStatus){offlineStatus.textContent='Pour activer le mode hors ligne, ouvre Zest via HTTPS ou localhost, puis charge l’app une première fois avec Internet.';offlineStatus.classList.remove('hide');}
+ if(offlineStatus){offlineStatus.textContent='Pour activer le mode hors ligne, ouvre Zest depuis son adresse habituelle, puis charge l’app une première fois avec Internet.';offlineStatus.classList.remove('hide');}
 }else if(serviceWorkerContainer){
  window.addEventListener('load',function(){
-  if(offlineStatus){offlineStatus.textContent='Préparation du cache hors ligne… Le mode sera actif après la première visite complète.';offlineStatus.classList.remove('hide');}
+  if(offlineStatus){offlineStatus.textContent='Préparation de Zest pour une utilisation hors ligne… Le mode sera actif après la première visite complète.';offlineStatus.classList.remove('hide');}
   serviceWorkerContainer.register('./sw.js').then(function(registration){
    if(serviceWorkerContainer.controller){
     if(offlineStatus){offlineStatus.textContent='✅ Mode hors ligne actif.';offlineStatus.classList.remove('hide');}
     return;
    }
-   if(offlineStatus){offlineStatus.textContent='Préparation du cache hors ligne… Le mode sera actif après la première visite complète.';offlineStatus.classList.remove('hide');}
+   if(offlineStatus){offlineStatus.textContent='Préparation de Zest pour une utilisation hors ligne… Le mode sera actif après la première visite complète.';offlineStatus.classList.remove('hide');}
    serviceWorkerContainer.addEventListener('controllerchange',function(){
     if(offlineStatus){offlineStatus.textContent='✅ Mode hors ligne actif.';offlineStatus.classList.remove('hide');}
    },{once:true});
@@ -5840,7 +5840,7 @@ if(location.protocol==='file:'){
   });
  });
 }else if(offlineStatus){
- offlineStatus.textContent=serviceWorkerUnavailable?'Mode hors ligne indisponible dans cette fenêtre intégrée. Ouvre Zest dans un onglet ou un navigateur normal.':'Ce navigateur ne prend pas en charge le mode hors ligne.';
+ offlineStatus.textContent=serviceWorkerUnavailable?'Le mode hors ligne ne fonctionne pas dans cette fenêtre. Ouvre Zest dans un onglet de ton navigateur.':'Ce navigateur ne prend pas en charge le mode hors ligne.';
  offlineStatus.classList.remove('hide');
 }
 </script>
@@ -6806,7 +6806,7 @@ if(trainingTab){
 
   const MSG_UNVERIFIED = "Ton adresse e-mail n’est pas encore confirmée. Vérifie ta boîte mail et clique sur le lien de validation avant de te connecter.";
   const MSG_NO_PROFILE = "Impossible de charger ton profil. Vérifie ta connexion Internet et réessaie.";
-  const MSG_TECHNICAL = "Zest rencontre un problème technique. Réessaie dans quelques instants.";
+  const MSG_TECHNICAL = "Impossible de terminer cette action. Réessaie dans quelques instants.";
   const DELETION_DELAY_MS = 7 * 24 * 60 * 60 * 1000;
   const EMAIL_SEND_STORAGE_KEY = "zest-email-send-history-v1";
   const EMAIL_SEND_WINDOW_MS = 60 * 60 * 1000;
@@ -7123,7 +7123,7 @@ if(trainingTab){
   async function callYayaFunction(name, payload) {
     await requireVerifiedFirebaseUser();
     const functionsSdk = await firebaseFunctionsPromise;
-    if (!functionsSdk) throw new Error("Les fonctions Firebase de Yaya ne sont pas chargées.");
+    if (!functionsSdk) throw new Error("Les fonctions de Yaya ne sont pas disponibles.");
     const response = await functionsSdk.httpsCallable(functionsSdk.instance, name)(payload || {});
     return response.data;
   }
@@ -7132,7 +7132,7 @@ if(trainingTab){
     const user = await requireVerifiedFirebaseUser();
     const snapshot = await getDoc(profileRef(user.uid));
     if (!snapshot.exists() || snapshot.data().role !== "eleve") {
-      throw new Error("Un profil élève Firestore est requis.");
+      throw new Error("Un profil élève est requis.");
     }
     const data = snapshot.data();
     const energy = Number(data.yayaEnergy);
@@ -7150,14 +7150,14 @@ if(trainingTab){
     return runTransaction(db, async function (transaction) {
       const snapshot = await transaction.get(userRef);
       if (!snapshot.exists() || snapshot.data().role !== "eleve") {
-        throw new Error("Un profil élève Firestore est requis.");
+        throw new Error("Un profil élève est requis.");
       }
       const data = snapshot.data();
       const currentBalance = Number(data.xpBalance) || 0;
       const energy = Number(data.yayaEnergy);
       if (!Number.isSafeInteger(currentBalance) || currentBalance < 0
           || currentBalance + sessionNetXP > Number.MAX_SAFE_INTEGER) {
-        throw new Error("Le solde XP Firestore est invalide.");
+        throw new Error("Le solde XP de ton profil est invalide.");
       }
       const xpBalance = currentBalance + sessionNetXP;
       transaction.update(userRef, { xpBalance: xpBalance });
@@ -7434,7 +7434,7 @@ if(trainingTab){
         dataJson = JSON.stringify({ srs: payload.data.srs, scanHistory: [] });
         if (byteLength(progressJson) + byteLength(dataJson) + byteLength(mistakesJson) > 900000) {
           console.error("[Zest · diagnostic] Progression et historique d’erreurs trop volumineux pour Firestore : synchronisation ignorée.");
-          if (sessionMessage) sessionMessage.textContent = "Ta progression et ton historique d’erreurs sont trop volumineux pour être synchronisés. Une partie de tes données reste enregistrée sur cet appareil.";
+          if (sessionMessage) sessionMessage.textContent = "Ta progression et ton historique d’erreurs sont trop volumineux pour être sauvegardés. Une partie de tes données restera sur cet appareil.";
           return;
         }
       }
@@ -7649,13 +7649,13 @@ if(trainingTab){
             classes[index] = Object.assign({}, saved, { _syncPending: false });
           } catch (syncError) {
             logFirebaseError("synchronisation d’une classe en attente", syncError);
-            if (sessionMessage) sessionMessage.textContent = "Certaines classes restent en attente de synchronisation. Vérifie les règles Firestore.";
+            if (sessionMessage) sessionMessage.textContent = "Certaines classes n’ont pas encore été sauvegardées. Vérifie ta connexion puis réessaie.";
           }
         }
         window.zestLocal.setTeacherClasses(result.key, classes);
       } catch (classError) {
         logFirebaseError("chargement des classes du professeur", classError);
-        if (sessionMessage) sessionMessage.textContent = "Les classes n’ont pas pu être chargées depuis Firestore. Vérifie les règles et la connexion.";
+        if (sessionMessage) sessionMessage.textContent = "Impossible de charger tes classes. Vérifie ta connexion puis réessaie.";
       }
     } else if (result.role === "student") {
       const membership = window.zestLocal.getStudentMembership(result.key);
@@ -8742,7 +8742,7 @@ window.lookupDictionaryWithAI=async function(){
  var searchInput=$('search'),query=searchInput?searchInput.value.trim():'';
  if(normalizeDictionaryText(query).length<2)return;
  if(typeof isGeminiProxyConfigured==='function'&&!isGeminiProxyConfigured()){
-  dictionaryAIState={query:query,loading:false,error:'Le service de traduction IA n’est pas configuré.',success:false};renderVocab();return;
+  dictionaryAIState={query:query,loading:false,error:'La recherche par l’assistant n’est pas disponible pour le moment.',success:false};renderVocab();return;
  }
  dictionaryAIState={query:query,loading:true,error:'',success:false};renderVocab();
  try{
@@ -8753,17 +8753,17 @@ window.lookupDictionaryWithAI=async function(){
   });
   var response;
   try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:requestBody});}
-  catch(networkError){console.error('Le service de dictionnaire IA est injoignable :',networkError);throw new Error('Impossible de joindre le service IA. Vérifie ta connexion Internet et réessaie.');}
+  catch(networkError){console.error('Le service de dictionnaire IA est injoignable :',networkError);throw new Error('Impossible de lancer la recherche. Vérifie ta connexion et réessaie.');}
   var result=null;try{result=await response.json();}catch(parseError){result=null;}
-  if(!response.ok)throw new Error(typeof describeGeminiProxyError==='function'?describeGeminiProxyError(response.status):'Le service IA a répondu avec une erreur ('+response.status+').');
+  if(!response.ok)throw new Error(typeof describeGeminiProxyError==='function'?describeGeminiProxyError(response.status):'La recherche ne fonctionne pas pour le moment. Réessaie bientôt.');
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
-  if(!text)throw new Error('Le service IA a renvoyé une réponse vide ou illisible.');
+  if(!text)throw new Error('La recherche n’a pas abouti. Réessaie dans quelques instants.');
   text=text.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
-  var parsed;try{parsed=JSON.parse(text);}catch(jsonError){throw new Error('La réponse IA n’est pas un JSON valide. Réessaie avec un autre mot.');}
+  var parsed;try{parsed=JSON.parse(text);}catch(jsonError){throw new Error('La réponse de l’assistant est illisible. Réessaie avec un autre mot.');}
   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||typeof parsed.fr!=='string'||!parsed.fr.trim()||
    typeof parsed.nl!=='string'||!parsed.nl.trim()||typeof parsed.pluriel!=='string'||
    typeof parsed.exempleNl!=='string'||!parsed.exempleNl.trim()||typeof parsed.exempleFr!=='string'||!parsed.exempleFr.trim()||
-   ['de','het','-'].indexOf(parsed.article)<0)throw new Error('La réponse IA ne contient pas les champs de dictionnaire attendus.');
+   ['de','het','-'].indexOf(parsed.article)<0)throw new Error('La réponse du dictionnaire est incomplète. Réessaie.');
   var item={fr:parsed.fr.trim(),nl:parsed.nl.trim(),article:parsed.article,pluriel:parsed.pluriel.trim()||'—',categorie:'Recherche IA',exempleNl:parsed.exempleNl.trim(),exempleFr:parsed.exempleFr.trim()};
   var custom=ld('zest_custom_dict',[]);if(!Array.isArray(custom))custom=[];
   var alreadyAvailable=W.some(function(word){return dictionaryKey(dictionaryItemMeta(word).nl||word[0])===dictionaryKey(item.nl);});
