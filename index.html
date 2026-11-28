@@ -165,6 +165,11 @@ td{padding:12px;border-top:1px solid var(--bd)}
 .share-card-canvas{display:none}
 .challenge-link{overflow-wrap:anywhere}
 .quiz-life-gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.72)}
+.quiz-xp-live-feedback{min-height:20px;margin:6px 0;color:var(--sub);font-size:13px;font-weight:800;opacity:0;transition:opacity .2s ease}
+.quiz-xp-live-feedback.is-visible{opacity:1}
+.quiz-xp-live-feedback.correct{color:#16a34a}
+.quiz-xp-live-feedback.wrong{color:#dc2626}
+.quiz-xp-result{padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--box);line-height:1.6}
 .quiz-life-gate .card{width:min(480px,100%);margin:0}.zp-bar div{flex:1;background:var(--bd);border-radius:99px;height:14px;overflow:hidden}.zp-bar i{display:block;height:100%;border-radius:99px}
 .grammar-result-summary{text-align:center;padding:20px;background:var(--card);border:1px solid var(--accent);border-radius:16px}
 .grammar-result-score{margin:4px 0;font-size:clamp(32px,8vw,52px);font-weight:800;color:var(--accent)}
@@ -902,6 +907,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 
   <div id="live-game" class="hide" style="text-align:left">
    <div class="box row" style="font-weight:700;font-size:13px"><span id="l-count"></span><span id="l-tag" style="color:var(--accent)"></span><span id="l-lives" class="quiz-hearts" aria-live="polite">❤️❤️❤️</span><span id="l-score" style="color:#f59e0b"></span></div>
+   <p id="l-xp-live-feedback" class="quiz-xp-live-feedback" role="status" aria-live="polite"></p>
    <div id="quiz-life-gate" class="quiz-life-gate hide" role="dialog" aria-modal="true" aria-labelledby="quiz-life-title">
     <div class="card center">
      <h2 id="quiz-life-title">Plus de cœurs ! Révise pour continuer.</h2>
@@ -924,6 +930,9 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <div style="font-size:44px">🏆</div><h2>Session terminée !</h2>
    <p id="l-res" style="font-weight:800;color:#f59e0b;font-size:18px"></p>
    <p id="l-streak-rec" style="font-weight:600;color:#10b981;margin:6px 0"></p>
+   <p id="l-xp-breakdown" class="quiz-xp-result"></p>
+   <p id="l-xp-save-status" class="sub" role="status" aria-live="polite"></p>
+   <button id="l-xp-retry" class="btn sm hide" type="button" onclick="retryQuizXpCredit()">Réessayer l’enregistrement XP</button>
    <p class="sub" id="l-saved" style="margin-bottom:16px"></p>
    <button class="btn grad" onclick="shareQuizResult()">Partager ma carte de réussite 📤</button>
    <button class="btn violet" onclick="createFriendChallengeLink()">Défier un ami 🔗</button>
@@ -1713,6 +1722,7 @@ document.addEventListener('submit',function(event){
 });
 var YAYA_ENERGY_KEY='yayaEnergy',YAYA_ENERGY_MAX=200,YAYA_QUIZ_LIFE_COST=30,YAYA_QUIZ_TWO_LIVES_COST=20;
 var yayaEnergy=Math.max(0,Math.min(YAYA_ENERGY_MAX,Number(ld(YAYA_ENERGY_KEY,100))||0));
+var yayaXpBalance=0,yayaFoodPurchasePending=false;
 var yayaEnergyAlertTimer=null;
 var yayaShopItems=[
  {id:'apple',emoji:'🍎',name:'Une pomme',cost:10,energy:15},
@@ -1732,6 +1742,22 @@ function setYayaEnergy(value){
  sv(YAYA_ENERGY_KEY,yayaEnergy);
  updateYayaEnergyDisplay();
  if(previous!==yayaEnergy)reactToYayaEnergy(previous);
+}
+function applyYayaProfileState(state){
+ if(!state)return;
+ var xp=Number(state.xpBalance),energy=Number(state.yayaEnergy);
+ if(Number.isFinite(xp))yayaXpBalance=Math.max(0,Math.floor(xp));
+ if(Number.isFinite(energy))setYayaEnergy(energy);
+ renderYayaShop(true);
+}
+async function spendYayaEnergy(amount,reason){
+ if(window.zestFirebaseUser){
+  if(typeof window.zestFirebaseSpendYayaEnergy!=='function')throw new Error('Le service Firestore de Yaya est indisponible.');
+  var state=await window.zestFirebaseSpendYayaEnergy(amount,reason);
+  applyYayaProfileState(state);
+  return;
+ }
+ setYayaEnergy(yayaEnergy-amount);
 }
 setYayaEnergy(yayaEnergy);
 function energyMessageTier(value){
@@ -1838,7 +1864,7 @@ function updateYayaGreeting(){
 renderZestWeather();
 function availableStudentXp(user){return Math.max(0,(user.totalScore||0)-(user.spent||0));}
 function renderYayaShop(preserveStatus){
- var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),user=me(),xp=user?availableStudentXp(user):0;
+ var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),user=me(),xp=user?yayaXpBalance:0;
  updateYayaEnergyDisplay();
  if(!holder||!balance||!status)return;
  holder.textContent='';
@@ -1847,7 +1873,7 @@ function renderYayaShop(preserveStatus){
  yayaShopItems.forEach(function(item){
   var button=document.createElement('button'),emoji=document.createElement('span'),name=document.createElement('b'),details=document.createElement('span'),currentGain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
   button.type='button';button.className='btn yaya-shop-item';button.setAttribute('data-food-id',item.id);button.setAttribute('aria-label',item.emoji+' '+item.name+' : '+item.cost+' XP, recharge jusqu’à '+item.energy+' énergie');
-  button.disabled=!user||xp<item.cost||currentGain<=0;
+  button.disabled=!user||!window.zestFirebaseUser||yayaFoodPurchasePending||xp<item.cost||currentGain<=0;
   emoji.className='food';emoji.setAttribute('aria-hidden','true');emoji.textContent=item.emoji;
   name.textContent=item.name;
   details.textContent='⭐ '+item.cost+' XP · ⚡ +'+item.energy+' énergie'+(currentGain<item.energy?' (jusqu’à +'+currentGain+' selon la jauge)':'');
@@ -1859,29 +1885,40 @@ function renderYayaShop(preserveStatus){
 function openYayaShop(){
  renderYayaShop();
  show('yaya-shop-modal',true);
+ if(window.zestFirebaseUser&&window.zestFirebaseGetYayaState){
+  window.zestFirebaseGetYayaState().then(applyYayaProfileState).then(function(){renderYayaShop(true);}).catch(function(error){
+   console.error('Impossible de charger le solde XP de Yaya :',error);
+   var status=$('yaya-shop-status');if(status)status.textContent='Le solde Firestore n’a pas pu être actualisé. Vérifie ta connexion puis réessaie.';
+  });
+ }
 }
 function closeYayaShop(){show('yaya-shop-modal',false);}
-function buyYayaFood(itemId){
+async function buyYayaFood(itemId){
  var item=yayaShopItems.find(function(food){return food.id===itemId;}),user=me(),status=$('yaya-shop-status');
  if(!item)return;
- if(!user){
+ if(!user||!window.zestFirebaseUser||!window.zestFirebasePurchaseYayaFood){
   if(status)status.textContent='Oups ! Connecte-toi avec un compte élève pour dépenser tes XP.';
   return;
  }
- var xp=availableStudentXp(user),gain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
+ var xp=yayaXpBalance,gain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
  if(gain<=0){if(status)status.textContent='Yaya est déjà au maximum d’énergie !';return;}
  if(xp<item.cost){if(status)status.textContent='Il te faut '+item.cost+' XP pour acheter '+item.name+'.';return;}
- var purchased=false;
- saveMe(function(current){
-  if(availableStudentXp(current)<item.cost)return;
-  current.spent=(current.spent||0)+item.cost;
-  purchased=true;
- });
- if(!purchased){if(status)status.textContent='L’achat n’a pas pu être validé. Vérifie tes XP et réessaie.';renderYayaShop();return;}
- animateYayaMeal(item);
- setYayaEnergy(yayaEnergy+gain);
+ if(yayaFoodPurchasePending)return;
+ yayaFoodPurchasePending=true;
  renderYayaShop(true);
- if(status)status.textContent='Miam ! Yaya a repris '+gain+' énergie. Achat : '+item.name+' ('+item.cost+' XP).';
+ try{
+  var purchaseNonce=Math.random().toString(36).slice(2).padEnd(8,'0');
+  var result=await window.zestFirebasePurchaseYayaFood(item.id,'yaya-'+Date.now().toString(36)+'-'+purchaseNonce);
+  applyYayaProfileState(result);
+  animateYayaMeal(item);
+  if(status)status.textContent='Miam ! Yaya a repris '+result.energyGained+' énergie. Achat : '+item.name+' ('+item.cost+' XP).';
+ }catch(error){
+  console.error('Achat de nourriture pour Yaya refusé :',error);
+  if(status)status.textContent=error&&error.code==='functions/failed-precondition'?'Achat impossible : vérifie ton solde XP et l’énergie de Yaya.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis actualise le solde avant de réessayer.';
+ }finally{
+  yayaFoodPurchasePending=false;
+  renderYayaShop(true);
+ }
 }
 function animateYayaMeal(item){
  if(!isYayaAnimationEnabled())return;
@@ -2314,14 +2351,20 @@ function startCustomGrammarQuiz(){
   var hintButton=document.createElement('button');hintButton.type='button';hintButton.className='btn sm';hintButton.dataset.energyCost=String(hintCost);hintButton.textContent='💡 Indice (-'+hintCost+' ⚡ · 2 restants)';
   var hintOutput=document.createElement('p');hintOutput.className='grammar-hint-output hide';hintOutput.setAttribute('role','status');hintOutput.setAttribute('aria-live','polite');
   var hintFeedback=document.createElement('div');hintFeedback.className='grammar-hint-feedback';hintFeedback.setAttribute('role','status');hintFeedback.setAttribute('aria-live','polite');
-  hintButton.addEventListener('click',function(){
+  hintButton.addEventListener('click',async function(){
    if(grammarQuizHintsUsed>=grammarQuizHintLimit)return;
    if(yayaEnergy<hintCost){
     hintFeedback.textContent='';
     hintFeedback.appendChild(createYayaTeaching('😟',"Oups ! Je n'ai plus assez d'énergie, va vite m'acheter de quoi manger !"));
     return;
    }
-   setYayaEnergy(yayaEnergy-hintCost);
+   hintButton.disabled=true;
+   try{await spendYayaEnergy(hintCost,'grammarHint');}
+   catch(error){
+    console.error('Dépense d’énergie pour un indice refusée :',error);
+    hintFeedback.textContent='Impossible de confirmer la dépense d’énergie. Réessaie après avoir actualisé Yaya.';
+    hintButton.disabled=false;return;
+   }
    grammarQuizHintsUsed++;
    hintOutput.textContent=grammarHintFor(item);hintOutput.classList.remove('hide');
    hintFeedback.textContent='';
@@ -3438,7 +3481,7 @@ function publishQuiz(){
 
 /* Quiz et Entraînement */
 var Q = [], cur = 0, score = 0, player = '', streak = 0, maxStreak = 0, timerInterval = null, timeLeft = 15,quizRunSequence=0,quizRunId='';
-var quizLives=3,quizWrongCount=0,lifeReviewCard=null,friendChallengeCode='';
+var quizLives=3,quizWrongCount=0,quizCorrectCount=0,quizAnswerLocked=false,quizEnded=false,quizXpCreditPending=false,quizXpFeedbackTimer=null,quizXpTicketPromise=Promise.resolve(null),lifeReviewCard=null,friendChallengeCode='';
 var baseQ = [
  {q:'Comment dit-on « Le manteau » ?', cat:'Vêtements', options:['De jas','De trui','De sjaal','De broek'], correct:0},
  {q:'Comment dit-on « Bonjour (matin) » ?', cat:'Phrases', options:['Goedemorgen','Goedenavond','Tot ziens','Alsjeblieft'], correct:0},
@@ -3551,9 +3594,21 @@ function startQuizSession(teacherCode){
     Q = allQ;
   }
 
- cur = 0; score = 0; streak = 0; maxStreak = 0;quizLives=3;quizWrongCount=0;
+ Q=Q.slice();
+ for(var questionIndex=Q.length-1;questionIndex>0;questionIndex--){
+  var randomIndex=Math.floor(Math.random()*(questionIndex+1)),question=Q[questionIndex];
+  Q[questionIndex]=Q[randomIndex];Q[randomIndex]=question;
+ }
+ Q=Q.slice(0,10);
+ quizXpTicketPromise=window.zestFirebaseUser&&typeof window.zestFirebaseStartQuizXpSession==='function'
+  ?window.zestFirebaseStartQuizXpSession().then(function(result){return result.ticketId;}).catch(function(error){console.error('Impossible de préparer le crédit XP du quiz :',error);return null;})
+  :Promise.resolve(null);
+ cur = 0; score = 0; streak = 0; maxStreak = 0;quizLives=3;quizWrongCount=0;quizCorrectCount=0;quizAnswerLocked=false;quizEnded=false;quizXpCreditPending=false;
  show('quiz-life-gate',false);
  show('live-lobby', false); show('live-game', true);
+ clearTimeout(quizXpFeedbackTimer);
+ var xpRetry=$('l-xp-retry');if(xpRetry){xpRetry.classList.add('hide');xpRetry.disabled=false;}
+ var xpFeedback=$('l-xp-live-feedback');if(xpFeedback){xpFeedback.textContent='';xpFeedback.className='quiz-xp-live-feedback';}
  updateQuizLives();
  var s = me();
  var tagEl = $('l-tag');
@@ -3567,6 +3622,7 @@ function startQuizSession(teacherCode){
 function nextQ(){
  if(quizLives<=0){showLifeReviewGate();return;}
  if (cur >= Q.length) return endQuiz();
+ quizAnswerLocked=false;
  updateLiveYayaReaction('😃','À toi de jouer !');
  var q = Q[cur];
  if($('l-count')) $('l-count').textContent = 'Question ' + (cur + 1) + ' / ' + Q.length;
@@ -3596,7 +3652,36 @@ function nextQ(){
   }, 1000);
 }
 
+function showQuizXpFeedback(correct){
+  var feedback=$('l-xp-live-feedback');if(!feedback)return;
+  feedback.textContent=correct?'+3 XP':'-2 XP';
+  feedback.className='quiz-xp-live-feedback is-visible '+(correct?'correct':'wrong');
+  clearTimeout(quizXpFeedbackTimer);
+  quizXpFeedbackTimer=setTimeout(function(){feedback.classList.remove('is-visible');},1200);
+}
+
+async function retryQuizXpCredit(){
+ if(!quizEnded||quizXpCreditPending||!window.zestFirebaseAwardQuizXp)return;
+ var button=$('l-xp-retry'),status=$('l-xp-save-status');
+ quizXpCreditPending=true;if(button)button.disabled=true;
+ try{
+  var ticketId=await quizXpTicketPromise;
+  if(!ticketId)throw new Error('Le ticket de session XP est indisponible.');
+  var award=await window.zestFirebaseAwardQuizXp({ticketId:ticketId,correctAnswers:quizCorrectCount,wrongAnswers:quizWrongCount});
+  applyYayaProfileState(award);
+  if(status)status.textContent=award.duplicate?'Cette session avait déjà été créditée : aucun XP ajouté une seconde fois.':'✅ '+award.awardedXp+' XP crédités une seule fois dans ton profil Firestore.';
+  if(button)button.classList.add('hide');
+ }catch(error){
+  console.error('Nouvelle tentative du crédit XP refusée :',error);
+  if(status)status.textContent='Le crédit XP n’a pas encore été confirmé. Vérifie ta connexion et réessaie avant de quitter cette page.';
+ }finally{
+  quizXpCreditPending=false;if(button)button.disabled=false;
+ }
+}
+
 function answer(i){
+  if(quizAnswerLocked||cur>=Q.length)return;
+  quizAnswerLocked=true;
  clearInterval(timerInterval);
  var q = Q[cur];
  var explanation=q.explication?' '+q.explication:'';
@@ -3615,11 +3700,14 @@ function answer(i){
   });
 
  if (i === q.correct) {
+    quizCorrectCount++;
+    showQuizXpFeedback(true);
     streak++;
     if (streak > maxStreak) maxStreak = streak;
     var bonus = Math.floor(timeLeft / 3);
     score += 25 + bonus + (streak > 1 ? (streak * 5) : 0);
  } else {
+    showQuizXpFeedback(false);
     quizWrongCount++;
     quizLives=Math.max(0,quizLives-1);
     updateQuizLives();
@@ -3631,7 +3719,9 @@ function answer(i){
   }, i!==q.correct?Math.max(5000,feedbackMessage.length*16+200):(q.explication?Math.max(2600,feedbackMessage.length*16+200):1000));
 }
 
-function endQuiz(){
+async function endQuiz(){
+ if(quizEnded)return;
+ quizEnded=true;
  clearInterval(timerInterval);
  document.body.classList.remove('quiz-in-progress');
  reactToYayaEnergy(null,true);
@@ -3640,14 +3730,19 @@ function endQuiz(){
  if($('l-res')) $('l-res').textContent = '🏆 ' + player + ' : ' + score + ' points !';
  if($('l-streak-rec')) $('l-streak-rec').textContent = '🔥 Meilleure série : ' + maxStreak;
  if($('l-saved')) $('l-saved').textContent = stu ? '✅ Score enregistré dans ton profil et pour ton clan.' : '💡 Mode invité.';
+ var quizBaseXp=Math.min(10,quizCorrectCount)*3,quizPenalty=quizWrongCount*2,sessionXP=Math.max(0,quizBaseXp-quizPenalty);
+ var breakdown=$('l-xp-breakdown'),saveStatus=$('l-xp-save-status');
+ var retryButton=$('l-xp-retry');if(retryButton){retryButton.classList.add('hide');retryButton.disabled=false;}
+ if(breakdown)breakdown.textContent='Gain de base : '+quizCorrectCount+' × 3 = '+quizBaseXp+' XP · Fautes : '+quizWrongCount+' = -'+quizPenalty+' XP · Total net remporté : '+sessionXP+' XP.';
+ if(saveStatus)saveStatus.textContent=window.zestFirebaseUser?'Enregistrement sécurisé de tes XP…':'Connecte-toi avec ton compte élève pour enregistrer ces XP dans Firestore.';
  if($('quiz-share-feedback'))$('quiz-share-feedback').textContent='';
  var resultArea=$('live-end'),oldRing=$('quiz-xp-ring');
  if(resultArea){
   if(oldRing)oldRing.remove();
-  var ratio=Math.min(1,score/Math.max(1,Q.length*35)),ring=document.createElement('div'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),track=document.createElementNS('http://www.w3.org/2000/svg','circle'),value=document.createElementNS('http://www.w3.org/2000/svg','circle'),label=document.createElement('strong');
+  var ratio=Math.min(1,sessionXP/30),ring=document.createElement('div'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),track=document.createElementNS('http://www.w3.org/2000/svg','circle'),value=document.createElementNS('http://www.w3.org/2000/svg','circle'),label=document.createElement('strong');
   ring.id='quiz-xp-ring';ring.className='xp-progress-wrap';
   svg.setAttribute('viewBox','0 0 60 60');svg.setAttribute('class','xp-ring');track.setAttribute('cx','30');track.setAttribute('cy','30');track.setAttribute('r','25');value.setAttribute('cx','30');value.setAttribute('cy','30');value.setAttribute('r','25');value.setAttribute('class','xp-ring-value');value.style.strokeDashoffset='157';
-  label.className='xp-ring-label';label.textContent='+'+score+' XP gagnés — progression du quiz';
+  label.className='xp-ring-label';label.textContent='+'+sessionXP+' XP nets — progression du quiz';
   svg.appendChild(track);svg.appendChild(value);ring.appendChild(svg);ring.appendChild(label);
   var shareButton=resultArea.querySelector('button[onclick="shareQuizResult()"]');if(shareButton)resultArea.insertBefore(ring,shareButton);
   requestAnimationFrame(function(){value.style.strokeDashoffset=String(157*(1-ratio));});
@@ -3655,6 +3750,24 @@ function endQuiz(){
  if (stu) saveMe(function(u){ u.gamesPlayed = (u.gamesPlayed || 0) + 1; u.totalScore = (u.totalScore || 0) + score; });
  if(score>0)triggerSuccessAnimation();
  renderAll();
+ if(window.zestFirebaseUser&&typeof window.zestFirebaseAwardQuizXp==='function'){
+  var ticketId=null;quizXpCreditPending=true;
+  try{
+   ticketId=await quizXpTicketPromise;
+   if(!ticketId)throw new Error('Le ticket de session XP est indisponible.');
+   var award=await window.zestFirebaseAwardQuizXp({ticketId:ticketId,correctAnswers:quizCorrectCount,wrongAnswers:quizWrongCount});
+   applyYayaProfileState(award);
+   if(saveStatus)saveStatus.textContent=award.duplicate?'Cette session avait déjà été créditée : aucun XP ajouté une seconde fois.':'✅ '+award.awardedXp+' XP crédités une seule fois dans ton profil Firestore.';
+  }catch(error){
+   console.error('Échec du crédit XP de la session :',error);
+   if(saveStatus)saveStatus.textContent=ticketId?'Les XP n’ont pas pu être confirmés dans Firestore. Réessaie avant de quitter cette page ; le même ticket ne peut pas être crédité deux fois.':'Aucun ticket Firestore n’a été créé pour cette session ; ses XP ne peuvent pas être crédités.';
+   if(retryButton&&ticketId)retryButton.classList.remove('hide');
+  }finally{
+   quizXpCreditPending=false;
+  }
+ }else if(saveStatus){
+  saveStatus.textContent='XP calculés, mais non crédités : une session élève Firestore vérifiée est requise.';
+ }
 }
 
 function buildQuizResultBlob(){
@@ -3749,17 +3862,31 @@ function flipLifeReview(){
  if(restore)restore.classList.remove('hide');
  if(restoreTwo)restoreTwo.classList.remove('hide');
 }
-function restoreQuizLife(heartCount){
+var restoringQuizLife=false;
+async function restoreQuizLife(heartCount){
  if(!lifeReviewCard||quizLives>0)return;
+ if(restoringQuizLife)return;
  var hearts=heartCount===2?2:1,cost=hearts===2?YAYA_QUIZ_TWO_LIVES_COST:YAYA_QUIZ_LIFE_COST;
  if(yayaEnergy<cost){
   var status=$('life-review-status');
   if(status)status.textContent='Pas assez d’énergie : il faut '+cost+' ⚡ pour récupérer '+hearts+' cœur'+(hearts>1?'s':'')+'. Yaya en a '+yayaEnergy+' ; quitte le quiz pour aller la recharger.';
   return;
  }
- setYayaEnergy(yayaEnergy-cost);
- quizLives=Math.min(3,quizLives+hearts);lifeReviewCard=null;
- show('quiz-life-gate',false);updateQuizLives();nextQ();
+ restoringQuizLife=true;
+ var one=$('life-review-restore'),two=$('life-review-restore-two');
+ if(one)one.disabled=true;if(two)two.disabled=true;
+ try{
+  await spendYayaEnergy(cost,'quizLife');
+  quizLives=Math.min(3,quizLives+hearts);lifeReviewCard=null;
+  show('quiz-life-gate',false);updateQuizLives();nextQ();
+ }catch(error){
+  console.error('Récupération de cœur refusée :',error);
+  var statusMessage=$('life-review-status');
+  if(statusMessage)statusMessage.textContent='Impossible de confirmer la dépense. Vérifie la connexion et réessaie.';
+ }finally{
+  restoringQuizLife=false;
+  if(one)one.disabled=false;if(two)two.disabled=false;
+ }
 }
 function resetLive(){ pendingQuiz = null; clearInterval(timerInterval);document.body.classList.remove('quiz-in-progress');show('quiz-life-gate',false);show('live-end', false); show('live-game', false); show('live-lobby', true); prepLive(); }
 
@@ -6667,6 +6794,17 @@ if(trainingTab){
   const auth = getAuth(app);
   auth.languageCode = "fr";
   const db = getFirestore(app);
+  const firebaseFunctionsPromise = import("https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js")
+    .then(function (functionsSdk) {
+      return {
+        instance: functionsSdk.getFunctions(app),
+        httpsCallable: functionsSdk.httpsCallable
+      };
+    })
+    .catch(function (error) {
+      console.warn("[Zest] Les fonctions XP de Yaya ne sont pas disponibles :", error);
+      return null;
+    });
 
   // Analytics est facultatif : s’il n’est pas supporté (navigateur, cookies bloqués, hors ligne…),
   // il ne doit surtout pas empêcher la connexion de fonctionner.
@@ -7012,6 +7150,30 @@ if(trainingTab){
     return user;
   }
 
+  async function callYayaFunction(name, payload) {
+    await requireVerifiedFirebaseUser();
+    const functionsSdk = await firebaseFunctionsPromise;
+    if (!functionsSdk) throw new Error("Les fonctions Firebase de Yaya ne sont pas chargées.");
+    const response = await functionsSdk.httpsCallable(functionsSdk.instance, name)(payload || {});
+    return response.data;
+  }
+
+  window.zestFirebaseGetYayaState = async function () {
+    return callYayaFunction("getYayaState");
+  };
+  window.zestFirebaseStartQuizXpSession = async function () {
+    return callYayaFunction("startQuizXpSession");
+  };
+  window.zestFirebaseAwardQuizXp = async function (payload) {
+    return callYayaFunction("awardQuizXp", payload);
+  };
+  window.zestFirebasePurchaseYayaFood = async function (itemId, purchaseId) {
+    return callYayaFunction("purchaseYayaFood", { itemId: itemId, purchaseId: purchaseId });
+  };
+  window.zestFirebaseSpendYayaEnergy = async function (amount, reason) {
+    return callYayaFunction("spendYayaEnergy", { amount: amount, reason: reason });
+  };
+
   async function requireTeacherProfile() {
     const user = await requireVerifiedFirebaseUser();
     const snapshot = await getDoc(profileRef(user.uid));
@@ -7196,6 +7358,8 @@ if(trainingTab){
       deletionRequestedAt: null,
       totalScore: 0,
       gamesPlayed: 0,
+      xpBalance: 0,
+      yayaEnergy: 100,
       progressJson: JSON.stringify(progress),
       mistakesHistory: Array.isArray(progress.mistakesHistory) ? progress.mistakesHistory : [],
       dataJson: "{}",
@@ -7503,6 +7667,13 @@ if(trainingTab){
           logFirebaseError("chargement du programme de classe", classError);
           if (sessionMessage) sessionMessage.textContent = "Le programme de classe n’a pas pu être actualisé. Les données disponibles hors ligne restent affichées.";
         }
+      }
+      try {
+        const yayaState = await window.zestFirebaseGetYayaState();
+        if (typeof window.applyYayaProfileState === "function") window.applyYayaProfileState(yayaState);
+      } catch (yayaError) {
+        logFirebaseError("chargement du solde XP et de l’énergie de Yaya", yayaError);
+        if (sessionMessage) sessionMessage.textContent = "Le solde XP de Yaya n’a pas pu être chargé. Le reste de ta session reste disponible.";
       }
     }
 
