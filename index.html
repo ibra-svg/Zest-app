@@ -718,7 +718,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <h3>⚔️️ Quête Collaborative de Classe</h3>
    <p class="sub">Tous les élèves de ta classe unissent leurs scores pour atteindre l'objectif commun !</p>
    <div id="clan-quest-banner" class="box" style="background:#f59e0b15;border-color:#f59e0b;text-align:left">
-    <b>🏆 Objectif de clan : 2000 points</b>
+    <b>🏆 Objectif de clan : 2000 XP</b>
     <div class="zp-prog"><i id="clan-bar" style="width:0%"></i></div>
     <span class="sub" id="clan-stats">Connecte-toi pour participer au score de ta classe !</span>
    </div>
@@ -930,8 +930,8 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <div style="font-size:44px">🏆</div><h2>Session terminée !</h2>
    <p id="l-res" style="font-weight:800;color:#f59e0b;font-size:18px"></p>
    <p id="l-streak-rec" style="font-weight:600;color:#10b981;margin:6px 0"></p>
-   <p id="l-xp-breakdown" class="quiz-xp-result"></p>
-   <p id="l-xp-save-status" class="sub" role="status" aria-live="polite"></p>
+   <p id="l-coins-breakdown" class="quiz-xp-result"></p>
+   <p id="l-coins-save-status" class="sub" role="status" aria-live="polite"></p>
    <p class="sub" id="l-saved" style="margin-bottom:16px"></p>
    <button class="btn grad" onclick="shareQuizResult()">Partager ma carte de réussite 📤</button>
    <button class="btn violet" onclick="createFriendChallengeLink()">Défier un ami 🔗</button>
@@ -1135,7 +1135,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <!-- Modification du pseudo -->
   <div class="box" style="margin-top:14px">
    <b>✏️ Modifier mon pseudo</b>
-   <p class="sub" style="margin:4px 0 8px">La première modification est gratuite, les suivantes coûtent 200 points.</p>
+   <p class="sub" style="margin:4px 0 8px">Tu peux modifier ton pseudo gratuitement.</p>
    <div style="display:flex;gap:8px">
     <input class="inp" id="new-pseudo-input" placeholder="Nouveau pseudo" maxlength="20" style="margin:0;flex:1">
     <button class="btn sm grad" onclick="changeStudentPseudo()">Modifier</button>
@@ -1145,7 +1145,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 
   <div class="grid3" style="margin-bottom:14px">
    <div class="box"><small class="sub">PARTIES</small><h2 id="st-games" style="color:var(--accent);font-size:30px">0</h2></div>
-   <div class="box"><small class="sub">SCORE TOTAL</small><h2 id="st-score" style="color:#f59e0b;font-size:30px">0</h2></div>
+   <div class="box"><small class="sub">XP TOTAL</small><h2 id="st-score" style="color:#f59e0b;font-size:30px">0 XP</h2></div>
    <div class="box"><small class="sub">ERREURS</small><h2 id="st-err" style="color:#f43f5e;font-size:30px">0</h2></div>
   </div>
   <section class="box" id="yaya-notebook" aria-labelledby="yaya-notebook-title">
@@ -1179,10 +1179,11 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <div class="box" style="margin-top:14px">
    <div class="row">
     <b>🛍️️ Boutique & Avatars</b>
-    <span class="tag a" id="st-points-badge">0 pts</span>
+    <span class="tag a" id="st-coins-badge">🪙 0 Pièces</span>
    </div>
-   <p class="sub" style="margin:4px 0 10px">Utilise tes points gagnés aux quiz pour débloquer de superbes skins !</p>
+   <p class="sub" style="margin:4px 0 10px">Dépense tes Pièces gagnées aux quiz pour débloquer de superbes avatars !</p>
    <div class="grid3 avatar-shop-grid" id="portal-shop-grid" style="margin-top:10px"></div>
+   <p class="msg" id="portal-shop-status" role="status" aria-live="polite"></p>
   </div>
 
   <div class="box" id="ai-coach-box" style="background:#4f46e511;border-color:var(--accent);margin-bottom:16px">
@@ -1245,7 +1246,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <div id="daily-quest-modal" class="modal fullscreen-modal hide" role="dialog" aria-modal="true" aria-labelledby="daily-quest-title">
  <div class="mbox">
   <div class="row"><div><span class="tag a">🎯 Défis quotidiens</span><h2 id="daily-quest-title">Tes objectifs du jour</h2></div><button class="btn sm" id="daily-quest-close" type="button" aria-label="Fermer les objectifs">✕ Fermer</button></div>
-  <p class="sub">Accomplis ces objectifs pour gagner des points bonus et suivre ta progression.</p>
+  <p class="sub">Accomplis ces objectifs pour gagner des XP bonus et suivre ta progression.</p>
   <div id="daily-quest-details"></div>
  </div>
 </div>
@@ -1265,8 +1266,8 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <div id="yaya-energy-alert" class="yaya-energy-alert hide" role="status" aria-live="polite"></div>
 <div id="yaya-shop-modal" class="modal yaya-shop-modal hide" role="dialog" aria-modal="true" aria-labelledby="yaya-shop-title" onclick="if(event.target===this)closeYayaShop()">
  <div class="mbox" style="max-width:720px">
-  <div class="row"><div><span class="tag a">⚡ Énergie de Yaya</span><h2 id="yaya-shop-title">🍎 Boutique de Yaya</h2></div><button class="btn sm" type="button" onclick="closeYayaShop()" aria-label="Fermer la boutique">✕ Fermer</button></div>
-  <p class="sub">Échange tes points XP contre de quoi redonner de l’énergie à Yaya.</p>
+  <div class="row"><div><span class="tag a">⚡ Énergie de Yaya</span><h2 id="yaya-shop-title">🍎 Boutique de Yaya</h2></div><span class="tag a" id="yaya-shop-coins">🪙 0 Pièces</span><button class="btn sm" type="button" onclick="closeYayaShop()" aria-label="Fermer la boutique">✕ Fermer</button></div>
+  <p class="sub">Dépense tes Pièces pour redonner de l’énergie à Yaya.</p>
   <p class="box" id="yaya-shop-balance" aria-live="polite"></p>
   <div class="yaya-shop-grid" id="yaya-shop-items"></div>
   <p class="yaya-energy-status" id="yaya-shop-status" role="status" aria-live="polite"></p>
@@ -1721,7 +1722,7 @@ document.addEventListener('submit',function(event){
 });
 var YAYA_ENERGY_KEY='yayaEnergy',YAYA_ENERGY_MAX=200,YAYA_QUIZ_LIFE_COST=30,YAYA_QUIZ_TWO_LIVES_COST=20;
 var yayaEnergy=Math.max(0,Math.min(YAYA_ENERGY_MAX,Number(ld(YAYA_ENERGY_KEY,100))||0));
-var yayaXpBalance=0,yayaFoodPurchasePending=false;
+var yayaCoinsBalance=0,yayaFoodPurchasePending=false,yayaSkinPurchasePending=false;
 var yayaEnergyAlertTimer=null;
 var yayaShopItems=[
  {id:'apple',emoji:'🍎',name:'Une pomme',cost:10,energy:15},
@@ -1744,10 +1745,19 @@ function setYayaEnergy(value){
 }
 function applyYayaProfileState(state){
  if(!state)return;
- var xp=Number(state.xpBalance),energy=Number(state.yayaEnergy);
- if(Number.isFinite(xp))yayaXpBalance=Math.max(0,Math.floor(xp));
+ var coins=Number(state.xpBalance),energy=Number(state.yayaEnergy);
+ if(Number.isFinite(coins))yayaCoinsBalance=Math.max(0,Math.floor(coins));
  if(Number.isFinite(energy))setYayaEnergy(energy);
+ if(Array.isArray(state.ownedSkins)&&stu&&typeof saveMe==='function'){
+  var profile=me(),currentOwned=profile&&Array.isArray(profile.owned)?profile.owned:[];
+  var ownedSkins=Array.from(new Set(['🦊','🌸'].concat(currentOwned,state.ownedSkins)));
+  if(currentOwned.length!==ownedSkins.length||ownedSkins.some(function(skin){return currentOwned.indexOf(skin)<0;})){
+   saveMe(function(user){user.owned=ownedSkins;});
+  }
+ }
  renderYayaShop(true);
+ if(typeof renderAll==='function')renderAll();
+ var lab=$('tab-labo');if(lab&&!lab.classList.contains('hide')&&typeof renderLabo==='function')renderLabo();
 }
 async function spendYayaEnergy(amount,reason){
  if(window.zestFirebaseUser){
@@ -1861,21 +1871,21 @@ function updateYayaGreeting(){
  greeting.classList.remove('hide');
 }
 renderZestWeather();
-function availableStudentXp(user){return Math.max(0,(user.totalScore||0)-(user.spent||0));}
 function renderYayaShop(preserveStatus){
- var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),user=me(),xp=user?yayaXpBalance:0;
+ var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),coinBadge=$('yaya-shop-coins'),user=me(),coins=user?yayaCoinsBalance:0;
  updateYayaEnergyDisplay();
  if(!holder||!balance||!status)return;
  holder.textContent='';
- balance.textContent='⚡ Énergie de Yaya : '+yayaEnergy+' / '+YAYA_ENERGY_MAX+' · ⭐ XP disponibles : '+(user?xp:'Connecte-toi');
- if(!preserveStatus)status.textContent=user?(yayaEnergy>=YAYA_ENERGY_MAX?'Yaya est au maximum d’énergie.':"Choisis un en-cas pour recharger son énergie."):'Connecte-toi avec un compte élève pour utiliser tes XP dans la boutique.';
+ balance.textContent='⚡ Énergie de Yaya : '+yayaEnergy+' / '+YAYA_ENERGY_MAX;
+ if(coinBadge)coinBadge.textContent='🪙 '+(user?coins:'—')+' Pièces';
+ if(!preserveStatus)status.textContent=user?(yayaEnergy>=YAYA_ENERGY_MAX?'Yaya est au maximum d’énergie.':"Choisis un en-cas pour recharger son énergie."):'Connecte-toi avec un compte élève pour utiliser tes Pièces.';
  yayaShopItems.forEach(function(item){
   var button=document.createElement('button'),emoji=document.createElement('span'),name=document.createElement('b'),details=document.createElement('span'),currentGain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
-  button.type='button';button.className='btn yaya-shop-item';button.setAttribute('data-food-id',item.id);button.setAttribute('aria-label',item.emoji+' '+item.name+' : '+item.cost+' XP, recharge jusqu’à '+item.energy+' énergie');
-  button.disabled=!user||!window.zestFirebaseUser||yayaFoodPurchasePending||xp<item.cost||currentGain<=0;
+  button.type='button';button.className='btn yaya-shop-item';button.setAttribute('data-food-id',item.id);button.setAttribute('aria-label',item.emoji+' '+item.name+' : '+item.cost+' Pièces, recharge jusqu’à '+item.energy+' énergie');
+  button.disabled=!user||!window.zestFirebaseUser||yayaFoodPurchasePending||coins<item.cost||currentGain<=0;
   emoji.className='food';emoji.setAttribute('aria-hidden','true');emoji.textContent=item.emoji;
   name.textContent=item.name;
-  details.textContent='⭐ '+item.cost+' XP · ⚡ +'+item.energy+' énergie'+(currentGain<item.energy?' (jusqu’à +'+currentGain+' selon la jauge)':'');
+  details.textContent='🪙 '+item.cost+' Pièces · ⚡ +'+item.energy+' énergie'+(currentGain<item.energy?' (jusqu’à +'+currentGain+' selon la jauge)':'');
   button.appendChild(emoji);button.appendChild(name);button.appendChild(details);
   button.addEventListener('click',function(){buyYayaFood(item.id);});
   holder.appendChild(button);
@@ -1886,7 +1896,7 @@ function openYayaShop(){
  show('yaya-shop-modal',true);
  if(window.zestFirebaseUser&&window.zestFirebaseGetYayaState){
   window.zestFirebaseGetYayaState().then(applyYayaProfileState).then(function(){renderYayaShop(true);}).catch(function(error){
-   console.error('Impossible de charger le solde XP de Yaya :',error);
+   console.error('Impossible de charger le solde de Pièces de Yaya :',error);
    var status=$('yaya-shop-status');if(status)status.textContent='Impossible d’actualiser ton solde. Vérifie ta connexion puis réessaie.';
   });
  }
@@ -1896,12 +1906,12 @@ async function buyYayaFood(itemId){
  var item=yayaShopItems.find(function(food){return food.id===itemId;}),user=me(),status=$('yaya-shop-status');
  if(!item)return;
  if(!user||!window.zestFirebaseUser||!window.zestFirebasePurchaseYayaFood){
-  if(status)status.textContent='Oups ! Connecte-toi avec un compte élève pour dépenser tes XP.';
+  if(status)status.textContent='Oups ! Connecte-toi avec un compte élève pour dépenser tes Pièces.';
   return;
  }
- var xp=yayaXpBalance,gain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
+ var coins=yayaCoinsBalance,gain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
  if(gain<=0){if(status)status.textContent='Yaya est déjà au maximum d’énergie !';return;}
- if(xp<item.cost){if(status)status.textContent='Il te faut '+item.cost+' XP pour acheter '+item.name+'.';return;}
+ if(coins<item.cost){if(status)status.textContent='Il te faut '+item.cost+' Pièces pour acheter '+item.name+'.';return;}
  if(yayaFoodPurchasePending)return;
  yayaFoodPurchasePending=true;
  renderYayaShop(true);
@@ -1910,10 +1920,10 @@ async function buyYayaFood(itemId){
   var result=await window.zestFirebasePurchaseYayaFood(item.id,'yaya-'+Date.now().toString(36)+'-'+purchaseNonce);
   applyYayaProfileState(result);
   animateYayaMeal(item);
-  if(status)status.textContent='Miam ! Yaya a repris '+result.energyGained+' énergie. Achat : '+item.name+' ('+item.cost+' XP).';
+  if(status)status.textContent='Miam ! Yaya a repris '+result.energyGained+' énergie. Achat : '+item.name+' ('+item.cost+' Pièces).';
  }catch(error){
   console.error('Achat de nourriture pour Yaya refusé :',error);
-  if(status)status.textContent=error&&error.code==='functions/failed-precondition'?'Achat impossible : vérifie ton solde XP et l’énergie de Yaya.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis actualise le solde avant de réessayer.';
+  if(status)status.textContent=error&&error.code==='failed-precondition'?'Achat impossible : vérifie ton solde de Pièces et l’énergie de Yaya.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis actualise le solde avant de réessayer.';
  }finally{
   yayaFoodPurchasePending=false;
   renderYayaShop(true);
@@ -1958,7 +1968,7 @@ function renderHeaderProfile(){
  if(homePresence){homePresence.textContent=session?'🟢 En ligne':'🌙 Hors ligne';homePresence.className='tag '+(session?'g':'v');}
  var homeTitle=$('home-profile-title'),homeCopy=$('home-profile-copy');
  if(homeTitle)homeTitle.textContent=stu?'Mon profil & paramètres':tch?'Espace professeur':dir?'Espace direction':firebaseUser?'Mon compte':'Connexion et profil';
- if(homeCopy)homeCopy.textContent=stu?'Bienvenue, '+stu+' ! Consulte ton profil, tes points et tes paramètres.':tch?'Connecté à l’espace professeur (classe '+tch+').':dir?'Connecté à l’espace direction ('+dir+').':firebaseUser?'Connecté en tant que '+(firebaseUser.displayName||firebaseUser.email||'utilisateur')+'.':'Connecte-toi pour accéder à ton profil et à tes paramètres.';
+ if(homeCopy)homeCopy.textContent=stu?'Bienvenue, '+stu+' ! Consulte ton profil, tes XP et tes paramètres.':tch?'Connecté à l’espace professeur (classe '+tch+').':dir?'Connecté à l’espace direction ('+dir+').':firebaseUser?'Connecté en tant que '+(firebaseUser.displayName||firebaseUser.email||'utilisateur')+'.':'Connecte-toi pour accéder à ton profil et à tes paramètres.';
  if(session&&session!==avatarBubbleSession)showAvatarBubble(getAvatarGreeting(),4000);
  avatarBubbleSession=session;
 }
@@ -2410,7 +2420,7 @@ function checkGrammarQuiz3e(){
  var scoreTitle=document.createElement('h2');scoreTitle.textContent='Bilan de ton quiz';
  var scoreValue=document.createElement('div');scoreValue.className='grammar-result-score';scoreValue.textContent='Score : '+score+'/'+gramQuizData3e.length;
  var encouragement=document.createElement('p');encouragement.className='sub';
- encouragement.textContent='Réussite dès '+threshold+' bonnes réponses. '+(passed?(awarded?'Bravo, +10 points !':window.stu?'Très bien ! Le bonus de 10 points a déjà été obtenu.':'Très bien ! Connecte-toi pour enregistrer ton bonus de 10 points.'):'Continue tes révisions pour progresser.');
+ encouragement.textContent='Réussite dès '+threshold+' bonnes réponses. '+(passed?(awarded?'Bravo, +10 XP !':window.stu?'Très bien ! Le bonus de 10 XP a déjà été obtenu.':'Très bien ! Connecte-toi pour enregistrer ton bonus de 10 XP.'):'Continue tes révisions pour progresser.');
  var reconfigure=document.createElement('button');reconfigure.type='button';reconfigure.className='btn';reconfigure.textContent='⚙️ Reconfigurer un Quiz';
  reconfigure.addEventListener('click',function(){
   var panel=$('quiz-config-panel');
@@ -2799,7 +2809,7 @@ function renderClanQuest(){
     });
     var pct = Math.min(100, Math.round(totalClanScore / goal * 100));
     if(bar) bar.style.width = pct + '%';
-    if(stats) stats.innerHTML = 'Progression de la classe (' + s.teacherCode + ') : <b>' + totalClanScore + ' / ' + goal + ' pts</b> (' + pct + '%) 🎯';
+    if(stats) stats.innerHTML = 'Progression de la classe (' + s.teacherCode + ') : <b>' + totalClanScore + ' / ' + goal + ' XP</b> (' + pct + '%) 🎯';
  } else {
     if(bar) bar.style.width = '0%';
     if(stats) stats.innerHTML = 'Connecte-toi avec ton compte élève (avec un code prof) pour participer au score de ta classe ! 🔒';
@@ -2808,52 +2818,66 @@ function renderClanQuest(){
 
 function renderPortalShop(s){
  var box = $('portal-shop-grid');
- var badge = $('st-points-badge');
+ var badge = $('st-coins-badge');
  if(!box || !s) return;
- var own = s.owned || ['🦊','🌸','⚡','🍥','🐱','🍀','🔥'], pts = Math.max(0, (s.totalScore || 0) - (s.spent || 0));
- if(badge) badge.textContent = pts + ' pts';
- 
- var SK_ITEMS = [
-  {e:'🦊',p:0},{e:'🌸',p:0},{e:'⚡',p:50},{e:'🍥',p:50},{e:'🐱',p:100},{e:'🐶',p:100},
-  {e:'🐼',p:150},{e:'🐯',p:150},{e:'🦁',p:200},{e:'🐲',p:250},{e:'🦄',p:300},
-  {e:'GAARA',p:350},{e:'🧙',p:400},{e:'💎',p:500},{e:'🚀',p:600}
- ];
+ var own = s.owned || ['🦊','🌸'], coins = yayaCoinsBalance;
+ if(badge) badge.textContent = '🪙 '+coins+' Pièces';
 
- box.innerHTML = SK_ITEMS.map(function(it){
+ box.innerHTML = SK.map(function(it){
   var has = own.indexOf(it.e) > -1, eq = s.skin === it.e;
   var iconDisp = (it.e === 'GAARA') ? GAARA_SVG : it.e;
   return '<div class="box center"><div style="font-size:36px;display:flex;justify-content:center;align-items:center;min-height:40px;">'+iconDisp+'</div>'+
-  (it.p === 0 ? '<span class="tag g">Gratuit</span>' : '<span class="tag a">'+it.p+' pts</span>')+
+  (it.p === 0 ? '<span class="tag g">Gratuit</span>' : '<span class="tag a">🪙 '+it.p+' Pièces</span>')+
   '<div style="margin-top:8px">'+(it.p === 0 ? (eq ? '<span class="tag g">Équipé</span>' : '<button class="btn sm" onclick="portalBuyEq(\'eq\', \''+it.e+'\')">Équiper</button>') : (has ? (eq ? '<span class="tag g">Équipé</span>' : '<button class="btn sm" onclick="portalBuyEq(\'eq\', \''+it.e+'\')">Équiper</button>') :
-   '<button class="btn sm amber" onclick="portalBuyEq(\'buy\', \''+it.e+'\')" '+(pts < it.p ? 'disabled style="opacity:.5"' : '')+'>Acheter</button>'))+'</div></div>';
+   '<button class="btn sm amber" onclick="portalBuyEq(\'buy\', \''+it.e+'\')" '+(coins < it.p||!window.zestFirebaseUser||yayaSkinPurchasePending ? 'disabled style="opacity:.5"' : '')+'>Acheter</button>'))+'</div></div>';
  }).join('');
 }
 
+function setSkinShopStatus(message, success){
+ var lab=$('tab-labo'),status=lab&&!lab.classList.contains('hide')?$('lab-shop-status'):$('portal-shop-status');
+ if(status){status.textContent=message;status.className='msg'+(success?' ok':'');}
+}
+async function purchaseStudentSkin(skinId){
+ var item=SK.filter(function(skin){return skin.e===skinId;})[0],user=me();
+ if(!stu||!user||!item||item.p<=0)return;
+ if((user.owned||[]).indexOf(skinId)>=0){setSkinShopStatus('Tu possèdes déjà cet avatar.',true);return;}
+ if(yayaCoinsBalance<item.p){setSkinShopStatus('Il te faut '+item.p+' Pièces pour acheter cet avatar.',false);return;}
+ if(!window.zestFirebaseUser||typeof window.zestFirebasePurchaseYayaSkin!=='function'){
+  setSkinShopStatus('Connecte-toi pour acheter cet avatar avec tes Pièces.',false);return;
+ }
+ if(yayaSkinPurchasePending)return;
+ var statusMessage='',statusSuccess=false;
+ yayaSkinPurchasePending=true;
+ try{
+  var result=await window.zestFirebasePurchaseYayaSkin(skinId);
+  applyYayaProfileState(result);
+  saveMe(function(profile){
+   profile.owned=Array.from(new Set(['🦊','🌸'].concat(profile.owned||[],result.ownedSkins||[])));
+   profile.skin=skinId;
+   profile.shopPurchases=(profile.shopPurchases||0)+1;
+  });
+  statusMessage='Avatar acheté avec '+item.p+' Pièces. Il est maintenant équipé !';
+  statusSuccess=true;
+ }catch(error){
+  console.error('Achat de l’avatar refusé :',error);
+  statusMessage=error&&error.code==='failed-precondition'?'Achat impossible : vérifie ton solde de Pièces.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis réessaie.';
+ }finally{
+  yayaSkinPurchasePending=false;
+  if($('tab-labo')&&!$('tab-labo').classList.contains('hide'))renderLabo();
+  else renderAll();
+  if(statusMessage)setSkinShopStatus(statusMessage,statusSuccess);
+ }
+}
 function portalBuyEq(action, v){
- if(!stu) return;
- window.updateTrophyProgress(function(u){
-  u.owned = u.owned || ['🦊','🌸','⚡','🍥','🐱','🍀','🔥'];
-  var SK_ITEMS = [
-    {e:'🦊',p:0},{e:'🌸',p:0},{e:'⚡',p:50},{e:'🍥',p:50},{e:'🐱',p:100},{e:'🐶',p:100},
-    {e:'🐼',p:150},{e:'🐯',p:150},{e:'🦁',p:200},{e:'🐲',p:250},{e:'🦄',p:300},
-    {e:'GAARA',p:350},{e:'🧙',p:400},{e:'💎',p:500},{e:'🚀',p:600}
-  ];
-  if(action === 'buy'){
-    var it = SK_ITEMS.find(function(x){ return x.e === v; });
-    var pts = Math.max(0, (u.totalScore || 0) - (u.spent || 0));
-    if(it && u.owned.indexOf(it.e) < 0 && pts >= it.p){
-      u.spent = (u.spent || 0) + it.p;
-      u.owned.push(it.e);
-      u.skin = it.e;
-      u.shopPurchases=(u.shopPurchases||0)+1;
-    }
-  } else if(action === 'eq'){
-    var skinObj = SK_ITEMS.find(function(x){ return x.e === v; });
-    var isFreeOrOwned = (skinObj && skinObj.p === 0) || (u.owned.indexOf(v) > -1);
-    if(isFreeOrOwned) u.skin = v;
+ if(!stu)return;
+ if(action==='buy'){purchaseStudentSkin(v);return;}
+ if(action==='eq'){
+  var user=me();
+  if(user&&itIsFreeOrOwned(v,user)){
+   saveMe(function(profile){profile.skin=v;});
+   renderAll();
   }
- });
- renderAll();
+ }
 }
 window.portalBuyEq = portalBuyEq;
 
@@ -3040,7 +3064,7 @@ function renderAll(){
     if (s){
       renderStudentTitle(s);
       if($('st-games')) $('st-games').textContent = s.gamesPlayed || 0;
-      if($('st-score')) $('st-score').textContent = (s.totalScore || 0) + ' pts';
+      if($('st-score')) $('st-score').textContent = (s.totalScore || 0) + ' XP';
       if($('e-title')) $('e-title').textContent = 'Bilan de ' + stu;
     if($('e-code')) $('e-code').textContent = s.classId ? ('Classe : ' + (s.className || '')) : 'Aucune classe';
     renderStudentClassAssignment(s);
@@ -3361,7 +3385,7 @@ function renderTeacherStudents(classId){
     return !!(student.chapterProgress&&student.chapterProgress[chapter.id]&&student.chapterProgress[chapter.id].completed);
    }).length;
    var card=document.createElement('div');card.className='box';
-   card.innerHTML='<div class="row"><b>'+esc(student.displayName||student.name||'Élève')+'</b><span>🎮 '+(Number(student.gamesPlayed)||0)+' · ⭐ '+(Number(student.totalScore)||0)+' pts</span></div><small class="sub">✉ '+esc(student.email||'')+' · 📚 '+done+' / '+active.length+' chapitres actifs · ❌ '+errCount+' erreur(s)</small>';
+   card.innerHTML='<div class="row"><b>'+esc(student.displayName||student.name||'Élève')+'</b><span>🎮 '+(Number(student.gamesPlayed)||0)+' · ⭐ '+(Number(student.totalScore)||0)+' XP</span></div><small class="sub">✉ '+esc(student.email||'')+' · 📚 '+done+' / '+active.length+' chapitres actifs · ❌ '+errCount+' erreur(s)</small>';
    box.appendChild(card);
   });
  }
@@ -3440,11 +3464,11 @@ function renderDirection(){
     var classGames = classStudents.reduce(function(acc, p){ return acc + (users[p].gamesPlayed || 0); }, 0);
     var div = document.createElement('div'); div.className = 'box';
     var html = '<div class="row"><b>🏛️ Classe : ' + esc(code) + '</b><span class="tag g">' + classStudents.length + ' élève(s)</span></div>';
-    html += '<p class="sub" style="margin:6px 0">🎮 Parties : <b>' + classGames + '</b> &nbsp;|&nbsp; ⭐ Score : <b>' + classScore + ' pts</b></p>';
+    html += '<p class="sub" style="margin:6px 0">🎮 Parties : <b>' + classGames + '</b> &nbsp;|&nbsp; ⭐ XP de la classe : <b>' + classScore + ' XP</b></p>';
     if (classStudents.length) {
       html += '<div style="margin-top:8px;font-size:13px">Élèves : ' + classStudents.map(function(p){ 
         var sSkin = (users[p].skin === 'GAARA') ? GAARA_SVG : esc(users[p].skin || '🦊');
-        return '<b>' + sSkin + ' ' + esc(p) + '</b> (' + (users[p].totalScore || 0) + ' pts)'; 
+        return '<b>' + sSkin + ' ' + esc(p) + '</b> (' + (users[p].totalScore || 0) + ' XP)';
       }).join(', ') + '</div>';
     }
     div.innerHTML = html;
@@ -3480,7 +3504,7 @@ function publishQuiz(){
 
 /* Quiz et Entraînement */
 var Q = [], cur = 0, score = 0, player = '', streak = 0, maxStreak = 0, timerInterval = null, timeLeft = 15,quizRunSequence=0,quizRunId='';
-var quizLives=3,quizWrongCount=0,quizCorrectCount=0,quizAnswerLocked=false,quizEnded=false,sessionRewarded=false,quizXpFeedbackTimer=null,lifeReviewCard=null,friendChallengeCode='';
+var quizLives=3,quizWrongCount=0,quizCorrectCount=0,quizAnswerLocked=false,quizEnded=false,sessionRewarded=false,quizCoinFeedbackTimer=null,lifeReviewCard=null,friendChallengeCode='';
 var baseQ = [
  {q:'Comment dit-on « Le manteau » ?', cat:'Vêtements', options:['De jas','De trui','De sjaal','De broek'], correct:0},
  {q:'Comment dit-on « Bonjour (matin) » ?', cat:'Phrases', options:['Goedemorgen','Goedenavond','Tot ziens','Alsjeblieft'], correct:0},
@@ -3602,7 +3626,7 @@ function startQuizSession(teacherCode){
  cur = 0; score = 0; streak = 0; maxStreak = 0;quizLives=3;quizWrongCount=0;quizCorrectCount=0;quizAnswerLocked=false;quizEnded=false;sessionRewarded=false;
  show('quiz-life-gate',false);
  show('live-lobby', false); show('live-game', true);
- clearTimeout(quizXpFeedbackTimer);
+ clearTimeout(quizCoinFeedbackTimer);
  var xpFeedback=$('l-xp-live-feedback');if(xpFeedback){xpFeedback.textContent='';xpFeedback.className='quiz-xp-live-feedback';}
  updateQuizLives();
  var s = me();
@@ -3621,7 +3645,7 @@ function nextQ(){
  updateLiveYayaReaction('😃','À toi de jouer !');
  var q = Q[cur];
  if($('l-count')) $('l-count').textContent = 'Question ' + (cur + 1) + ' / ' + Q.length;
- if($('l-score')) $('l-score').textContent = 'Score : ' + score + ' pts (🔥 ' + streak + ')';
+ if($('l-score')) $('l-score').textContent = 'Score : ' + score + ' XP (🔥 ' + streak + ')';
  var questionEl=$('l-q');if(questionEl){questionEl.textContent=q.q;questionEl.classList.remove('flashcard-slide-in');void questionEl.offsetWidth;questionEl.classList.add('flashcard-slide-in');}
  var box = $('l-opts'); 
  if(!box) return;
@@ -3647,12 +3671,12 @@ function nextQ(){
   }, 1000);
 }
 
-function showQuizXpFeedback(correct){
+function showQuizCoinFeedback(correct){
   var feedback=$('l-xp-live-feedback');if(!feedback)return;
-  feedback.textContent=correct?'+20 XP':'-2 XP';
+  feedback.textContent=correct?'+20 Pièces':'-2 Pièces';
   feedback.className='quiz-xp-live-feedback is-visible '+(correct?'correct':'wrong');
-  clearTimeout(quizXpFeedbackTimer);
-  quizXpFeedbackTimer=setTimeout(function(){feedback.classList.remove('is-visible');},1200);
+  clearTimeout(quizCoinFeedbackTimer);
+  quizCoinFeedbackTimer=setTimeout(function(){feedback.classList.remove('is-visible');},1200);
 }
 
 function answer(i){
@@ -3677,13 +3701,13 @@ function answer(i){
 
  if (i === q.correct) {
     quizCorrectCount++;
-    showQuizXpFeedback(true);
+    showQuizCoinFeedback(true);
     streak++;
     if (streak > maxStreak) maxStreak = streak;
     var bonus = Math.floor(timeLeft / 3);
     score += 25 + bonus + (streak > 1 ? (streak * 5) : 0);
  } else {
-    showQuizXpFeedback(false);
+    showQuizCoinFeedback(false);
     quizWrongCount++;
     quizLives=Math.max(0,quizLives-1);
     updateQuizLives();
@@ -3703,21 +3727,21 @@ async function endQuiz(){
  reactToYayaEnergy(null,true);
  show('quiz-life-gate',false);
  show('live-game', false); show('live-end', true);
- if($('l-res')) $('l-res').textContent = '🏆 ' + player + ' : ' + score + ' points !';
+ if($('l-res')) $('l-res').textContent = '🏆 ' + player + ' : ' + score + ' XP !';
  if($('l-streak-rec')) $('l-streak-rec').textContent = '🔥 Meilleure série : ' + maxStreak;
  if($('l-saved')) $('l-saved').textContent = stu ? '' : '💡 Mode invité.';
- var quizBaseXp=Math.min(10,quizCorrectCount)*20,quizPenalty=quizWrongCount*2,sessionNetXP=Math.max(0,quizBaseXp-quizPenalty);
- var breakdown=$('l-xp-breakdown'),saveStatus=$('l-xp-save-status');
- if(breakdown)breakdown.textContent='Gain de base : '+quizCorrectCount+' × 20 = '+quizBaseXp+' XP · Fautes : '+quizWrongCount+' = -'+quizPenalty+' XP · Total net remporté : '+sessionNetXP+' XP.';
- if(saveStatus)saveStatus.textContent=window.zestFirebaseUser?'Enregistrement de tes XP…':'Connecte-toi avec ton compte élève pour enregistrer tes XP.';
+ var quizBaseCoins=Math.min(10,quizCorrectCount)*20,coinPenalty=quizWrongCount*2,sessionNetCoins=Math.max(0,quizBaseCoins-coinPenalty);
+ var breakdown=$('l-coins-breakdown'),saveStatus=$('l-coins-save-status');
+ if(breakdown)breakdown.textContent='Gain de base : '+quizCorrectCount+' × 20 = '+quizBaseCoins+' Pièces · Fautes : '+quizWrongCount+' = -'+coinPenalty+' Pièces · Total net remporté : '+sessionNetCoins+' Pièces.';
+ if(saveStatus)saveStatus.textContent=window.zestFirebaseUser?'Enregistrement de tes Pièces…':'Connecte-toi avec ton compte élève pour enregistrer tes Pièces.';
  if($('quiz-share-feedback'))$('quiz-share-feedback').textContent='';
- var resultArea=$('live-end'),oldRing=$('quiz-xp-ring');
+ var resultArea=$('live-end'),oldRing=$('quiz-coin-ring');
  if(resultArea){
   if(oldRing)oldRing.remove();
-  var ratio=Math.min(1,sessionNetXP/200),ring=document.createElement('div'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),track=document.createElementNS('http://www.w3.org/2000/svg','circle'),value=document.createElementNS('http://www.w3.org/2000/svg','circle'),label=document.createElement('strong');
-  ring.id='quiz-xp-ring';ring.className='xp-progress-wrap';
+  var ratio=Math.min(1,sessionNetCoins/200),ring=document.createElement('div'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),track=document.createElementNS('http://www.w3.org/2000/svg','circle'),value=document.createElementNS('http://www.w3.org/2000/svg','circle'),label=document.createElement('strong');
+  ring.id='quiz-coin-ring';ring.className='xp-progress-wrap';
   svg.setAttribute('viewBox','0 0 60 60');svg.setAttribute('class','xp-ring');track.setAttribute('cx','30');track.setAttribute('cy','30');track.setAttribute('r','25');value.setAttribute('cx','30');value.setAttribute('cy','30');value.setAttribute('r','25');value.setAttribute('class','xp-ring-value');value.style.strokeDashoffset='157';
-  label.className='xp-ring-label';label.textContent='+'+sessionNetXP+' XP nets — progression du quiz';
+  label.className='xp-ring-label';label.textContent='+'+sessionNetCoins+' Pièces — récompense du quiz';
   svg.appendChild(track);svg.appendChild(value);ring.appendChild(svg);ring.appendChild(label);
   var shareButton=resultArea.querySelector('button[onclick="shareQuizResult()"]');if(shareButton)resultArea.insertBefore(ring,shareButton);
   requestAnimationFrame(function(){value.style.strokeDashoffset=String(157*(1-ratio));});
@@ -3725,18 +3749,18 @@ async function endQuiz(){
  if (stu) saveMe(function(u){ u.gamesPlayed = (u.gamesPlayed || 0) + 1; u.totalScore = (u.totalScore || 0) + score; });
  if(score>0)triggerSuccessAnimation();
  renderAll();
- if(window.zestFirebaseUser&&typeof window.zestFirebaseAwardQuizXp==='function'&&!sessionRewarded){
+ if(window.zestFirebaseUser&&typeof window.zestFirebaseAwardQuizCoins==='function'&&!sessionRewarded){
   sessionRewarded=true;
   try{
-   var award=await window.zestFirebaseAwardQuizXp(sessionNetXP);
+   var award=await window.zestFirebaseAwardQuizCoins(sessionNetCoins);
    applyYayaProfileState(award);
-   if(saveStatus)saveStatus.textContent='✅ '+sessionNetXP+' XP ajoutés à ton profil. Ton score est aussi enregistré pour ton clan !';
+   if(saveStatus)saveStatus.textContent='✅ '+sessionNetCoins+' Pièces ajoutées à ton solde. Ton score XP est aussi enregistré pour ton clan !';
   }catch(error){
-   console.error('Échec du crédit XP de la session :',error);
-   if(saveStatus)saveStatus.textContent='Le crédit XP n’a pas pu être confirmé. Cette session est verrouillée pour éviter une seconde tentative.';
+   console.error('Échec de l’ajout des Pièces de la session :',error);
+   if(saveStatus)saveStatus.textContent='Le gain de Pièces n’a pas pu être confirmé. Cette session est verrouillée pour éviter une seconde tentative.';
   }
  }else if(saveStatus){
-  saveStatus.textContent='XP calculés, mais non enregistrés. Connecte-toi à ton compte élève pour les garder.';
+  saveStatus.textContent='Pièces calculées, mais non enregistrées. Connecte-toi à ton compte élève pour les garder.';
  }
 }
 
@@ -3750,7 +3774,7 @@ function buildQuizResultBlob(){
   ctx.fillStyle='rgba(255,255,255,.13)';ctx.beginPath();ctx.roundRect(70,70,940,1210,54);ctx.fill();
   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='800 88px system-ui';ctx.fillText('Zest',540,240);
   ctx.font='700 48px system-ui';ctx.fillText('Défi néerlandais terminé !',540,390);
-  ctx.font='800 96px system-ui';ctx.fillText(score+' points',540,630);
+  ctx.font='800 96px system-ui';ctx.fillText(score+' XP',540,630);
   ctx.font='600 48px system-ui';ctx.fillText('Série maximale : '+maxStreak+' 🔥',540,770);
   ctx.font='600 36px system-ui';ctx.fillText(player||'Apprenant Zest',540,925);
   ctx.font='500 30px system-ui';ctx.fillText(new Date().toLocaleDateString('fr-BE'),540,1100);
@@ -3760,7 +3784,7 @@ function buildQuizResultBlob(){
 function shareQuizResult(){
  var feedback=$('quiz-share-feedback');
  buildQuizResultBlob().then(function(blob){
-  var file=new File([blob],'zest-reussite.png',{type:'image/png'}),message='J’ai marqué '+score+' points sur Zest avec une série de '+maxStreak+' !';
+  var file=new File([blob],'zest-reussite.png',{type:'image/png'}),message='J’ai gagné '+score+' XP sur Zest avec une série de '+maxStreak+' !';
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({title:'Ma réussite sur Zest',text:message,files:[file]});
   var link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='zest-reussite.png';link.click();setTimeout(function(){URL.revokeObjectURL(link.href);},1000);
   if(feedback)feedback.textContent='Image téléchargée ! Tu peux l’envoyer à tes camarades.';
@@ -4294,9 +4318,9 @@ function nextFlashcard(known){
    if(typeof window.recordDailyQuestProgress==='function')window.recordDailyQuestProgress('flashcards',1,'flashcard:'+vocabularyFavoriteKey(reviewed.nl));
    renderAll();
    if (known) {
-     if (feedback) feedback.textContent = '✅ +5 points ajoutés à ton score !';
+     if (feedback) feedback.textContent = '✅ +5 XP ajoutés à ton score !';
    }else if(feedback)feedback.textContent='Mot ajouté aux révisions rapprochées.';
- }else if(feedback)feedback.textContent=known?'✅ Bien connu ! Connecte-toi pour gagner 5 points.':'Mot ajouté aux révisions rapprochées.';
+ }else if(feedback)feedback.textContent=known?'✅ Bien connu ! Connecte-toi pour gagner 5 XP.':'Mot ajouté aux révisions rapprochées.';
  flashcardIndex=selectNextFlashcardIndex(flashcardIndex);
  flashcardFlipped = false;
  updateFlashcardDisplay();
@@ -4674,7 +4698,7 @@ dayQuests().forEach(function(quest){
   q.progress[quest.k]=(q.progress[quest.k]||0)+increment;
   if(q.progress[quest.k]>=quest.n){
    q.done.push(quest.k);u.questDone=(u.questDone||0)+1;u.totalScore=(u.totalScore||0)+quest.b;
-   pops.push({ico:'🎯',t:'Quête accomplie !',s:quest.t+' · +'+quest.b+' points'});
+   pops.push({ico:'🎯',t:'Quête accomplie !',s:quest.t+' · +'+quest.b+' XP'});
    triggerSuccessAnimation();
   }
  });
@@ -4689,15 +4713,15 @@ var BADGES=[
  makeTrophy('first','🥇','Première Victoire','Terminer une partie de quiz',1,function(u){return trophyCount(u,'gamesPlayed');}),
  makeTrophy('run10','🔥','Série de 10','10 bonnes réponses d\'affilée',10,function(u){return trophyCount(u,'bestRun');}),
  makeTrophy('ear','🎧','Oreille d\'or','Réussir 10 dictées',10,function(u){return trophyCount(u,'dicteeOK');}),
- makeTrophy('rich','💰','Tirelire','Atteindre 300 points',300,function(u){return trophyCount(u,'totalScore');}),
+ makeTrophy('rich','💰','Tirelire','Atteindre 300 XP',300,function(u){return trophyCount(u,'totalScore');}),
  makeTrophy('shop','🛍️','Collectionneur','Acheter 3 skins',3,function(u){return Array.isArray(u&&u.owned)?u.owned.length:0;}),
  makeTrophy('gram','📋','Expert Grammaire','10 réussites en grammaire / conjugaison',10,function(u){return trophyCount(u,'gramOK');}),
  makeTrophy('quest','🎯','Chasseur de défis','Réussir un défi du jour',1,function(u){return trophyCount(u,'questDone');}),
  makeTrophy('perfect','💯','Sans-faute','Obtenir 100 % de bonnes réponses à un quiz',1,function(u){return trophyCount(u,'perfectQuizzes');}),
  makeTrophy('run25','⚡','Inarrêtable','Enchaîner 25 bonnes réponses d\'affilée',25,function(u){return trophyCount(u,'bestRun');}),
  makeTrophy('quiz50','📚','Maître des quiz','Terminer 50 parties de quiz',50,function(u){return trophyCount(u,'quizzesCompleted');}),
- makeTrophy('score1000','🔐','Coffre-fort','Atteindre 1 000 points',1000,function(u){return trophyCount(u,'totalScore');}),
- makeTrophy('score5000','👑','Légende de Zest','Atteindre 5 000 points',5000,function(u){return trophyCount(u,'totalScore');}),
+ makeTrophy('score1000','🔐','Coffre-fort','Atteindre 1 000 XP',1000,function(u){return trophyCount(u,'totalScore');}),
+ makeTrophy('score5000','👑','Légende de Zest','Atteindre 5 000 XP',5000,function(u){return trophyCount(u,'totalScore');}),
  makeTrophy('shop8','💎','VIP Boutique','Acheter 8 articles dans la boutique',8,function(u){return trophyCount(u,'shopPurchases');}),
  makeTrophy('relooking','🎨','Relooking','Activer un dégradé ou un style de caractères',1,function(u){return u&&u.styleActivated?1:0;}),
  makeTrophy('yaya1','🤖','Apprenti de Yaya','Générer 1 quiz personnalisé avec l\'IA',1,function(u){return trophyCount(u,'customAIQuizzes');}),
@@ -4717,7 +4741,7 @@ function award(u){
   }
  });
 }
-function avail(u){return Math.max(0,(u.totalScore||0)-(u.spent||0));}
+function studentTotalXp(u){return Math.max(0,Number(u&&u.totalScore)||0);}
 function up(fn){if(!window.stu)return;try{saveMe(function(u){fn(u);award(u);});}catch(e){console.warn(e);}flush();refresh();}
 window.updateTrophyProgress=function(fn){if(typeof fn!=='function'){console.error('Mise à jour des trophées invalide.');return false;}if(!window.stu)return false;up(fn);return true;};
 window.refreshTrophyAwards=function(){if(window.stu)up(function(){});};
@@ -4727,7 +4751,7 @@ function flush(){if(busy||!pops.length)return;busy=true;var p=pops.shift(),el=g(
  el.className='zp-pop show'+(p.trophy?(animateTrophy?' trophy-pop':' trophy-simple'):'');
  if(animateTrophy&&typeof window.triggerSuccessAnimation==='function')window.triggerSuccessAnimation();
  setTimeout(function(){el.className='zp-pop';setTimeout(function(){busy=false;flush();},350);},3300);}
-function refresh(){var s=window.me?window.me():null,pt=g('zp-points');if(pt&&s)pt.textContent=avail(s);renderQuest();}
+function refresh(){var s=window.me?window.me():null,pt=g('zp-xp');if(pt&&s)pt.textContent=studentTotalXp(s)+' XP';renderQuest();}
 
 function renderQuest(){
  var card=g('zp-quest');
@@ -4750,8 +4774,8 @@ function openDailyQuestModal(){
   item.className='box';item.style.marginTop='12px';
   var row=document.createElement('div');row.className='row';
   var title=document.createElement('b');title.textContent=(done?'✅ ':'')+quest.t;
-  var points=document.createElement('span');points.className='tag g';points.textContent='+'+quest.b+' pts';
-  row.appendChild(title);row.appendChild(points);item.appendChild(row);
+  var reward=document.createElement('span');reward.className='tag g';reward.textContent='+'+quest.b+' XP';
+  row.appendChild(title);row.appendChild(reward);item.appendChild(row);
   var progressBar=document.createElement('div');progressBar.className='zp-prog';
   var fill=document.createElement('i');fill.style.width=Math.min(100,Math.round(progress/quest.n*100))+'%';progressBar.appendChild(fill);item.appendChild(progressBar);
   var status=document.createElement('small');status.className='sub';status.textContent=s?Math.min(progress,quest.n)+' / '+quest.n+' accomplis':'Connecte-toi pour suivre ta progression';item.appendChild(status);
@@ -4841,7 +4865,7 @@ function viewConj(){
  var exerciseId='cj-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
  var rows=PR.map(function(p,i){return '<div class="row" style="margin-bottom:8px"><b style="min-width:120px">'+p+'</b><input class="inp cj-in" data-i="'+i+'" data-round="'+exerciseId+'" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1;margin:0"><span style="min-width:90px"></span></div>';}).join('');
  return '<div class="card"><h3>🔤 Conjugaison (présent)</h3><select id="cj-verb" class="inp">'+Object.keys(VB).map(function(k){return '<option value="'+k+'"'+(k===cv?' selected':'')+'>'+k+' — '+FRV[k]+'</option>';}).join('')+'</select>'+
-   '<p class="sub">Écris chaque forme puis appuie sur Entrée : vert = juste, rouge = faux (+2 pts par forme juste).</p>'+rows+
+   '<p class="sub">Écris chaque forme puis appuie sur Entrée : vert = juste, rouge = faux (+2 XP par forme juste).</p>'+rows+
    '<button class="btn sm green" data-a="cjall">✔ Tout vérifier</button> <button class="btn sm" data-a="cjreset">🔄 Recommencer</button></div>';
 }
 function chkOne(inp){
@@ -4865,7 +4889,7 @@ function chkOne(inp){
 function viewDictee(){
  if(!dk.w){var l=words();dk.w=l[Math.floor(Math.random()*l.length)];dk.fb='';}
  var warn=('speechSynthesis' in window)?'':'<p class="msg">⚠ Synthèse vocale indisponible sur ce navigateur.</p>';
- return '<div class="card center"><h3>🎧 Dictée vocale articulée</h3><p class="sub">Écoute le mot prononcé distinctement en néerlandais puis écris-le (+5 pts par mot juste).</p>'+warn+
+ return '<div class="card center"><h3>🎧 Dictée vocale articulée</h3><p class="sub">Écoute le mot prononcé distinctement en néerlandais puis écris-le (+5 XP par mot juste).</p>'+warn+
    '<button class="btn" data-a="dkplay">🔊 Écouter</button> <button class="btn sm" data-a="dkslow">🐢 Très lentement</button>'+
    '<input class="inp center" id="dk-in" style="max-width:320px;margin:14px auto 10px" placeholder="Écris le mot ici..." autocomplete="off" autocapitalize="none" spellcheck="false">'+
    '<p id="dk-fb" style="min-height:24px;font-weight:700"></p><button class="btn green" data-a="dkcheck">Vérifier</button> <button class="btn sm" data-a="dknext">Mot suivant ➡️</button></div>';
@@ -4906,14 +4930,14 @@ window.setFontStyle = setFontStyle;
 
 function viewShop(s){
  if(!s)return '<div class="card center sub">🔒 Connecte-toi pour utiliser la boutique.</div>';
- var own=s.owned||['🦊','🌸','⚡','🍥','🐱','🍀','🔥'],pts=avail(s);
- return '<div class="card"><h3>🛍️ Boutique de skins & Avatars</h3><p class="sub">Points disponibles : <b>'+pts+'</b> (Dépense tes points pour débloquer de superbes avatars !)</p><div class="grid3 avatar-shop-grid">'+
+ var own=s.owned||['🦊','🌸'],coins=yayaCoinsBalance;
+ return '<div class="card"><h3>🛍️ Boutique de skins & Avatars</h3><p class="sub">🪙 Pièces : <b>'+coins+'</b>. Tes XP de progression ne se dépensent pas.</p><div class="grid3 avatar-shop-grid">'+
    SK.map(function(it){var has=own.indexOf(it.e)>-1,eq=s.skin===it.e;
     var iconDisp = (it.e === 'GAARA') ? GAARA_SVG : it.e;
     return '<div class="box"><div style="font-size:40px;display:flex;justify-content:center;align-items:center;min-height:45px;">'+iconDisp+'</div>'+
-    (it.p===0?'<span class="tag g">Gratuit</span>':'<span class="tag a">'+it.p+' pts</span>')+
+    (it.p===0?'<span class="tag g">Gratuit</span>':'<span class="tag a">🪙 '+it.p+' Pièces</span>')+
     '<div style="margin-top:8px">'+(it.p===0?(eq?'<span class="tag g">Équipé</span>':'<button class="btn sm" data-a="eq" data-v="'+it.e+'">Équiper</button>'):(has?(eq?'<span class="tag g">Équipé</span>':'<button class="btn sm" data-a="eq" data-v="'+it.e+'">Équiper</button>'):
-     '<button class="btn sm amber" data-a="buy" data-v="'+it.e+'"'+(pts<it.p?' disabled style="opacity:.5"':'')+'>Acheter</button>'))+'</div></div>';}).join('')+'</div></div>';
+     '<button class="btn sm amber" data-a="buy" data-v="'+it.e+'"'+(coins<it.p||!window.zestFirebaseUser||yayaSkinPurchasePending?' disabled style="opacity:.5"':'')+'>Acheter</button>'))+'</div></div>';}).join('')+'</div><p class="msg" id="lab-shop-status" role="status" aria-live="polite"></p></div>';
 }
 
 function viewTrophies(s){
@@ -4948,7 +4972,7 @@ function renderSub(){
 function renderLabo(){
  var t=g('tab-labo');if(!t)return;var s=window.me?window.me():null;
  var tabs=[['conj','🔤 Conjugaison'],['dictee','🎧 Dictée'],['aiwriter','✍️ Correcteur IA'],['custom','🌈 Fondu & Caractères'],['shop','🛍️ Boutique'],['trophees','🏅 Trophées']];
- t.innerHTML='<div class="card"><span class="tag v">🧪 Labo</span><h2>Entraîne-toi, analyse et collectionne</h2>'+(s?'<p class="sub">💰 Points disponibles : <b id="zp-points">'+avail(s)+'</b></p>':'<p class="sub">Connecte-toi (page Connexion) pour gagner des points.</p>')+
+ t.innerHTML='<div class="card"><span class="tag v">🧪 Labo</span><h2>Entraîne-toi, analyse et collectionne</h2>'+(s?'<p class="sub">⭐ XP cumulés : <b id="zp-xp">'+studentTotalXp(s)+' XP</b></p>':'<p class="sub">Connecte-toi pour gagner des XP.</p>')+
    '<div class="cats" style="margin:0">'+tabs.map(function(x){return '<button class="cat'+(labSub===x[0]?' on':'')+'" data-a="labsub" data-v="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div></div><div id="labo-sub"></div>';
  renderSub();
 }
@@ -5005,11 +5029,11 @@ function act(a,v){
     }
     up(function(u){u.aiPhraseAnalyses=(u.aiPhraseAnalyses||0)+1;});
   }
- else if(a==='buy'||a==='eq'){
+ else if(a==='buy'){
+    purchaseStudentSkin(v);}
+ else if(a==='eq'){
     if(!window.stu)return;
-    up(function(u){u.owned=u.owned||['🦊','🌸','⚡','🍥','🐱','🍀','🔥'];
-      if(a==='buy'){var it=SK.filter(function(x){return x.e===v;})[0];if(it&&u.owned.indexOf(it.e)<0&&avail(u)>=it.p){u.spent=(u.spent||0)+it.p;u.owned.push(it.e);u.skin=it.e;u.shopPurchases=(u.shopPurchases||0)+1;}}
-      else if(itIsFreeOrOwned(v, u)) u.skin=v;});
+    window.updateTrophyProgress(function(u){u.owned=u.owned||['🦊','🌸'];if(itIsFreeOrOwned(v,u))u.skin=v;});
     renderLabo();}
 }
 
@@ -5056,7 +5080,7 @@ function generate(){
 }
 function cell(v){var s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function exportCsv(){
- var users=ld(K.users,{}),rows=[['Pseudo','Email','Anniversaire','Parties','Score total','Erreurs','Questions les plus ratées']];
+ var users=ld(K.users,{}),rows=[['Pseudo','Email','Anniversaire','Parties','XP total','Erreurs','Questions les plus ratées']];
  Object.keys(users).forEach(function(p){var u=users[p];if(u.teacherCode!==window.tch)return;var m=u.mistakes||{},tot=0;
     Object.keys(m).forEach(function(k){
       var val = m[k];
@@ -5671,24 +5695,24 @@ function checkWrite(t){
 }
 window.zestCheckWrite=function(text){return checkWrite(String(text||'')).ok>=4;};
 function finish(){
-  var n=S.qs.length,pct=n?Math.round(S.ok/n*100):0,stars=pct>=90?3:pct>=75?2:pct>=60?1:0,basePts=S.ok*8+(pct>=60?20:0)+(S.rev&&pct>=60?15:0),pts=basePts,streakBonus=false,streakCount=0,S0=S;
+  var n=S.qs.length,pct=n?Math.round(S.ok/n*100):0,stars=pct>=90?3:pct>=75?2:pct>=60?1:0,baseXP=S.ok*8+(pct>=60?20:0)+(S.rev&&pct>=60?15:0),earnedXP=baseXP,streakBonus=false,streakCount=0,S0=S;
   upMondes(function(u){
     u.totalScore=(u.totalScore||0);u.gamesPlayed=(u.gamesPlayed||0)+1;
     if(!S0.rev){
       u.mnStreak=Math.max(0,Number(u.mnStreak)||0);
       if(pct>=60){
         if(u.mnLastStreakTheme!==S0.tid){u.mnStreak++;u.mnLastStreakTheme=S0.tid;}
-        if(u.mnStreak>=3){streakBonus=true;pts=basePts*2;u.mnStreak=0;u.mnLastStreakTheme=null;}
+        if(u.mnStreak>=3){streakBonus=true;earnedXP=baseXP*2;u.mnStreak=0;u.mnLastStreakTheme=null;}
       }else{u.mnStreak=0;u.mnLastStreakTheme=null;}
       u.wp=u.wp||{};var p=u.wp[S0.tid]||{best:0,plays:0,stars:0};p.plays++;p.best=Math.max(p.best,pct);p.stars=Math.max(p.stars,stars);p.levels=p.levels||{};var level=p.levels[S0.diff||'moyen']||{best:0,plays:0};level.plays++;level.best=Math.max(level.best,pct);p.levels[S0.diff||'moyen']=level;u.wp[S0.tid]=p;
       updateClassProgramCompletion(u);
     }
-    streakCount=u.mnStreak;u.totalScore+=pts;
+    streakCount=u.mnStreak;u.totalScore+=earnedXP;
   });
   if(typeof window.refreshTrophyAwards==='function')window.refreshTrophyAwards();
   var msg=pct>=60?'Thème validé !':'Encore un essai : il faut 60% pour valider.';
   if(pct>=60)triggerSuccessAnimation();
-  bodyM('<div class="card center'+(streakBonus?' mn-celebrate':'')+'"><div style="font-size:48px">'+(streakBonus?'🎉':pct>=60?'🏆':'💪')+'</div><h2>'+(streakBonus?'Série de 3 thèmes réussis !':msg)+'</h2><p style="font-size:20px;font-weight:800;color:#f59e0b">'+S.ok+' / '+n+' · '+pct+'% · '+'⭐'.repeat(stars)+'</p>'+(streakBonus?'<p class="tag a">🔥 Bonus de série : points doublés !</p>':'')+'<p class="sub">+'+pts+' points ajoutés à ton score'+(!S0.rev&&!streakBonus&&pct>=60?' · Série : '+streakCount+' / 3':'')+'</p><button class="btn grad" data-m="again">Rejouer 🔄</button> <button class="btn" data-m="back">Retour à la carte 🗺️️</button></div>');
+  bodyM('<div class="card center'+(streakBonus?' mn-celebrate':'')+'"><div style="font-size:48px">'+(streakBonus?'🎉':pct>=60?'🏆':'💪')+'</div><h2>'+(streakBonus?'Série de 3 thèmes réussis !':msg)+'</h2><p style="font-size:20px;font-weight:800;color:#f59e0b">'+S.ok+' / '+n+' · '+pct+'% · '+'⭐'.repeat(stars)+'</p>'+(streakBonus?'<p class="tag a">🔥 XP de série doublés !</p>':'')+'<p class="sub">+'+earnedXP+' XP ajoutés à ton score'+(!S0.rev&&!streakBonus&&pct>=60?' · Série : '+streakCount+' / 3':'')+'</p><button class="btn grad" data-m="again">Rejouer 🔄</button> <button class="btn" data-m="back">Retour à la carte 🗺️️</button></div>');
 }
 function actMondes(a,el){
   var v=el.getAttribute('data-v'),q=S&&S.qs[S.i];
@@ -6282,7 +6306,7 @@ if(trainingTab){
   student: {
    store: K.users, session: ZEST_SESSION_KEYS.student, cloud: 'eleve', label: 'Élève', fallbackName: 'Élève',
    validate: validatePseudo, normalize: function(v){ return v; },
-   hint: 'Élève : suis ta progression, gagne des points et personnalise ton avatar.',
+   hint: 'Élève : suis ta progression, gagne des XP et personnalise ton avatar.',
    codeLabel: 'Code de ta classe (facultatif)', codePlaceholder: 'Donné par ton professeur', codeMax: 20, codeCaps: 'characters'
   },
   teacher: {
@@ -6462,7 +6486,7 @@ if(trainingTab){
  function initialProgress(role, email, classCode, classInfo, inviteCode){
   if(role !== 'student') return {};
   var membership = classInfo || {};
-  return {email: email, teacherCode: classCode || membership.teacherCode || '', classId: membership.id || '', className: membership.name || membership.className || '', annee: Number(membership.annee || membership.year) || 0, degre: Number(membership.degre || membership.degree) || 0, teacherId: membership.teacherId || '', inviteCode: String(inviteCode || membership.code || '').toUpperCase(), chapterProgress: {}, totalScore: 0, spent: 0, gamesPlayed: 0, skin: '🦊', owned: [], mistakes: {}, mistakesHistory: [], pseudoChanges: 0, createdAt: Date.now()};
+  return {email: email, teacherCode: classCode || membership.teacherCode || '', classId: membership.id || '', className: membership.name || membership.className || '', annee: Number(membership.annee || membership.year) || 0, degre: Number(membership.degre || membership.degree) || 0, teacherId: membership.teacherId || '', inviteCode: String(inviteCode || membership.code || '').toUpperCase(), chapterProgress: {}, totalScore: 0, gamesPlayed: 0, skin: '🦊', owned: [], mistakes: {}, mistakesHistory: [], createdAt: Date.now()};
  }
 
  /* ===== Données en attente : secours si le document Firestore n’a pas pu être créé à l’inscription ===== */
@@ -6563,6 +6587,7 @@ if(trainingTab){
     var progress = parseJson(d.progressJson, {});
     if(Array.isArray(d.mistakesHistory))progress.mistakesHistory=d.mistakesHistory;
     else if(!Array.isArray(progress.mistakesHistory))progress.mistakesHistory=[];
+    if(Array.isArray(d.ownedSkins))progress.owned=Array.from(new Set(['🦊','🌸'].concat(progress.owned||[],d.ownedSkins)));
     var classInfo = {
      id: d.classId || progress.classId || '',
      name: d.className || progress.className || '',
@@ -6620,7 +6645,7 @@ if(trainingTab){
   switchTab('connexion');
  };
 
- /* ===== Changement de pseudo (1re modification gratuite, ensuite 200 points) ===== */
+ /* ===== Changement de pseudo ===== */
  window.changeStudentPseudo = function(){
   var msg = 'pseudo-change-msg', input = $('new-pseudo-input');
   if(!stu) return say(msg, 'Connecte-toi avec un profil élève.');
@@ -6632,11 +6657,6 @@ if(trainingTab){
   if(np === old) return say(msg, 'C’est déjà ton pseudo.');
   var clash = Object.keys(users).some(function(k){ return k !== old && k.toLowerCase() === np.toLowerCase(); });
   if(clash) return say(msg, 'Ce pseudo est déjà pris.');
-  var changes = Number(u.pseudoChanges) || 0, cost = changes >= 1 ? 200 : 0;
-  if(cost && availableStudentXp(u) < cost) return say(msg, 'Il te faut 200 points disponibles (tu en as ' + availableStudentXp(u) + ').');
-  if(cost && !confirm('Changer de pseudo coûte 200 points. Continuer ?')) return;
-  u.pseudoChanges = changes + 1;
-  if(cost) u.spent = (Number(u.spent) || 0) + cost;
   delete users[old]; users[np] = u;
   moveProfileData(old, np);
   stu = np;
@@ -6645,7 +6665,7 @@ if(trainingTab){
   if(typeof window.zestFirebaseSyncProfile === 'function') window.zestFirebaseSyncProfile('student', np, u.teacherCode || '');
   if(input) input.value = '';
   renderAll();
-  say(msg, 'Pseudo modifié : ' + np + (cost ? ' (−200 points)' : ''), true);
+  say(msg, 'Pseudo modifié : ' + np, true);
  };
 
  /* Efface de cet appareil les données du compte supprimé (profil, flashcards, scans, suivi de synchronisation, session).
@@ -6764,17 +6784,34 @@ if(trainingTab){
   const auth = getAuth(app);
   auth.languageCode = "fr";
   const db = getFirestore(app);
-  const firebaseFunctionsPromise = import("https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js")
-    .then(function (functionsSdk) {
-      return {
-        instance: functionsSdk.getFunctions(app),
-        httpsCallable: functionsSdk.httpsCallable
-      };
-    })
-    .catch(function (error) {
-      console.warn("[Zest] Les fonctions XP de Yaya ne sont pas disponibles :", error);
-      return null;
-    });
+  const YAYA_ENERGY_LIMIT = 200;
+  const YAYA_FOOD_ITEMS = Object.freeze({
+    apple: { cost: 10, energy: 15 },
+    banana: { cost: 15, energy: 20 },
+    pear: { cost: 15, energy: 20 },
+    cookie: { cost: 25, energy: 35 },
+    chocolate: { cost: 30, energy: 45 },
+    pasta: { cost: 50, energy: 75 },
+    lasagna: { cost: 70, energy: 100 },
+    burger: { cost: 60, energy: 85 },
+    salad: { cost: 35, energy: 50 },
+    milkshake: { cost: 40, energy: 60 }
+  });
+  const YAYA_SKIN_ITEMS = Object.freeze({
+    "⚡": 50,
+    "🍥": 50,
+    "🐱": 100,
+    "🐶": 100,
+    "🐼": 150,
+    "🐯": 150,
+    "🦁": 200,
+    "🐲": 250,
+    "🦄": 300,
+    GAARA: 350,
+    "🧙": 400,
+    "💎": 500,
+    "🚀": 600
+  });
 
   // Analytics est facultatif : s’il n’est pas supporté (navigateur, cookies bloqués, hors ligne…),
   // il ne doit surtout pas empêcher la connexion de fonctionner.
@@ -7120,31 +7157,45 @@ if(trainingTab){
     return user;
   }
 
-  async function callYayaFunction(name, payload) {
-    await requireVerifiedFirebaseUser();
-    const functionsSdk = await firebaseFunctionsPromise;
-    if (!functionsSdk) throw new Error("Les fonctions de Yaya ne sont pas disponibles.");
-    const response = await functionsSdk.httpsCallable(functionsSdk.instance, name)(payload || {});
-    return response.data;
+  function yayaOperationError(code, message) {
+    const error = new Error(message);
+    error.code = code;
+    return error;
+  }
+
+  function requireStudentProfile(snapshot) {
+    if (!snapshot.exists() || snapshot.data().role !== "eleve") {
+      throw yayaOperationError("permission-denied", "Un profil élève est requis.");
+    }
+    return snapshot.data();
+  }
+
+  function readYayaBalances(data) {
+    const xpBalance = data.xpBalance === undefined ? 0 : data.xpBalance;
+    const yayaEnergy = data.yayaEnergy === undefined ? 100 : data.yayaEnergy;
+    if (!Number.isSafeInteger(xpBalance) || xpBalance < 0
+        || !Number.isSafeInteger(yayaEnergy) || yayaEnergy < 0 || yayaEnergy > YAYA_ENERGY_LIMIT) {
+      throw yayaOperationError("failed-precondition", "Le solde ou l’énergie de Yaya est invalide.");
+    }
+    return { xpBalance: xpBalance, yayaEnergy: yayaEnergy };
+  }
+
+  function createYayaActionId() {
+    return "yaya-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
   }
 
   window.zestFirebaseGetYayaState = async function () {
     const user = await requireVerifiedFirebaseUser();
     const snapshot = await getDoc(profileRef(user.uid));
-    if (!snapshot.exists() || snapshot.data().role !== "eleve") {
-      throw new Error("Un profil élève est requis.");
-    }
-    const data = snapshot.data();
-    const energy = Number(data.yayaEnergy);
-    return {
-      xpBalance: Number(data.xpBalance) || 0,
-      yayaEnergy: Number.isFinite(energy) ? energy : 100
-    };
+    const data = requireStudentProfile(snapshot);
+    const state = readYayaBalances(data);
+    if (Array.isArray(data.ownedSkins)) state.ownedSkins = data.ownedSkins;
+    return state;
   };
-  window.zestFirebaseAwardQuizXp = async function (sessionNetXP) {
+  window.zestFirebaseAwardQuizCoins = async function (sessionNetCoins) {
     const user = await requireVerifiedFirebaseUser();
-    if (!Number.isSafeInteger(sessionNetXP) || sessionNetXP < 0 || sessionNetXP > 200) {
-      throw new Error("Le gain XP de cette session est invalide.");
+    if (!Number.isSafeInteger(sessionNetCoins) || sessionNetCoins < 0 || sessionNetCoins > 200) {
+      throw new Error("Le gain de Pièces de cette session est invalide.");
     }
     const userRef = profileRef(user.uid);
     return runTransaction(db, async function (transaction) {
@@ -7153,25 +7204,114 @@ if(trainingTab){
         throw new Error("Un profil élève est requis.");
       }
       const data = snapshot.data();
-      const currentBalance = Number(data.xpBalance) || 0;
+      const currentCoins = Number(data.xpBalance) || 0;
       const energy = Number(data.yayaEnergy);
-      if (!Number.isSafeInteger(currentBalance) || currentBalance < 0
-          || currentBalance + sessionNetXP > Number.MAX_SAFE_INTEGER) {
-        throw new Error("Le solde XP de ton profil est invalide.");
+      if (!Number.isSafeInteger(currentCoins) || currentCoins < 0
+          || currentCoins + sessionNetCoins > Number.MAX_SAFE_INTEGER) {
+        throw new Error("Le solde de Pièces de ton profil est invalide.");
       }
-      const xpBalance = currentBalance + sessionNetXP;
-      transaction.update(userRef, { xpBalance: xpBalance });
+      const updatedCoinBalance = currentCoins + sessionNetCoins;
+      transaction.update(userRef, { xpBalance: updatedCoinBalance });
       return {
-        xpBalance: xpBalance,
+        xpBalance: updatedCoinBalance,
         yayaEnergy: Number.isFinite(energy) ? energy : 100
       };
     });
   };
   window.zestFirebasePurchaseYayaFood = async function (itemId, purchaseId) {
-    return callYayaFunction("purchaseYayaFood", { itemId: itemId, purchaseId: purchaseId });
+    const item = typeof itemId === "string" && Object.prototype.hasOwnProperty.call(YAYA_FOOD_ITEMS, itemId)
+      ? YAYA_FOOD_ITEMS[itemId]
+      : null;
+    if (!item || typeof purchaseId !== "string" || purchaseId.length < 8) {
+      throw yayaOperationError("invalid-argument", "Les informations de l’achat sont invalides.");
+    }
+    const user = await requireVerifiedFirebaseUser();
+    const userRef = profileRef(user.uid);
+    return runTransaction(db, async function (transaction) {
+      const snapshot = await transaction.get(userRef);
+      const data = requireStudentProfile(snapshot);
+      const state = readYayaBalances(data);
+      if (state.xpBalance < item.cost) {
+        throw yayaOperationError("failed-precondition", "Il n’y a pas assez de Pièces.");
+      }
+      const energyGained = Math.min(item.energy, YAYA_ENERGY_LIMIT - state.yayaEnergy);
+      if (energyGained <= 0) {
+        throw yayaOperationError("failed-precondition", "Yaya a déjà toute son énergie.");
+      }
+      const updatedState = {
+        xpBalance: state.xpBalance - item.cost,
+        yayaEnergy: state.yayaEnergy + energyGained
+      };
+      transaction.update(userRef, {
+        xpBalance: updatedState.xpBalance,
+        yayaEnergy: updatedState.yayaEnergy,
+        yayaAction: { type: "food", itemId: itemId, actionId: purchaseId }
+      });
+      return Object.assign({}, updatedState, { energyGained: energyGained, duplicate: false });
+    });
+  };
+  window.zestFirebasePurchaseYayaSkin = async function (itemId) {
+    const cost = typeof itemId === "string" && Object.prototype.hasOwnProperty.call(YAYA_SKIN_ITEMS, itemId)
+      ? YAYA_SKIN_ITEMS[itemId]
+      : null;
+    if (!Number.isSafeInteger(cost) || cost <= 0) {
+      throw yayaOperationError("invalid-argument", "Cet avatar ne peut pas être acheté.");
+    }
+    const user = await requireVerifiedFirebaseUser();
+    const userRef = profileRef(user.uid);
+    return runTransaction(db, async function (transaction) {
+      const snapshot = await transaction.get(userRef);
+      const data = requireStudentProfile(snapshot);
+      const state = readYayaBalances(data);
+      const ownedSkins = Array.isArray(data.ownedSkins) ? data.ownedSkins : [];
+      if (ownedSkins.indexOf(itemId) >= 0) {
+        return { xpBalance: state.xpBalance, yayaEnergy: state.yayaEnergy, ownedSkins: ownedSkins, duplicate: true };
+      }
+      if (state.xpBalance < cost) {
+        throw yayaOperationError("failed-precondition", "Il n’y a pas assez de Pièces pour cet avatar.");
+      }
+      const updatedOwnedSkins = ownedSkins.concat(itemId);
+      const updatedBalance = state.xpBalance - cost;
+      transaction.update(userRef, {
+        xpBalance: updatedBalance,
+        ownedSkins: updatedOwnedSkins,
+        yayaAction: { type: "skin", itemId: itemId, actionId: createYayaActionId() }
+      });
+      return {
+        xpBalance: updatedBalance,
+        yayaEnergy: state.yayaEnergy,
+        ownedSkins: updatedOwnedSkins,
+        duplicate: false
+      };
+    });
   };
   window.zestFirebaseSpendYayaEnergy = async function (amount, reason) {
-    return callYayaFunction("spendYayaEnergy", { amount: amount, reason: reason });
+    const validHintSpend = reason === "grammarHint" && [10, 15, 20].indexOf(amount) >= 0;
+    const validQuizSpend = reason === "quizLife" && [20, 30].indexOf(amount) >= 0;
+    if (!Number.isInteger(amount) || (!validHintSpend && !validQuizSpend)) {
+      throw yayaOperationError("invalid-argument", "Cette dépense d’énergie n’est pas autorisée.");
+    }
+    const user = await requireVerifiedFirebaseUser();
+    const userRef = profileRef(user.uid);
+    return runTransaction(db, async function (transaction) {
+      const snapshot = await transaction.get(userRef);
+      const data = requireStudentProfile(snapshot);
+      const state = readYayaBalances(data);
+      if (state.yayaEnergy < amount) {
+        throw yayaOperationError("failed-precondition", "Yaya n’a pas assez d’énergie.");
+      }
+      const updatedEnergy = state.yayaEnergy - amount;
+      transaction.update(userRef, {
+        yayaEnergy: updatedEnergy,
+        yayaAction: {
+          type: "spend",
+          reason: reason,
+          amount: amount,
+          actionId: createYayaActionId()
+        }
+      });
+      return { xpBalance: state.xpBalance, yayaEnergy: updatedEnergy };
+    });
   };
 
   async function requireTeacherProfile() {
@@ -7359,6 +7499,7 @@ if(trainingTab){
       totalScore: 0,
       gamesPlayed: 0,
       xpBalance: 0,
+      ownedSkins: [],
       yayaEnergy: 100,
       progressJson: JSON.stringify(progress),
       mistakesHistory: Array.isArray(progress.mistakesHistory) ? progress.mistakesHistory : [],
@@ -7672,8 +7813,8 @@ if(trainingTab){
         const yayaState = await window.zestFirebaseGetYayaState();
         if (typeof window.applyYayaProfileState === "function") window.applyYayaProfileState(yayaState);
       } catch (yayaError) {
-        logFirebaseError("chargement du solde XP et de l’énergie de Yaya", yayaError);
-        if (sessionMessage) sessionMessage.textContent = "Le solde XP de Yaya n’a pas pu être chargé. Le reste de ta session reste disponible.";
+        logFirebaseError("chargement du solde de Pièces et de l’énergie de Yaya", yayaError);
+        if (sessionMessage) sessionMessage.textContent = "Le solde de Pièces de Yaya n’a pas pu être chargé. Le reste de ta session reste disponible.";
       }
     }
 
