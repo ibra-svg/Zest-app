@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; img-src 'self' data: blob: https:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://ibra-svg.github.io; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.workers.dev https://api.open-meteo.com https://ibra-svg.github.io; upgrade-insecure-requests">
 <title id="page-title">Zest - Apprends le néerlandais sans stress</title>
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='36'%3EZ%3C/text%3E%3C/svg%3E">
@@ -1269,7 +1269,12 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <div class="row"><div><span class="tag a">⚡ Énergie de Yaya</span><h2 id="yaya-shop-title">🍎 Boutique de Yaya</h2></div><span class="tag a" id="yaya-shop-coins">🪙 0 Pièces</span><button class="btn sm" type="button" onclick="closeYayaShop()" aria-label="Fermer la boutique">✕ Fermer</button></div>
   <p class="sub">Dépense tes Pièces pour redonner de l’énergie à Yaya.</p>
   <p class="box" id="yaya-shop-balance" aria-live="polite"></p>
+  <div class="row" style="margin-top:10px">
+   <button class="btn sm on" id="yaya-shop-food-tab" type="button" onclick="setYayaShopTab('food')">Nourriture</button>
+   <button class="btn sm" id="yaya-shop-skins-tab" type="button" onclick="setYayaShopTab('skins')">Skins</button>
+  </div>
   <div class="yaya-shop-grid" id="yaya-shop-items"></div>
+  <div class="grid3 avatar-shop-grid hide" id="yaya-shop-skins"></div>
   <p class="yaya-energy-status" id="yaya-shop-status" role="status" aria-live="polite"></p>
  </div>
 </div>
@@ -1694,7 +1699,7 @@ async function generateMistakeAnalysis(){
   var summary=active.slice().sort(function(a,b){return Number(b.lastSeenAt||0)-Number(a.lastSeenAt||0);}).slice(0,40).map(function(entry){return {subject:entry.subject,topic:entry.topic,question:entry.question,userAnswer:entry.userAnswer,correctAnswer:entry.correctAnswer,ruleExplanation:entry.ruleExplanation,occurrences:entry.occurrences};});
   var requestBody=JSON.stringify({systemInstruction:{parts:[{text:'Tu es un assistant pédagogique spécialisé en néerlandais pour des élèves du secondaire belge. À partir des erreurs réelles fournies, formule un diagnostic concis, explique les règles, puis propose un plan en 2 ou 3 étapes avec 3 exercices courts et leurs corrigés. N’invente pas de faits sur l’élève et réponds en français.'}]},contents:[{role:'user',parts:[{text:'Analyse ces erreurs de l’élève et propose une remédiation personnalisée :\n'+JSON.stringify(summary)}]}],generationConfig:{temperature:0.35}});
   var response;
-  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:requestBody});}
+  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});}
   catch(networkError){console.error('Le proxy d’analyse des erreurs est injoignable :',networkError);throw new Error('Impossible d’analyser tes erreurs. Vérifie ta connexion et réessaie.');}
   var result=null;try{result=await response.json();}catch(parseError){result=null;}
   if(!response.ok)throw new Error(describeGeminiProxyError(response.status));
@@ -1725,16 +1730,16 @@ var yayaEnergy=Math.max(0,Math.min(YAYA_ENERGY_MAX,Number(ld(YAYA_ENERGY_KEY,100
 var yayaCoinsBalance=0,yayaFoodPurchasePending=false,yayaSkinPurchasePending=false;
 var yayaEnergyAlertTimer=null;
 var yayaShopItems=[
- {id:'apple',emoji:'🍎',name:'Une pomme',cost:10,energy:15},
- {id:'banana',emoji:'🍌',name:'Une banane',cost:15,energy:20},
- {id:'pear',emoji:'🍐',name:'Une poire',cost:15,energy:20},
- {id:'cookie',emoji:'🍪',name:'Un cookie',cost:25,energy:35},
- {id:'chocolate',emoji:'🍫',name:'Du chocolat',cost:30,energy:45},
- {id:'pasta',emoji:'🍝',name:'Des pâtes',cost:50,energy:75},
- {id:'lasagna',emoji:'🍲',name:'Des lasagnes',cost:70,energy:100},
- {id:'burger',emoji:'🍔',name:'Un hamburger',cost:60,energy:85},
- {id:'salad',emoji:'🥗',name:'Une salade',cost:35,energy:50},
- {id:'milkshake',emoji:'🥤',name:'Un milkshake',cost:40,energy:60}
+ {id:'apple',emoji:'🍎',name:'Une pomme',cost:60,energy:15},
+ {id:'banana',emoji:'🍌',name:'Une banane',cost:100,energy:20},
+ {id:'pear',emoji:'🍐',name:'Une poire',cost:100,energy:20},
+ {id:'cookie',emoji:'🍪',name:'Un cookie',cost:180,energy:35},
+ {id:'chocolate',emoji:'🍫',name:'Du chocolat',cost:300,energy:45},
+ {id:'pasta',emoji:'🍝',name:'Des pâtes',cost:60,energy:75},
+ {id:'lasagna',emoji:'🍲',name:'Des lasagnes',cost:100,energy:100},
+ {id:'burger',emoji:'🍔',name:'Un hamburger',cost:180,energy:85},
+ {id:'salad',emoji:'🥗',name:'Une salade',cost:300,energy:50},
+ {id:'milkshake',emoji:'🥤',name:'Un milkshake',cost:300,energy:60}
 ];
 function setYayaEnergy(value){
  var previous=yayaEnergy;
@@ -1750,10 +1755,17 @@ function applyYayaProfileState(state){
  if(Number.isFinite(energy))setYayaEnergy(energy);
  if(Array.isArray(state.ownedSkins)&&stu&&typeof saveMe==='function'){
   var profile=me(),currentOwned=profile&&Array.isArray(profile.owned)?profile.owned:[];
-  var ownedSkins=Array.from(new Set(['🦊','🌸'].concat(currentOwned,state.ownedSkins)));
+  var unlockedSkins=Array.isArray(state.unlockedSkins)?state.unlockedSkins:state.ownedSkins;
+  var ownedSkins=Array.from(new Set(['🦊','🌸'].concat(currentOwned,state.ownedSkins,unlockedSkins)));
+  var equippedSkin=typeof state.equippedSkin==='string'?state.equippedSkin:'';
+  if(equippedSkin&&ownedSkins.indexOf(equippedSkin)<0)equippedSkin='';
   if(currentOwned.length!==ownedSkins.length||ownedSkins.some(function(skin){return currentOwned.indexOf(skin)<0;})){
    saveMe(function(user){user.owned=ownedSkins;});
   }
+  saveMe(function(user){
+   user.unlockedSkins=ownedSkins;
+   if(equippedSkin===''||ownedSkins.indexOf(equippedSkin)>=0)user.equippedSkin=equippedSkin;
+  });
  }
  renderYayaShop(true);
  if(typeof renderAll==='function')renderAll();
@@ -1891,9 +1903,50 @@ function renderYayaShop(preserveStatus){
   holder.appendChild(button);
  });
 }
+var yayaShopTab='food';
+function setYayaShopTab(tab){
+ yayaShopTab=tab==='skins'?'skins':'food';
+ var foodHolder=$('yaya-shop-items'),skinHolder=$('yaya-shop-skins');
+ var foodTab=$('yaya-shop-food-tab'),skinTab=$('yaya-shop-skins-tab');
+ if(foodHolder)foodHolder.classList.toggle('hide',yayaShopTab==='skins');
+ if(skinHolder)skinHolder.classList.toggle('hide',yayaShopTab==='food');
+ if(foodTab)foodTab.classList.toggle('on',yayaShopTab==='food');
+ if(skinTab)skinTab.classList.toggle('on',yayaShopTab==='skins');
+ if(yayaShopTab==='skins')renderYayaShopSkins();
+}
+function renderYayaShopSkins(){
+ var holder=$('yaya-shop-skins'),user=me();
+ if(!holder)return;
+ holder.textContent='';
+ if(!Array.isArray(typeof SK==='undefined'?null:SK))return;
+ var owned=user&&Array.isArray(user.owned)?user.owned:['🦊','🌸'];
+ SK.forEach(function(item){
+  var box=document.createElement('div'),icon=document.createElement('div'),price=document.createElement('span'),actions=document.createElement('div'),has=owned.indexOf(item.e)>=0,eq=user&&user.skin===item.e;
+  box.className='box center';
+  icon.style.cssText='font-size:36px;display:flex;justify-content:center;align-items:center;min-height:40px';
+  icon.innerHTML=item.e==='GAARA'?GAARA_SVG:esc(item.e);
+  price.className='tag '+(item.p===0?'g':'a');
+  price.textContent=item.p===0?'Gratuit':'🪙 '+item.p+' Pièces';
+  actions.style.marginTop='8px';
+  var button=document.createElement('button');
+  button.type='button';button.className='btn sm';
+  if(item.p===0||has){
+   button.textContent=eq?'Équipé':'Équiper';
+   button.disabled=eq;
+   if(!eq)button.addEventListener('click',function(){portalBuyEq('eq',item.e);});
+  }else{
+   button.textContent='Acheter';
+   button.className='btn sm amber';
+   button.disabled=!user||!window.zestFirebaseUser||yayaSkinPurchasePending||yayaCoinsBalance<item.p;
+   button.addEventListener('click',function(){portalBuyEq('buy',item.e);});
+  }
+  actions.appendChild(button);box.appendChild(icon);box.appendChild(price);box.appendChild(actions);holder.appendChild(box);
+ });
+}
 function openYayaShop(){
  renderYayaShop();
  show('yaya-shop-modal',true);
+ setYayaShopTab(yayaShopTab);
  if(window.zestFirebaseUser&&window.zestFirebaseGetYayaState){
   window.zestFirebaseGetYayaState().then(applyYayaProfileState).then(function(){renderYayaShop(true);}).catch(function(error){
    console.error('Impossible de charger le solde de Pièces de Yaya :',error);
@@ -2506,6 +2559,17 @@ function isGeminiProxyConfigured(){
  return typeof GEMINI_PROXY_URL==='string'&&GEMINI_PROXY_URL.indexOf('A_REMPLIR')===-1&&/^https:\/\/[^\s]+$/.test(GEMINI_PROXY_URL);
 }
 
+async function geminiProxyHeaders(extraHeaders){
+ var headers=Object.assign({'Content-Type':'application/json'},extraHeaders||{});
+ try{
+  var token=typeof window.zestFirebaseGetIdToken==='function'?await window.zestFirebaseGetIdToken():null;
+  if(typeof token==='string'&&token)headers.Authorization='Bearer '+token;
+ }catch(error){
+  console.warn('Impossible d’ajouter l’identification à la demande IA.',error);
+ }
+ return headers;
+}
+
 function describeGeminiProxyError(status){
  if(status===400)return 'Impossible d’analyser ce document. Essaie une autre photo ou un texte différent.';
  if(status===403)return 'L’analyse n’est pas disponible depuis cette page.';
@@ -2573,7 +2637,7 @@ async function analyserFeuilleCours(imageFile){
   if(new Blob([requestBody]).size>GEMINI_MAX_BODY_BYTES)throw new Error('Le document est trop volumineux. Utilise une photo plus légère ou un texte plus court.');
   var response;
   try{
-   response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:requestBody});
+   response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});
   }catch(networkError){
    console.error('Le proxy d’analyse est injoignable :',networkError);
    throw new Error('Impossible de lancer l’analyse. Vérifie ta connexion et réessaie.');
@@ -2809,7 +2873,7 @@ function renderClanQuest(){
     });
     var pct = Math.min(100, Math.round(totalClanScore / goal * 100));
     if(bar) bar.style.width = pct + '%';
-    if(stats) stats.innerHTML = 'Progression de la classe (' + s.teacherCode + ') : <b>' + totalClanScore + ' / ' + goal + ' XP</b> (' + pct + '%) 🎯';
+    if(stats) stats.innerHTML = 'Progression de la classe (' + esc(s.teacherCode) + ') : <b>' + totalClanScore + ' / ' + goal + ' XP</b> (' + pct + '%) 🎯';
  } else {
     if(bar) bar.style.width = '0%';
     if(stats) stats.innerHTML = 'Connecte-toi avec ton compte élève (avec un code prof) pour participer au score de ta classe ! 🔒';
@@ -2853,7 +2917,9 @@ async function purchaseStudentSkin(skinId){
   applyYayaProfileState(result);
   saveMe(function(profile){
    profile.owned=Array.from(new Set(['🦊','🌸'].concat(profile.owned||[],result.ownedSkins||[])));
+   profile.unlockedSkins=Array.from(new Set(['🦊','🌸'].concat(profile.unlockedSkins||[],result.unlockedSkins||[],result.ownedSkins||[])));
    profile.skin=skinId;
+   profile.equippedSkin=skinId;
    profile.shopPurchases=(profile.shopPurchases||0)+1;
   });
   statusMessage='Avatar acheté avec '+item.p+' Pièces. Il est maintenant équipé !';
@@ -2868,13 +2934,16 @@ async function purchaseStudentSkin(skinId){
   if(statusMessage)setSkinShopStatus(statusMessage,statusSuccess);
  }
 }
-function portalBuyEq(action, v){
+async function portalBuyEq(action, v){
  if(!stu)return;
  if(action==='buy'){purchaseStudentSkin(v);return;}
  if(action==='eq'){
   var user=me();
   if(user&&itIsFreeOrOwned(v,user)){
-   saveMe(function(profile){profile.skin=v;});
+   if(window.zestFirebaseUser&&typeof window.zestFirebaseEquipYayaSkin==='function'){
+    try{await window.zestFirebaseEquipYayaSkin(v);}catch(error){setSkinShopStatus('Cet avatar n’a pas pu être équipé.',''+error.message);return;}
+   }
+   saveMe(function(profile){profile.skin=v;profile.equippedSkin=v;profile.unlockedSkins=Array.isArray(profile.unlockedSkins)?profile.unlockedSkins:profile.owned||[];});
    renderAll();
   }
  }
@@ -3579,7 +3648,7 @@ function prepLive(){
     show('live-logged-box', true);
     show('live-guest-box', false);
     var badge = $('live-user-badge');
-    if(badge) badge.innerHTML = ((s.skin === 'GAARA') ? GAARA_SVG : (s.skin || '🦊')) + ' ' + stu;
+    if(badge) badge.innerHTML = ((s.skin === 'GAARA') ? GAARA_SVG : esc(s.skin || '🦊')) + ' ' + esc(stu);
  } else {
     show('live-logged-box', false);
     show('live-guest-box', true);
@@ -3633,7 +3702,7 @@ function startQuizSession(teacherCode){
  var tagEl = $('l-tag');
  if(tagEl) {
     var playerSkin = s ? ((s.skin === 'GAARA') ? GAARA_SVG : s.skin) : '🦊';
-    tagEl.innerHTML = 'Joueur : ' + playerSkin + ' ' + player;
+    tagEl.innerHTML = 'Joueur : ' + (s && s.skin === 'GAARA' ? GAARA_SVG : esc(playerSkin)) + ' ' + esc(player);
   }
  nextQ();
 }
@@ -3757,7 +3826,9 @@ async function endQuiz(){
    if(saveStatus)saveStatus.textContent='✅ '+sessionNetCoins+' Pièces ajoutées à ton solde. Ton score XP est aussi enregistré pour ton clan !';
   }catch(error){
    console.error('Échec de l’ajout des Pièces de la session :',error);
-   if(saveStatus)saveStatus.textContent='Le gain de Pièces n’a pas pu être confirmé. Cette session est verrouillée pour éviter une seconde tentative.';
+   if(saveStatus)saveStatus.textContent=(error&&error.code==='failed-precondition')
+     ? 'Prends le temps de bien terminer ton exercice avant de valider de nouveaux points.'
+     : 'Le gain de Pièces n’a pas pu être confirmé. Tu pourras réessayer après avoir laissé passer quelques instants.';
   }
  }else if(saveStatus){
   saveStatus.textContent='Pièces calculées, mais non enregistrées. Connecte-toi à ton compte élève pour les garder.';
@@ -4421,12 +4492,12 @@ function renderVocab(){
       vocabBody.innerHTML = r.length ? r.map(function(w, index){
         var isGrammar = w[2] === 'Grammaire' && w[4];
         var isExp = expandedGrammar[index];
-        var trAttr = isGrammar ? 'onclick="toggleGrammar(' + index + ')" style="cursor:pointer;background:' + (isExp ? 'var(--box)' : 'transparent') + '" title="Clique pour ouvrir/fermer"' : '';
+        var trAttr = isGrammar ? ' data-vocab-grammar="'+index+'" style="cursor:pointer;background:' + (isExp ? 'var(--box)' : 'transparent') + '" title="Clique pour ouvrir/fermer"' : '';
         
         var kind=w[2]==='Verbes'||w[2]==='Verbes irréguliers'||/\b(en|eren)$/.test(w[0])?'term-verb':/(ig|lijk|baar|loos|vol|isch)$/.test(w[0].toLowerCase())?'term-adjective':'term-noun';
         var favoriteLabel=isVocabularyFavorite(w[0])?'Retirer des favoris':'Ajouter aux favoris';
         var html = '<tr ' + trAttr + '>';
-        html += '<td><div class="dictionary-term-wrap '+kind+'"><button class="flashcard-favorite '+(isVocabularyFavorite(w[0])?'is-favorite':'')+'" style="float:right;width:34px;height:34px;font-size:18px" aria-label="'+favoriteLabel+'" title="'+favoriteLabel+'" onclick="event.stopPropagation();toggleVocabularyFavorite(\''+encodeURIComponent(w[0])+'\')">'+(isVocabularyFavorite(w[0])?'★':'☆')+'</button><span class="vocab-term-nl">' + esc(w[0]) + (isGrammar ? ' <span style="font-size:12px">' + (isExp ? '▼' : '▶') + '</span>' : '') + '</span><span class="vocab-term-fr">' + esc(w[1]) + '</span><span class="vocab-example-nl"><i>« ' + esc(typeof w[3]==='string'?w[3]:'') + ' »</i></span>' + (typeof w[4]==='string'&&w[4].trim()?'<span class="vocab-example-fr">'+esc(w[4])+'</span>':'') + '</div></td>';
+        html += '<td><div class="dictionary-term-wrap '+kind+'"><button type="button" class="flashcard-favorite '+(isVocabularyFavorite(w[0])?'is-favorite':'')+'" style="float:right;width:34px;height:34px;font-size:18px" aria-label="'+esc(favoriteLabel)+'" title="'+esc(favoriteLabel)+'" data-vocab-favorite="'+esc(encodeURIComponent(w[0]))+'">'+(isVocabularyFavorite(w[0])?'★':'☆')+'</button><span class="vocab-term-nl">' + esc(w[0]) + (isGrammar ? ' <span style="font-size:12px">' + (isExp ? '▼' : '▶') + '</span>' : '') + '</span><span class="vocab-term-fr">' + esc(w[1]) + '</span><span class="vocab-example-nl"><i>« ' + esc(typeof w[3]==='string'?w[3]:'') + ' »</i></span>' + (typeof w[4]==='string'&&w[4].trim()?'<span class="vocab-example-fr">'+esc(w[4])+'</span>':'') + '</div></td>';
         html += '<td><span class="tag">' + esc(w[2]) + '</span></td>';
         html += '</tr>';
 
@@ -4439,6 +4510,20 @@ function renderVocab(){
         }
         return html;
       }).join('') : '<tr><td colspan="2" class="center sub">Aucun résultat.</td></tr>';
+      vocabBody.onclick=function(event){
+        var target=event.target;
+        if(!target||!target.closest)return;
+        var favorite=target.closest('[data-vocab-favorite]');
+        if(favorite){
+          event.stopPropagation();
+          toggleVocabularyFavorite(favorite.getAttribute('data-vocab-favorite'));
+          return;
+        }
+        var row=target.closest('[data-vocab-grammar]');
+        if(row){
+          toggleGrammar(Number(row.getAttribute('data-vocab-grammar')));
+        }
+      };
     }
   } catch(e) {
     console.error("Erreur renderVocab:", e);
@@ -4575,7 +4660,7 @@ function renderCulture(){
       list.forEach(function(ev){
         var s = span(ev), c = CC[ev.cat] || ['Autre', '#6366f1'];
         h += '<div class="tl"><div class="tl-d"><b>' + (+s[0].slice(8)) + '</b><small>' + MONTHS[cM].slice(0, 3) + '.</small></div>' +
-          `<div class="ev" onclick="openEv('${ev.id}')">${illus(ev, 110)}` +
+          `<div class="ev" onclick="openEv('${esc(encodeURIComponent(ev.id))}')">${illus(ev, 110)}` +
           '<div class="ev-b"><span class="tag" style="background:' + c[1] + '33;color:' + c[1] + '">' + c[0] + '</span>' +
           '<h3>' + esc(ev.t) + ' <small class="sub">· ' + esc(ev.nl) + '</small></h3>' +
           '<p class="sub" style="margin:0">📅 ' + dateTxt(ev) + '</p></div></div></div>';
@@ -4589,7 +4674,7 @@ function renderCulture(){
         var iso = YEAR + '-' + pad(cM) + '-' + pad(d);
         var evs = allEvs.filter(function(e){ var s = span(e); return s && s[0] === iso && (cC === 'all' || e.cat === cC); });
         h += '<div class="cal-c' + (evs.length ? ' has' : '') + '"><b>' + d + '</b>' + evs.map(function(e){
-          return `<button class="cal-e" style="background:${CC[e.cat] ? CC[e.cat][1] : '#6366f1'}" onclick="openEv('${e.id}')" title="${esc(e.t)}">${e.e} <small>${esc(e.t)}</small></button>`;
+          return `<button class="cal-e" style="background:${CC[e.cat] ? CC[e.cat][1] : '#6366f1'}" onclick="openEv('${esc(encodeURIComponent(e.id))}')" title="${esc(e.t)}">${esc(e.e)} <small>${esc(e.t)}</small></button>`;
         }).join('') + '</div>';
       }
       h += '</div><p class="sub center">Clique sur un événement ou un anniversaire pour voir les détails.</p></div>';
@@ -4601,6 +4686,7 @@ function renderCulture(){
 }
 
 function openEv(id){
+ try{id=decodeURIComponent(String(id||''));}catch(error){}
  var ev = evFind(id); if (!ev) return; var c = CC[ev.cat] || ['Autre', '#6366f1'];
  var mbox = $('mbox');
  if(mbox){
@@ -4609,13 +4695,13 @@ function openEv(id){
       '<h2>' + esc(ev.t) + '</h2><p class="sub"><b>🇳🇱 ' + esc(ev.nl) + '</b></p>' +
       '<div class="box">📅 <b>' + dateTxt(ev) + '</b>' + (ev.note ? '<br><span class="sub">' + esc(ev.note) + '</span>' : '') + '</div>' +
       '<p>' + esc(ev.fr) + '</p><p class="sub"><i>🇳🇱 ' + esc(ev.txt) + '</i></p><div>' +
-      (ev.vocab ? '<button class="btn sm" onclick="openVocab(\'' + ev.vocab + '\')">📚 Vocabulaire</button>' : '') +
+      (ev.vocab ? '<button class="btn sm" onclick="openVocab(\'' + esc(encodeURIComponent(ev.vocab)) + '\')">📚 Vocabulaire</button>' : '') +
       '<button class="btn sm" style="background:#64748b" onclick="closeEv()">Fermer</button></div>';
   }
  show('modal', true);
 }
 function closeEv(){ show('modal', false); }
-function openVocab(term){ closeEv(); switchTab('vocabulaire'); cat = 'all'; var sInput = $('search'); if(sInput) sInput.value = term; renderVocab(); }
+function openVocab(term){ try{term=decodeURIComponent(String(term||''));}catch(error){} closeEv(); switchTab('vocabulaire'); cat = 'all'; var sInput = $('search'); if(sInput) sInput.value = term; renderVocab(); }
 
 /* Intégration globale Zest+ */
 (function(){
@@ -4843,19 +4929,19 @@ var PR=['ik','jij / je','hij / zij / het','wij / we','jullie','zij / ze'];
 var SK=[
   {e:'🦊',p:0},
   {e:'🌸',p:0},
-  {e:'⚡',p:50},
-  {e:'🍥',p:50},
-  {e:'🐱',p:100},
-  {e:'🐶',p:100},
-  {e:'🐼',p:150},
-  {e:'🐯',p:150},
-  {e:'🦁',p:200},
-  {e:'🐲',p:250},
-  {e:'🦄',p:300},
-  {e:'GAARA',p:350},
-  {e:'🧙',p:400},
-  {e:'💎',p:500},
-  {e:'🚀',p:600}
+  {e:'⚡',p:800},
+  {e:'🍥',p:800},
+  {e:'🐱',p:1500},
+  {e:'🐶',p:1500},
+  {e:'🐼',p:1500},
+  {e:'🐯',p:1500},
+  {e:'🦁',p:2500},
+  {e:'🐲',p:2500},
+  {e:'🦄',p:2500},
+  {e:'GAARA',p:2500},
+  {e:'🧙',p:4500},
+  {e:'💎',p:4500},
+  {e:'🚀',p:4500}
 ];
 
 var sub='conj',cv='zijn',dk={w:null,fb:''};
@@ -5033,8 +5119,13 @@ function act(a,v){
     purchaseStudentSkin(v);}
  else if(a==='eq'){
     if(!window.stu)return;
-    window.updateTrophyProgress(function(u){u.owned=u.owned||['🦊','🌸'];if(itIsFreeOrOwned(v,u))u.skin=v;});
-    renderLabo();}
+    (async function(){
+      if(window.zestFirebaseUser&&typeof window.zestFirebaseEquipYayaSkin==='function'){
+        try{await window.zestFirebaseEquipYayaSkin(v);}catch(error){setSkinShopStatus('Cet avatar n’a pas pu être équipé.',false);return;}
+      }
+      window.updateTrophyProgress(function(u){u.owned=u.owned||['🦊','🌸'];u.unlockedSkins=Array.isArray(u.unlockedSkins)?u.unlockedSkins:u.owned;if(itIsFreeOrOwned(v,u)){u.skin=v;u.equippedSkin=v;}});
+      renderLabo();
+    })();}
 }
 
 function itIsFreeOrOwned(v, u){
@@ -6786,31 +6877,31 @@ if(trainingTab){
   const db = getFirestore(app);
   const YAYA_ENERGY_LIMIT = 200;
   const YAYA_FOOD_ITEMS = Object.freeze({
-    apple: { cost: 10, energy: 15 },
-    banana: { cost: 15, energy: 20 },
-    pear: { cost: 15, energy: 20 },
-    cookie: { cost: 25, energy: 35 },
-    chocolate: { cost: 30, energy: 45 },
-    pasta: { cost: 50, energy: 75 },
-    lasagna: { cost: 70, energy: 100 },
-    burger: { cost: 60, energy: 85 },
-    salad: { cost: 35, energy: 50 },
-    milkshake: { cost: 40, energy: 60 }
+    apple: { cost: 60, energy: 15 },
+    banana: { cost: 100, energy: 20 },
+    pear: { cost: 100, energy: 20 },
+    cookie: { cost: 180, energy: 35 },
+    chocolate: { cost: 300, energy: 45 },
+    pasta: { cost: 60, energy: 75 },
+    lasagna: { cost: 100, energy: 100 },
+    burger: { cost: 180, energy: 85 },
+    salad: { cost: 300, energy: 50 },
+    milkshake: { cost: 300, energy: 60 }
   });
   const YAYA_SKIN_ITEMS = Object.freeze({
-    "⚡": 50,
-    "🍥": 50,
-    "🐱": 100,
-    "🐶": 100,
-    "🐼": 150,
-    "🐯": 150,
-    "🦁": 200,
-    "🐲": 250,
-    "🦄": 300,
-    GAARA: 350,
-    "🧙": 400,
-    "💎": 500,
-    "🚀": 600
+    "⚡": 800,
+    "🍥": 800,
+    "🐱": 1500,
+    "🐶": 1500,
+    "🐼": 1500,
+    "🐯": 1500,
+    "🦁": 2500,
+    "🐲": 2500,
+    "🦄": 2500,
+    GAARA: 2500,
+    "🧙": 4500,
+    "💎": 4500,
+    "🚀": 4500
   });
 
   // Analytics est facultatif : s’il n’est pas supporté (navigateur, cookies bloqués, hors ligne…),
@@ -7190,7 +7281,14 @@ if(trainingTab){
     const data = requireStudentProfile(snapshot);
     const state = readYayaBalances(data);
     if (Array.isArray(data.ownedSkins)) state.ownedSkins = data.ownedSkins;
+    if (Array.isArray(data.unlockedSkins)) state.unlockedSkins = data.unlockedSkins;
+    state.equippedSkin = typeof data.equippedSkin === "string" ? data.equippedSkin : "";
     return state;
+  };
+  window.zestFirebaseGetIdToken = async function () {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Une connexion est requise.");
+    return user.getIdToken();
   };
   window.zestFirebaseAwardQuizCoins = async function (sessionNetCoins) {
     const user = await requireVerifiedFirebaseUser();
@@ -7206,12 +7304,20 @@ if(trainingTab){
       const data = snapshot.data();
       const currentCoins = Number(data.xpBalance) || 0;
       const energy = Number(data.yayaEnergy);
+      const lastRewardAt = data.lastRewardAt;
+      if (lastRewardAt && typeof lastRewardAt.toMillis === "function"
+          && Date.now() - lastRewardAt.toMillis() < 45000) {
+        throw yayaOperationError("failed-precondition", "Prends le temps de bien terminer ton exercice avant de valider de nouveaux points.");
+      }
       if (!Number.isSafeInteger(currentCoins) || currentCoins < 0
           || currentCoins + sessionNetCoins > Number.MAX_SAFE_INTEGER) {
         throw new Error("Le solde de Pièces de ton profil est invalide.");
       }
       const updatedCoinBalance = currentCoins + sessionNetCoins;
-      transaction.update(userRef, { xpBalance: updatedCoinBalance });
+      transaction.update(userRef, {
+        xpBalance: updatedCoinBalance,
+        lastRewardAt: serverTimestamp()
+      });
       return {
         xpBalance: updatedCoinBalance,
         yayaEnergy: Number.isFinite(energy) ? energy : 100
@@ -7264,24 +7370,59 @@ if(trainingTab){
       const data = requireStudentProfile(snapshot);
       const state = readYayaBalances(data);
       const ownedSkins = Array.isArray(data.ownedSkins) ? data.ownedSkins : [];
-      if (ownedSkins.indexOf(itemId) >= 0) {
-        return { xpBalance: state.xpBalance, yayaEnergy: state.yayaEnergy, ownedSkins: ownedSkins, duplicate: true };
+      const unlockedSkins = Array.isArray(data.unlockedSkins) ? data.unlockedSkins : ownedSkins;
+      if (ownedSkins.indexOf(itemId) >= 0 || unlockedSkins.indexOf(itemId) >= 0) {
+        return {
+          xpBalance: state.xpBalance,
+          yayaEnergy: state.yayaEnergy,
+          ownedSkins: ownedSkins,
+          unlockedSkins: unlockedSkins,
+          equippedSkin: typeof data.equippedSkin === "string" ? data.equippedSkin : "",
+          duplicate: true
+        };
       }
       if (state.xpBalance < cost) {
         throw yayaOperationError("failed-precondition", "Il n’y a pas assez de Pièces pour cet avatar.");
       }
       const updatedOwnedSkins = ownedSkins.concat(itemId);
+      const updatedUnlockedSkins = Array.from(new Set(unlockedSkins.concat(itemId)));
       const updatedBalance = state.xpBalance - cost;
       transaction.update(userRef, {
         xpBalance: updatedBalance,
         ownedSkins: updatedOwnedSkins,
+        unlockedSkins: updatedUnlockedSkins,
+        equippedSkin: itemId,
         yayaAction: { type: "skin", itemId: itemId, actionId: createYayaActionId() }
       });
       return {
         xpBalance: updatedBalance,
         yayaEnergy: state.yayaEnergy,
         ownedSkins: updatedOwnedSkins,
+        unlockedSkins: updatedUnlockedSkins,
+        equippedSkin: itemId,
         duplicate: false
+      };
+    });
+  };
+  window.zestFirebaseEquipYayaSkin = async function (itemId) {
+    const user = await requireVerifiedFirebaseUser();
+    const userRef = profileRef(user.uid);
+    return runTransaction(db, async function (transaction) {
+      const snapshot = await transaction.get(userRef);
+      const data = requireStudentProfile(snapshot);
+      const unlocked = Array.isArray(data.unlockedSkins)
+        ? data.unlockedSkins
+        : (Array.isArray(data.ownedSkins) ? data.ownedSkins : []);
+      const allowed = itemId === "" || unlocked.indexOf(itemId) >= 0
+        || itemId === "🦊" || itemId === "🌸";
+      if (!allowed) throw yayaOperationError("failed-precondition", "Cet avatar n’est pas encore déverrouillé.");
+      transaction.update(userRef, { equippedSkin: itemId });
+      return {
+        xpBalance: readYayaBalances(data).xpBalance,
+        yayaEnergy: readYayaBalances(data).yayaEnergy,
+        ownedSkins: Array.isArray(data.ownedSkins) ? data.ownedSkins : [],
+        unlockedSkins: unlocked,
+        equippedSkin: itemId
       };
     });
   };
@@ -7499,7 +7640,9 @@ if(trainingTab){
       totalScore: 0,
       gamesPlayed: 0,
       xpBalance: 0,
-      ownedSkins: [],
+          ownedSkins: [],
+          unlockedSkins: [],
+          equippedSkin: "",
       yayaEnergy: 100,
       progressJson: JSON.stringify(progress),
       mistakesHistory: Array.isArray(progress.mistakesHistory) ? progress.mistakesHistory : [],
@@ -8893,7 +9036,7 @@ window.lookupDictionaryWithAI=async function(){
    generationConfig:{temperature:0.2,responseMimeType:'application/json'}
   });
   var response;
-  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:requestBody});}
+  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});}
   catch(networkError){console.error('Le service de dictionnaire IA est injoignable :',networkError);throw new Error('Impossible de lancer la recherche. Vérifie ta connexion et réessaie.');}
   var result=null;try{result=await response.json();}catch(parseError){result=null;}
   if(!response.ok)throw new Error(typeof describeGeminiProxyError==='function'?describeGeminiProxyError(response.status):'La recherche ne fonctionne pas pour le moment. Réessaie bientôt.');
