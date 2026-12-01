@@ -38,7 +38,6 @@ body.header-compact header{padding-bottom:6px;padding-top:72px}
 .logo h1{margin:0;font-size:20px;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{display:block;color:var(--sub);font-size:11px}
 nav{display:flex;flex-wrap:wrap;gap:6px}
-.mobile-menu-toggle{display:none}
 .sidebar-edge-trigger{display:none}
 .nav,.cat,.btn{cursor:pointer;border:0}
 .nav{padding:8px 12px;border-radius:12px;background:transparent;color:var(--txt);font-size:14px;font-weight:600}
@@ -289,7 +288,6 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  header{position:sticky;top:0;padding:78px 10px 8px;padding-top:max(78px,calc(8px + env(safe-area-inset-top)));display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
  .logo{min-width:0;flex:1 1 auto}
  .logo h1{font-size:18px}
- .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--box);color:var(--txt);font-weight:700}
  header nav{order:3;flex:0 0 100%;flex-direction:column;gap:6px}
  header nav.mobile-collapsed{display:none}
  .nav{min-height:46px;width:100%;text-align:left}
@@ -412,7 +410,6 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  header .logo b{font-size:21px;padding:5px 12px}
  header .logo h1{font-size:19px}
  header .logo small{font-size:10px}
- .mobile-menu-toggle{display:none}
  header nav,
  header nav.mobile-collapsed{
   display:flex;
@@ -460,6 +457,66 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .breadcrumb{display:none;align-items:center;gap:8px;margin:0 0 14px;color:var(--sub);font-size:13px}
 .breadcrumb button{padding:2px 0;border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer}
 .breadcrumb span:last-child{color:var(--txt);font-weight:800}
+.header-xp-meter{display:flex;align-items:center;gap:5px;min-width:76px;font-size:11px;font-weight:800;white-space:nowrap}
+.header-xp-meter progress{width:42px;height:7px;accent-color:var(--accent)}
+.home-welcome{margin:0 0 12px}
+.home-welcome h2{margin:0;font-size:25px}
+.home-welcome .sub{margin:4px 0 0;font-size:13px}
+.home-quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-quick-actions .btn{min-height:48px;margin:0}
+.menu-links{display:grid;gap:8px;margin-top:16px}
+.menu-link{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--txt);text-align:left;cursor:pointer}
+.menu-link>span:first-child{font-size:20px}
+.menu-link>span:last-child{display:grid;gap:4px}
+.menu-link small{color:var(--sub);font-size:12px}
+.menu-score{cursor:default}
+#clan-quest-banner{margin-top:10px}
+body{background-image:none!important;background-attachment:initial!important;transition:none!important}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}
+header{background:var(--card)!important}
+.card{border-radius:8px;box-shadow:none}
+.box{border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent}
+.menu-link,.avatar-shop-grid .box,.yaya-shop-item,.quiz-life-gate .card,#tab-quiz #live-game>.box,#tab-quiz .quiz-xp-result,#clan-quest-banner{border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+.tag{border-radius:4px;text-transform:none}
+.btn.grad,.btn.gold,.logo b,.logo h1,.tag.legend,.zp-prog i,.flashcard-progress-fill{background-image:none!important}
+.btn.grad,.btn.gold{background:var(--accent);color:#fff}
+.logo b{background:var(--accent);border-radius:6px}
+.logo h1{background:none;color:var(--txt)}
+.tag.legend{background:#fbbf24;color:#172033}
+.zp-prog i,.flashcard-progress-fill{background:var(--accent)}
+*{border-left:none!important}
+.tab:not(.hide),.fade-in,.fadeIn,.slide-up,.slideUp{animation:none!important;transition:none!important}
+.yaya-streak-badge{position:static;padding:0;background:transparent;color:var(--txt);font-size:13px;box-shadow:none}
+.card-today,.announcement-banner{background:var(--card)!important;border-color:var(--bd)!important}
+.avatar-bubble{box-shadow:none}
+.header-avatar.is-online{border-color:var(--bd)!important}
+.dictionary-term-wrap::before{display:none!important}
+@media(max-width:760px){
+ header{position:sticky;top:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px!important}
+ body.header-compact header{padding:calc(6px + env(safe-area-inset-top)) 10px 6px!important}
+ .logo{flex:0 0 auto;gap:6px}
+ .logo b{padding:3px 8px;font-size:18px}
+ .logo h1{font-size:16px}
+ .logo small,.header-greeting,#firebase-header-user,#zest-weather-widget{display:none!important}
+ .header-profile{position:static;inset:auto;z-index:auto;display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;gap:6px;max-width:none;padding:0;border:0;border-radius:0;background:transparent!important}
+ .header-xp-meter{min-width:62px;gap:3px;font-size:10px}
+ .header-xp-meter progress{width:28px}
+ .yaya-streak-badge{display:inline!important;white-space:nowrap;font-size:12px}
+ .header-avatar{width:34px;height:34px;flex-basis:34px;padding:2px;border:1px solid var(--bd);border-radius:50%;background:var(--box);font-size:21px}
+ .avatar-bubble,.yaya-motion-toggle{display:none!important}
+ .yaya-energy-widget{gap:0;padding:4px;border:0;background:transparent}
+ .yaya-energy-widget progress,.yaya-energy-value{display:none}
+ main{padding:12px 12px calc(78px + env(safe-area-inset-bottom))}
+ #tab-accueil{padding-top:2px}
+ .home-welcome h2{font-size:22px}
+ .home-quick-actions{gap:8px}
+ .home-quick-actions .btn{padding:10px 8px;font-size:14px}
+ .mobile-bottom-nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .mobile-bottom-nav button.on{background:var(--box);color:var(--accent)}
+ .cards-section{margin:0 0 12px}
+ .card-objectives{padding:8px 0!important}
+ .quest-compact{padding:8px 0!important;margin:0!important}
+}
 .scroll-top-button{position:fixed;right:18px;bottom:24px;z-index:39;width:48px;height:48px;border:1px solid var(--bd);border-radius:50%;background:color-mix(in srgb,var(--card) 86%,transparent);color:var(--accent);box-shadow:0 8px 24px #0003;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
 .scroll-top-button.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
 .dictionary-term-wrap{position:relative;padding-left:14px}
@@ -633,23 +690,25 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 </head>
 <body class="dark yaya-home">
 
-<div class="header-profile">
- <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours connectés"></span>
- <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Yaya">😃</span>
- <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
- <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Yaya">
-  <span aria-hidden="true">⚡</span><progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Yaya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
- </button>
- <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya"><span id="yaya-motion-toggle-icon" aria-hidden="true">⏸️</span><span>Animations</span></button>
-</div>
 <header>
  <div class="logo" onclick="switchTab('accueil')"><b>Z</b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Apprends le néerlandais sans stress !</small></div></div>
+ <div class="header-profile">
+  <div class="header-xp-meter" aria-label="Progression XP jusqu’au prochain palier">
+   <progress id="header-xp-progress" max="200" value="0"></progress><span id="header-xp-value">0/200</span>
+  </div>
+  <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours consécutifs"></span>
+  <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Yaya">😃</span>
+  <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
+  <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Yaya">
+   <span aria-hidden="true">⚡</span><progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Yaya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
+  </button>
+  <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya"><span id="yaya-motion-toggle-icon" aria-hidden="true">⏸️</span><span>Animations</span></button>
+ </div>
  <span class="header-greeting hide" id="header-greeting"></span>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
  <button class="zest-weather-widget" id="zest-weather-widget" type="button" onclick="fetchBrusselsWeather()" aria-label="Actualiser la météo de Bruxelles">
   <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-label">Météo Bruxelles</span>
  </button>
- <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="toggleMobileNav()">☰ Menu</button>
  <nav id="site-nav" class="mobile-collapsed">
   <button class="nav on" id="nav-accueil" onclick="switchTab('accueil')">🏠 Accueil</button>
   <button class="nav" id="nav-vocabulaire" onclick="switchTab('vocabulaire')">📚 Dictionnaire</button>
@@ -662,6 +721,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <button class="nav" id="nav-labo" onclick="switchTab('labo')">🧪 Labo</button>
   <button class="nav" id="nav-connexion" onclick="switchTab('connexion')">🔑 Connexion</button>
   <button class="nav" id="nav-portail" onclick="switchTab('portail')">👤 Profil & Paramètres <span id="badge"></span></button>
+  <button class="nav" id="nav-menu" onclick="switchTab('menu')">☰ Menu</button>
   <button class="nav" id="theme-toggle-button" type="button" onclick="toggleTheme()" title="Changer de thème"></button>
  </nav>
 </header>
@@ -670,7 +730,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <button type="button" id="mobile-nav-home" class="on" onclick="switchTab('accueil')"><span>🏠</span><span>Accueil</span></button>
   <button type="button" id="mobile-nav-dictionary" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
   <button type="button" id="mobile-nav-courses" onclick="switchTab('cours-gram')"><span>🎓</span><span>Cours</span></button>
-  <button type="button" id="mobile-nav-profile" onclick="switchTab((stu||tch||dir)?'portail':'connexion')"><span>👤</span><span>Profil</span></button>
+  <button type="button" id="mobile-nav-menu" onclick="switchTab('menu')"><span>☰</span><span>Menu</span></button>
  </nav>
 
  <main>
@@ -681,67 +741,34 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <section id="tab-accueil" class="tab">
  <div id="announcement-banner" class="box announcement-banner hide" role="status" aria-live="polite"></div>
  <p id="offline-status" class="sub offline-badge hide" role="status" aria-live="polite"></p>
- <div class="cards-section" id="home-cards">
-  <div class="card card-today">
-   <div class="card-today-content">
-    <span class="icon-calendar" aria-hidden="true">📅</span>
-    <span>Aujourd'hui en Belgique : <strong id="current-date-banner">Jeudi 8 octobre 2026</strong></span>
-   </div>
-  </div>
-  <button class="card row home-profile-card clickable-card" id="home-profile-link" type="button" onclick="switchTab((stu||tch||dir)?'portail':'connexion')">
-   <span><span class="tag v" id="home-profile-presence">🌙 Hors ligne</span><strong id="home-profile-title" style="display:block;margin-top:6px">Mon profil & paramètres</strong><span class="sub" id="home-profile-copy">Connecte-toi pour consulter ton profil et tes réglages.</span></span>
-   <span class="arrow" aria-hidden="true">›</span>
-  </button>
- </div>
- <div class="grid2">
-  <div>
-   <span class="tag a">✨ Plateforme e-learning intelligente</span>
-   <p class="big" style="margin-top:14px">Zest, apprends le néerlandais sans stress !</p>
-   <p class="sub" style="font-size:17px">Personnalise ton interface gratuitement avec des avatars Anime et des thèmes de couleur.</p>
-   
-   <div class="box" style="margin-top:14px;background:var(--card)">
-    <b>🎨 Personnalise ton style (Gratuit pour tous) :</b>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-     <button class="btn sm" style="background:#4f46e5" onclick="setAppTheme('#4f46e5', 'linear-gradient(90deg,#4f46e5,#ec4899)')">Indigo</button>
-     <button class="btn sm green" onclick="setAppTheme('#059669', 'linear-gradient(90deg,#059669,#34d399)')">Émeraude</button>
-     <button class="btn sm amber" onclick="setAppTheme('#d97706', 'linear-gradient(90deg,#d97706,#fbbf24)')">Ambre</button>
-     <button class="btn sm red" onclick="setAppTheme('#e11d48', 'linear-gradient(90deg,#e11d48,#f43f5e)')">Rose</button>
-     <button class="btn sm violet" onclick="setAppTheme('#7c3aed', 'linear-gradient(90deg,#7c3aed,#c084fc)')">Violet</button>
-    </div>
-   </div>
+ <section class="home-welcome" aria-labelledby="home-greeting">
+  <h2 id="home-greeting">Bonjour Ibrahima</h2>
+  <p id="home-weather" class="sub">🌤️ weerbericht niet beschikbaar</p>
+ </section>
+ <div class="cards-section" id="home-cards" aria-label="Objectifs du jour"></div>
+ <section class="home-quick-actions" aria-label="Accès rapides">
+  <button class="btn full" type="button" onclick="switchTab('quiz')">Lancer un quiz</button>
+  <button class="btn full" type="button" onclick="switchTab('cours-gram')">Lancer un entraînement</button>
+ </section>
+</section>
 
-   <button class="btn gold" onclick="switchTab('vocabulaire')">📚 Dictionnaire</button>
-   <button class="btn amber" type="button" onclick="openYayaShop()">🍎 Boutique de Yaya</button>
-   <button class="btn violet" onclick="switchTab('labo')">🧪 Explorer le Labo</button>
-  </div>
-  <div class="card center">
-   <h3>⚔️️ Quête Collaborative de Classe</h3>
-   <p class="sub">Tous les élèves de ta classe unissent leurs scores pour atteindre l'objectif commun !</p>
-   <div id="clan-quest-banner" class="box" style="background:#f59e0b15;border-color:#f59e0b;text-align:left">
-    <b>🏆 Objectif de clan : 2000 XP</b>
-    <div class="zp-prog"><i id="clan-bar" style="width:0%"></i></div>
-    <span class="sub" id="clan-stats">Connecte-toi pour participer au score de ta classe !</span>
-   </div>
-   <button class="btn full grad" onclick="switchTab('quiz')">Jouer pour mon clan ⚡</button>
-  </div>
- </div>
-
- <div class="card" style="margin-top:20px;border-color:var(--accent)">
-  <h3>💡 Les fonctionnalités de Zest</h3>
-  <div class="grid3" style="margin-top:14px">
-   <div class="box">
-    <b>🎨 Dégradés & Fondu personnalisés</b>
-    <p class="sub" style="font-size:13px;margin:6px 0 0">Crée tes propres dégradés de couleurs personnalisés en fondu.</p>
-   </div>
-   <div class="box">
-    <b>✍️ Correcteur & Dictée IA</b>
-    <p class="sub" style="font-size:13px;margin:6px 0 0">Correction avancée, polices spéciales et dictée vocale articulée.</p>
-   </div>
-   <div class="box">
-    <b>🌟 Skins Légendaires</b>
-    <p class="sub" style="font-size:13px;margin:6px 0 0">Débloque le Gardien du Sable (Gaara) et des avatars exclusifs animés.</p>
-   </div>
-  </div>
+<section id="tab-menu" class="tab hide" style="max-width:760px;margin:0 auto">
+ <h2>Menu</h2>
+ <p class="sub" id="menu-connection-state" role="status" aria-live="polite">Vérification de la connexion…</p>
+ <div class="menu-links">
+  <button type="button" class="menu-link" onclick="switchTab((stu||tch||dir)?'portail':'connexion')"><span>👤</span><span><b>Mon profil & paramètres</b><small>Compte, progression et préférences</small></span></button>
+  <button type="button" class="menu-link" onclick="openYayaShop()"><span>🍎</span><span><b>Boutique de Yaya</b><small>Nourriture, énergie et skins</small></span></button>
+  <div class="menu-link menu-score"><span>🏆</span><span><b>Classement</b><small>Progression du score de ta classe</small><div id="clan-quest-banner"><b>Objectif de classe : 2000 XP</b><div class="zp-prog"><i id="clan-bar" style="width:0%"></i></div><span class="sub" id="clan-stats">Connecte-toi pour participer au score de ta classe.</span></div></span></div>
+  <button type="button" class="menu-link" onclick="openFriendChallenges()"><span>🤝</span><span><b>Amis / Codes amis</b><small>Créer ou rejoindre un défi depuis les résultats d’un quiz</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('mondes')"><span>🚀</span><span><b>Cap sur la 1ère</b><small>Réviser les bases du néerlandais</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('secondaire')"><span>📚</span><span><b>Mon programme secondaire</b><small>Ouvrir les chapitres de ma classe</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('quiz')"><span>✏️</span><span><b>Quiz et entraînement</b><small>Réviser avec des questions</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('flash')"><span>⚡</span><span><b>Flashcards</b><small>Revoir le vocabulaire</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('culture')"><span>🎨</span><span><b>Culture et calendrier</b><small>Découvrir les fêtes et les dates</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('coach')"><span>🧭</span><span><b>Coach et méthode</b><small>Retrouver les conseils de révision</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('ai-cours')"><span>📝</span><span><b>Quiz des cours</b><small>S’entraîner à partir des cours</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('cours-gram')"><span>📖</span><span><b>Grammaire</b><small>Revoir les règles et les exercices</small></span></button>
+  <button type="button" class="menu-link" onclick="switchTab('labo')"><span>🧪</span><span><b>Labo</b><small>Accéder aux outils de révision</small></span></button>
  </div>
 </section>
 
@@ -934,7 +961,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <p id="l-coins-save-status" class="sub" role="status" aria-live="polite"></p>
    <p class="sub" id="l-saved" style="margin-bottom:16px"></p>
    <button class="btn grad" onclick="shareQuizResult()">Partager ma carte de réussite 📤</button>
-   <button class="btn violet" onclick="createFriendChallengeLink()">Défier un ami 🔗</button>
+   <button class="btn violet" id="friend-challenge-btn" onclick="createFriendChallengeLink()">Défier un ami</button>
    <p class="sub challenge-link" id="quiz-share-feedback" aria-live="polite"></p>
    <button class="btn" onclick="resetLive()">Recommencer 🔄</button>
   </div>
@@ -958,7 +985,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <label for="ai-cours-text" class="sub" style="display:block;margin-bottom:6px"><b>Ton texte de cours</b></label>
   <textarea class="inp" id="ai-cours-text" rows="8" placeholder="Colle ici ton cours…" style="resize:vertical"></textarea>
   <p id="ai-cours-feedback" class="msg" role="status" aria-live="polite"></p>
-  <button class="btn grad full" onclick="analyserFeuilleCours(null)">Générer mon quiz magique avec Yaya ✨</button>
+  <button class="btn grad full" onclick="analyserFeuilleCours(null)">Générer mon quiz avec Yaya</button>
  </div>
  <div id="ai-cours-quiz" aria-live="polite"></div>
 </section>
@@ -1843,6 +1870,8 @@ function renderZestWeather(){
  var icon=$('zest-weather-icon'),label=$('zest-weather-label'),button=$('zest-weather-widget');
  if(icon)icon.textContent=brusselsWeather.emoji;
  if(label)label.textContent=brusselsWeather.word;
+ var homeWeather=$('home-weather');
+ if(homeWeather)homeWeather.textContent=brusselsWeather.emoji+' '+brusselsWeather.word+' · Bruxelles';
  if(button){button.setAttribute('aria-label','Météo actuelle à Bruxelles : '+brusselsWeather.word+'. Actualiser.');button.title='Météo actuelle à Bruxelles — cliquer pour actualiser';}
  document.body.classList.toggle('weather-sunny',brusselsWeather.emoji.indexOf('☀')>=0);
  document.body.classList.toggle('weather-rainy',brusselsWeather.emoji.indexOf('🌧')>=0||brusselsWeather.emoji.indexOf('⛈')>=0||brusselsWeather.emoji.indexOf('❄')>=0);
@@ -1877,10 +1906,27 @@ async function fetchBrusselsWeather(){
 }
 function updateYayaGreeting(){
  var greeting=$('header-greeting');
- if(!greeting)return;
- var student=me(),firstName=student&&stu?stu.split(/\s+/)[0]:'';
- greeting.textContent='Bonjour'+(firstName?' '+firstName:'')+', comment vas-tu ? Vandaag is het '+brusselsWeather.word+' '+brusselsWeather.emoji+' !';
- greeting.classList.remove('hide');
+ var student=me(),firebaseUser=window.zestFirebaseUser||null;
+ var displayName=student&&(student.displayName||student.name)||stu||(firebaseUser&&(firebaseUser.displayName||firebaseUser.email))||'Ibrahima';
+ var firstName=String(displayName).trim().split(/\s+/)[0]||'Ibrahima',homeGreeting=$('home-greeting');
+ if(homeGreeting)homeGreeting.textContent='Bonjour '+firstName;
+ if(greeting){greeting.textContent='';greeting.classList.add('hide');}
+ renderZestWeather();
+}
+function updateHeaderXp(){
+ var user=me(),total=Math.max(0,Number(user&&user.totalScore)||0),progress=total%200;
+ var meter=$('header-xp-progress'),label=$('header-xp-value');
+ if(meter)meter.value=progress;
+ if(label)label.textContent=progress+'/200';
+}
+function updateMenuConnection(){
+ var status=$('menu-connection-state');
+ if(!status)return;
+ if(!navigator.onLine){status.textContent='Mode hors ligne · certaines fonctions nécessitent une connexion.';return;}
+ if(stu){status.textContent='Connecté comme élève.';return;}
+ if(tch){status.textContent='Connecté comme professeur.';return;}
+ if(dir){status.textContent='Connecté à l’espace direction.';return;}
+ status.textContent='Connexion active · mode visiteur.';
 }
 renderZestWeather();
 function renderYayaShop(preserveStatus){
@@ -2001,7 +2047,7 @@ function getAvatarGreeting(){
 }
 function showAvatarBubble(message,duration){
  var bubble=$('avatar-bubble');if(!bubble)return;
- if(avatarBubbleTimer)clearTimeout(avatarBubbleTimer);
+ if(avatarBubbleTimer){clearTimeout(avatarBubbleTimer);avatarBubbleTimer=null;}
  bubble.textContent=message;
  bubble.classList.add('is-visible');
  if(duration>0)avatarBubbleTimer=setTimeout(function(){bubble.classList.remove('is-visible');avatarBubbleTimer=null;},duration);
@@ -2013,18 +2059,19 @@ function hideAvatarBubble(){
 }
 function renderHeaderProfile(){
  var user=me(),greeting=$('header-greeting'),auth=$('header-auth');
- var firebaseUser=window.zestFirebaseUser||null,session=stu||tch||dir||(firebaseUser&&firebaseUser.uid)||null,avatar=$('header-avatar'),homePresence=$('home-profile-presence');
+ var firebaseUser=window.zestFirebaseUser||null,session=stu||tch||dir||(firebaseUser&&firebaseUser.uid)||null,avatar=$('header-avatar');
  updateStudentStreak();
- if(greeting)updateYayaGreeting();
+ updateYayaGreeting();
+ updateHeaderXp();
+ updateMenuConnection();
  if(auth)auth.classList.toggle('hide',!!session);
  if(avatar){avatar.classList.toggle('is-online',!!session);avatar.classList.toggle('is-offline',!session);avatar.setAttribute('aria-label','Yaya, la mascotte de Zest, '+(session?'en ligne':'hors ligne'));avatar.title=session?'Yaya est en ligne':'Yaya est hors ligne';}
- if(homePresence){homePresence.textContent=session?'🟢 En ligne':'🌙 Hors ligne';homePresence.className='tag '+(session?'g':'v');}
- var homeTitle=$('home-profile-title'),homeCopy=$('home-profile-copy');
- if(homeTitle)homeTitle.textContent=stu?'Mon profil & paramètres':tch?'Espace professeur':dir?'Espace direction':firebaseUser?'Mon compte':'Connexion et profil';
- if(homeCopy)homeCopy.textContent=stu?'Bienvenue, '+stu+' ! Consulte ton profil, tes XP et tes paramètres.':tch?'Connecté à l’espace professeur (classe '+tch+').':dir?'Connecté à l’espace direction ('+dir+').':firebaseUser?'Connecté en tant que '+(firebaseUser.displayName||firebaseUser.email||'utilisateur')+'.':'Connecte-toi pour accéder à ton profil et à tes paramètres.';
- if(session&&session!==avatarBubbleSession)showAvatarBubble(getAvatarGreeting(),4000);
+ if(avatarBubbleTimer)clearTimeout(avatarBubbleTimer);
+ hideAvatarBubble();
  avatarBubbleSession=session;
 }
+window.addEventListener('online',updateMenuConnection);
+window.addEventListener('offline',updateMenuConnection);
 function updateStudentStreak(){
  var badge=$('yaya-streak-badge'),user=me();
  if(!user){if(badge)badge.classList.add('hide');return;}
@@ -2190,13 +2237,8 @@ function setAppTheme(color, grad, silent){
 }
 
 function setMobileNavOpen(open){
- var nav=$('site-nav'),toggle=$('mobile-menu-toggle');
- if(nav)nav.classList.toggle('mobile-collapsed',!open);
- if(toggle)toggle.setAttribute('aria-expanded',open?'true':'false');
-}
-function toggleMobileNav(){
  var nav=$('site-nav');
- if(nav)setMobileNavOpen(nav.classList.contains('mobile-collapsed'));
+ if(nav)nav.classList.toggle('mobile-collapsed',!open);
 }
 function setSidebarPeek(open){
  if(!window.matchMedia('(min-width: 761px)').matches)return;
@@ -2254,22 +2296,31 @@ if(networkConnection){
  else if(networkConnection.addListener)networkConnection.addListener(updatePerformanceMode);
 }
 
+function openFriendChallenges(){
+ switchTab('quiz');
+ var challenge=$('friend-challenge-btn');
+ if(challenge&&!$('live-end').classList.contains('hide'))challenge.scrollIntoView({block:'center'});
+ else{
+  var info=$('live-info');
+  if(info)info.textContent='Lance un quiz, puis utilise « Défier un ami » sur l’écran des résultats pour partager un code.';
+ }
+}
 function switchTab(t){
  try {
     document.body.classList.toggle('yaya-home',t==='accueil');
     if(t!=='cours-gram')$('tab-cours-gram').classList.remove('grammar-immersive');
     if(t!=='flash'&&typeof stopFlashcardAudio==='function')stopFlashcardAudio();
     setMobileNavOpen(false);
-    ['accueil','vocabulaire','flash','culture','coach','quiz','ai-cours','cours-gram','connexion','portail','labo'].forEach(function(n){
+    ['accueil','vocabulaire','flash','culture','coach','quiz','ai-cours','cours-gram','connexion','portail','labo','menu'].forEach(function(n){
       show('tab-' + n, n === t);
       var nav = $('nav-' + n);
       if(nav) nav.className = 'nav' + (n === t ? ' on' : '');
     });
     var courseTabs=['cours-gram','quiz','ai-cours','labo','coach','culture'],dictionaryTabs=['vocabulaire','flash'];
-    [['mobile-nav-home','accueil'],['mobile-nav-dictionary',dictionaryTabs.indexOf(t)>=0?'__dictionary__':'vocabulaire'],['mobile-nav-courses',courseTabs.indexOf(t)>=0?'__courses__':'cours-gram'],['mobile-nav-profile',(stu||tch||dir)?'portail':'connexion']].forEach(function(item){
-      var button=$(item[0]);if(button)button.classList.toggle('on',item[1]===t||(item[1]==='__courses__'&&courseTabs.indexOf(t)>=0)||(item[1]==='__dictionary__'&&dictionaryTabs.indexOf(t)>=0)||(item[0]==='mobile-nav-profile'&&t==='portail'));
+    [['mobile-nav-home','accueil'],['mobile-nav-dictionary',dictionaryTabs.indexOf(t)>=0?'__dictionary__':'vocabulaire'],['mobile-nav-courses',courseTabs.indexOf(t)>=0?'__courses__':'cours-gram'],['mobile-nav-menu',['menu','portail','connexion'].indexOf(t)>=0?'__menu__':'menu']].forEach(function(item){
+      var button=$(item[0]);if(button)button.classList.toggle('on',item[1]===t||(item[1]==='__courses__'&&courseTabs.indexOf(t)>=0)||(item[1]==='__dictionary__'&&dictionaryTabs.indexOf(t)>=0)||(item[0]==='mobile-nav-menu'&&item[1]==='__menu__'));
     });
-    var breadcrumb=$('page-breadcrumb'),current=$('breadcrumb-current'),pageLabels={accueil:'Accueil',vocabulaire:'Dictionnaire',flash:'Flashcards','cours-gram':'Cours',quiz:'Quiz',culture:'Culture',coach:'Coach','ai-cours':'Labo IA',labo:'Labo',portail:'Profil',connexion:'Profil'};
+    var breadcrumb=$('page-breadcrumb'),current=$('breadcrumb-current'),pageLabels={accueil:'Accueil',vocabulaire:'Dictionnaire',flash:'Flashcards','cours-gram':'Cours',quiz:'Quiz',culture:'Culture',coach:'Coach','ai-cours':'Labo IA',labo:'Labo',portail:'Profil',connexion:'Profil',menu:'Menu'};
     if(breadcrumb)breadcrumb.classList.toggle('is-dictionary',t==='vocabulaire');
     if(current)current.textContent=t==='vocabulaire'?(cat==='all'?'Tous les thèmes':cat):(pageLabels[t]||'Accueil');
     window.scrollTo(0, 0);
@@ -2779,7 +2830,7 @@ function renderAICourseQuestion(){
  card.appendChild(feedback);
  var report=document.createElement('button');report.type='button';report.className='btn sm';report.textContent='🚩 Signaler cette question';report.setAttribute('data-ai-report','1');card.appendChild(report);
  if(state.answered){
-   var next=document.createElement('button');next.className='btn grad';next.textContent=state.index+1===state.questions.length?'Voir mon résultat':'Question suivante →';
+   var next=document.createElement('button');next.className='btn grad';next.textContent=state.index+1===state.questions.length?'Voir mon résultat':'Question suivante';
    next.setAttribute('data-ai-next','1');card.appendChild(next);
  }
  output.appendChild(card);
@@ -3062,7 +3113,7 @@ function renderYayaDailyMixQuestion(){
    choices.querySelectorAll('button').forEach(function(choice){choice.disabled=true;if(choice.textContent===question.fr)choice.classList.add('correct');else if(choice===button)choice.classList.add('wrong');});
    feedback.textContent=correct?'🥳 Oui, bien joué ! — Yaya':'😬 Presque : « '+question.nl+' » veut dire « '+question.fr+' ».';
    showAvatarBubble(correct?'Yeah ! Tu assures !':'Pas grave, on apprend en se trompant !',2600);
-   var next=document.createElement('button');next.className='btn grad';next.textContent=state.index+1===state.questions.length?'Voir mon résultat':'Question suivante →';next.onclick=function(){state.index++;state.answered=false;renderYayaDailyMixQuestion();};panel.appendChild(next);
+   var next=document.createElement('button');next.className='btn grad';next.textContent=state.index+1===state.questions.length?'Voir mon résultat':'Question suivante';next.onclick=function(){state.index++;state.answered=false;renderYayaDailyMixQuestion();};panel.appendChild(next);
   };
   choices.appendChild(button);
  });
@@ -3118,8 +3169,7 @@ function renderYayaScanHistory(){
 
 function renderAll(){
  try {
-    var isConnected = !!(window.zestFirebaseUser || stu || tch || dir);
-    var badge = $('badge'); if(badge) badge.textContent = isConnected ? '🟢' : '';
+    var badge = $('badge'); if(badge) badge.textContent = '';
     renderHeaderProfile();
 
     show('portail-student', !!stu);
@@ -4841,13 +4891,13 @@ function refresh(){var s=window.me?window.me():null,pt=g('zp-xp');if(pt&&s)pt.te
 
 function renderQuest(){
  var card=g('zp-quest');
- if(!card){var grid=document.querySelector('#tab-accueil .grid2'),section=g('home-cards');if(!grid||!section)return;card=document.createElement('div');card.id='zp-quest';card.className='card';card.style.borderColor='#f59e0b';section.appendChild(card);}
+ if(!card){var section=g('home-cards');if(!section)return;card=document.createElement('div');card.id='zp-quest';card.className='card';section.appendChild(card);}
  var daily=dayQuests(),s=window.me?window.me():null,q=s?qget(s):null;
  var completed=q?q.done.length:0;
  card.className='card card-objectives quest-compact';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Ouvrir les objectifs du jour, '+completed+' sur 3 réussis');
  card.onclick=openDailyQuestModal;
  card.onkeydown=function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();openDailyQuestModal();}};
- card.innerHTML='<div class="objectives-info"><span class="icon-target" aria-hidden="true">🎯</span><div class="objectives-text"><h3>Objectifs du jour</h3><p>Touchez pour voir vos défis</p></div></div><div class="objectives-progress"><div class="zp-prog" role="progressbar" aria-label="Objectifs accomplis" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+completed+'"><i style="width:'+Math.round(completed/3*100)+'%"></i></div><span class="progress-badge">'+completed+' / 3</span><span class="arrow" aria-hidden="true">›</span></div>';
+ card.innerHTML='<div class="objectives-info"><span class="icon-target" aria-hidden="true">🎯</span><div class="objectives-text"><h3>Objectifs du jour</h3><p>Touchez pour voir vos défis</p></div></div><div class="objectives-progress"><div class="zp-prog" role="progressbar" aria-label="Objectifs accomplis" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+completed+'"><i style="width:'+Math.round(completed/3*100)+'%"></i></div><span class="progress-badge">'+completed+' / 3</span></div>';
  var b=g('current-date-banner');
  if(b){try{var t=new Date().toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});b.textContent=t.charAt(0).toUpperCase()+t.slice(1);}catch(e){}}
 }
@@ -4978,7 +5028,7 @@ function viewDictee(){
  return '<div class="card center"><h3>🎧 Dictée vocale articulée</h3><p class="sub">Écoute le mot prononcé distinctement en néerlandais puis écris-le (+5 XP par mot juste).</p>'+warn+
    '<button class="btn" data-a="dkplay">🔊 Écouter</button> <button class="btn sm" data-a="dkslow">🐢 Très lentement</button>'+
    '<input class="inp center" id="dk-in" style="max-width:320px;margin:14px auto 10px" placeholder="Écris le mot ici..." autocomplete="off" autocapitalize="none" spellcheck="false">'+
-   '<p id="dk-fb" style="min-height:24px;font-weight:700"></p><button class="btn green" data-a="dkcheck">Vérifier</button> <button class="btn sm" data-a="dknext">Mot suivant ➡️</button></div>';
+   '<p id="dk-fb" style="min-height:24px;font-weight:700"></p><button class="btn green" data-a="dkcheck">Vérifier</button> <button class="btn sm" data-a="dknext">Mot suivant</button></div>';
 }
 
 function viewAiWriter(){
@@ -4986,7 +5036,7 @@ function viewAiWriter(){
    '<p class="sub">Tape une phrase en néerlandais ci-dessous. L\'IA vérifie la majuscule, la ponctuation finale et tes accords !</p>' +
    '<textarea class="inp" id="ai-text-input" rows="3" placeholder="Ex: Ik ben naar de winkel gegaan."></textarea>' +
    '<p id="ai-feedback-box" class="msg" style="margin-top:10px"></p>' +
-   '<button class="btn grad" data-a="aianalyse">Analyser ma phrase ✨</button></div>';
+   '<button class="btn grad" data-a="aianalyse">Analyser ma phrase</button></div>';
 }
 
 function viewCustomizer(){
@@ -5106,7 +5156,7 @@ function act(a,v){
       fb.style.color = '#ef4444';
       fb.innerHTML = '<b>⚠️ Erreurs de ponctuation / format :</b><br>' + errors.join('<br>');
     } else {
-      var res = "✨ <b>Analyse IA :</b> Ponctuation et majuscule correctes ! ";
+      var res = "<b>Analyse :</b> Ponctuation et majuscule correctes ! ";
       if(hasZijn) res += "Utilisation correcte de 'zijn'. ";
       if(hasHebben) res += "Bonne utilisation de 'hebben'. ";
       res += "Ta phrase est bien construite. Continue comme ça ! 🚀";
@@ -5196,8 +5246,8 @@ function buildTeacherTools(){
  var tt=g('t-tools');if(!tt||g('zp-tools'))return;
  var d=document.createElement('div');d.id='zp-tools';
  d.innerHTML='<div class="box"><b>📥 Export</b><p class="sub" style="margin:4px 0 8px">Télécharge les scores, parties et erreurs de ta classe (CSV compatible Excel).</p><button class="btn sm amber" id="zp-csv">Exporter les résultats (.csv)</button></div>'+
-   '<div class="box"><h3>✨ Générer un quiz depuis le dictionnaire</h3><p class="sub">Coche au moins 3 mots : chaque mot devient une question à 4 choix pour ta classe.</p>'+
-   '<input class="inp" id="zp-gen-q" placeholder="Filtrer les mots..."><div id="zp-gen-list" style="max-height:200px;overflow:auto;margin-bottom:8px"></div><p id="zp-gen-msg" class="msg"></p><button class="btn green full" id="zp-gen-btn">Générer le quiz ✨</button></div>';
+   '<div class="box"><h3>Générer un quiz depuis le dictionnaire</h3><p class="sub">Coche au moins 3 mots : chaque mot devient une question à 4 choix pour ta classe.</p>'+
+   '<input class="inp" id="zp-gen-q" placeholder="Filtrer les mots..."><div id="zp-gen-list" style="max-height:200px;overflow:auto;margin-bottom:8px"></div><p id="zp-gen-msg" class="msg"></p><button class="btn green full" id="zp-gen-btn">Générer le quiz</button></div>';
  tt.insertBefore(d,tt.firstChild);
  g('zp-csv').onclick=exportCsv;g('zp-gen-btn').onclick=generate;g('zp-gen-q').oninput=genList;
  g('zp-gen-list').addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-i')!==null)sel[t.getAttribute('data-i')]=t.checked;});
@@ -5666,7 +5716,7 @@ function renderCapQuestion(){
   }else{
     html+='<input class="inp center" id="cap-answer" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Écris ta réponse en néerlandais…" style="max-width:520px;margin:12px auto;display:block"><div class="center"><button class="btn grad" type="button" data-m="cap-submit">Vérifier</button></div>';
   }
-  html+='<div id="cap-feedback" class="msg" style="margin-top:12px"></div><div id="cap-next" class="hide center" style="margin-top:12px"><button class="btn grad" type="button" data-m="cap-next">Suivant ➡️</button></div></div>';
+  html+='<div id="cap-feedback" class="msg" style="margin-top:12px"></div><div id="cap-next" class="hide center" style="margin-top:12px"><button class="btn grad" type="button" data-m="cap-next">Suivant</button></div></div>';
   bodyM(html);
   var input=g('cap-answer');if(input)input.focus();
 }
@@ -5766,7 +5816,7 @@ function renderQ(){
   }else if(q.t==='match'){h+='<div id="mn-dyn">'+mhtml(q)+'</div>';}
   else if(q.t==='order'){h+='<div id="mn-dyn">'+ohtml(q)+'</div>';}
   else if(q.t==='write'){h+='<h3>✉️ Écris une carte postale ou un e-mail</h3><p class="sub">Raconte tes vacances à un(e) ami(e) : salutation (Hallo, Beste, Lieve…), au moins 2 phrases, un mot des vacances (zee, strand, zon, hotel…), une formule finale (Groetjes, Tot snel, Liefs…).</p><textarea class="inp" id="mn-wr" rows="6" placeholder="Hallo Emma, ..."></textarea><div class="center"><button class="btn grad" data-m="wr">Vérifier mon texte</button></div>';}
-  h+='<div id="mn-fb" class="msg" style="margin-top:10px"></div><div id="mn-nx" class="hide center"><button class="btn grad" data-m="next">Suivant ➡️</button></div></div>';
+  h+='<div id="mn-fb" class="msg" style="margin-top:10px"></div><div id="mn-nx" class="hide center"><button class="btn grad" data-m="next">Suivant</button></div></div>';
   bodyM(h);
   var inp=g('mn-in');if(inp)inp.focus();
 }
@@ -5899,7 +5949,6 @@ hookM('renderDirection',function(){mount(g('portail-direction'),'mn-dir',ld(K.us
   var anchor=g('nav-quiz');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(nb,anchor.nextSibling);else nav.appendChild(nb);
   var secondaryNav=document.createElement('button');secondaryNav.className='nav';secondaryNav.id='nav-secondaire';secondaryNav.textContent='📚 Mon secondaire';secondaryNav.onclick=function(){window.switchTab('secondaire');};
   if(nb.parentNode)nb.parentNode.insertBefore(secondaryNav,nb.nextSibling);else nav.appendChild(secondaryNav);
-  var home=g('tab-accueil');if(home){var c=document.createElement('div');c.className='card center';c.style.borderColor='var(--accent)';c.innerHTML='<h3>🚀 Cap sur la 1ère</h3><p class="sub">Révision des bases indispensables du néerlandais, avec six paliers et trois niveaux progressifs.</p><button class="btn grad" onclick="switchTab(\'mondes\')">Commencer le parcours 🚀</button>';home.appendChild(c);var secondaryCard=document.createElement('div');secondaryCard.className='card center';secondaryCard.innerHTML='<h3>📚 Mon programme secondaire</h3><p class="sub">Accède séparément aux chapitres activés par ton professeur pour ta classe.</p><button class="btn" onclick="switchTab(\'secondaire\')">Ouvrir mon programme</button>';home.appendChild(secondaryCard);}
 })();
 var _sw=window.switchTab;
 window.switchTab=function(t){
@@ -6221,7 +6270,7 @@ function renderStamQuizQuestion(){
   var shown=result.value?stamEscape(result.value):'<i>aucune réponse</i>';
   return '<div class="stam-field-result '+(result.correct?'correct':'wrong')+'"><b>'+stamEscape(result.label)+' :</b> '+(result.correct?'✅ Correcte — ':'❌ Ta réponse : ')+shown+(!result.correct?' · Réponse attendue : <b>'+stamEscape(result.expected)+'</b>':'')+'</div>';
  }).join('');
- content.innerHTML='<div class="box"><div class="row"><b>'+title+(stamQuiz.reviewing?' · Révision des erreurs':'')+'</b><button class="btn sm" type="button" data-stam-action="audio" data-inf="'+stamEscape(verb.inf)+'">🔊 Écouter la correction</button></div>'+prompt+'<div>'+feedback+'</div><p class="box"><b>Astuce :</b> '+stamEscape(verb.piege)+'</p><p class="msg '+(stamQuiz.results.every(function(result){return result.correct;})?'ok':'')+'">'+(stamQuiz.results.every(function(result){return result.correct;})?'✅ Toutes les formes sont correctes.':'Relis la règle puis compare chaque forme à la correction.')+'</p><button class="btn grad" type="button" data-stam-action="next-quiz">Verbe suivant ➡</button></div>';
+ content.innerHTML='<div class="box"><div class="row"><b>'+title+(stamQuiz.reviewing?' · Révision des erreurs':'')+'</b><button class="btn sm" type="button" data-stam-action="audio" data-inf="'+stamEscape(verb.inf)+'">🔊 Écouter la correction</button></div>'+prompt+'<div>'+feedback+'</div><p class="box"><b>Astuce :</b> '+stamEscape(verb.piege)+'</p><p class="msg '+(stamQuiz.results.every(function(result){return result.correct;})?'ok':'')+'">'+(stamQuiz.results.every(function(result){return result.correct;})?'✅ Toutes les formes sont correctes.':'Relis la règle puis compare chaque forme à la correction.')+'</p><button class="btn grad" type="button" data-stam-action="next-quiz">Verbe suivant</button></div>';
 }
 function submitStamQuiz(){
  if(!stamQuiz||stamQuiz.answered)return;
@@ -6860,7 +6909,6 @@ if(trainingTab){
     deleteDoc,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-  import { getAnalytics, isSupported as isAnalyticsSupported } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-analytics.js";
   const firebaseConfig = {
     apiKey: "AIzaSyCxXFAD4vbOqkqT83HrhjS6HPS-pw5FSNU",
     authDomain: "zest-app-ef673.firebaseapp.com",
@@ -6868,7 +6916,6 @@ if(trainingTab){
     storageBucket: "zest-app-ef673.firebasestorage.app",
     messagingSenderId: "1033414796203",
     appId: "1:1033414796203:web:e8a5ae8bc50f378ecc68ee",
-    measurementId: "G-PSXH0CQE5X"
   };
 
   const app = initializeApp(firebaseConfig);
@@ -6902,14 +6949,6 @@ if(trainingTab){
     "🧙": 4500,
     "💎": 4500,
     "🚀": 4500
-  });
-
-  // Analytics est facultatif : s’il n’est pas supporté (navigateur, cookies bloqués, hors ligne…),
-  // il ne doit surtout pas empêcher la connexion de fonctionner.
-  isAnalyticsSupported().then(function (supported) {
-    if (supported) getAnalytics(app);
-  }).catch(function (error) {
-    console.warn("[Zest · diagnostic] Analytics désactivé :", error);
   });
 
   const byId = function (id) { return document.getElementById(id); };
