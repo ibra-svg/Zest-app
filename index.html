@@ -688,11 +688,37 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 .dictionary-ai-result{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--box);overflow-wrap:anywhere}
 .dictionary-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dictionary-toolbar .inp{width:auto;min-width:130px;margin:0}
+.welcome-onboarding-modal{z-index:10000}
+.welcome-onboarding-modal .mbox{max-width:760px;padding:clamp(20px,4vw,32px)}
+.welcome-onboarding-heading{margin-bottom:20px}
+.welcome-onboarding-heading h2{margin:12px 0 5px}
+.welcome-onboarding-heading p{margin:0}
+.welcome-onboarding-progress{height:7px;margin-top:8px;overflow:hidden;border-radius:99px;background:var(--bd)}
+.welcome-onboarding-progress span{display:block;width:50%;height:100%;border-radius:inherit;background:var(--accent);transition:width .2s ease}
+.welcome-onboarding-modal h3{margin:0 0 14px;font-size:clamp(18px,3vw,22px)}
+.welcome-onboarding-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.welcome-onboarding-choice{display:flex;min-height:110px;align-items:center;padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--txt);font:inherit;font-weight:700;line-height:1.45;text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.welcome-onboarding-choice:hover{transform:translateY(-2px);border-color:var(--accent)}
+.welcome-onboarding-choice[aria-pressed="true"]{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.welcome-onboarding-choice:focus-visible,.welcome-tour-card button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.welcome-onboarding-actions,.welcome-tour-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.welcome-onboarding-actions .btn,.welcome-tour-actions .btn{min-width:112px;margin:0}
+.welcome-tour-overlay{z-index:20000;align-items:stretch;justify-content:stretch;padding:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.welcome-tour-shade{position:absolute;z-index:1;background:rgba(15,23,42,.68);pointer-events:auto}
+.welcome-tour-spotlight{position:absolute;z-index:2;border:3px solid var(--accent);border-radius:15px;box-shadow:0 0 0 2px var(--card);pointer-events:none;transition:top .18s ease,left .18s ease,width .18s ease,height .18s ease}
+.welcome-tour-card{position:fixed;z-index:3;width:min(390px,calc(100vw - 32px));padding:20px;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--txt);box-shadow:0 16px 48px rgba(0,0,0,.24)}
+.welcome-tour-card h2{margin:8px 0}
+.welcome-tour-card p{margin:0;line-height:1.55}
+.welcome-tour-actions{justify-content:flex-end;flex-wrap:wrap}
+.welcome-tour-actions .btn:first-child{margin-right:auto}
 @media(max-width:768px){
  .dictionary-cards{grid-template-columns:minmax(0,1fr)}
  .dictionary-toolbar{align-items:stretch}
  .dictionary-toolbar .inp{width:100%}
  #dictionary-word-count{white-space:normal}
+ .welcome-onboarding-choices{grid-template-columns:minmax(0,1fr);gap:8px}
+ .welcome-onboarding-choice{min-height:68px;padding:12px}
+ .welcome-tour-card{padding:16px}
 }
 </style>
 <script>
@@ -1287,6 +1313,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <label class="weather-setting-control" for="zest-weather-toggle"><input id="zest-weather-toggle" type="checkbox" onchange="setLocalWeatherEnabled(this.checked)"><span>Météo locale pour Yaya</span></label>
     <p class="sub" style="margin:5px 0 0">Tu peux activer ou couper cette option quand tu veux. Yaya t’encourage sans météo si elle est désactivée.</p>
     <p class="msg" id="zest-weather-setting-status" role="status" aria-live="polite"></p>
+    <div style="margin-top:14px">
+     <button class="btn sm" type="button" onclick="restartWelcomeOnboarding()">Relancer le guide de bienvenue</button>
+     <p class="msg" id="welcome-guide-restart-status" role="status" aria-live="polite"></p>
+    </div>
    </div>
   </div>
   <div class="box" id="title-profile-box"><b>🏅 Ton titre</b><p class="sub" style="margin:4px 0 8px">Débloque de nouveaux titres en progressant.</p><select class="inp" id="student-title-select" onchange="selectStudentTitle(this.value)" style="margin:0"></select><p class="sub" id="student-title-progress" style="margin:8px 0 0"></p></div>
@@ -1458,6 +1488,53 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <button class="btn grad" id="weather-consent-accept" type="button" onclick="authorizeLocalWeather()">Autoriser</button>
   </div>
  </div>
+</div>
+<div id="welcome-onboarding-modal" class="modal welcome-onboarding-modal hide" role="dialog" aria-modal="true" aria-labelledby="welcome-onboarding-title" aria-describedby="welcome-onboarding-description">
+ <div class="mbox">
+  <div class="welcome-onboarding-heading">
+   <span class="sub" id="welcome-onboarding-step-label">Étape 1/2</span>
+   <div class="welcome-onboarding-progress" role="progressbar" aria-label="Progression du test de bienvenue" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1"><span id="welcome-onboarding-progress-fill"></span></div>
+   <h2 id="welcome-onboarding-title">Bienvenue sur Zest</h2>
+   <p class="sub" id="welcome-onboarding-description">Deux petites questions pour t’orienter vers les bonnes révisions.</p>
+  </div>
+  <section id="welcome-onboarding-goal-step" aria-labelledby="welcome-onboarding-goal-title">
+   <h3 id="welcome-onboarding-goal-title">Quel est ton objectif sur Zest ?</h3>
+   <div class="welcome-onboarding-choices">
+    <button class="welcome-onboarding-choice" type="button" data-onboarding-goal="programme" aria-pressed="false">Suivre les cours de mon professeur</button>
+    <button class="welcome-onboarding-choice" type="button" data-onboarding-goal="bases" aria-pressed="false">Réviser les bases depuis zéro</button>
+    <button class="welcome-onboarding-choice" type="button" data-onboarding-goal="amis" aria-pressed="false">M'entraîner vite et défier mes amis</button>
+   </div>
+  </section>
+  <section id="welcome-onboarding-level-step" class="hide" aria-labelledby="welcome-onboarding-level-title">
+   <h3 id="welcome-onboarding-level-title">Quel est ton niveau en néerlandais ?</h3>
+   <div class="welcome-onboarding-choices">
+    <button class="welcome-onboarding-choice" type="button" data-onboarding-level="debutant" aria-pressed="false">Débutant (je commence)</button>
+    <button class="welcome-onboarding-choice" type="button" data-onboarding-level="moyen" aria-pressed="false">Moyen (j'ai quelques bases)</button>
+    <button class="welcome-onboarding-choice" type="button" data-onboarding-level="a_laise" aria-pressed="false">À l'aise (je veux me perfectionner)</button>
+   </div>
+  </section>
+  <p class="msg" id="welcome-onboarding-status" role="status" aria-live="polite"></p>
+  <div class="welcome-onboarding-actions">
+   <button class="btn" id="welcome-onboarding-back" type="button" onclick="backWelcomeOnboarding()" disabled>Retour</button>
+   <button class="btn grad" id="welcome-onboarding-next" type="button" onclick="continueWelcomeOnboarding()" disabled>Continuer</button>
+  </div>
+ </div>
+</div>
+<div id="welcome-tour-overlay" class="modal welcome-tour-overlay hide" role="dialog" aria-modal="true" aria-labelledby="welcome-tour-title" aria-describedby="welcome-tour-copy">
+ <div class="welcome-tour-shade" id="welcome-tour-shade-top"></div>
+ <div class="welcome-tour-shade" id="welcome-tour-shade-left"></div>
+ <div class="welcome-tour-shade" id="welcome-tour-shade-right"></div>
+ <div class="welcome-tour-shade" id="welcome-tour-shade-bottom"></div>
+ <div class="welcome-tour-spotlight" id="welcome-tour-spotlight" aria-hidden="true"></div>
+ <section class="welcome-tour-card">
+  <span class="sub" id="welcome-tour-step-label">Étape 1/3</span>
+  <h2 id="welcome-tour-title">Bienvenue dans Zest</h2>
+  <p id="welcome-tour-copy"></p>
+  <div class="welcome-tour-actions">
+   <button class="btn" type="button" onclick="skipWelcomeTour()">Passer</button>
+   <button class="btn grad" id="welcome-tour-next" type="button" onclick="nextWelcomeTour()">Suivant (1/3)</button>
+  </div>
+ </section>
 </div>
 <div id="yaya-flashcard-coach" class="yaya-flashcard-coach" role="status" aria-live="polite" aria-atomic="true">
  <span class="yaya-flashcard-avatar" aria-hidden="true">😃</span>
@@ -1651,10 +1728,210 @@ function show(id, on){
 }
 window.addEventListener('popstate',function(){
  handlingModalPopstate=true;
+ if(welcomeOnboardingOpen)welcomeOnboardingOpen=false;
+ if(welcomeTourActive)finishWelcomeTour();
  document.querySelectorAll('.modal:not(.hide)').forEach(function(modal){modal.classList.add('hide');});
  handlingModalPopstate=false;
 });
 function say(id, t, ok){ var e = $(id); if(e){ e.textContent = t || ''; e.className = 'msg' + (ok ? ' ok' : ''); } }
+
+var welcomeOnboardingGoal='',welcomeOnboardingLevel='',welcomeOnboardingStep=1,welcomeOnboardingOpen=false;
+var welcomeTourActive=false,welcomeTourStep=1,welcomeTourReturnTab='accueil',welcomeTourRestoreSidebar=false;
+var welcomeTourMessages=[
+ 'Navigue facilement entre ton Accueil, ta Classe, tes Flashcards et le Dictionnaire.',
+ 'Remplis tes 3 objectifs quotidiens pour gagner des XP et des pièces.',
+ 'Suis ta progression, ta série de jours et dépense tes pièces dans la Boutique.'
+];
+function renderWelcomeOnboarding(){
+ var goalStep=$('welcome-onboarding-goal-step'),levelStep=$('welcome-onboarding-level-step');
+ var label=$('welcome-onboarding-step-label'),fill=$('welcome-onboarding-progress-fill');
+ var progress=$('welcome-onboarding-modal').querySelector('[role="progressbar"]');
+ var back=$('welcome-onboarding-back'),next=$('welcome-onboarding-next'),status=$('welcome-onboarding-status');
+ if(!goalStep||!levelStep||!label||!fill||!back||!next)return;
+ goalStep.classList.toggle('hide',welcomeOnboardingStep!==1);
+ levelStep.classList.toggle('hide',welcomeOnboardingStep!==2);
+ label.textContent='Étape '+welcomeOnboardingStep+'/2';
+ fill.style.width=welcomeOnboardingStep===1?'50%':'100%';
+ if(progress)progress.setAttribute('aria-valuenow',String(welcomeOnboardingStep));
+ back.disabled=welcomeOnboardingStep===1;
+ next.disabled=welcomeOnboardingStep===1?!welcomeOnboardingGoal:!welcomeOnboardingLevel;
+ next.textContent=welcomeOnboardingStep===1?'Continuer':'Terminer';
+ document.querySelectorAll('[data-onboarding-goal]').forEach(function(button){
+  button.setAttribute('aria-pressed',String(button.getAttribute('data-onboarding-goal')===welcomeOnboardingGoal));
+ });
+ document.querySelectorAll('[data-onboarding-level]').forEach(function(button){
+  button.setAttribute('aria-pressed',String(button.getAttribute('data-onboarding-level')===welcomeOnboardingLevel));
+ });
+ if(status)say('welcome-onboarding-status','',false);
+}
+function openWelcomeOnboarding(){
+ welcomeOnboardingGoal='';
+ welcomeOnboardingLevel='';
+ welcomeOnboardingStep=1;
+ welcomeOnboardingOpen=true;
+ renderWelcomeOnboarding();
+ var modal=$('welcome-onboarding-modal');
+ if(modal)modal.classList.remove('hide');
+ var firstChoice=document.querySelector('[data-onboarding-goal]');
+ if(firstChoice)firstChoice.focus();
+}
+function maybeStartWelcomeOnboardingIfNeeded(){
+ if(!window.stu||!window.zestFirebaseUser||welcomeOnboardingOpen||welcomeTourActive)return;
+ try{if(localStorage.getItem('zest_onboarding_done')==='true')return;}
+ catch(error){console.warn('Le parcours de bienvenue ne peut pas lire les préférences locales :',error);}
+ window.setTimeout(function(){
+  if(window.stu&&window.zestFirebaseUser&&!welcomeOnboardingOpen&&!welcomeTourActive)openWelcomeOnboarding();
+ },250);
+}
+function restartWelcomeOnboarding(){
+ if(!window.stu||!window.zestFirebaseUser){
+  say('welcome-guide-restart-status','Connecte-toi avec un compte élève pour relancer le guide.',false);
+  return;
+ }
+ try{localStorage.setItem('zest_onboarding_done','false');}
+ catch(error){console.error('Impossible de réinitialiser le guide de bienvenue :',error);say('welcome-guide-restart-status','Le guide n’a pas pu être relancé. Réessaie.',false);return;}
+ welcomeTourActive=false;
+ var tour=$('welcome-tour-overlay');if(tour)tour.classList.add('hide');
+ welcomeOnboardingOpen=false;
+ openWelcomeOnboarding();
+}
+function continueWelcomeOnboarding(){
+ if(welcomeOnboardingStep===1){
+  if(!welcomeOnboardingGoal)return;
+  welcomeOnboardingStep=2;
+  renderWelcomeOnboarding();
+  var firstLevel=document.querySelector('[data-onboarding-level]');
+  if(firstLevel)firstLevel.focus();
+  return;
+ }
+ if(!welcomeOnboardingGoal||!welcomeOnboardingLevel)return;
+ try{
+  localStorage.setItem('zest_onboarding_goal',welcomeOnboardingGoal);
+  localStorage.setItem('zest_onboarding_level',welcomeOnboardingLevel);
+  localStorage.setItem('zest_onboarding_done','true');
+ }catch(error){
+  console.error('Impossible d’enregistrer le parcours de bienvenue :',error);
+  say('welcome-onboarding-status','Tes choix n’ont pas pu être enregistrés. Réessaie.',false);
+  return;
+ }
+ welcomeOnboardingOpen=false;
+ var modal=$('welcome-onboarding-modal');if(modal)modal.classList.add('hide');
+ welcomeTourReturnTab=welcomeOnboardingGoal==='bases'?'mondes':welcomeOnboardingGoal==='amis'?'portail':'secondaire';
+ switchTab(welcomeTourReturnTab);
+ startWelcomeTour();
+}
+function backWelcomeOnboarding(){
+ if(welcomeOnboardingStep!==2)return;
+ welcomeOnboardingStep=1;
+ renderWelcomeOnboarding();
+ var firstChoice=document.querySelector('[data-onboarding-goal]');
+ if(firstChoice)firstChoice.focus();
+}
+document.addEventListener('click',function(event){
+ var button=event.target.closest?event.target.closest('[data-onboarding-goal],[data-onboarding-level]'):null;
+ if(!button)return;
+ if(button.hasAttribute('data-onboarding-goal'))welcomeOnboardingGoal=button.getAttribute('data-onboarding-goal');
+ else welcomeOnboardingLevel=button.getAttribute('data-onboarding-level');
+ renderWelcomeOnboarding();
+});
+function welcomeTourTarget(){
+ if(welcomeTourStep===1)return window.matchMedia('(max-width: 768px)').matches?document.querySelector('.mobile-bottom-nav'):$('site-nav');
+ if(welcomeTourStep===2)return $('zp-quest');
+ return document.querySelector('.header-profile');
+}
+function welcomeTourSetShade(id,left,top,width,height){
+ var shade=$(id);if(!shade)return;
+ shade.style.left=Math.max(0,left)+'px';
+ shade.style.top=Math.max(0,top)+'px';
+ shade.style.width=Math.max(0,width)+'px';
+ shade.style.height=Math.max(0,height)+'px';
+}
+function positionWelcomeTour(){
+ if(!welcomeTourActive)return;
+ var overlay=$('welcome-tour-overlay'),target=welcomeTourTarget(),spotlight=$('welcome-tour-spotlight'),card=document.querySelector('.welcome-tour-card');
+ if(!overlay||!target||!spotlight||!card)return;
+ var rect=target.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ var pad=5,left=Math.max(0,rect.left-pad),top=Math.max(0,rect.top-pad);
+ var right=Math.min(window.innerWidth,rect.right+pad),bottom=Math.min(window.innerHeight,rect.bottom+pad);
+ spotlight.style.left=left+'px';spotlight.style.top=top+'px';
+ spotlight.style.width=Math.max(0,right-left)+'px';spotlight.style.height=Math.max(0,bottom-top)+'px';
+ welcomeTourSetShade('welcome-tour-shade-top',0,0,window.innerWidth,top);
+ welcomeTourSetShade('welcome-tour-shade-left',0,top,left,bottom-top);
+ welcomeTourSetShade('welcome-tour-shade-right',right,top,window.innerWidth-right,bottom-top);
+ welcomeTourSetShade('welcome-tour-shade-bottom',0,bottom,window.innerWidth,window.innerHeight-bottom);
+ card.style.left='16px';card.style.top='16px';
+ var cardRect=card.getBoundingClientRect(),cardWidth=cardRect.width,cardHeight=cardRect.height;
+ var cardLeft,cardTop;
+ if(welcomeTourStep===1&&!window.matchMedia('(max-width: 768px)').matches&&rect.right+cardWidth+24<=window.innerWidth){
+  cardLeft=rect.right+16;
+  cardTop=Math.max(16,Math.min(window.innerHeight-cardHeight-16,rect.top+48));
+ }else{
+  cardLeft=Math.max(16,Math.min(window.innerWidth-cardWidth-16,rect.left+(rect.width-cardWidth)/2));
+  var below=rect.bottom+cardHeight+18<=window.innerHeight;
+  cardTop=below?rect.bottom+14:rect.top-cardHeight-14;
+  cardTop=Math.max(16,Math.min(window.innerHeight-cardHeight-16,cardTop));
+ }
+ card.style.left=cardLeft+'px';card.style.top=cardTop+'px';
+}
+function displayWelcomeTourStep(){
+ if(!welcomeTourActive)return;
+ var label=$('welcome-tour-step-label'),copy=$('welcome-tour-copy'),next=$('welcome-tour-next');
+ if(!label||!copy||!next)return;
+ if(welcomeTourStep===2)switchTab('accueil');
+ label.textContent='Étape '+welcomeTourStep+'/3';
+ copy.textContent=welcomeTourMessages[welcomeTourStep-1];
+ next.textContent=welcomeTourStep===3?'Terminer':'Suivant ('+welcomeTourStep+'/3)';
+ var overlay=$('welcome-tour-overlay');if(overlay)overlay.classList.remove('hide');
+ if(welcomeTourStep===2){
+  window.setTimeout(function(){
+   var target=welcomeTourTarget();
+   if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+   window.setTimeout(positionWelcomeTour,180);
+  },80);
+ }else window.requestAnimationFrame(positionWelcomeTour);
+}
+function startWelcomeTour(){
+ welcomeTourActive=true;
+ welcomeTourStep=1;
+ welcomeTourRestoreSidebar=document.body.classList.contains('sidebar-peek');
+ if(!window.matchMedia('(max-width: 768px)').matches){
+  document.body.classList.add('sidebar-peek');
+  window.setTimeout(function(){
+   displayWelcomeTourStep();
+   var next=$('welcome-tour-next');if(next)next.focus();
+  },300);
+ }else{
+  displayWelcomeTourStep();
+  var next=$('welcome-tour-next');if(next)next.focus();
+ }
+}
+function finishWelcomeTour(){
+ if(!welcomeTourActive)return;
+ welcomeTourActive=false;
+ var overlay=$('welcome-tour-overlay');if(overlay)overlay.classList.add('hide');
+ if(!welcomeTourRestoreSidebar)document.body.classList.remove('sidebar-peek');
+ switchTab(welcomeTourReturnTab);
+ if(welcomeTourReturnTab==='portail'){
+  window.setTimeout(function(){
+   var friends=$('friend-competition');if(friends)friends.scrollIntoView({behavior:'smooth',block:'start'});
+  },100);
+ }
+}
+function nextWelcomeTour(){
+ if(!welcomeTourActive)return;
+ if(welcomeTourStep>=3){finishWelcomeTour();return;}
+ welcomeTourStep++;
+ displayWelcomeTourStep();
+}
+function skipWelcomeTour(){finishWelcomeTour();}
+window.addEventListener('resize',positionWelcomeTour);
+window.addEventListener('scroll',positionWelcomeTour,true);
+document.addEventListener('keydown',function(event){
+ if(welcomeTourActive&&event.key==='Escape')finishWelcomeTour();
+});
+window.restartWelcomeOnboarding=restartWelcomeOnboarding;
+window.maybeStartWelcomeOnboardingIfNeeded=maybeStartWelcomeOnboardingIfNeeded;
 
 var K = {
  users: 'zest-home-users',
@@ -9636,6 +9913,13 @@ setInterval(updateFriendRoundCountdown,60000);
       activeUid = null;
       cloud.stop();
       hideAccountLock();
+      welcomeOnboardingOpen = false;
+      if (!welcomeTourRestoreSidebar) document.body.classList.remove("sidebar-peek");
+      welcomeTourActive = false;
+      const welcomeModal = document.getElementById("welcome-onboarding-modal");
+      const welcomeTour = document.getElementById("welcome-tour-overlay");
+      if (welcomeModal) welcomeModal.classList.add("hide");
+      if (welcomeTour) welcomeTour.classList.add("hide");
       if (window.zestLocal) window.zestLocal.clearSession();
       updateSessionBox(null);
       if (typeof window.renderAll === "function") window.renderAll();
@@ -9653,6 +9937,9 @@ setInterval(updateFriendRoundCountdown,60000);
     }
     updateSessionBox(user);
     if (typeof window.renderAll === "function") window.renderAll();
+    if (typeof window.maybeStartWelcomeOnboardingIfNeeded === "function") {
+      window.maybeStartWelcomeOnboardingIfNeeded();
+    }
   }, function (error) {
     console.error("[Zest · diagnostic] La vérification de la session a échoué :", error);
     setMsg("login-msg", "Impossible de vérifier ta session. Recharge la page et réessaie.", false);
