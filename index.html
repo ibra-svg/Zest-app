@@ -31,8 +31,8 @@ button{transition:transform .1s ease}
 button:active{transform:scale(.95);transition:transform .1s ease}
 body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
 .hide{display:none!important}
-header{background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;padding:78px 16px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;transition:padding .22s ease,background .22s ease}
-body.header-compact header{padding-bottom:6px;padding-top:72px}
+header{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;padding:78px 16px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;transition:padding .22s ease,background .22s ease}
+body.header-compact header{padding-bottom:8px;padding-top:72px}
 .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
 .logo b{background:var(--accent-grad);color:#fff;font-size:22px;padding:4px 14px;border-radius:14px}
 .logo h1{margin:0;font-size:20px;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -202,13 +202,11 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 .nav.dys-on{outline:2px solid #f59e0b}
 @keyframes zest-celebrate{0%,100%{transform:scale(1)}35%{transform:scale(1.035)}65%{transform:scale(.99)}}
 .mn-celebrate{animation:zest-celebrate .75s ease-in-out 2;border-color:#f59e0b!important;box-shadow:0 0 0 4px #f59e0b44,0 12px 36px #f59e0b33!important}
-.header-profile{position:fixed;top:15px;right:15px;z-index:9999;display:flex;align-items:center;gap:10px;min-width:0;max-width:calc(100vw - 30px);background:var(--card);padding:8px 15px;border-radius:50px;box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.header-profile{position:fixed;top:15px;right:15px;z-index:9999;display:flex;align-items:center;gap:10px;min-width:0;max-width:calc(100vw - 30px);padding:8px 15px;border:1px solid var(--bd);border-radius:50px;background:var(--card);box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .yaya-motion-toggle{min-height:36px;flex:0 0 auto;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer}
 .header-avatar{width:46px;height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;padding:4px;border:4px solid #64748b;border-radius:50%;background:linear-gradient(145deg,#fef3c7,#f9a8d4);color:#0f172a;font-size:27px;box-shadow:0 4px 14px rgba(236,72,153,.25);user-select:none;transition:border-color .3s ease,box-shadow .3s ease}
 .header-avatar.is-online{border-color:#4caf50;box-shadow:0 0 0 2px #4caf5033,0 4px 14px rgba(236,72,153,.25)}
 .header-avatar.is-offline{border-color:#64748b;box-shadow:0 0 0 2px #64748b33,0 4px 14px rgba(236,72,153,.25)}
-.home-profile-card{width:100%;text-align:left;color:var(--txt);cursor:pointer}
-.home-profile-card .arrow{font-size:24px;color:var(--sub)}
 .zest-weather-widget{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer}
 .zest-weather-icon{font-size:18px;animation:weatherFloat 3s ease-in-out infinite}
 .weather-setting-control{display:inline-flex;align-items:center;gap:9px;font-weight:700;cursor:pointer}
@@ -231,7 +229,7 @@ body.yaya-home:not(.yaya-animations-disabled) .header-avatar.is-critical{animati
 body.yaya-home:not(.yaya-animations-disabled) .header-avatar.is-winking{animation:yayaWink .55s ease}
 @keyframes yayaShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-2px) rotate(-4deg)}40%{transform:translateX(2px) rotate(4deg)}60%{transform:translateX(-2px) rotate(-3deg)}80%{transform:translateX(2px) rotate(3deg)}}
 @keyframes yayaWink{50%{transform:scale(1.15) rotate(-8deg)}}
-.yaya-streak-badge{position:absolute;top:-6px;right:68px;z-index:1;padding:2px 6px;border-radius:99px;background:#fff7ed;color:#c2410c;font-size:11px;font-weight:900;box-shadow:0 2px 8px #0002}
+.yaya-streak-badge{position:static;flex:0 0 auto;padding:4px 7px;border-radius:99px;background:#fff7ed;color:#c2410c;font-size:11px;font-weight:900;box-shadow:0 2px 8px #0002}
 .yaya-food-fly{position:fixed;z-index:10001;pointer-events:none;font-size:30px;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .65s ease}
 body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat .8s ease}
 @keyframes yayaEat{50%{transform:scale(1.28) rotate(8deg);filter:drop-shadow(0 0 8px #facc15)}}
@@ -252,9 +250,42 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .avatar-bubble.is-visible,.header-profile:hover .avatar-bubble,.header-profile:focus-within .avatar-bubble{opacity:1;visibility:visible;transform:translateY(0)}
 .header-greeting{max-width:300px;color:var(--sub);font-size:13px;font-weight:650}
 .offline-badge{width:max-content;max-width:100%;margin:8px 0 12px;padding:6px 10px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--box) 76%,transparent);color:var(--sub);font-size:12px}
-.cards-section{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.card-today{margin:0;padding:13px 16px;background:linear-gradient(135deg,#4f46e533,#ec489933);border-color:var(--accent)}
+.home-layout{width:100%;max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:20px}
+.home-layout>*{min-width:0}
+.home-welcome{display:grid;gap:12px}
+.home-welcome-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0;padding:18px 20px;border:1px solid var(--bd);border-radius:18px;background:var(--card)}
+.home-welcome-copy{min-width:0}
+.home-date-line{margin:0 0 5px;color:var(--sub);font-size:13px;font-weight:650}
+.home-date-line strong{color:var(--txt)}
+#tab-accueil .header-greeting{display:block;max-width:100%;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#tab-accueil .card-objectives{margin:0}
+.home-welcome-panel .zest-weather-widget{flex:0 0 auto}
+.home-cards-section{display:grid;gap:16px}
+.card-today{margin:0;padding:0;border:0;background:transparent}
 .card-today-content{display:flex;align-items:center;gap:10px}
+.home-path-grid,.home-community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-action-card,.home-clan-card,.home-shortcuts,.home-personalization,.home-feature-panel{min-width:0;margin:0}
+.home-action-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px}
+.home-action-card h2,.home-clan-card h2,.home-shortcuts h2{margin:0;font-size:19px}
+.home-action-card p,.home-clan-card p{margin:0}
+.home-action-card .btn{margin-top:auto}
+.home-clan-progress{margin:12px 0 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--box);text-align:left}
+.home-clan-progress .zp-prog{margin:10px 0}
+.home-clan-card>.btn{margin-top:14px}
+.home-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.home-quick-actions .btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:76px;margin:0;padding:10px 8px;text-align:center;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.home-discovery{display:grid;gap:14px}
+.home-personalization{padding:16px 18px}
+.home-personalization h2,.home-feature-panel h2{margin:0;font-size:17px}
+.home-theme-swatches{display:flex;align-items:center;gap:10px;margin-top:12px}
+.home-theme-swatch{width:36px;height:36px;min-height:36px!important;flex:0 0 36px;padding:0;border:3px solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--bd);cursor:pointer}
+.home-theme-swatch:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.home-feature-panel{padding:16px 18px}
+.home-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.home-feature-card{min-width:0;padding:13px;border:1px solid var(--bd);border-radius:12px;background:var(--box)}
+.home-feature-card b{display:block;font-size:14px;line-height:1.35}
+.home-feature-card p{margin:5px 0 0;font-size:12px;line-height:1.5}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .icon-calendar,.icon-target{flex:0 0 auto;font-size:21px}
 .card-objectives{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:12px 16px}
 .objectives-info{display:flex;align-items:center;gap:10px;min-width:0}
@@ -295,13 +326,22 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  header nav.mobile-collapsed{display:flex;position:static;flex:0 0 0;width:0;height:0;overflow:visible}
  header nav.mobile-collapsed>.nav{display:none}
  .nav{min-height:46px;width:100%;text-align:left}
- .header-profile{gap:6px;padding:6px 10px}
+ .header-profile{gap:6px;max-width:calc(100vw - 20px);padding:6px 10px}
  .header-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
  .yaya-energy-widget{gap:4px;padding:4px 6px}
  .yaya-energy-widget progress{width:44px}
  .yaya-energy-value{min-width:42px;font-size:11px}
  .avatar-bubble{max-width:min(240px,calc(100vw - 20px))}
- .header-greeting{display:block;max-width:min(42vw,155px);font-size:10px;line-height:1.25}
+ body.yaya-home .header-profile .avatar-bubble{display:none!important}
+ .home-layout{padding:16px 16px 90px;gap:16px}
+ .home-welcome-panel{align-items:stretch;flex-direction:column;gap:10px;padding:15px}
+ .home-welcome-panel .zest-weather-widget{align-self:flex-start}
+ .home-path-grid,.home-community-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .home-action-card,.home-clan-card,.home-shortcuts{padding:16px}
+ .home-quick-actions{gap:7px}
+ .home-quick-actions .btn{min-height:70px;padding:8px 5px;font-size:12px}
+ .home-feature-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .home-theme-swatches{gap:12px}
  .dictionary-category-review{align-items:stretch;flex-direction:column}
  .dictionary-category-review .btn{width:100%}
  main{padding:16px 12px calc(82px + env(safe-area-inset-bottom))}
@@ -668,21 +708,17 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <body class="dark yaya-home">
 
 <div class="header-profile">
- <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours connectés"></span>
  <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Yaya">😃</span>
  <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
  <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Yaya">
-  <span aria-hidden="true">⚡</span><progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Yaya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
+ <progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Yaya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
  </button>
- <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya"><span id="yaya-motion-toggle-icon" aria-hidden="true">⏸️</span><span>Animations</span></button>
+ <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours connectés"></span>
+ <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya">Animations</button>
 </div>
 <header>
  <div class="logo" onclick="switchTab('accueil')"><b>Z</b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Apprends le néerlandais sans stress !</small></div></div>
- <span class="header-greeting hide" id="header-greeting"></span>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
- <button class="zest-weather-widget" id="zest-weather-widget" type="button" onclick="fetchBrusselsWeather()" aria-label="Activer la météo locale de Yaya">
- <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-label">Météo locale désactivée</span>
- </button>
  <nav id="site-nav" class="mobile-collapsed">
   <button class="nav on" id="nav-accueil" onclick="switchTab('accueil')">🏠 Accueil</button>
   <button class="nav" id="nav-ma-classe" onclick="switchTab('ma-classe')">🏫 Ma Classe <span class="class-nav-badge hide" id="class-nav-badge" aria-label="Devoirs non consultés"></span></button>
@@ -763,67 +799,74 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <section id="tab-accueil" class="tab">
  <div id="announcement-banner" class="box announcement-banner hide" role="status" aria-live="polite"></div>
  <p id="offline-status" class="sub offline-badge hide" role="status" aria-live="polite"></p>
- <div class="cards-section" id="home-cards">
-  <div class="card card-today">
-   <div class="card-today-content">
-    <span class="icon-calendar" aria-hidden="true">📅</span>
-    <span>Aujourd'hui en Belgique : <strong id="current-date-banner">Jeudi 8 octobre 2026</strong></span>
-   </div>
-  </div>
-  <button class="card row home-profile-card clickable-card" id="home-profile-link" type="button" onclick="switchTab((stu||tch||dir)?'portail':'connexion')">
-   <span><span class="tag v" id="home-profile-presence">🌙 Hors ligne</span><strong id="home-profile-title" style="display:block;margin-top:6px">Mon profil & paramètres</strong><span class="sub" id="home-profile-copy">Connecte-toi pour consulter ton profil et tes réglages.</span></span>
-   <span class="arrow" aria-hidden="true">›</span>
-  </button>
- </div>
- <div class="grid2">
-  <div>
-   <span class="tag a">✨ Plateforme e-learning intelligente</span>
-   <p class="big" style="margin-top:14px">Zest, apprends le néerlandais sans stress !</p>
-   <p class="sub" style="font-size:17px">Personnalise ton interface gratuitement avec des avatars Anime et des thèmes de couleur.</p>
-   
-   <div class="box" style="margin-top:14px;background:var(--card)">
-    <b>🎨 Personnalise ton style (Gratuit pour tous) :</b>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-     <button class="btn sm" style="background:#4f46e5" onclick="setAppTheme('#4f46e5', 'linear-gradient(90deg,#4f46e5,#ec4899)')">Indigo</button>
-     <button class="btn sm green" onclick="setAppTheme('#059669', 'linear-gradient(90deg,#059669,#34d399)')">Émeraude</button>
-     <button class="btn sm amber" onclick="setAppTheme('#d97706', 'linear-gradient(90deg,#d97706,#fbbf24)')">Ambre</button>
-     <button class="btn sm red" onclick="setAppTheme('#e11d48', 'linear-gradient(90deg,#e11d48,#f43f5e)')">Rose</button>
-     <button class="btn sm violet" onclick="setAppTheme('#7c3aed', 'linear-gradient(90deg,#7c3aed,#c084fc)')">Violet</button>
+ <div class="home-layout">
+  <section class="home-welcome" id="home-cards" aria-label="Bienvenue et objectifs du jour">
+   <div class="home-welcome-panel">
+    <div class="home-welcome-copy">
+     <p class="home-date-line">Aujourd’hui en Belgique : <strong id="current-date-banner">Jeudi 8 octobre 2026</strong></p>
+     <p class="header-greeting hide" id="header-greeting"></p>
     </div>
+    <button class="zest-weather-widget" id="zest-weather-widget" type="button" onclick="fetchBrusselsWeather()" aria-label="Activer la météo locale de Yaya">
+     <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-label">Météo locale désactivée</span>
+    </button>
    </div>
+  </section>
 
-   <button class="btn gold" onclick="switchTab('vocabulaire')">📚 Dictionnaire</button>
-   <button class="btn amber" type="button" onclick="openYayaShop()">🍎 Boutique de Yaya</button>
-   <button class="btn violet" onclick="switchTab('labo')">🧪 Explorer le Labo</button>
-  </div>
-  <div class="card center">
-   <h3>⚔️️ Quête Collaborative de Classe</h3>
-   <p class="sub">Tous les élèves de ta classe unissent leurs scores pour atteindre l'objectif commun !</p>
-   <div id="clan-quest-banner" class="box" style="background:#f59e0b15;border-color:#f59e0b;text-align:left">
-    <b>🏆 Objectif de clan : 2000 XP</b>
-    <div class="zp-prog"><i id="clan-bar" style="width:0%"></i></div>
-    <span class="sub" id="clan-stats">Connecte-toi pour participer au score de ta classe !</span>
-   </div>
-   <button class="btn full grad" onclick="switchTab('quiz')">Jouer pour mon clan ⚡</button>
-  </div>
- </div>
+  <section class="home-path-grid" aria-label="Mes parcours d’apprentissage">
+   <article class="card home-action-card">
+    <h2>Cap sur la 1ère</h2>
+    <p class="sub">Revois les bases du néerlandais avec des parcours progressifs.</p>
+    <button class="btn grad" type="button" onclick="switchTab('mondes')">Commencer le parcours</button>
+   </article>
+   <article class="card home-action-card">
+    <h2>Mon programme secondaire</h2>
+    <p class="sub">Retrouve les chapitres activés pour ta classe.</p>
+    <button class="btn" type="button" onclick="switchTab('secondaire')">Ouvrir mon programme</button>
+   </article>
+  </section>
 
- <div class="card" style="margin-top:20px;border-color:var(--accent)">
-  <h3>💡 Les fonctionnalités de Zest</h3>
-  <div class="grid3" style="margin-top:14px">
-   <div class="box">
-    <b>🎨 Dégradés & Fondu personnalisés</b>
-    <p class="sub" style="font-size:13px;margin:6px 0 0">Crée tes propres dégradés de couleurs personnalisés en fondu.</p>
-   </div>
-   <div class="box">
-    <b>✍️ Correcteur & Dictée IA</b>
-    <p class="sub" style="font-size:13px;margin:6px 0 0">Correction avancée, polices spéciales et dictée vocale articulée.</p>
-   </div>
-   <div class="box">
-    <b>🌟 Skins Légendaires</b>
-    <p class="sub" style="font-size:13px;margin:6px 0 0">Débloque le Gardien du Sable (Gaara) et des avatars exclusifs animés.</p>
-   </div>
-  </div>
+  <section class="home-community-grid" aria-label="Classe et accès rapides">
+   <article class="card home-clan-card">
+    <h2>Quête collaborative de classe</h2>
+    <p class="sub">La classe avance ensemble vers un objectif commun.</p>
+    <div id="clan-quest-banner" class="home-clan-progress">
+     <b>Objectif de la classe : 2000 XP</b>
+     <div class="zp-prog"><i id="clan-bar" style="width:0%"></i></div>
+     <span class="sub" id="clan-stats">Connecte-toi pour participer au score de ta classe.</span>
+    </div>
+    <button class="btn full grad" type="button" onclick="switchTab('quiz')">Jouer pour mon clan</button>
+   </article>
+   <article class="card home-shortcuts">
+    <h2>Accès rapides</h2>
+    <div class="home-quick-actions">
+     <button class="btn gold" type="button" onclick="switchTab('vocabulaire')">Dictionnaire</button>
+     <button class="btn amber" type="button" onclick="openYayaShop()">Boutique de Yaya</button>
+     <button class="btn violet" type="button" onclick="switchTab('labo')">Explorer le Labo</button>
+    </div>
+   </article>
+  </section>
+
+  <section class="home-discovery" aria-label="Personnalisation et découverte">
+   <article class="card home-personalization">
+    <h2>Personnalisation</h2>
+    <p class="sub" style="margin:5px 0 0">Choisis une couleur pour Zest.</p>
+    <div class="home-theme-swatches" role="group" aria-label="Couleur de l’interface">
+     <button class="home-theme-swatch" type="button" style="background:#4f46e5" aria-label="Thème Indigo" title="Indigo" onclick="setAppTheme('#4f46e5', 'linear-gradient(90deg,#4f46e5,#ec4899)')"></button>
+     <button class="home-theme-swatch" type="button" style="background:#059669" aria-label="Thème Émeraude" title="Émeraude" onclick="setAppTheme('#059669', 'linear-gradient(90deg,#059669,#34d399)')"></button>
+     <button class="home-theme-swatch" type="button" style="background:#d97706" aria-label="Thème Ambre" title="Ambre" onclick="setAppTheme('#d97706', 'linear-gradient(90deg,#d97706,#fbbf24)')"></button>
+     <button class="home-theme-swatch" type="button" style="background:#e11d48" aria-label="Thème Rose" title="Rose" onclick="setAppTheme('#e11d48', 'linear-gradient(90deg,#e11d48,#f43f5e)')"></button>
+     <button class="home-theme-swatch" type="button" style="background:#7c3aed" aria-label="Thème Violet" title="Violet" onclick="setAppTheme('#7c3aed', 'linear-gradient(90deg,#7c3aed,#c084fc)')"></button>
+    </div>
+   </article>
+   <article class="card home-feature-panel">
+    <h2>Découvrir Zest</h2>
+    <div class="home-feature-grid">
+     <div class="home-feature-card"><b>Personnalise ton interface</b><p class="sub">Choisis les couleurs et l’apparence qui te conviennent.</p></div>
+     <div class="home-feature-card"><b>Améliore ton néerlandais</b><p class="sub">Utilise les exercices, le correcteur et la dictée.</p></div>
+     <div class="home-feature-card"><b>Fais évoluer Yaya</b><p class="sub">Débloque de nouveaux avatars au fil de tes progrès.</p></div>
+    </div>
+   </article>
+  </section>
  </div>
 </section>
 <section id="tab-ma-classe" class="tab hide" style="max-width:900px;margin:0 auto">
@@ -3276,10 +3319,10 @@ function renderClanQuest(){
     });
     var pct = Math.min(100, Math.round(totalClanScore / goal * 100));
     if(bar) bar.style.width = pct + '%';
-    if(stats) stats.innerHTML = 'Progression de la classe (' + esc(s.teacherCode) + ') : <b>' + totalClanScore + ' / ' + goal + ' XP</b> (' + pct + '%) 🎯';
+    if(stats) stats.innerHTML = 'Progression de la classe (' + esc(s.teacherCode) + ') : <b>' + totalClanScore + ' / ' + goal + ' XP</b> (' + pct + '%).';
  } else {
     if(bar) bar.style.width = '0%';
-    if(stats) stats.innerHTML = 'Connecte-toi avec ton compte élève (avec un code prof) pour participer au score de ta classe ! 🔒';
+    if(stats) stats.innerHTML = 'Connecte-toi avec ton compte élève pour participer au score de ta classe.';
  }
 }
 
@@ -5495,13 +5538,13 @@ function refresh(){var s=window.me?window.me():null,pt=g('zp-xp');if(pt&&s)pt.te
 
 function renderQuest(){
  var card=g('zp-quest');
- if(!card){var grid=document.querySelector('#tab-accueil .grid2'),section=g('home-cards');if(!grid||!section)return;card=document.createElement('div');card.id='zp-quest';card.className='card';card.style.borderColor='#f59e0b';section.appendChild(card);}
+ if(!card){var section=g('home-cards');if(!section)return;card=document.createElement('div');card.id='zp-quest';card.className='card';section.appendChild(card);}
  var daily=dayQuests(),s=window.me?window.me():null,q=s?qget(s):null;
  var completed=q?q.done.length:0;
  card.className='card card-objectives quest-compact';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Ouvrir les objectifs du jour, '+completed+' sur 3 réussis');
  card.onclick=openDailyQuestModal;
  card.onkeydown=function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();openDailyQuestModal();}};
- card.innerHTML='<div class="objectives-info"><span class="icon-target" aria-hidden="true">🎯</span><div class="objectives-text"><h3>Objectifs du jour</h3><p>Touchez pour voir vos défis</p></div></div><div class="objectives-progress"><div class="zp-prog" role="progressbar" aria-label="Objectifs accomplis" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+completed+'"><i style="width:'+Math.round(completed/3*100)+'%"></i></div><span class="progress-badge">'+completed+' / 3</span><span class="arrow" aria-hidden="true">›</span></div>';
+ card.innerHTML='<div class="objectives-info"><div class="objectives-text"><h3>Objectifs du jour</h3><p>Touche pour voir tes défis</p></div></div><div class="objectives-progress"><div class="zp-prog" role="progressbar" aria-label="Objectifs accomplis" aria-valuemin="0" aria-valuemax="3" aria-valuenow="'+completed+'"><i style="width:'+Math.round(completed/3*100)+'%"></i></div><span class="progress-badge">'+completed+' / 3</span></div>';
  var b=g('current-date-banner');
  if(b){try{var t=new Date().toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});b.textContent=t.charAt(0).toUpperCase()+t.slice(1);}catch(e){}}
 }
@@ -6553,7 +6596,6 @@ hookM('renderDirection',function(){mount(g('portail-direction'),'mn-dir',ld(K.us
   var anchor=g('nav-quiz');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(nb,anchor.nextSibling);else nav.appendChild(nb);
   var secondaryNav=document.createElement('button');secondaryNav.className='nav';secondaryNav.id='nav-secondaire';secondaryNav.textContent='📚 Mon secondaire';secondaryNav.onclick=function(){window.switchTab('secondaire');};
   if(nb.parentNode)nb.parentNode.insertBefore(secondaryNav,nb.nextSibling);else nav.appendChild(secondaryNav);
-  var home=g('tab-accueil');if(home){var c=document.createElement('div');c.className='card center';c.style.borderColor='var(--accent)';c.innerHTML='<h3>🚀 Cap sur la 1ère</h3><p class="sub">Révision des bases indispensables du néerlandais, avec six paliers et trois niveaux progressifs.</p><button class="btn grad" onclick="switchTab(\'mondes\')">Commencer le parcours 🚀</button>';home.appendChild(c);var secondaryCard=document.createElement('div');secondaryCard.className='card center';secondaryCard.innerHTML='<h3>📚 Mon programme secondaire</h3><p class="sub">Accède séparément aux chapitres activés par ton professeur pour ta classe.</p><button class="btn" onclick="switchTab(\'secondaire\')">Ouvrir mon programme</button>';home.appendChild(secondaryCard);}
 })();
 var _sw=window.switchTab;
 window.switchTab=function(t){
