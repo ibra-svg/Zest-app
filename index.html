@@ -211,6 +211,8 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 .home-profile-card .arrow{font-size:24px;color:var(--sub)}
 .zest-weather-widget{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer}
 .zest-weather-icon{font-size:18px;animation:weatherFloat 3s ease-in-out infinite}
+.weather-setting-control{display:inline-flex;align-items:center;gap:9px;font-weight:700;cursor:pointer}
+.weather-setting-control input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent)}
 @keyframes weatherFloat{50%{transform:translateY(-2px)}}
 .yaya-ai-loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:120px;font-weight:750}
 .yaya-ai-loading .mascot{font-size:36px}
@@ -678,8 +680,8 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <div class="logo" onclick="switchTab('accueil')"><b>Z</b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Apprends le néerlandais sans stress !</small></div></div>
  <span class="header-greeting hide" id="header-greeting"></span>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
- <button class="zest-weather-widget" id="zest-weather-widget" type="button" onclick="fetchBrusselsWeather()" aria-label="Actualiser la météo de Bruxelles">
-  <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-label">Météo Bruxelles</span>
+ <button class="zest-weather-widget" id="zest-weather-widget" type="button" onclick="fetchBrusselsWeather()" aria-label="Activer la météo locale de Yaya">
+ <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-label">Météo locale désactivée</span>
  </button>
  <nav id="site-nav" class="mobile-collapsed">
   <button class="nav on" id="nav-accueil" onclick="switchTab('accueil')">🏠 Accueil</button>
@@ -1237,7 +1239,13 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <div class="box"><b>⚙️ Préférences</b><div class="row" style="margin-top:8px">
    <button class="btn sm" id="theme-toggle-settings" type="button" onclick="toggleTheme()" aria-label="Changer le thème"></button>
    <button class="btn sm" id="ui-sounds-toggle" type="button" onclick="toggleUISounds()">🔈 Sons doux : désactivés</button>
-  </div></div>
+  </div>
+   <div style="margin-top:12px">
+    <label class="weather-setting-control" for="zest-weather-toggle"><input id="zest-weather-toggle" type="checkbox" onchange="setLocalWeatherEnabled(this.checked)"><span>Météo locale pour Yaya</span></label>
+    <p class="sub" style="margin:5px 0 0">Tu peux activer ou couper cette option quand tu veux. Yaya t’encourage sans météo si elle est désactivée.</p>
+    <p class="msg" id="zest-weather-setting-status" role="status" aria-live="polite"></p>
+   </div>
+  </div>
   <div class="box" id="title-profile-box"><b>🏅 Ton titre</b><p class="sub" style="margin:4px 0 8px">Débloque de nouveaux titres en progressant.</p><select class="inp" id="student-title-select" onchange="selectStudentTitle(this.value)" style="margin:0"></select><p class="sub" id="student-title-progress" style="margin:8px 0 0"></p></div>
   
   <!-- Modification du pseudo -->
@@ -1395,6 +1403,17 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <h2 id="yaya-intro-title">Bienvenue dans l’aventure Zest !</h2>
   <p class="yaya-intro-copy" id="yaya-intro-copy">Salut ! Moi c'est Yaya, ta petite mascotte sur-vitaminée ! Prêt à exploser les scores en néerlandais ? C'est parti !</p>
   <button class="btn grad full" id="yaya-intro-start" type="button">C'est parti !</button>
+ </div>
+</div>
+<div id="weather-consent-modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="weather-consent-title" aria-describedby="weather-consent-description" onclick="if(event.target===this)closeWeatherConsent()">
+ <div class="mbox" style="max-width:560px">
+  <h2 id="weather-consent-title">Adapter Yaya à ta météo locale ?</h2>
+  <p id="weather-consent-description" class="sub">Ta position sert uniquement à afficher le temps réel dans les phrases de Yaya pour t'aider à apprendre le vocabulaire en contexte. Pour obtenir la météo, tes coordonnées sont envoyées à Open-Meteo. Elles ne sont pas envoyées à Zest ni à Firebase, et Zest ne les enregistre pas. Zest ne les utilise à aucune fin commerciale.</p>
+  <p class="msg" id="weather-consent-status" role="status" aria-live="polite"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:18px">
+   <button class="btn" type="button" onclick="declineLocalWeather()">Non merci</button>
+   <button class="btn grad" id="weather-consent-accept" type="button" onclick="authorizeLocalWeather()">Autoriser</button>
+  </div>
  </div>
 </div>
 <div id="yaya-flashcard-coach" class="yaya-flashcard-coach" role="status" aria-live="polite" aria-atomic="true">
@@ -1990,15 +2009,46 @@ function updateYayaEnergyDisplay(){
  if(quizControl)quizControl.textContent='⚡ '+yayaEnergy+'/'+YAYA_ENERGY_MAX+' énergie · Boutique';
 }
 reactToYayaEnergy(null,false);
-var brusselsWeather={word:'weerbericht niet beschikbaar',emoji:'🌤️'};
+var WEATHER_CONSENT_KEY='zest_weather_consent';
+var WEATHER_ENABLED_KEY='zest_local_weather_enabled';
+var WEATHER_CACHE_KEY='zest_local_weather_cache';
+var WEATHER_CACHE_MAX_AGE=60*60*1000;
+var localWeatherEnabled=false;
+var weatherRequestPending=false;
+var weatherRequestVersion=0;
+var brusselsWeather={word:'',emoji:'🌤️'};
+function readWeatherStorage(key){
+ try{return localStorage.getItem(key);}
+ catch(error){console.warn('Impossible de lire les préférences météo locales.',error);return null;}
+}
+function writeWeatherStorage(key,value){
+ try{localStorage.setItem(key,value);return true;}
+ catch(error){console.warn('Impossible d’enregistrer les préférences météo locales.',error);return false;}
+}
+function removeWeatherStorage(key){
+ try{localStorage.removeItem(key);return true;}
+ catch(error){console.warn('Impossible de supprimer les données météo locales.',error);return false;}
+}
+function readLocalWeatherCache(){
+ var raw=readWeatherStorage(WEATHER_CACHE_KEY),entry;
+ if(!raw)return null;
+ try{entry=JSON.parse(raw);}
+ catch(error){removeWeatherStorage(WEATHER_CACHE_KEY);return null;}
+ var age=Date.now()-Number(entry&&entry.savedAt);
+ if(!entry||!Number.isFinite(age)||age<0||age>=WEATHER_CACHE_MAX_AGE||!entry.weather||typeof entry.weather.word!=='string'||typeof entry.weather.emoji!=='string'){
+  removeWeatherStorage(WEATHER_CACHE_KEY);return null;
+ }
+ return {word:entry.weather.word,emoji:entry.weather.emoji};
+}
 function renderZestWeather(){
  var icon=$('zest-weather-icon'),label=$('zest-weather-label'),button=$('zest-weather-widget');
- if(icon)icon.textContent=brusselsWeather.emoji;
- if(label)label.textContent=brusselsWeather.word;
- if(button){button.setAttribute('aria-label','Météo actuelle à Bruxelles : '+brusselsWeather.word+'. Actualiser.');button.title='Météo actuelle à Bruxelles — cliquer pour actualiser';}
- document.body.classList.toggle('weather-sunny',brusselsWeather.emoji.indexOf('☀')>=0);
- document.body.classList.toggle('weather-rainy',brusselsWeather.emoji.indexOf('🌧')>=0||brusselsWeather.emoji.indexOf('⛈')>=0||brusselsWeather.emoji.indexOf('❄')>=0);
- document.body.classList.toggle('weather-cloudy',brusselsWeather.emoji.indexOf('☁')>=0);
+ var hasWeather=localWeatherEnabled&&!!brusselsWeather.word;
+ if(icon)icon.textContent=hasWeather?brusselsWeather.emoji:'🌤️';
+ if(label)label.textContent=hasWeather?brusselsWeather.word:(localWeatherEnabled?'Météo locale à actualiser':'Météo locale désactivée');
+ if(button){button.setAttribute('aria-label',hasWeather?'Météo locale : '+brusselsWeather.word+'. Actualiser.':'Activer ou actualiser la météo locale de Yaya');button.title=hasWeather?'Cliquer pour actualiser la météo locale':'Cliquer pour régler la météo locale de Yaya';}
+ document.body.classList.toggle('weather-sunny',hasWeather&&brusselsWeather.emoji.indexOf('☀')>=0);
+ document.body.classList.toggle('weather-rainy',hasWeather&&(brusselsWeather.emoji.indexOf('🌧')>=0||brusselsWeather.emoji.indexOf('⛈')>=0||brusselsWeather.emoji.indexOf('❄')>=0));
+ document.body.classList.toggle('weather-cloudy',hasWeather&&brusselsWeather.emoji.indexOf('☁')>=0);
 }
 function describeWeatherCode(code){
  if(code===0||code===1)return {word:'zonnig',emoji:'☀️'};
@@ -2008,30 +2058,163 @@ function describeWeatherCode(code){
  if(code>=95&&code<=99)return {word:'onweer',emoji:'⛈️'};
  return {word:'mistig',emoji:'🌫️'};
 }
-async function fetchBrusselsWeather(){
- var label=$('zest-weather-label');
- if(label)label.textContent='weer ophalen…';
+function setWeatherSettingStatus(message){
+ var status=$('zest-weather-setting-status');
+ if(status)status.textContent=message||'';
+}
+function updateWeatherToggle(){
+ var toggle=$('zest-weather-toggle');
+ if(toggle)toggle.checked=localWeatherEnabled;
+}
+function initializeLocalWeather(){
+ localWeatherEnabled=readWeatherStorage(WEATHER_CONSENT_KEY)==='granted'&&readWeatherStorage(WEATHER_ENABLED_KEY)==='1';
+ brusselsWeather=localWeatherEnabled?(readLocalWeatherCache()||{word:'',emoji:'🌤️'}):{word:'',emoji:'🌤️'};
+ updateWeatherToggle();
+ renderZestWeather();
+}
+function closeWeatherConsent(){
+ show('weather-consent-modal',false);
+ var button=$('weather-consent-accept');if(button)button.disabled=false;
+ updateWeatherToggle();
+}
+function openWeatherConsent(){
+ var status=$('weather-consent-status');
+ if(status)status.textContent='';
+ show('weather-consent-modal',true);
+}
+function setLocalWeatherEnabled(enabled){
+ if(enabled){updateWeatherToggle();openWeatherConsent();return;}
+ weatherRequestVersion++;
+ weatherRequestPending=false;
+ localWeatherEnabled=false;
+ brusselsWeather={word:'',emoji:'🌤️'};
+ updateWeatherToggle();
+ var saved=writeWeatherStorage(WEATHER_ENABLED_KEY,'0');
+ removeWeatherStorage(WEATHER_CACHE_KEY);
+ renderZestWeather();
+ setWeatherSettingStatus(saved?'Météo locale désactivée. Yaya continue de t’encourager en néerlandais.':'Impossible d’enregistrer ce choix sur cet appareil. La météo locale reste désactivée.');
+}
+function declineLocalWeather(){
+ var consentSaved=writeWeatherStorage(WEATHER_CONSENT_KEY,'denied');
+ var settingSaved=writeWeatherStorage(WEATHER_ENABLED_KEY,'0');
+ localWeatherEnabled=false;
+ brusselsWeather={word:'',emoji:'🌤️'};
+ removeWeatherStorage(WEATHER_CACHE_KEY);
+ closeWeatherConsent();
+ renderZestWeather();
+ setWeatherSettingStatus(consentSaved&&settingSaved?'Météo locale désactivée. Yaya continue de t’encourager en néerlandais.':'Ton choix est appliqué, mais n’a pas pu être mémorisé sur cet appareil.');
+}
+function authorizeLocalWeather(){
+ var status=$('weather-consent-status'),button=$('weather-consent-accept');
+ if(weatherRequestPending)return;
+ if(button)button.disabled=true;
+ var consentSaved=writeWeatherStorage(WEATHER_CONSENT_KEY,'granted');
+ var settingSaved=writeWeatherStorage(WEATHER_ENABLED_KEY,'1');
+ if(!consentSaved||!settingSaved){
+  if(status)status.textContent='Impossible de mémoriser ton choix sur cet appareil. La météo locale reste désactivée.';
+  if(button)button.disabled=false;
+  return;
+ }
+ localWeatherEnabled=true;
+ brusselsWeather={word:'',emoji:'🌤️'};
+ updateWeatherToggle();
+ renderZestWeather();
+ closeWeatherConsent();
+ setWeatherSettingStatus('Recherche la météo locale…');
+ if(!navigator.geolocation){
+  if(button)button.disabled=false;
+  setWeatherSettingStatus('La météo locale n’est pas disponible sur cet appareil. Yaya continue de t’encourager en néerlandais.');
+  return;
+ }
  try{
-  var response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.8503&longitude=4.3517&current_weather=true');
+  var requestVersion=++weatherRequestVersion;
+  weatherRequestPending=true;
+  navigator.geolocation.getCurrentPosition(function(position){onWeatherPosition(position,requestVersion);},function(error){onWeatherPositionError(error,requestVersion);},{enableHighAccuracy:false,timeout:10000,maximumAge:WEATHER_CACHE_MAX_AGE});
+ }catch(error){
+  weatherRequestVersion++;
+  weatherRequestPending=false;
+  console.warn('La météo locale ne peut pas être récupérée.',error);
+  setWeatherSettingStatus('La météo locale est momentanément indisponible. Réessaie plus tard.');
+  if(button)button.disabled=false;
+ }
+}
+function onWeatherPosition(position,requestVersion){
+ if(requestVersion!==weatherRequestVersion)return;
+ if(!localWeatherEnabled||!position||!position.coords){weatherRequestPending=false;return;}
+ var cached=readLocalWeatherCache();
+ if(cached){
+  weatherRequestPending=false;
+  brusselsWeather=cached;
+  renderZestWeather();
+  renderHeaderProfile();
+  setWeatherSettingStatus('Météo locale mise à jour récemment.');
+  return;
+ }
+ loadLocalWeather(position.coords.latitude,position.coords.longitude,requestVersion);
+}
+function onWeatherPositionError(error,requestVersion){
+ if(requestVersion!==weatherRequestVersion)return;
+ weatherRequestPending=false;
+ if(error&&error.code===1){
+  var consentSaved=writeWeatherStorage(WEATHER_CONSENT_KEY,'denied');
+  writeWeatherStorage(WEATHER_ENABLED_KEY,'0');
+  localWeatherEnabled=false;
+  brusselsWeather={word:'',emoji:'🌤️'};
+  removeWeatherStorage(WEATHER_CACHE_KEY);
+  updateWeatherToggle();
+  renderZestWeather();
+  setWeatherSettingStatus(consentSaved?'La météo locale n’a pas été autorisée. Yaya continue de t’encourager en néerlandais.':'Ton choix est appliqué, mais n’a pas pu être mémorisé sur cet appareil.');
+  return;
+ }
+ setWeatherSettingStatus('La météo locale est momentanément indisponible. Yaya continue de t’encourager en néerlandais.');
+}
+async function loadLocalWeather(latitude,longitude,requestVersion){
+ if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||latitude < -90||latitude > 90||longitude < -180||longitude > 180){
+  if(requestVersion===weatherRequestVersion)weatherRequestPending=false;
+  setWeatherSettingStatus('La météo locale est momentanément indisponible. Réessaie plus tard.');
+  return;
+ }
+ try{
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(latitude.toFixed(4))+'&longitude='+encodeURIComponent(longitude.toFixed(4))+'&current_weather=true';
+  var response=await fetch(url);
   if(!response.ok)throw new Error('Open-Meteo a répondu avec le statut '+response.status+'.');
   var data=await response.json(),code=data&&data.current_weather&&Number(data.current_weather.weathercode);
   if(!Number.isFinite(code))throw new Error('Impossible de lire les informations météo reçues.');
-  brusselsWeather=describeWeatherCode(code);
+  if(requestVersion!==weatherRequestVersion||!localWeatherEnabled)return;
+  var weather=describeWeatherCode(code);
+  brusselsWeather=weather;
+  var cached=writeWeatherStorage(WEATHER_CACHE_KEY,JSON.stringify({savedAt:Date.now(),weather:weather}));
+  weatherRequestPending=false;
   renderZestWeather();
   renderHeaderProfile();
+  setWeatherSettingStatus(cached?'La météo locale de Yaya est à jour.':'La météo est affichée, mais ne peut pas être gardée en mémoire sur cet appareil.');
   if(!showYayaIntroIfNeeded())showAvatarBubble(getAvatarGreeting(),5500);
  }catch(error){
-  console.error('Impossible de récupérer la météo de Bruxelles :',error);
-  brusselsWeather={word:'weerbericht niet beschikbaar',emoji:'🌤️'};
+  if(requestVersion!==weatherRequestVersion)return;
+  weatherRequestPending=false;
+  console.error('Impossible de récupérer la météo locale de Yaya :',error);
+  brusselsWeather={word:'',emoji:'🌤️'};
   renderZestWeather();
   renderHeaderProfile();
+  setWeatherSettingStatus('La météo locale est momentanément indisponible. Yaya continue de t’encourager en néerlandais.');
  }
+}
+function fetchBrusselsWeather(){
+ var cached=localWeatherEnabled?readLocalWeatherCache():null;
+ if(cached){
+  brusselsWeather=cached;
+  renderZestWeather();
+  setWeatherSettingStatus('Météo locale mise à jour récemment.');
+  return;
+ }
+ openWeatherConsent();
 }
 function updateYayaGreeting(){
  var greeting=$('header-greeting');
  if(!greeting)return;
  var student=me(),firstName=student&&stu?stu.split(/\s+/)[0]:'';
- greeting.textContent='Bonjour'+(firstName?' '+firstName:'')+', comment vas-tu ? Vandaag is het '+brusselsWeather.word+' '+brusselsWeather.emoji+' !';
+ var localWeather=localWeatherEnabled&&brusselsWeather.word?' Vandaag is het '+brusselsWeather.word+' '+brusselsWeather.emoji+' !':' Blijf oefenen, je kunt het!';
+ greeting.textContent='Bonjour'+(firstName?' '+firstName:'')+', comment vas-tu ?'+localWeather;
  greeting.classList.remove('hide');
 }
 renderZestWeather();
@@ -2149,7 +2332,8 @@ function animateYayaMeal(item){
 var avatarBubbleTimer=null,avatarBubbleSession=null;
 function getAvatarGreeting(){
  var hour=new Date().getHours();
- return (hour>=5&&hour<=17?'Bonjour, comment vas-tu ?':'Bonsoir, comment vas-tu ?')+' Vandaag is het '+brusselsWeather.word+' '+brusselsWeather.emoji+' !';
+ var localWeather=localWeatherEnabled&&brusselsWeather.word?' Vandaag is het '+brusselsWeather.word+' '+brusselsWeather.emoji+' !':' Blijf oefenen, je kunt het!';
+ return (hour>=5&&hour<=17?'Bonjour, comment vas-tu ?':'Bonsoir, comment vas-tu ?')+localWeather;
 }
 function showAvatarBubble(message,duration){
  var bubble=$('avatar-bubble');if(!bubble)return;
@@ -2208,9 +2392,9 @@ document.addEventListener('mouseleave',function(event){
  if(event.clientY<=0)showAvatarBubble('Tu nous quittes déjà ? Au revoir et à la prochaine !',4000);
 });
 window.addEventListener('load',function(){
+ initializeLocalWeather();
  renderHeaderProfile();
  if(!showYayaIntroIfNeeded())showAvatarBubble(getAvatarGreeting(),4000);
- fetchBrusselsWeather();
 });
 var YAYA_INTRO_KEY='yaya_intro_seen';
 function showYayaIntroIfNeeded(){
