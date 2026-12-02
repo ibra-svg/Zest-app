@@ -285,7 +285,7 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .modal.fullscreen-modal{padding:0}
 .fullscreen-modal .mbox{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow:auto}
 .avatar-options{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
-@media(max-width:760px){
+@media(max-width:768px){
  header{position:sticky;top:0;padding:78px 10px 8px;padding-top:max(78px,calc(8px + env(safe-area-inset-top)));display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
  .logo{min-width:0;flex:1 1 auto}
  .logo h1{font-size:18px}
@@ -332,6 +332,20 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .nav-extra{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom)) auto;z-index:45;display:none;width:min(280px,calc(100vw - 16px));max-height:min(65vh,480px);overflow:auto;flex-direction:column;gap:5px;padding:10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 32px #0003}
  .nav-extra.is-open{display:flex}
  .nav-extra .nav{width:100%;min-height:44px;text-align:left}
+ #site-nav{display:none!important}
+ body.mobile-more-open{overflow:hidden}
+ body.mobile-more-open .header-profile{display:none!important}
+ .mobile-more-page{position:fixed;top:0;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9000;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;background:#f8fafc;color:#0f172a}
+ .mobile-more-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 18px;max-width:720px}
+ .mobile-more-header h2{margin:0;color:#0f172a;font-size:24px}
+ .mobile-more-header .btn{flex:0 0 auto;margin:0}
+ .mobile-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:0 auto}
+ .mobile-more-card{display:flex;min-height:104px;align-items:flex-start;gap:12px;padding:16px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;color:#0f172a;text-align:left;cursor:pointer}
+ .mobile-more-card:hover,.mobile-more-card:focus-visible{border-color:#4f46e5;outline:none}
+ .mobile-more-icon{flex:0 0 38px;font-size:26px;line-height:1.2;text-align:center}
+ .mobile-more-copy{min-width:0}
+ .mobile-more-copy strong{display:block;font-size:15px}
+ .mobile-more-copy small{display:block;margin-top:5px;color:#64748b;font-size:12px;line-height:1.4}
  .class-nav-badge{position:absolute;top:2px;right:5px;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:9px;font-weight:800;line-height:15px;text-align:center}
  .scroll-top-button{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:39;width:48px;height:48px;border:1px solid var(--bd);border-radius:50%;background:color-mix(in srgb,var(--card) 86%,transparent);color:var(--accent);box-shadow:0 8px 24px #0003;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
  .scroll-top-button.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
@@ -388,7 +402,7 @@ header nav .nav-extra .nav{width:100%;text-align:left}
 .class-assignment-card{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
 .class-assignment-card+.class-assignment-card{margin-top:8px}
 .class-assignment-prof{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent);font-size:11px;font-weight:800}
-@media(max-width:760px) and (orientation:landscape){
+@media(max-width:768px) and (orientation:landscape){
  main{max-width:none;padding:10px 12px calc(72px + env(safe-area-inset-bottom))}
  .grammar-immersive{padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important}
  #tab-flash{max-width:none!important}
@@ -402,8 +416,10 @@ header nav .nav-extra .nav{width:100%;text-align:left}
  .big{font-size:clamp(30px,10vw,40px)}
  .inp{font-size:16px}
  .zp-pop{width:calc(100% - 20px)}
+ .mobile-more-grid{grid-template-columns:minmax(0,1fr)}
+ .mobile-more-card{min-height:84px}
 }
-@media(min-width:761px){
+@media(min-width:769px){
  header{
   position:fixed;
   inset:0 auto 0 0;
@@ -516,7 +532,7 @@ header nav .nav-extra .nav{width:100%;text-align:left}
 .yaya-mix-option.correct{border-color:#10b981;background:#10b98122}
 .yaya-mix-option.wrong{border-color:#ef4444;background:#ef444422}
 @media(max-width:620px){.yaya-learning-grid{grid-template-columns:1fr}.yaya-scan-card{align-items:stretch;flex-direction:column}}
-@media(min-width:761px){.breadcrumb.is-dictionary{display:flex}}
+@media(min-width:769px){.breadcrumb.is-dictionary{display:flex}}
 .tw-mx-auto{margin-left:auto;margin-right:auto}
 .tw-flex{display:flex}
 .tw-w-full{width:100%}
@@ -591,7 +607,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 .account-lock{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .account-lock .mbox{max-width:480px;width:100%}
 #delete-account-modal .auth-form{margin:0}
-@media(max-width:760px){
+@media(max-width:768px){
  html,body{overflow-x:hidden}
  .modal:not(.fullscreen-modal){padding:12px}
  .modal:not(.fullscreen-modal) .mbox{width:100%;max-width:94vw!important;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
@@ -630,7 +646,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 .dictionary-ai-result{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--box);overflow-wrap:anywhere}
 .dictionary-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dictionary-toolbar .inp{width:auto;min-width:130px;margin:0}
-@media(max-width:760px){
+@media(max-width:768px){
  .dictionary-cards{grid-template-columns:minmax(0,1fr)}
  .dictionary-toolbar{align-items:stretch}
  .dictionary-toolbar .inp{width:100%}
@@ -689,9 +705,53 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <button type="button" id="mobile-nav-class" onclick="switchTab('ma-classe')"><span>🏫</span><span>Ma Classe</span><span class="class-nav-badge hide" id="mobile-class-nav-badge" aria-label="Devoirs non consultés"></span></button>
   <button type="button" id="mobile-nav-flash" onclick="switchTab('flash')"><span>⚡</span><span>Flashcards</span></button>
   <button type="button" id="mobile-nav-dictionary" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
-  <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="nav-extra" onclick="toggleMoreNav()"><span>•••</span><span>Plus...</span></button>
+  <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Plus...</span></button>
   <button type="button" id="mobile-nav-profile" onclick="switchTab('portail')"><span>👤</span><span>Profil &amp; Paramètres</span></button>
  </nav>
+ <section id="mobile-more-page" class="mobile-more-page hide" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
+  <div class="mobile-more-header">
+   <h2 id="mobile-more-title">Plus d’options</h2>
+   <button class="btn sm" type="button" id="mobile-more-close" aria-label="Fermer le menu">Fermer</button>
+  </div>
+  <div class="mobile-more-grid">
+   <button class="mobile-more-card" type="button" data-mobile-more-target="portail" data-mobile-more-action="friends">
+    <span class="mobile-more-icon" aria-hidden="true">🏆</span><span class="mobile-more-copy"><strong>Top Amis &amp; Compétition</strong><small>Ton classement et tes codes amis</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="quiz">
+    <span class="mobile-more-icon" aria-hidden="true">🎯</span><span class="mobile-more-copy"><strong>Quiz &amp; Entraînement</strong><small>Teste tes connaissances</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="culture">
+    <span class="mobile-more-icon" aria-hidden="true">🎨</span><span class="mobile-more-copy"><strong>Culture</strong><small>Découvre la langue et les habitudes</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="coach">
+    <span class="mobile-more-icon" aria-hidden="true">🧭</span><span class="mobile-more-copy"><strong>Coach</strong><small>Choisis quoi réviser ensuite</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="ai-cours">
+    <span class="mobile-more-icon" aria-hidden="true">📝</span><span class="mobile-more-copy"><strong>Quiz de cours</strong><small>Crée un quiz à partir de tes notes</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="cours-gram">
+    <span class="mobile-more-icon" aria-hidden="true">📖</span><span class="mobile-more-copy"><strong>Grammaire</strong><small>Revois les règles et les exemples</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="labo">
+    <span class="mobile-more-icon" aria-hidden="true">🧪</span><span class="mobile-more-copy"><strong>Labo</strong><small>Retrouve tes outils de révision</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="mondes">
+    <span class="mobile-more-icon" aria-hidden="true">🚀</span><span class="mobile-more-copy"><strong>Cap sur la 1ère</strong><small>Avance dans les parcours de révision</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="secondaire">
+    <span class="mobile-more-icon" aria-hidden="true">📚</span><span class="mobile-more-copy"><strong>Mon secondaire</strong><small>Ouvre les chapitres de ta classe</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="portail" data-mobile-more-action="shop">
+    <span class="mobile-more-icon" aria-hidden="true">🛍️</span><span class="mobile-more-copy"><strong>Boutique de Yaya</strong><small>Nourriture et nouveaux avatars</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="portail" data-mobile-more-action="avatars">
+    <span class="mobile-more-icon" aria-hidden="true">🦊</span><span class="mobile-more-copy"><strong>Avatars</strong><small>Choisis l’apparence de Yaya</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="portail">
+    <span class="mobile-more-icon" aria-hidden="true">👤</span><span class="mobile-more-copy"><strong>Profil &amp; Paramètres</strong><small>Gère tes préférences et ton compte</small></span>
+   </button>
+  </div>
+ </section>
 
  <main>
 <!-- ACCUEIL -->
@@ -2291,7 +2351,7 @@ function toggleMobileNav(){
  if(nav)setMobileNavOpen(nav.classList.contains('mobile-collapsed'));
 }
 function setSidebarPeek(open){
- if(!window.matchMedia('(min-width: 761px)').matches)return;
+ if(!window.matchMedia('(min-width: 769px)').matches)return;
  document.body.classList.toggle('sidebar-peek',open);
 }
 function initSidebarAutoHide(){
@@ -2325,7 +2385,7 @@ function initSidebarAutoHide(){
  header.addEventListener('pointerleave',scheduleHide);
  window.addEventListener('blur',scheduleHide);
  window.addEventListener('resize',function(){
-  if(!window.matchMedia('(min-width: 761px)').matches){
+  if(!window.matchMedia('(min-width: 769px)').matches){
    clearTimeout(hideTimer);
    document.body.classList.remove('sidebar-peek');
   }
@@ -2380,19 +2440,67 @@ function switchTab(t){
   }
 }
 function closeMoreNav(){
-  var list=$('nav-extra'),desktop=$('nav-plus'),mobile=$('mobile-nav-plus');
+  var list=$('nav-extra'),desktop=$('nav-plus'),mobile=$('mobile-nav-plus'),page=$('mobile-more-page');
   if(list)list.classList.remove('is-open');
+  if(page)page.classList.add('hide');
+  document.body.classList.remove('mobile-more-open');
   if(desktop)desktop.setAttribute('aria-expanded','false');
   if(mobile)mobile.setAttribute('aria-expanded','false');
+  var moreSectionActive=['nav-culture','nav-coach','nav-quiz','nav-ai-cours','nav-cours-gram','nav-labo','nav-mondes','nav-secondaire'].some(function(id){
+    var button=$(id);return button&&button.classList.contains('on');
+  });
+  if(desktop)desktop.classList.toggle('on',moreSectionActive);
+  if(mobile)mobile.classList.toggle('on',moreSectionActive);
 }
 window.toggleMoreNav=function(){
   var list=$('nav-extra'),desktop=$('nav-plus'),mobile=$('mobile-nav-plus');
+  if(window.matchMedia('(max-width: 768px)').matches){
+    var page=$('mobile-more-page');
+    if(!page)return;
+    var open=page.classList.contains('hide');
+    page.classList.toggle('hide',!open);
+    document.body.classList.toggle('mobile-more-open',open);
+    if(desktop)desktop.setAttribute('aria-expanded',String(open));
+    if(mobile)mobile.setAttribute('aria-expanded',String(open));
+    if(open){
+      if(mobile)mobile.classList.add('on');
+      var closeButton=$('mobile-more-close');if(closeButton)closeButton.focus();
+    }else closeMoreNav();
+    return;
+  }
   if(!list)return;
   var open=!list.classList.contains('is-open');
   list.classList.toggle('is-open',open);
   if(desktop)desktop.setAttribute('aria-expanded',String(open));
   if(mobile)mobile.setAttribute('aria-expanded',String(open));
 };
+var mobileMoreClose=$('mobile-more-close');
+if(mobileMoreClose)mobileMoreClose.addEventListener('click',function(){
+  closeMoreNav();
+  var plus=$('mobile-nav-plus');if(plus)plus.focus();
+});
+var mobileMoreGrid=$('mobile-more-page');
+if(mobileMoreGrid)mobileMoreGrid.addEventListener('click',function(event){
+  var card=event.target.closest?event.target.closest('[data-mobile-more-target]'):null;
+  if(!card)return;
+  var target=card.getAttribute('data-mobile-more-target'),action=card.getAttribute('data-mobile-more-action')||'';
+  closeMoreNav();
+  switchTab(target);
+  if(action){
+    window.setTimeout(function(){
+      if(action==='shop'&&typeof window.openYayaShop==='function')window.openYayaShop();
+      else if(action==='friends'){
+        var friendsSection=$('friend-competition');if(friendsSection)friendsSection.scrollIntoView({behavior:'smooth',block:'start'});
+      }else if(action==='avatars'){
+        var avatars=$('portal-shop-grid');if(avatars)avatars.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    },80);
+  }
+});
+document.addEventListener('keydown',function(event){
+  var page=$('mobile-more-page');
+  if(event.key==='Escape'&&page&&!page.classList.contains('hide'))closeMoreNav();
+});
 var pageSwipeStart=null,motionFramePending=false;
 window.addEventListener('deviceorientation',function(event){
  if(document.body.classList.contains('low-perf')||window.matchMedia('(prefers-reduced-motion: reduce)').matches||motionFramePending)return;
