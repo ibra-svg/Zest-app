@@ -289,9 +289,9 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  header{position:sticky;top:0;padding:78px 10px 8px;padding-top:max(78px,calc(8px + env(safe-area-inset-top)));display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
  .logo{min-width:0;flex:1 1 auto}
  .logo h1{font-size:18px}
- .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--box);color:var(--txt);font-weight:700}
  header nav{order:3;flex:0 0 100%;flex-direction:column;gap:6px}
- header nav.mobile-collapsed{display:none}
+ header nav.mobile-collapsed{display:flex;position:static;flex:0 0 0;width:0;height:0;overflow:visible}
+ header nav.mobile-collapsed>.nav{display:none}
  .nav{min-height:46px;width:100%;text-align:left}
  .header-profile{gap:6px;padding:6px 10px}
  .header-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
@@ -325,10 +325,14 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .playlist-player{right:10px;bottom:calc(76px + env(safe-area-inset-bottom))}
  .yaya-flashcard-coach{left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));width:auto;max-width:none}
  footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
- .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
- .mobile-bottom-nav button{display:flex;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:transparent;color:var(--sub);font-size:11px;font-weight:700;cursor:pointer}
- .mobile-bottom-nav button span:first-child{font-size:20px;line-height:1}
+ .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .mobile-bottom-nav button{position:relative;display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;border:0;border-radius:10px;background:transparent;color:var(--sub);font-size:9px;font-weight:700;line-height:1.1;cursor:pointer}
+ .mobile-bottom-nav button span:first-child{font-size:18px;line-height:1}
  .mobile-bottom-nav button.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+ .nav-extra{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom)) auto;z-index:45;display:none;width:min(280px,calc(100vw - 16px));max-height:min(65vh,480px);overflow:auto;flex-direction:column;gap:5px;padding:10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 32px #0003}
+ .nav-extra.is-open{display:flex}
+ .nav-extra .nav{width:100%;min-height:44px;text-align:left}
+ .class-nav-badge{position:absolute;top:2px;right:5px;min-width:15px;height:15px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:9px;font-weight:800;line-height:15px;text-align:center}
  .scroll-top-button{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:39;width:48px;height:48px;border:1px solid var(--bd);border-radius:50%;background:color-mix(in srgb,var(--card) 86%,transparent);color:var(--accent);box-shadow:0 8px 24px #0003;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
  .scroll-top-button.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
  .breadcrumb{display:none}
@@ -372,6 +376,18 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .card-today{padding:11px 12px}
  .cards-section{margin-bottom:18px}
 }
+header nav{position:relative}
+header nav .nav-extra{position:absolute;top:calc(100% + 8px);left:0;z-index:45;display:none;min-width:220px;max-height:min(72vh,560px);overflow:auto;flex-direction:column;gap:5px;padding:10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 32px #0003}
+header nav .nav-extra.is-open{display:flex}
+header nav .nav-extra .nav{width:100%;text-align:left}
+.class-nav-badge{display:inline-flex;min-width:17px;height:17px;align-items:center;justify-content:center;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;line-height:1}
+.class-nav-badge.hide{display:none}
+.teacher-mode-setting{margin-top:22px;padding-top:14px;border-top:1px solid var(--bd);color:var(--sub);font-size:13px}
+.teacher-mode-setting label{display:flex;align-items:center;gap:8px;color:var(--txt);font-weight:700}
+.teacher-mode-setting input{width:18px;height:18px;accent-color:var(--accent)}
+.class-assignment-card{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.class-assignment-card+.class-assignment-card{margin-top:8px}
+.class-assignment-prof{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent);font-size:11px;font-weight:800}
 @media(max-width:760px) and (orientation:landscape){
  main{max-width:none;padding:10px 12px calc(72px + env(safe-area-inset-bottom))}
  .grammar-immersive{padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important}
@@ -649,28 +665,32 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <button class="zest-weather-widget" id="zest-weather-widget" type="button" onclick="fetchBrusselsWeather()" aria-label="Actualiser la météo de Bruxelles">
   <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-label">Météo Bruxelles</span>
  </button>
- <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="toggleMobileNav()">☰ Menu</button>
  <nav id="site-nav" class="mobile-collapsed">
   <button class="nav on" id="nav-accueil" onclick="switchTab('accueil')">🏠 Accueil</button>
-  <button class="nav" id="nav-vocabulaire" onclick="switchTab('vocabulaire')">📚 Dictionnaire</button>
+  <button class="nav" id="nav-ma-classe" onclick="switchTab('ma-classe')">🏫 Ma Classe <span class="class-nav-badge hide" id="class-nav-badge" aria-label="Devoirs non consultés"></span></button>
   <button class="nav" id="nav-flash" onclick="switchTab('flash')">⚡ Flashcards</button>
-  <button class="nav" id="nav-culture" onclick="switchTab('culture')">🎨 Culture</button>
-  <button class="nav" id="nav-coach" onclick="switchTab('coach')">🧭 Coach</button>
-  <button class="nav" id="nav-quiz" onclick="switchTab('quiz')">⚡ Entraînement</button>
-  <button class="nav" id="nav-ai-cours" onclick="switchTab('ai-cours')">🪄 Quiz Cours IA</button>
-  <button class="nav" id="nav-cours-gram" onclick="switchTab('cours-gram')">📚 Grammaire 3e</button>
-  <button class="nav" id="nav-labo" onclick="switchTab('labo')">🧪 Labo</button>
-  <button class="nav" id="nav-connexion" onclick="switchTab('connexion')">🔑 Connexion</button>
+  <button class="nav" id="nav-vocabulaire" onclick="switchTab('vocabulaire')">📚 Dictionnaire</button>
+  <button class="nav" id="nav-plus" type="button" aria-expanded="false" aria-controls="nav-extra" onclick="toggleMoreNav()">••• Plus...</button>
+  <div class="nav-extra" id="nav-extra" aria-label="Autres sections">
+   <button class="nav" id="nav-culture" onclick="switchTab('culture')">🎨 Culture</button>
+   <button class="nav" id="nav-coach" onclick="switchTab('coach')">🧭 Coach</button>
+   <button class="nav" id="nav-quiz" onclick="switchTab('quiz')">⚡ Entraînement</button>
+   <button class="nav" id="nav-ai-cours" onclick="switchTab('ai-cours')">🪄 Quiz Cours IA</button>
+   <button class="nav" id="nav-cours-gram" onclick="switchTab('cours-gram')">📚 Grammaire 3e</button>
+   <button class="nav" id="nav-labo" onclick="switchTab('labo')">🧪 Labo</button>
+   <button class="nav" id="theme-toggle-button" type="button" onclick="toggleTheme()" title="Changer de thème"></button>
+  </div>
   <button class="nav" id="nav-portail" onclick="switchTab('portail')">👤 Profil & Paramètres <span id="badge"></span></button>
-  <button class="nav" id="theme-toggle-button" type="button" onclick="toggleTheme()" title="Changer de thème"></button>
  </nav>
 </header>
  <div class="sidebar-edge-trigger" id="sidebar-edge-trigger" aria-hidden="true"></div>
  <nav class="mobile-bottom-nav" aria-label="Navigation principale">
   <button type="button" id="mobile-nav-home" class="on" onclick="switchTab('accueil')"><span>🏠</span><span>Accueil</span></button>
+  <button type="button" id="mobile-nav-class" onclick="switchTab('ma-classe')"><span>🏫</span><span>Ma Classe</span><span class="class-nav-badge hide" id="mobile-class-nav-badge" aria-label="Devoirs non consultés"></span></button>
+  <button type="button" id="mobile-nav-flash" onclick="switchTab('flash')"><span>⚡</span><span>Flashcards</span></button>
   <button type="button" id="mobile-nav-dictionary" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
-  <button type="button" id="mobile-nav-courses" onclick="switchTab('cours-gram')"><span>🎓</span><span>Cours</span></button>
-  <button type="button" id="mobile-nav-profile" onclick="switchTab((stu||tch||dir)?'portail':'connexion')"><span>👤</span><span>Profil</span></button>
+  <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="nav-extra" onclick="toggleMoreNav()"><span>•••</span><span>Plus...</span></button>
+  <button type="button" id="mobile-nav-profile" onclick="switchTab('portail')"><span>👤</span><span>Profil &amp; Paramètres</span></button>
  </nav>
 
  <main>
@@ -744,7 +764,43 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   </div>
  </div>
 </section>
-
+<section id="tab-ma-classe" class="tab hide" style="max-width:900px;margin:0 auto">
+ <div id="classroom-guest" class="card hide">
+  <h2>Ma Classe</h2><p class="sub">Connecte-toi pour rejoindre ta classe ou gérer les devoirs.</p>
+  <button class="btn grad" type="button" onclick="switchTab('connexion')">Se connecter</button>
+ </div>
+ <div id="classroom-student" class="card hide">
+  <div class="row"><div><h2>Ma Classe</h2><p class="sub">Retrouve les révisions données par ton professeur.</p></div><span class="tag" id="student-class-name"></span></div>
+  <div class="box" id="student-class-box">
+   <h3>Rejoindre une classe</h3>
+   <p class="sub" id="student-class-summary">Entre le code fourni par ton professeur pour voir les chapitres de ton année.</p>
+   <div class="row" style="margin-top:8px">
+    <input class="inp" id="student-class-code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Code de ta classe" style="margin:0;flex:1">
+    <button class="btn sm grad" id="student-class-join" type="button" onclick="joinStudentClass()">Rejoindre</button>
+   </div>
+   <p class="msg" id="student-class-msg" role="status" aria-live="polite"></p>
+  </div>
+  <section class="box"><h3>Révisions données par le professeur</h3><div id="student-class-assignments"><p class="sub">Les révisions apparaîtront ici.</p></div></section>
+ </div>
+ <div id="classroom-teacher" class="card hide">
+  <div class="row"><div><h2>Ma Classe</h2><p class="sub">Crée une classe et partage son code avec tes élèves.</p></div></div>
+  <div class="box">
+   <h3>Créer une classe</h3>
+   <div class="row">
+    <input class="inp" id="classroom-new-name" type="text" maxlength="20" placeholder="Nom de la classe (ex. : 4C)" style="margin:0;flex:1">
+    <select class="inp" id="classroom-new-year" aria-label="Année scolaire" style="margin:0;max-width:180px"><option value="">Année</option><option value="1">1ère année</option><option value="2">2e année</option><option value="3">3e année</option><option value="4">4e année</option><option value="5">5e année</option><option value="6">6e année</option></select>
+    <button class="btn sm grad" id="classroom-create-button" type="button" onclick="createClassroomClass()">Créer</button>
+   </div>
+   <p class="msg" id="classroom-teacher-message" role="status" aria-live="polite"></p>
+  </div>
+  <div class="box">
+   <h3>Mes classes</h3>
+   <label class="auth-label" for="classroom-teacher-select">Choisir une classe</label>
+   <select class="inp" id="classroom-teacher-select" onchange="selectClassroomTeacherClass(this.value)"></select>
+   <div id="classroom-teacher-detail"><p class="sub">Crée une classe pour commencer.</p></div>
+  </div>
+ </div>
+</section>
 <!-- DICTIONNAIRE & GRAMMAIRE -->
 <section id="tab-vocabulaire" class="tab hide">
  <div class="card row">
@@ -780,6 +836,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <label for="flashcard-topic-filter"><strong>Thème à réviser :</strong></label>
     <select class="inp" id="flashcard-topic-filter" aria-label="Filtrer les flashcards par thème" onchange="setFlashcardCategory(this.value)"></select>
     <button class="btn sm violet" id="flashcard-category-start" type="button" onclick="startSelectedFlashcards()">▶ Réviser</button>
+    <button class="btn sm hide" id="flashcard-assign-topic" type="button" onclick="assignSelectedFlashcardTopic()">Assigner ce thème à la classe</button>
    </div>
   <p class="sub" id="flashcard-count" aria-live="polite"></p>
    <div class="flashcard-progress-track" role="progressbar" aria-label="Progression des flashcards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="flashcard-progress-fill" id="flashcard-progress-fill"></div></div>
@@ -1116,15 +1173,6 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <div><span class="tag">Espace élève</span>   <h2 id="e-title" style="font-size:26px">Mon profil & paramètres</h2><span class="tag v" id="student-title-display"></span></div>
    <span class="tag" id="e-code"></span>
   </div>
-  <div class="box" id="student-class-box">
-   <h3>🏫 Ma classe et mon programme</h3>
-   <p class="sub" id="student-class-summary">Entre le code fourni par ton professeur pour voir les chapitres de ton année.</p>
-   <div class="row" style="margin-top:8px">
-    <input class="inp" id="student-class-code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Ex. : ZEST-4C-482" style="margin:0;flex:1">
-    <button class="btn sm grad" id="student-class-join" type="button" onclick="joinStudentClass()">Rejoindre / changer</button>
-   </div>
-   <p class="msg" id="student-class-msg" role="status" aria-live="polite"></p>
-  </div>
   <div class="box"><b style="font-size:14px">🎨 Ton avatar</b><div id="skins" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"></div></div>
   <div class="box"><b>⚙️ Préférences</b><div class="row" style="margin-top:8px">
    <button class="btn sm" id="theme-toggle-settings" type="button" onclick="toggleTheme()" aria-label="Changer le thème"></button>
@@ -1195,6 +1243,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 
   <h3>🎯 Difficultés par sujet (Erreurs analysées)</h3><div id="mistakes"></div>
   <div id="mistake-practice" class="hide"></div>
+  <div class="teacher-mode-setting">
+   <label><input id="teacher-mode-toggle-student" type="checkbox" onchange="changeTeacherMode(this.checked)"> Mode Enseignant</label>
+   <p>Active cet espace pour créer une classe et donner des révisions.</p>
+  </div>
   <span class="acct-actions"><button class="btn red sm" onclick="zestLogout()">Se déconnecter</button><button class="btn sm btn-danger-outline" type="button" onclick="openDeleteAccount()">Supprimer mon compte</button></span>
  </div>
 
@@ -1219,6 +1271,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <h3 style="color:#f43f5e">⚙️ Panneau super admin</h3>
    <div id="a-stats"></div>
    <button class="btn red full" onclick="factoryReset()">🗑 Reset total</button>
+  </div>
+  <div class="teacher-mode-setting">
+   <label><input id="teacher-mode-toggle-teacher" type="checkbox" checked onchange="changeTeacherMode(this.checked)"> Mode Enseignant</label>
+   <p>Désactive-le pour revenir à ton espace élève.</p>
   </div>
  </div>
 
@@ -1750,7 +1806,7 @@ function setYayaEnergy(value){
 }
 function applyYayaProfileState(state){
  if(!state)return;
- var coins=Number(state.xpBalance),energy=Number(state.yayaEnergy);
+ var coins=Number(state.coins===undefined?state.xpBalance:state.coins),energy=Number(state.yayaEnergy);
  if(Number.isFinite(coins))yayaCoinsBalance=Math.max(0,Math.floor(coins));
  if(Number.isFinite(energy))setYayaEnergy(energy);
  if(Array.isArray(state.ownedSkins)&&stu&&typeof saveMe==='function'){
@@ -2260,16 +2316,20 @@ function switchTab(t){
     if(t!=='cours-gram')$('tab-cours-gram').classList.remove('grammar-immersive');
     if(t!=='flash'&&typeof stopFlashcardAudio==='function')stopFlashcardAudio();
     setMobileNavOpen(false);
-    ['accueil','vocabulaire','flash','culture','coach','quiz','ai-cours','cours-gram','connexion','portail','labo'].forEach(function(n){
+    closeMoreNav();
+    ['accueil','ma-classe','vocabulaire','flash','culture','coach','quiz','ai-cours','cours-gram','connexion','portail','labo','mondes','secondaire'].forEach(function(n){
       show('tab-' + n, n === t);
       var nav = $('nav-' + n);
       if(nav) nav.className = 'nav' + (n === t ? ' on' : '');
     });
-    var courseTabs=['cours-gram','quiz','ai-cours','labo','coach','culture'],dictionaryTabs=['vocabulaire','flash'];
-    [['mobile-nav-home','accueil'],['mobile-nav-dictionary',dictionaryTabs.indexOf(t)>=0?'__dictionary__':'vocabulaire'],['mobile-nav-courses',courseTabs.indexOf(t)>=0?'__courses__':'cours-gram'],['mobile-nav-profile',(stu||tch||dir)?'portail':'connexion']].forEach(function(item){
-      var button=$(item[0]);if(button)button.classList.toggle('on',item[1]===t||(item[1]==='__courses__'&&courseTabs.indexOf(t)>=0)||(item[1]==='__dictionary__'&&dictionaryTabs.indexOf(t)>=0)||(item[0]==='mobile-nav-profile'&&t==='portail'));
+    var extraTabs=['culture','coach','quiz','ai-cours','cours-gram','labo','mondes','secondaire'];
+    [['mobile-nav-home','accueil'],['mobile-nav-class','ma-classe'],['mobile-nav-flash','flash'],['mobile-nav-dictionary','vocabulaire'],['mobile-nav-profile','portail']].forEach(function(item){
+      var button=$(item[0]);if(button)button.classList.toggle('on',item[1]===t||(item[0]==='mobile-nav-profile'&&t==='connexion'));
     });
-    var breadcrumb=$('page-breadcrumb'),current=$('breadcrumb-current'),pageLabels={accueil:'Accueil',vocabulaire:'Dictionnaire',flash:'Flashcards','cours-gram':'Cours',quiz:'Quiz',culture:'Culture',coach:'Coach','ai-cours':'Labo IA',labo:'Labo',portail:'Profil',connexion:'Profil'};
+    var plus=$('nav-plus'),mobilePlus=$('mobile-nav-plus');
+    if(plus)plus.classList.toggle('on',extraTabs.indexOf(t)>=0);
+    if(mobilePlus)mobilePlus.classList.toggle('on',extraTabs.indexOf(t)>=0);
+    var breadcrumb=$('page-breadcrumb'),current=$('breadcrumb-current'),pageLabels={accueil:'Accueil','ma-classe':'Ma Classe',vocabulaire:'Dictionnaire',flash:'Flashcards','cours-gram':'Cours',quiz:'Quiz',culture:'Culture',coach:'Coach','ai-cours':'Labo IA',labo:'Labo',portail:'Profil',connexion:'Profil'};
     if(breadcrumb)breadcrumb.classList.toggle('is-dictionary',t==='vocabulaire');
     if(current)current.textContent=t==='vocabulaire'?(cat==='all'?'Tous les thèmes':cat):(pageLabels[t]||'Accueil');
     window.scrollTo(0, 0);
@@ -2278,10 +2338,25 @@ function switchTab(t){
     if (t === 'culture') renderCulture();
     if (t === 'labo' && typeof renderLabo === 'function') renderLabo();
     renderAll();
+    if(t==='ma-classe'&&typeof window.refreshClassroom==='function')window.refreshClassroom(true);
   } catch(e) {
     console.error("Erreur switchTab:", e);
   }
 }
+function closeMoreNav(){
+  var list=$('nav-extra'),desktop=$('nav-plus'),mobile=$('mobile-nav-plus');
+  if(list)list.classList.remove('is-open');
+  if(desktop)desktop.setAttribute('aria-expanded','false');
+  if(mobile)mobile.setAttribute('aria-expanded','false');
+}
+window.toggleMoreNav=function(){
+  var list=$('nav-extra'),desktop=$('nav-plus'),mobile=$('mobile-nav-plus');
+  if(!list)return;
+  var open=!list.classList.contains('is-open');
+  list.classList.toggle('is-open',open);
+  if(desktop)desktop.setAttribute('aria-expanded',String(open));
+  if(mobile)mobile.setAttribute('aria-expanded',String(open));
+};
 var pageSwipeStart=null,motionFramePending=false;
 window.addEventListener('deviceorientation',function(event){
  if(document.body.classList.contains('low-perf')||window.matchMedia('(prefers-reduced-motion: reduce)').matches||motionFramePending)return;
@@ -3176,6 +3251,7 @@ function renderAll(){
     }
 
     if (dir) renderDirection();
+    if(typeof renderClassroom==='function')renderClassroom();
   } catch(e) {
     console.error("Erreur renderAll:", e);
   }
@@ -3196,19 +3272,17 @@ function makeSchoolId(prefix){
  return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
 }
 function makeInviteCode(name){
- var base=String(name||'CLASSE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)||'CLASSE';
  var alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',classes=Object.keys(ld(K.teachers,{})).reduce(function(all,key){
   var profile=ld(K.teachers,{})[key];return all.concat(profile&&Array.isArray(profile.classes)?profile.classes:[]);
  },[]);
  for(var attempt=0;attempt<20;attempt++){
-  var suffix='';
-  for(var i=0;i<5;i++){
+  var code='';
+  for(var i=0;i<6;i++){
    var byte=new Uint32Array(1);
    if(window.crypto&&typeof window.crypto.getRandomValues==='function')window.crypto.getRandomValues(byte);
    else byte[0]=Math.floor(Math.random()*4294967296);
-   suffix+=alphabet.charAt(byte[0]%alphabet.length);
+   code+=alphabet.charAt(byte[0]%alphabet.length);
   }
-  var code='ZEST-'+base+'-'+suffix;
   if(!classes.some(function(item){return String(item.code||'').toUpperCase()===code;}))return code;
  }
  throw new Error('Impossible de générer un code de classe unique.');
@@ -3240,6 +3314,7 @@ function syncTeacherClass(classRecord){
   saveLocalTeacherClass(Object.assign({},saved,{_syncPending:false}));
   say('teacher-class-msg','Classe sauvegardée en ligne.',true);
   renderTeacher();
+  renderClassroom();
  }).catch(function(error){
   console.error('[Zest] Synchronisation de la classe :',error);
   say('teacher-class-msg','Classe conservée sur cet appareil, mais la sauvegarde en ligne a échoué. Vérifie ta connexion puis réessaie.',false);
@@ -3278,7 +3353,7 @@ function renderTeacherSchoolTree(){
   html+='<h4>Chapitres de '+schoolYearLabel(selected.annee)+'</h4><p class="sub">Active uniquement les chapitres à rendre visibles dans cette classe.</p>';
   html+=chapters.length?chapters.map(function(chapter){
    var topic=topics.filter(function(item){return item.id===chapter.topicId;})[0];
-   return '<div class="box"><div class="row"><div><b>'+esc(chapter.title)+'</b><p class="sub">'+esc(chapter.description||'')+(topic?' · Exercice : '+esc(topic.n):'')+'</p><p class="sub">Niveaux : Facile · Moyen · Difficile</p></div><div class="row"><button class="btn sm '+(active.indexOf(chapter.id)>=0?'green':'')+'" type="button" data-school-action="toggle-chapter" data-class-id="'+esc(selected.id)+'" data-chapter-id="'+esc(chapter.id)+'">'+(active.indexOf(chapter.id)>=0?'Visible':'Verrouillé')+'</button><button class="btn red sm" type="button" data-school-action="delete-chapter" data-class-id="'+esc(selected.id)+'" data-chapter-id="'+esc(chapter.id)+'">Supprimer</button></div></div>'+(chapter.content?'<details><summary>Contenu</summary><p style="white-space:pre-wrap">'+esc(chapter.content)+'</p></details>':'')+'</div>';
+   return '<div class="box"><div class="row"><div><b>'+esc(chapter.title)+'</b><p class="sub">'+esc(chapter.description||'')+(topic?' · Exercice : '+esc(topic.n):'')+'</p><p class="sub">Niveaux : Facile · Moyen · Difficile</p></div><div class="row"><button class="btn sm '+(active.indexOf(chapter.id)>=0?'green':'')+'" type="button" data-school-action="toggle-chapter" data-class-id="'+esc(selected.id)+'" data-chapter-id="'+esc(chapter.id)+'">'+(active.indexOf(chapter.id)>=0?'Visible':'Verrouillé')+'</button>'+(tch?'<button class="btn sm" type="button" data-class-assignment="chapter" data-target-id="'+esc(chapter.id)+'" data-label="'+esc(chapter.title)+'">Assigner à une classe</button>':'')+'<button class="btn red sm" type="button" data-school-action="delete-chapter" data-class-id="'+esc(selected.id)+'" data-chapter-id="'+esc(chapter.id)+'">Supprimer</button></div></div>'+(chapter.content?'<details><summary>Contenu</summary><p style="white-space:pre-wrap">'+esc(chapter.content)+'</p></details>':'')+'</div>';
   }).join(''):'<p class="sub">Aucun chapitre pour cette classe.</p>';
   html+='<div class="box"><h4>＋ Créer un chapitre</h4><label class="auth-label" for="teacher-chapter-title">Titre</label><input class="inp" id="teacher-chapter-title" maxlength="80" placeholder="Ex. : Les verbes au présent"><label class="auth-label" for="teacher-chapter-description">Description</label><input class="inp" id="teacher-chapter-description" maxlength="180" placeholder="Objectifs du chapitre"><label class="auth-label" for="teacher-chapter-content">Contenu / consignes</label><textarea class="inp" id="teacher-chapter-content" rows="4" maxlength="4000" placeholder="Cours, consignes ou exercices à réaliser…"></textarea><label class="auth-label" for="teacher-chapter-topic">Exercice Zest associé (facultatif)</label><select class="inp" id="teacher-chapter-topic"><option value="">Aucun exercice lié</option>'+topics.map(function(topic,index){return '<option value="'+esc(topic.id)+'">'+(index+1)+'. '+esc(topic.n)+'</option>';}).join('')+'</select><button class="btn grad" type="button" data-school-action="create-chapter" data-class-id="'+esc(selected.id)+'">Créer le chapitre</button></div>';
  }
@@ -3307,7 +3382,7 @@ function createTeacherClass(){
   return;
  }
  var chapters=window.zestLocal.defaultChaptersForYear(year),teacher=window.zestFirebaseUser;
- var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:degree,teacherId:teacher&&teacher.uid||'',teacherCode:tch,chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),_isNew:true};
+ var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:degree,teacherId:teacher&&teacher.uid||'',teacherCode:tch,studentIds:[],chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),_isNew:true};
  saveLocalTeacherClass(Object.assign({},record,{_syncPending:true}));
  teacherSchoolNav.classId=record.id;
  say('teacher-class-msg','Classe créée sur cet appareil; sauvegarde en ligne en cours…',true);
@@ -3485,6 +3560,7 @@ window.joinStudentClass=async function(){
   if(code)code.value='';
   say(message,'Tu as rejoint la classe '+membership.name+'.',true);
   renderAll();
+  if(typeof window.refreshClassroom==='function')await window.refreshClassroom(true);
  }catch(error){
   console.error('[Zest] Rattachement à une classe :',error);
   say(message,'Impossible de rejoindre la classe. Vérifie le code et ta connexion puis réessaie.',false);
@@ -3492,6 +3568,276 @@ window.joinStudentClass=async function(){
   if(button)button.disabled=false;
  }
 };
+var classroomAssignments=[],classroomAssignmentCacheAt=0,classroomTeacherSelection='',classroomRefreshPromise=null,classroomOwnerUid='';
+function classroomSeenStorageKey(){
+ var user=window.zestFirebaseUser;
+ return 'zest-class-assignment-seen-'+(user&&user.uid||stu||'guest');
+}
+function classroomSeenIds(){
+ var value=ld(classroomSeenStorageKey(),{});
+ return value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+}
+function updateClassNavBadges(count){
+ ['class-nav-badge','mobile-class-nav-badge'].forEach(function(id){
+  var badge=$(id);if(!badge)return;
+  badge.textContent=count>9?'9+':String(count);
+  badge.classList.toggle('hide',count<=0);
+ });
+}
+function renderStudentAssignments(assignments){
+ var holder=$('student-class-assignments');if(!holder)return;
+ holder.textContent='';
+ window.zestAssignedWordKeys=Object.create(null);
+ if(!assignments.length){
+  var empty=document.createElement('p');empty.className='sub';empty.textContent='Aucune révision demandée pour le moment.';holder.appendChild(empty);
+  if(typeof window.renderVocab==='function')window.renderVocab();
+  return;
+ }
+ assignments.forEach(function(item){
+  if(item.type==='word')window.zestAssignedWordKeys[dictionaryReviewKey(item.targetId)]=true;
+  var card=document.createElement('article'),title=document.createElement('b'),note=document.createElement('p'),start=document.createElement('button');
+  card.className='class-assignment-card';title.textContent=item.label;
+  if(item.type==='word'){var badge=document.createElement('span');badge.className='class-assignment-prof';badge.textContent='Prof';title.appendChild(badge);}
+  card.appendChild(title);
+  if(item.note){note.className='sub';note.textContent=item.note;card.appendChild(note);}
+  start.type='button';start.className='btn sm grad';start.textContent='Commencer à réviser';
+  start.addEventListener('click',function(){startClassAssignment(item.id);});
+  card.appendChild(start);holder.appendChild(card);
+ });
+ if(typeof window.renderVocab==='function')window.renderVocab();
+}
+function renderTeacherClassroom(){
+ var select=$('classroom-teacher-select'),detail=$('classroom-teacher-detail');
+ if(!select||!detail)return;
+ var classes=teacherClassList();
+ select.textContent='';
+ if(!classes.length){
+  var noClass=document.createElement('option');noClass.value='';noClass.textContent='Aucune classe';select.appendChild(noClass);
+  detail.innerHTML='<p class="sub">Crée une classe pour commencer.</p>';
+  classroomTeacherSelection='';
+  return;
+ }
+ classes.forEach(function(item){
+  var option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.code;select.appendChild(option);
+ });
+ if(!classes.some(function(item){return item.id===classroomTeacherSelection;}))classroomTeacherSelection=classes[0].id;
+ select.value=classroomTeacherSelection;
+ var selected=classes.filter(function(item){return item.id===classroomTeacherSelection;})[0];
+ if(!selected)return;
+ var studentCount=Array.isArray(selected.studentIds)?selected.studentIds.length:0;
+ var chapters=Array.isArray(selected.chapters)?selected.chapters:[];
+ detail.innerHTML='<div class="box center"><p class="sub">Code à partager</p><code style="font-size:clamp(28px,8vw,42px);font-weight:900;letter-spacing:.12em">'+esc(selected.code)+'</code><p class="sub">'+esc(selected.name)+' · '+schoolYearLabel(Number(selected.annee)||1)+'</p><p id="classroom-student-count" class="sub">'+studentCount+' élève'+(studentCount===1?'':'s')+' inscrit'+(studentCount===1?'':'s')+'</p></div>'+
+  '<h4>Élèves inscrits</h4><div id="classroom-student-list"><p class="sub">Chargement…</p></div>'+
+  '<h4>Chapitres</h4><div id="classroom-chapter-list">'+(chapters.length?chapters.map(function(chapter){return '<div class="class-assignment-card"><b>'+esc(chapter.title||'Chapitre')+'</b><button class="btn sm" type="button" data-class-assignment="chapter" data-target-id="'+esc(chapter.id)+'" data-label="'+esc(chapter.title||'Chapitre')+'">Assigner à une classe</button></div>';}).join(''):'<p class="sub">Aucun chapitre dans cette classe pour le moment.</p>')+'</div>'+
+  '<h4>Révisions données</h4><div id="classroom-teacher-assignments"><p class="sub">Chargement…</p></div>';
+}
+function renderTeacherClassroomData(classId,students,assignments){
+ if(classroomTeacherSelection!==classId)return;
+ var studentsBox=$('classroom-student-list'),count=$('classroom-student-count'),assignmentsBox=$('classroom-teacher-assignments');
+ if(studentsBox){
+  studentsBox.textContent='';
+  if(!students.length){var emptyStudents=document.createElement('p');emptyStudents.className='sub';emptyStudents.textContent='Aucun élève inscrit pour le moment.';studentsBox.appendChild(emptyStudents);}
+  students.forEach(function(student){var row=document.createElement('p');row.className='class-assignment-card';row.textContent=student.displayName||student.name||'Élève';studentsBox.appendChild(row);});
+ }
+ if(count)count.textContent=students.length+' élève'+(students.length===1?'':'s')+' inscrit'+(students.length===1?'':'s');
+ if(!assignmentsBox)return;
+ assignmentsBox.textContent='';
+ if(!assignments.length){var emptyAssignments=document.createElement('p');emptyAssignments.className='sub';emptyAssignments.textContent='Aucune révision publiée pour cette classe.';assignmentsBox.appendChild(emptyAssignments);return;}
+ assignments.forEach(function(item){
+  var card=document.createElement('article'),title=document.createElement('b'),note=document.createElement('p'),remove=document.createElement('button');
+  card.className='class-assignment-card';title.textContent=item.label+' · '+item.type;card.appendChild(title);
+  if(item.note){note.className='sub';note.textContent=item.note;card.appendChild(note);}
+  remove.type='button';remove.className='btn red sm';remove.textContent='Supprimer';
+  remove.addEventListener('click',function(){deleteClassroomAssignment(classId,item.id);});
+  card.appendChild(remove);assignmentsBox.appendChild(card);
+ });
+}
+async function loadTeacherClassroomData(classId){
+ if(!classId||!window.zestFirebaseListClassStudents||!window.zestFirebaseListClassAssignments)return;
+ var students=await window.zestFirebaseListClassStudents(classId);
+ var assignments=await window.zestFirebaseListClassAssignments(classId);
+ renderTeacherClassroomData(classId,students,assignments);
+}
+function renderClassroom(){
+ var guest=$('classroom-guest'),studentPanel=$('classroom-student'),teacherPanel=$('classroom-teacher');
+ var isStudent=!!stu,isTeacher=!!tch&&!dir;
+ show('classroom-guest',!isStudent&&!isTeacher);
+ show('classroom-student',isStudent);
+ show('classroom-teacher',isTeacher);
+ var studentToggle=$('teacher-mode-toggle-student'),teacherToggle=$('teacher-mode-toggle-teacher');
+ if(studentToggle)studentToggle.checked=isTeacher;
+ if(teacherToggle)teacherToggle.checked=isTeacher;
+ if(isStudent){
+  var profile=me(),classData=window.zestLocal&&window.zestLocal.getStudentClass(stu);
+  var activeOwner=window.zestFirebaseUser&&window.zestFirebaseUser.uid||profile&&profile.fbUid||stu;
+  if(classroomOwnerUid&&classroomOwnerUid!==activeOwner){classroomAssignments=[];classroomAssignmentCacheAt=0;window.zestAssignedWordKeys=Object.create(null);}
+  classroomOwnerUid=activeOwner;
+  var name=$('student-class-name');
+  if(name)name.textContent=profile&&profile.className||classData&&classData.name||'';
+  if(typeof renderStudentClassAssignment==='function'&&profile)renderStudentClassAssignment(profile);
+  renderStudentAssignments(classroomAssignments);
+ }else if(isTeacher){
+  renderTeacherClassroom();
+ }
+}
+window.refreshClassroom=async function(force){
+ renderClassroom();
+ if(classroomRefreshPromise)return classroomRefreshPromise;
+ classroomRefreshPromise=(async function(){
+  try{
+   if(stu){
+    var profile=me(),classId=profile&&profile.classId||'';
+    if(!classId){classroomAssignments=[];classroomAssignmentCacheAt=Date.now();updateClassNavBadges(0);renderStudentAssignments([]);return;}
+    if(!force&&Date.now()-classroomAssignmentCacheAt<30000){
+     renderStudentAssignments(classroomAssignments);
+     if($('tab-ma-classe')&&!$('tab-ma-classe').classList.contains('hide')){
+      var cachedSeen=classroomSeenIds();classroomAssignments.forEach(function(item){cachedSeen[item.id]=true;});
+      sv(classroomSeenStorageKey(),cachedSeen);updateClassNavBadges(0);
+     }
+     return;
+    }
+    if(!window.zestFirebaseListClassAssignments)return;
+    var classroom=await window.zestFirebaseLoadStudentClass(classId);
+    if(classroom&&window.zestLocal.applyStudentClass(classroom))renderStudentClassAssignment(me());
+    classroomAssignments=await window.zestFirebaseListClassAssignments(classId);
+    classroomAssignmentCacheAt=Date.now();
+    var seen=classroomSeenIds(),unread=classroomAssignments.filter(function(item){return !seen[item.id];});
+    if($('tab-ma-classe')&&!$('tab-ma-classe').classList.contains('hide')){
+     classroomAssignments.forEach(function(item){seen[item.id]=true;});
+     sv(classroomSeenStorageKey(),seen);unread=[];
+    }
+    updateClassNavBadges(unread.length);
+    renderClassroom();
+   }else if(tch){
+    if(!window.zestFirebaseListClassStudents)return;
+    renderTeacherClassroom();
+    await loadTeacherClassroomData(classroomTeacherSelection);
+   }else{
+    classroomAssignments=[];updateClassNavBadges(0);
+   }
+  }catch(error){
+   console.error('[Zest] Chargement de Ma Classe :',error);
+   if(stu)say('student-class-msg','Les révisions de ta classe n’ont pas pu être chargées. Vérifie ta connexion puis réessaie.',false);
+   if(tch)say('classroom-teacher-message','Les informations de cette classe n’ont pas pu être chargées. Vérifie ta connexion puis réessaie.',false);
+  }finally{classroomRefreshPromise=null;}
+ })();
+ return classroomRefreshPromise;
+};
+window.selectClassroomTeacherClass=function(classId){
+ classroomTeacherSelection=String(classId||'');
+ renderTeacherClassroom();
+ loadTeacherClassroomData(classroomTeacherSelection).catch(function(error){
+  console.error('[Zest] Chargement des devoirs de classe :',error);
+  say('classroom-teacher-message','Cette classe n’a pas pu être chargée. Réessaie.',false);
+ });
+};
+window.createClassroomClass=function(){
+ var nameInput=$('classroom-new-name'),yearInput=$('classroom-new-year'),message='classroom-teacher-message';
+ var name=String(nameInput&&nameInput.value||'').trim().replace(/\s+/g,' '),year=Number(yearInput&&yearInput.value);
+ if(!tch||!window.zestFirebaseUser)return say(message,'Connecte-toi avec un compte professeur.',false);
+ if(name.length<2||name.length>20)return say(message,'Le nom doit contenir entre 2 et 20 caractères.',false);
+ if(!Number.isInteger(year)||year<1||year>6)return say(message,'Choisis l’année de la classe.',false);
+ var chapters=window.zestLocal.defaultChaptersForYear(year),teacher=window.zestFirebaseUser;
+ var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:classDegree(year),teacherId:teacher.uid,teacherCode:tch,studentIds:[],chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),_isNew:true};
+ saveLocalTeacherClass(Object.assign({},record,{_syncPending:true}));
+ classroomTeacherSelection=record.id;
+ if(nameInput)nameInput.value='';if(yearInput)yearInput.value='';
+ say(message,'Classe créée. Ton code à six caractères est prêt à partager.',true);
+ renderClassroom();
+ syncTeacherClass(record);
+};
+window.changeTeacherMode=function(enabled){
+ var checkboxStudent=$('teacher-mode-toggle-student'),checkboxTeacher=$('teacher-mode-toggle-teacher');
+ var desired=!!enabled,current=!!tch&&!dir;
+ if(desired===current)return;
+ if(!confirm(desired?'Activer l’espace professeur pour gérer une classe ?':'Revenir à ton espace élève ?')){
+  if(checkboxStudent)checkboxStudent.checked=current;if(checkboxTeacher)checkboxTeacher.checked=current;return;
+ }
+ var status=desired?'classroom-teacher-message':'firebase-session-message';
+ if(checkboxStudent)checkboxStudent.disabled=true;if(checkboxTeacher)checkboxTeacher.disabled=true;
+ if(typeof window.zestFirebaseSetRole!=='function'){
+  say(status,'Le changement de profil n’est pas disponible pour le moment.',false);
+  if(checkboxStudent)checkboxStudent.checked=current;if(checkboxTeacher)checkboxTeacher.checked=current;
+  if(checkboxStudent)checkboxStudent.disabled=false;if(checkboxTeacher)checkboxTeacher.disabled=false;return;
+ }
+ window.zestFirebaseSetRole(desired?'teacher':'student').then(function(){
+  say('firebase-session-message',desired?'Espace professeur activé.':'Espace élève activé.',true);
+  return window.refreshClassroom(true);
+ }).catch(function(error){
+  console.error('[Zest] Changement de profil :',error);
+  say(status,'Le changement de profil n’a pas pu être enregistré. Réessaie.',false);
+  if(checkboxStudent)checkboxStudent.checked=current;if(checkboxTeacher)checkboxTeacher.checked=current;
+ }).finally(function(){
+  if(checkboxStudent)checkboxStudent.disabled=false;if(checkboxTeacher)checkboxTeacher.disabled=false;
+ });
+};
+function createClassAssignmentModal(type,targetId,label){
+ var classes=teacherClassList(),modal=$('modal'),box=$('mbox');
+ if(!classes.length){say('classroom-teacher-message','Crée d’abord une classe avant de lui envoyer une révision.',false);return;}
+ if(!modal||!box)return;
+ box.innerHTML='<h2>Assigner à une classe</h2><p class="sub">'+esc(label)+'</p><label class="auth-label" for="class-assignment-class">Classe</label><select class="inp" id="class-assignment-class">'+classes.map(function(item){return '<option value="'+esc(item.id)+'">'+esc(item.name)+' · '+esc(item.code)+'</option>';}).join('')+'</select><label class="auth-label" for="class-assignment-note">Consigne (facultatif)</label><input class="inp" id="class-assignment-note" maxlength="240" placeholder="Ex. : Interro vendredi"><p class="msg" id="class-assignment-msg" role="status" aria-live="polite"></p><div class="row"><button class="btn" type="button" onclick="closeEv()">Annuler</button><button class="btn grad" id="class-assignment-publish" type="button">Publier</button></div>';
+ modal.classList.remove('hide');
+ var publish=$('class-assignment-publish');
+ if(publish)publish.addEventListener('click',async function(){
+  var classSelect=$('class-assignment-class'),note=$('class-assignment-note');
+  publish.disabled=true;say('class-assignment-msg','Publication en cours…',true);
+  try{
+   await window.zestFirebaseCreateClassAssignment(classSelect&&classSelect.value,{type:type,targetId:targetId,label:label,note:note&&note.value||''});
+   classroomTeacherSelection=classSelect&&classSelect.value||classroomTeacherSelection;
+   closeEv();
+   classroomAssignmentCacheAt=0;
+   await window.refreshClassroom(true);
+   say('classroom-teacher-message','Révision publiée dans la classe.',true);
+  }catch(error){
+   console.error('[Zest] Publication d’une révision :',error);
+   say('class-assignment-msg','La révision n’a pas pu être publiée. Vérifie la classe et réessaie.',false);
+   publish.disabled=false;
+  }
+ });
+}
+window.assignSelectedFlashcardTopic=function(){
+ var topic=$('flashcard-topic-filter')&&$('flashcard-topic-filter').value||flashcardCategory;
+ if(!topic||topic==='all')return;
+ createClassAssignmentModal('theme',topic,topic);
+};
+async function deleteClassroomAssignment(classId,assignmentId){
+ if(!confirm('Supprimer cette révision de la classe ?'))return;
+ try{
+  await window.zestFirebaseDeleteClassAssignment(classId,assignmentId);
+  await window.selectClassroomTeacherClass(classId);
+ }catch(error){
+  console.error('[Zest] Suppression d’une révision :',error);
+  say('classroom-teacher-message','La révision n’a pas pu être supprimée. Réessaie.',false);
+ }
+}
+function startClassAssignment(assignmentId){
+ var assignment=classroomAssignments.filter(function(item){return item.id===assignmentId;})[0];
+ if(!assignment)return;
+ if(assignment.type==='word'){
+  dictionaryReviewsOnly=false;cat='all';dictionaryArticleFilter='all';
+  if($('search'))$('search').value=assignment.targetId;
+  switchTab('vocabulaire');if(typeof window.renderVocab==='function')window.renderVocab();return;
+ }
+ if(assignment.type==='theme'&&CATS.indexOf(assignment.targetId)>=0){
+  lancerFlashcards(assignment.targetId);return;
+ }
+ var classData=window.zestLocal.getStudentClass(stu),chapter=classData&&Array.isArray(classData.chapters)
+  ?classData.chapters.filter(function(item){return item.id===assignment.targetId;})[0]:null;
+ if(chapter&&chapter.topicId&&window.ZestMondes&&Array.isArray(window.ZestMondes.WORLDS)){
+  var world=window.ZestMondes.WORLDS.filter(function(item){return Number(item.id)===Number(classData.annee);})[0];
+  var topic=world&&world.T.filter(function(item){return String(item.id)===String(chapter.topicId);})[0];
+  if(topic&&CATS.indexOf(topic.n)>=0){lancerFlashcards(topic.n);return;}
+ }
+ cat='all';dictionaryArticleFilter='all';
+ if($('search'))$('search').value=chapter?chapter.title:assignment.label;
+ switchTab('vocabulaire');if(typeof window.renderVocab==='function')window.renderVocab();
+}
+document.addEventListener('click',function(event){
+ var button=event.target&&event.target.closest?event.target.closest('[data-class-assignment]'):null;
+ if(button){
+  createClassAssignmentModal(button.getAttribute('data-class-assignment'),button.getAttribute('data-target-id'),button.getAttribute('data-label'));
+ }
+});
 function renderTeacher(){
  renderTeacherSchoolTree();
  if(teacherSchoolNav.classId){
@@ -3802,7 +4148,7 @@ async function endQuiz(){
  var quizBaseCoins=Math.min(10,quizCorrectCount)*20,coinPenalty=quizWrongCount*2,sessionNetCoins=Math.max(0,quizBaseCoins-coinPenalty);
  var breakdown=$('l-coins-breakdown'),saveStatus=$('l-coins-save-status');
  if(breakdown)breakdown.textContent='Gain de base : '+quizCorrectCount+' × 20 = '+quizBaseCoins+' Pièces · Fautes : '+quizWrongCount+' = -'+coinPenalty+' Pièces · Total net remporté : '+sessionNetCoins+' Pièces.';
- if(saveStatus)saveStatus.textContent=window.zestFirebaseUser?'Enregistrement de tes Pièces…':'Connecte-toi avec ton compte élève pour enregistrer tes Pièces.';
+ if (saveStatus)saveStatus.textContent=window.zestFirebaseUser?'Enregistrement de tes points…':'Connecte-toi avec ton compte élève pour enregistrer tes points.';
  if($('quiz-share-feedback'))$('quiz-share-feedback').textContent='';
  var resultArea=$('live-end'),oldRing=$('quiz-coin-ring');
  if(resultArea){
@@ -3818,20 +4164,22 @@ async function endQuiz(){
  if (stu) saveMe(function(u){ u.gamesPlayed = (u.gamesPlayed || 0) + 1; u.totalScore = (u.totalScore || 0) + score; });
  if(score>0)triggerSuccessAnimation();
  renderAll();
- if(window.zestFirebaseUser&&typeof window.zestFirebaseAwardQuizCoins==='function'&&!sessionRewarded){
+ if(window.zestFirebaseUser&&typeof window.zestFirebaseAwardQuizCoins==='function'&&!sessionRewarded&&(score>0||sessionNetCoins>0)){
   sessionRewarded=true;
   try{
-   var award=await window.zestFirebaseAwardQuizCoins(sessionNetCoins);
+   var award=await window.zestFirebaseAwardQuizCoins(Math.min(200,score),sessionNetCoins);
    applyYayaProfileState(award);
-   if(saveStatus)saveStatus.textContent='✅ '+sessionNetCoins+' Pièces ajoutées à ton solde. Ton score XP est aussi enregistré pour ton clan !';
+   if(saveStatus)saveStatus.textContent='✅ Tes XP et tes Pièces ont été ajoutés à ton compte.';
   }catch(error){
    console.error('Échec de l’ajout des Pièces de la session :',error);
    if(saveStatus)saveStatus.textContent=(error&&error.code==='failed-precondition')
      ? 'Prends le temps de bien terminer ton exercice avant de valider de nouveaux points.'
      : 'Le gain de Pièces n’a pas pu être confirmé. Tu pourras réessayer après avoir laissé passer quelques instants.';
   }
+ }else if(saveStatus&&score===0&&sessionNetCoins===0){
+  saveStatus.textContent='Aucun point à enregistrer pour cette partie.';
  }else if(saveStatus){
-  saveStatus.textContent='Pièces calculées, mais non enregistrées. Connecte-toi à ton compte élève pour les garder.';
+  saveStatus.textContent='Tes XP et tes Pièces sont calculés, mais pas enregistrés. Connecte-toi à ton compte élève pour les garder.';
  }
 }
 
@@ -4271,6 +4619,8 @@ function setFlashcardCategory(topic){
   return (!favoritesOnly||isVocabularyFavorite(card.nl))&&(flashcardCategory==='all'||card.topics.indexOf(flashcardCategory)>=0);
  });
  flashcardIndex=0;flashcardFlipped=false;renderTopicSelectors();updateFlashcardDisplay();
+ var assignButton=$('flashcard-assign-topic');
+ if(assignButton)assignButton.classList.toggle('hide',!tch||flashcardCategory==='all');
 }
 function startSelectedFlashcards(){
  lancerFlashcards($('flashcard-topic-filter')?$('flashcard-topic-filter').value:'all');
@@ -5143,7 +5493,7 @@ function itIsFreeOrOwned(v, u){
     if(t.classList&&t.classList.contains('cj-in')){chkOne(t);var n=t.parentNode.nextElementSibling,ni=n?n.querySelector('input'):null;if(ni)ni.focus();}
     else if(t.id==='dk-in')act('dkcheck');});
  var db=document.createElement('button');db.className='nav';db.id='dys-btn';db.textContent='Aa';db.title='Police adaptée dyslexie';db.setAttribute('aria-label','Police adaptée dyslexie');
- var last=nav.lastElementChild;nav.insertBefore(db,last);
+ var extra=nav.querySelector('#nav-extra')||nav,last=extra.lastElementChild;extra.insertBefore(db,last);
  function setDys(on){document.body.classList.toggle('dys',on);db.classList.toggle('dys-on',on);try{localStorage.setItem('zest-dys',on?'1':'0');}catch(e){}}
  db.onclick=function(){setDys(!document.body.classList.contains('dys'));};
  try{if(localStorage.getItem('zest-dys')==='1')setDys(true);}catch(e){}
@@ -5907,19 +6257,27 @@ window.switchTab=function(t){
   if(t==='mondes'){
     document.body.classList.remove('yaya-home');
     setMobileNavOpen(false);
+    closeMoreNav();
     var all=document.querySelectorAll('.tab');for(var i=0;i<all.length;i++)all[i].classList.add('hide');
     if(tab)tab.classList.remove('hide');
     var ns=document.querySelectorAll('.nav');for(var j=0;j<ns.length;j++)ns[j].classList.remove('on');
     if(nb)nb.classList.add('on');
+    if(g('nav-plus'))g('nav-plus').classList.add('on');
+    if(g('mobile-nav-plus'))g('mobile-nav-plus').classList.add('on');
+    document.querySelectorAll('.mobile-bottom-nav button').forEach(function(button){if(button.id!=='mobile-nav-plus')button.classList.remove('on');});
     window.scrollTo(0,0);renderMap();return;
   }
   if(t==='secondaire'){
     document.body.classList.remove('yaya-home');
     setMobileNavOpen(false);
+    closeMoreNav();
     var secondaryTabs=document.querySelectorAll('.tab');for(var k=0;k<secondaryTabs.length;k++)secondaryTabs[k].classList.add('hide');
     if(secondaryTab)secondaryTab.classList.remove('hide');
     var secondaryNavs=document.querySelectorAll('.nav');for(var m=0;m<secondaryNavs.length;m++)secondaryNavs[m].classList.remove('on');
     if(secondaryNav)secondaryNav.classList.add('on');
+    if(g('nav-plus'))g('nav-plus').classList.add('on');
+    if(g('mobile-nav-plus'))g('mobile-nav-plus').classList.add('on');
+    document.querySelectorAll('.mobile-bottom-nav button').forEach(function(button){if(button.id!=='mobile-nav-plus')button.classList.remove('on');});
     var current=g('breadcrumb-current');if(current)current.textContent='Mon secondaire';
     window.scrollTo(0,0);renderSecondaryProgram();return;
   }
@@ -6395,13 +6753,13 @@ if(trainingTab){
  /* ===== Rôles : le rôle est stocké dans Firestore sous « eleve », « professeur » ou « direction » ===== */
  var ROLES = {
   student: {
-   store: K.users, session: ZEST_SESSION_KEYS.student, cloud: 'eleve', label: 'Élève', fallbackName: 'Élève',
+  store: K.users, session: ZEST_SESSION_KEYS.student, cloud: 'student', label: 'Élève', fallbackName: 'Élève',
    validate: validatePseudo, normalize: function(v){ return v; },
    hint: 'Élève : suis ta progression, gagne des XP et personnalise ton avatar.',
    codeLabel: 'Code de ta classe (facultatif)', codePlaceholder: 'Donné par ton professeur', codeMax: 20, codeCaps: 'characters'
   },
   teacher: {
-   store: K.teachers, session: ZEST_SESSION_KEYS.teacher, cloud: 'professeur', label: 'Professeur', fallbackName: 'CLASSE',
+   store: K.teachers, session: ZEST_SESSION_KEYS.teacher, cloud: 'teacher', label: 'Professeur', fallbackName: 'CLASSE',
    validate: validateClassCode, normalize: function(v){ return v.toUpperCase(); },
    hint: 'Professeur : suis tes élèves, publie des quiz et épingle des annonces pour ta classe.',
    codeLabel: 'Code de ta classe (facultatif)', codePlaceholder: 'Généré automatiquement si vide', codeMax: 20, codeCaps: 'characters'
@@ -6415,9 +6773,10 @@ if(trainingTab){
  };
  var signupRole = 'student';
  function roleFromCloud(v){
-  var found = null;
-  Object.keys(ROLES).some(function(r){ if(ROLES[r].cloud === v){ found = r; return true; } return false; });
-  return found;
+  if(v==='student'||v==='eleve')return 'student';
+  if(v==='teacher'||v==='professeur')return 'teacher';
+  if(v==='direction')return 'direction';
+  return null;
  }
 
  /* ===== Interface : onglets Se connecter / Créer un compte, choix du rôle ===== */
@@ -6858,9 +7217,9 @@ if(trainingTab){
     runTransaction,
     setDoc,
     deleteDoc,
+    arrayUnion,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-  import { getAnalytics, isSupported as isAnalyticsSupported } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-analytics.js";
   const firebaseConfig = {
     apiKey: "AIzaSyCxXFAD4vbOqkqT83HrhjS6HPS-pw5FSNU",
     authDomain: "zest-app-ef673.firebaseapp.com",
@@ -6902,14 +7261,6 @@ if(trainingTab){
     "🧙": 4500,
     "💎": 4500,
     "🚀": 4500
-  });
-
-  // Analytics est facultatif : s’il n’est pas supporté (navigateur, cookies bloqués, hors ligne…),
-  // il ne doit surtout pas empêcher la connexion de fonctionner.
-  isAnalyticsSupported().then(function (supported) {
-    if (supported) getAnalytics(app);
-  }).catch(function (error) {
-    console.warn("[Zest · diagnostic] Analytics désactivé :", error);
   });
 
   const byId = function (id) { return document.getElementById(id); };
@@ -7233,6 +7584,7 @@ if(trainingTab){
       degre: Number(data.degre) || 0,
       teacherId: String(data.teacherId || ""),
       teacherCode: String(data.teacherCode || ""),
+      studentIds: Array.isArray(data.studentIds) ? data.studentIds : [],
       chapters: Array.isArray(data.chapters) ? data.chapters : [],
       activeChapterIds: Array.isArray(data.activeChapterIds) ? data.activeChapterIds : [],
       createdAt: storedCreatedAt && typeof storedCreatedAt.toMillis === "function"
@@ -7255,7 +7607,7 @@ if(trainingTab){
   }
 
   function requireStudentProfile(snapshot) {
-    if (!snapshot.exists() || snapshot.data().role !== "eleve") {
+    if (!snapshot.exists() || !["student", "eleve"].includes(snapshot.data().role)) {
       throw yayaOperationError("permission-denied", "Un profil élève est requis.");
     }
     return snapshot.data();
@@ -7263,12 +7615,14 @@ if(trainingTab){
 
   function readYayaBalances(data) {
     const xpBalance = data.xpBalance === undefined ? 0 : data.xpBalance;
+    const coins = data.coins === undefined ? xpBalance : data.coins;
     const yayaEnergy = data.yayaEnergy === undefined ? 100 : data.yayaEnergy;
     if (!Number.isSafeInteger(xpBalance) || xpBalance < 0
+        || !Number.isSafeInteger(coins) || coins < 0
         || !Number.isSafeInteger(yayaEnergy) || yayaEnergy < 0 || yayaEnergy > YAYA_ENERGY_LIMIT) {
       throw yayaOperationError("failed-precondition", "Le solde ou l’énergie de Yaya est invalide.");
     }
-    return { xpBalance: xpBalance, yayaEnergy: yayaEnergy };
+    return { xpBalance: xpBalance, coins: coins, yayaEnergy: yayaEnergy };
   }
 
   function createYayaActionId() {
@@ -7290,36 +7644,44 @@ if(trainingTab){
     if (!user) throw new Error("Une connexion est requise.");
     return user.getIdToken();
   };
-  window.zestFirebaseAwardQuizCoins = async function (sessionNetCoins) {
+  window.zestFirebaseAwardQuizCoins = async function (sessionXp, sessionNetCoins) {
     const user = await requireVerifiedFirebaseUser();
-    if (!Number.isSafeInteger(sessionNetCoins) || sessionNetCoins < 0 || sessionNetCoins > 200) {
+    if (!Number.isSafeInteger(sessionXp) || sessionXp < 0 || sessionXp > 200
+        || !Number.isSafeInteger(sessionNetCoins) || sessionNetCoins < 0 || sessionNetCoins > 200
+        || (sessionXp === 0 && sessionNetCoins === 0)) {
       throw new Error("Le gain de Pièces de cette session est invalide.");
     }
     const userRef = profileRef(user.uid);
     return runTransaction(db, async function (transaction) {
       const snapshot = await transaction.get(userRef);
-      if (!snapshot.exists() || snapshot.data().role !== "eleve") {
+      if (!snapshot.exists() || !["student", "eleve"].includes(snapshot.data().role)) {
         throw new Error("Un profil élève est requis.");
       }
       const data = snapshot.data();
-      const currentCoins = Number(data.xpBalance) || 0;
+      const currentXp = data.xpBalance === undefined ? 0 : data.xpBalance;
+      const currentCoins = data.coins === undefined ? currentXp : data.coins;
       const energy = Number(data.yayaEnergy);
       const lastRewardAt = data.lastRewardAt;
       if (lastRewardAt && typeof lastRewardAt.toMillis === "function"
           && Date.now() - lastRewardAt.toMillis() < 45000) {
         throw yayaOperationError("failed-precondition", "Prends le temps de bien terminer ton exercice avant de valider de nouveaux points.");
       }
-      if (!Number.isSafeInteger(currentCoins) || currentCoins < 0
+      if (!Number.isSafeInteger(currentXp) || currentXp < 0
+          || !Number.isSafeInteger(currentCoins) || currentCoins < 0
+          || currentXp + sessionXp > Number.MAX_SAFE_INTEGER
           || currentCoins + sessionNetCoins > Number.MAX_SAFE_INTEGER) {
-        throw new Error("Le solde de Pièces de ton profil est invalide.");
+        throw new Error("Le solde de ton profil est invalide.");
       }
+      const updatedXpBalance = currentXp + sessionXp;
       const updatedCoinBalance = currentCoins + sessionNetCoins;
       transaction.update(userRef, {
-        xpBalance: updatedCoinBalance,
+        xpBalance: updatedXpBalance,
+        coins: updatedCoinBalance,
         lastRewardAt: serverTimestamp()
       });
       return {
-        xpBalance: updatedCoinBalance,
+        xpBalance: updatedXpBalance,
+        coins: updatedCoinBalance,
         yayaEnergy: Number.isFinite(energy) ? energy : 100
       };
     });
@@ -7337,7 +7699,7 @@ if(trainingTab){
       const snapshot = await transaction.get(userRef);
       const data = requireStudentProfile(snapshot);
       const state = readYayaBalances(data);
-      if (state.xpBalance < item.cost) {
+      if (state.coins < item.cost) {
         throw yayaOperationError("failed-precondition", "Il n’y a pas assez de Pièces.");
       }
       const energyGained = Math.min(item.energy, YAYA_ENERGY_LIMIT - state.yayaEnergy);
@@ -7345,11 +7707,12 @@ if(trainingTab){
         throw yayaOperationError("failed-precondition", "Yaya a déjà toute son énergie.");
       }
       const updatedState = {
-        xpBalance: state.xpBalance - item.cost,
+        xpBalance: state.xpBalance,
+        coins: state.coins - item.cost,
         yayaEnergy: state.yayaEnergy + energyGained
       };
       transaction.update(userRef, {
-        xpBalance: updatedState.xpBalance,
+        coins: updatedState.coins,
         yayaEnergy: updatedState.yayaEnergy,
         yayaAction: { type: "food", itemId: itemId, actionId: purchaseId }
       });
@@ -7374,6 +7737,7 @@ if(trainingTab){
       if (ownedSkins.indexOf(itemId) >= 0 || unlockedSkins.indexOf(itemId) >= 0) {
         return {
           xpBalance: state.xpBalance,
+          coins: state.coins,
           yayaEnergy: state.yayaEnergy,
           ownedSkins: ownedSkins,
           unlockedSkins: unlockedSkins,
@@ -7381,21 +7745,22 @@ if(trainingTab){
           duplicate: true
         };
       }
-      if (state.xpBalance < cost) {
+      if (state.coins < cost) {
         throw yayaOperationError("failed-precondition", "Il n’y a pas assez de Pièces pour cet avatar.");
       }
       const updatedOwnedSkins = ownedSkins.concat(itemId);
       const updatedUnlockedSkins = Array.from(new Set(unlockedSkins.concat(itemId)));
-      const updatedBalance = state.xpBalance - cost;
+      const updatedBalance = state.coins - cost;
       transaction.update(userRef, {
-        xpBalance: updatedBalance,
+        coins: updatedBalance,
         ownedSkins: updatedOwnedSkins,
         unlockedSkins: updatedUnlockedSkins,
         equippedSkin: itemId,
         yayaAction: { type: "skin", itemId: itemId, actionId: createYayaActionId() }
       });
       return {
-        xpBalance: updatedBalance,
+        xpBalance: state.xpBalance,
+        coins: updatedBalance,
         yayaEnergy: state.yayaEnergy,
         ownedSkins: updatedOwnedSkins,
         unlockedSkins: updatedUnlockedSkins,
@@ -7413,12 +7778,16 @@ if(trainingTab){
       const unlocked = Array.isArray(data.unlockedSkins)
         ? data.unlockedSkins
         : (Array.isArray(data.ownedSkins) ? data.ownedSkins : []);
-      const allowed = itemId === "" || unlocked.indexOf(itemId) >= 0
-        || itemId === "🦊" || itemId === "🌸";
+      const isFreeSkin = itemId === "🦊" || itemId === "🌸";
+      const allowed = itemId === "" || unlocked.indexOf(itemId) >= 0 || isFreeSkin;
       if (!allowed) throw yayaOperationError("failed-precondition", "Cet avatar n’est pas encore déverrouillé.");
-      transaction.update(userRef, { equippedSkin: itemId });
+      const updatedUnlocked = isFreeSkin && unlocked.indexOf(itemId) < 0
+        ? unlocked.concat(itemId)
+        : unlocked;
+      transaction.update(userRef, { equippedSkin: itemId, unlockedSkins: updatedUnlocked });
       return {
         xpBalance: readYayaBalances(data).xpBalance,
+        coins: readYayaBalances(data).coins,
         yayaEnergy: readYayaBalances(data).yayaEnergy,
         ownedSkins: Array.isArray(data.ownedSkins) ? data.ownedSkins : [],
         unlockedSkins: unlocked,
@@ -7451,14 +7820,14 @@ if(trainingTab){
           actionId: createYayaActionId()
         }
       });
-      return { xpBalance: state.xpBalance, yayaEnergy: updatedEnergy };
+      return { xpBalance: state.xpBalance, coins: state.coins, yayaEnergy: updatedEnergy };
     });
   };
 
   async function requireTeacherProfile() {
     const user = await requireVerifiedFirebaseUser();
     const snapshot = await getDoc(profileRef(user.uid));
-    if (!snapshot.exists() || snapshot.data().role !== "professeur") {
+    if (!snapshot.exists() || !["teacher", "professeur"].includes(snapshot.data().role)) {
       throw new Error("Seul le professeur propriétaire peut gérer ces classes.");
     }
     return { user: user, profile: snapshot.data() };
@@ -7496,31 +7865,36 @@ if(trainingTab){
       throw new Error("Les informations de la classe sont incomplètes ou invalides.");
     }
     const ref = classRef(classId);
-    if (!input._isNew) {
-      const current = await getDoc(ref);
-      if (!current.exists() || current.data().teacherId !== owner.user.uid) {
-        throw new Error("Cette classe n’existe pas ou ne t’appartient pas.");
-      }
-    }
     const invite = inviteRef(code);
     const createdAt = Number(input.createdAt) || Date.now();
-    const record = {
-      teacherId: owner.user.uid,
-      teacherCode: String(input.teacherCode || owner.profile.displayName || ""),
-      name: name,
-      code: code,
-      annee: annee,
-      degre: degre,
-      chapters: Array.isArray(input.chapters) ? input.chapters : [],
-      activeChapterIds: Array.isArray(input.activeChapterIds) ? input.activeChapterIds : [],
-      createdAt: createdAt,
-      updatedAt: serverTimestamp()
-    };
+    let record;
     await runTransaction(db, async function (transaction) {
+      const classSnapshot = await transaction.get(ref);
       const inviteSnapshot = await transaction.get(invite);
+      if (classSnapshot.exists() && classSnapshot.data().teacherId !== owner.user.uid) {
+        throw new Error("Cette classe n’existe pas ou ne t’appartient pas.");
+      }
       if (inviteSnapshot.exists() && inviteSnapshot.data().classId !== classId) {
         throw new Error("Ce code de classe est déjà utilisé. Renomme ou recrée la classe.");
       }
+      if (!input._isNew && !classSnapshot.exists()) {
+        throw new Error("Cette classe n’existe pas ou ne t’appartient pas.");
+      }
+      record = {
+        teacherId: owner.user.uid,
+        teacherCode: String(input.teacherCode || owner.profile.displayName || ""),
+        name: name,
+        code: code,
+        annee: annee,
+        degre: degre,
+        studentIds: classSnapshot.exists() && Array.isArray(classSnapshot.data().studentIds)
+          ? classSnapshot.data().studentIds
+          : [],
+        chapters: Array.isArray(input.chapters) ? input.chapters : [],
+        activeChapterIds: Array.isArray(input.activeChapterIds) ? input.activeChapterIds : [],
+        createdAt: classSnapshot.exists() ? classSnapshot.data().createdAt : createdAt,
+        updatedAt: serverTimestamp()
+      };
       transaction.set(ref, record);
       transaction.set(invite, {
         code: code,
@@ -7576,26 +7950,185 @@ if(trainingTab){
 
   window.zestFirebaseJoinClass = async function (value) {
     const user = await requireVerifiedFirebaseUser();
-    const current = await getDoc(profileRef(user.uid));
-    if (!current.exists() || current.data().role !== "eleve") {
-      throw new Error("Seul un profil élève peut rejoindre une classe.");
+    const code = normalizedInviteCode(value);
+    if (!code) throw new Error("Saisis le code fourni par ton professeur.");
+    const userRef = profileRef(user.uid);
+    let membership;
+    let joinedClass;
+    await runTransaction(db, async function (transaction) {
+      const profileSnapshot = await transaction.get(userRef);
+      if (!profileSnapshot.exists() || !["student", "eleve"].includes(profileSnapshot.data().role)) {
+        throw new Error("Seul un profil élève peut rejoindre une classe.");
+      }
+      const inviteSnapshot = await transaction.get(inviteRef(code));
+      if (!inviteSnapshot.exists()) throw new Error("Ce code de classe est introuvable.");
+      const invite = inviteSnapshot.data();
+      const classId = String(invite.classId || "");
+      const className = String(invite.className || invite.name || "");
+      if (!classId || !invite.teacherId || !className) {
+        throw new Error("Cette classe n’est plus disponible.");
+      }
+      membership = {
+        id: classId,
+        name: className,
+        code: code,
+        annee: Number(invite.annee) || 0,
+        degre: Number(invite.degre) || 0,
+        teacherId: String(invite.teacherId),
+        teacherCode: String(invite.teacherCode)
+      };
+      const newClassRef = classRef(classId);
+      const oldClassId = String(profileSnapshot.data().classId || "");
+      const oldClassRef = oldClassId && oldClassId !== classId ? classRef(oldClassId) : null;
+      const oldClassSnapshot = oldClassRef ? await transaction.get(oldClassRef) : null;
+      const fields = {
+        classId: membership.id,
+        className: membership.name,
+        annee: membership.annee,
+        degre: membership.degre,
+        teacherId: membership.teacherId,
+        classCode: membership.teacherCode,
+        inviteCode: membership.code,
+        updatedAt: serverTimestamp()
+      };
+      transaction.update(userRef, fields);
+      transaction.update(newClassRef, { studentIds: arrayUnion(user.uid), updatedAt: serverTimestamp() });
+      if (oldClassRef && oldClassSnapshot && oldClassSnapshot.exists()) {
+        const oldStudents = Array.isArray(oldClassSnapshot.data().studentIds)
+          ? oldClassSnapshot.data().studentIds
+          : [];
+        if (oldStudents.indexOf(user.uid) >= 0) {
+          transaction.update(oldClassRef, {
+            studentIds: oldStudents.filter(function (studentId) { return studentId !== user.uid; }),
+            updatedAt: serverTimestamp()
+          });
+        }
+      }
+    });
+    const joinedSnapshot = await getDoc(classRef(membership.id));
+    if (!joinedSnapshot.exists()) throw new Error("Cette classe n’est plus disponible.");
+    joinedClass = classFromData(joinedSnapshot.id, joinedSnapshot.data());
+    return joinedClass;
+  };
+
+  window.zestFirebaseSetRole = async function (targetRole) {
+    if (targetRole !== "student" && targetRole !== "teacher") {
+      throw new Error("Ce changement de profil n’est pas disponible.");
     }
-    const membership = await window.zestFirebaseResolveInvite(value);
-    if (!membership) throw new Error("Ce code de classe est introuvable.");
-    const fields = {
-      classId: membership.id,
-      className: membership.name,
-      annee: membership.annee,
-      degre: membership.degre,
-      teacherId: membership.teacherId,
-      classCode: membership.teacherCode,
-      inviteCode: membership.code,
-      updatedAt: serverTimestamp()
-    };
-    await setDoc(profileRef(user.uid), fields, { merge: true });
-    const classroomSnapshot = await getDoc(classRef(membership.id));
-    if (!classroomSnapshot.exists()) throw new Error("Cette classe n’est plus disponible.");
-    return classFromData(classroomSnapshot.id, classroomSnapshot.data());
+    const user = await requireVerifiedFirebaseUser();
+    const userRef = profileRef(user.uid);
+    const current = await getDoc(userRef);
+    if (!current.exists()) throw new Error("Le profil est introuvable.");
+    const data = current.data();
+    const currentRole = ["teacher", "professeur"].includes(data.role) ? "teacher"
+      : ["student", "eleve"].includes(data.role) ? "student" : null;
+    if (!currentRole) throw new Error("Ce type de profil ne peut pas être modifié ici.");
+    if (currentRole === targetRole) return;
+    if (window.zestCloud && window.zestCloud.active) await window.zestCloud.flush();
+    const membershipId = String(data.classId || "");
+    const membershipRef = membershipId ? classRef(membershipId) : null;
+    await runTransaction(db, async function (transaction) {
+      const profileSnapshot = await transaction.get(userRef);
+      const membershipSnapshot = membershipRef ? await transaction.get(membershipRef) : null;
+      if (!profileSnapshot.exists()) throw new Error("Le profil est introuvable.");
+      const latest = profileSnapshot.data();
+      const latestRole = ["teacher", "professeur"].includes(latest.role) ? "teacher"
+        : ["student", "eleve"].includes(latest.role) ? "student" : null;
+      if (latestRole !== currentRole) throw new Error("Le profil a changé. Recharge la page et réessaie.");
+      const update = { role: targetRole, updatedAt: serverTimestamp() };
+      if (targetRole === "teacher") {
+        update.classId = "";
+        update.className = "";
+        update.annee = 0;
+        update.degre = 0;
+        update.teacherId = "";
+        update.classCode = String(latest.displayName || "Professeur");
+        update.inviteCode = "";
+      }
+      transaction.update(userRef, update);
+      if (targetRole === "teacher" && membershipRef && membershipSnapshot && membershipSnapshot.exists()) {
+        const students = Array.isArray(membershipSnapshot.data().studentIds)
+          ? membershipSnapshot.data().studentIds
+          : [];
+        if (students.indexOf(user.uid) >= 0) {
+          transaction.update(membershipRef, {
+            studentIds: students.filter(function (studentId) { return studentId !== user.uid; }),
+            updatedAt: serverTimestamp()
+          });
+        }
+      }
+    });
+    const refreshed = await getDoc(userRef);
+    if (!refreshed.exists()) throw new Error("Le profil mis à jour n’a pas pu être chargé.");
+    const result = window.zestLocal.applyCloudProfile(user.uid, user.email || "", refreshed.data());
+    window.zestFirebaseUser = user;
+    if (targetRole === "teacher" && result) {
+      const classes = await window.zestFirebaseLoadTeacherClasses();
+      window.zestLocal.setTeacherClasses(result.key, classes);
+    } else if (targetRole === "student") {
+      try {
+        const state = await window.zestFirebaseGetYayaState();
+        if (typeof window.applyYayaProfileState === "function") window.applyYayaProfileState(state);
+      } catch (error) {
+        console.warn("[Zest] Le solde de Yaya n’a pas pu être actualisé après le changement de profil.", error);
+      }
+    }
+    updateSessionBox(user);
+    if (typeof window.renderAll === "function") window.renderAll();
+  };
+
+  window.zestFirebaseListClassAssignments = async function (classId) {
+    await requireVerifiedFirebaseUser();
+    const snapshots = await getDocs(collection(db, "classes", String(classId), "assignments"));
+    return snapshots.docs.map(function (snapshot) {
+      const data = snapshot.data();
+      return {
+        id: snapshot.id,
+        type: String(data.type || ""),
+        targetId: String(data.targetId || ""),
+        label: String(data.label || ""),
+        note: String(data.note || ""),
+        createdAt: data.createdAt && typeof data.createdAt.toMillis === "function"
+          ? data.createdAt.toMillis()
+          : 0
+      };
+    }).sort(function (a, b) { return b.createdAt - a.createdAt; });
+  };
+
+  window.zestFirebaseCreateClassAssignment = async function (classId, assignment) {
+    const owner = await requireTeacherProfile();
+    const id = String(classId || "");
+    const type = String(assignment && assignment.type || "");
+    const targetId = String(assignment && assignment.targetId || "").trim();
+    const label = String(assignment && assignment.label || "").trim();
+    const note = String(assignment && assignment.note || "").trim();
+    if (!id || ["word", "theme", "chapter"].indexOf(type) < 0 ||
+        !targetId || targetId.length > 120 || !label || label.length > 160 || note.length > 240) {
+      throw new Error("Vérifie le thème, le mot ou le chapitre choisi.");
+    }
+    const classroom = await getDoc(classRef(id));
+    if (!classroom.exists() || classroom.data().teacherId !== owner.user.uid) {
+      throw new Error("Cette classe ne t’appartient pas.");
+    }
+    const assignmentRef = doc(collection(db, "classes", id, "assignments"));
+    await setDoc(assignmentRef, {
+      type: type,
+      targetId: targetId,
+      label: label,
+      note: note,
+      createdAt: serverTimestamp()
+    });
+    return { id: assignmentRef.id, type: type, targetId: targetId, label: label, note: note };
+  };
+
+  window.zestFirebaseDeleteClassAssignment = async function (classId, assignmentId) {
+    const owner = await requireTeacherProfile();
+    const id = String(classId || "");
+    const classroom = await getDoc(classRef(id));
+    if (!classroom.exists() || classroom.data().teacherId !== owner.user.uid) {
+      throw new Error("Cette classe ne t’appartient pas.");
+    }
+    await deleteDoc(doc(db, "classes", id, "assignments", String(assignmentId || "")));
   };
 
   window.zestFirebaseDeleteClass = async function (input) {
@@ -7640,9 +8173,10 @@ if(trainingTab){
       totalScore: 0,
       gamesPlayed: 0,
       xpBalance: 0,
-          ownedSkins: [],
-          unlockedSkins: [],
-          equippedSkin: "",
+      coins: 0,
+      ownedSkins: [],
+      unlockedSkins: [],
+      equippedSkin: "",
       yayaEnergy: 100,
       progressJson: JSON.stringify(progress),
       mistakesHistory: Array.isArray(progress.mistakesHistory) ? progress.mistakesHistory : [],
@@ -7945,6 +8479,11 @@ if(trainingTab){
       const membership = window.zestLocal.getStudentMembership(result.key);
       if (membership && membership.classId) {
         try {
+          const cachedClass = window.zestLocal.getStudentClass(result.key);
+          if (cachedClass && cachedClass.code && typeof window.zestFirebaseJoinClass === "function") {
+            const joinedClass = await window.zestFirebaseJoinClass(cachedClass.code);
+            window.zestLocal.applyStudentClass(joinedClass);
+          }
           const classroom = await window.zestFirebaseLoadStudentClass(membership.classId);
           if (classroom) window.zestLocal.applyStudentClass(classroom);
         } catch (classError) {
@@ -7965,6 +8504,7 @@ if(trainingTab){
     cloud.start(user.uid);
     if (result.keepLocal) cloud.schedule();
     else cloud.lastSnapshot = cloud.snapshot();
+    if (typeof window.refreshClassroom === "function") window.refreshClassroom(true);
     return true;
   }
 
@@ -8952,10 +9492,11 @@ window.renderVocab=function(){
   var metadata=dictionaryItemMeta(word),topics=vocabularyTopics(word),article=metadata.article||dictionaryArticleFromTerm(word[0]).article;
   var corpus=[word[0],word[1],word[2],word[3],typeof word[4]==='string'?word[4]:'',(metadata.pluriel||''),(metadata.categories||[]).join(' ')].join(' ');
   var reviewKey=dictionaryReviewKey(metadata.nl||word[0]);
+  var teacherAssigned=!!(window.zestAssignedWordKeys&&window.zestAssignedWordKeys[reviewKey]);
   return (cat==='all'||topics.indexOf(cat)>=0)&&
    (dictionaryArticleFilter==='all'||article===dictionaryArticleFilter)&&
    (!favoritesOnly||isVocabularyFavorite(word[0]))&&
-   (!dictionaryReviewsOnly||!!dictionaryReviews[reviewKey])&&
+   (!dictionaryReviewsOnly||!!dictionaryReviews[reviewKey]||teacherAssigned)&&
    (!normalizedQuery||normalizeDictionaryText(corpus).indexOf(normalizedQuery)>=0);
  });
  var hasGlobalSearchMatch=!normalizedQuery||W.some(function(word){
@@ -8970,7 +9511,7 @@ window.renderVocab=function(){
  if(title)title.textContent=dictionaryReviewsOnly?'À réviser — '+categoryName:categoryName;
  if(summary)summary.textContent=(filtered.length>dictionaryVisibleCount?'Affichage de '+dictionaryVisibleCount+' sur ':'')+filtered.length+' résultat'+(filtered.length===1?'':'s')+(query?' pour cette recherche':' dans ce thème')+' · '+flashCount+' carte'+(flashCount===1?'':'s')+' de révision';
  if(testButton){testButton.disabled=flashCount===0;testButton.textContent=flashCount?'Se tester':'Aucune flashcard disponible';testButton.setAttribute('aria-label',flashCount?'Se tester avec les flashcards du thème '+categoryName:'Aucune flashcard disponible pour '+categoryName);}
- var reviewButton=$('dictionary-review-filter'),reviewCount=Object.keys(dictionaryReviews).length;
+ var reviewButton=$('dictionary-review-filter'),assignedReviewCount=Object.keys(window.zestAssignedWordKeys||{}).filter(function(key){return !dictionaryReviews[key];}).length,reviewCount=Object.keys(dictionaryReviews).length+assignedReviewCount;
  if(reviewButton){reviewButton.classList.toggle('on',dictionaryReviewsOnly);reviewButton.textContent=dictionaryReviewsOnly?'Masquer À réviser':'À réviser ('+reviewCount+')';}
  var html='';
  if(dictionaryAIState.success&&dictionaryAIState.query===query&&dictionaryAIState.item){
@@ -8988,7 +9529,7 @@ window.renderVocab=function(){
  filtered.slice(0,dictionaryVisibleCount).forEach(function(word){
   var metadata=dictionaryItemMeta(word),term=metadata.nl||dictionaryArticleFromTerm(word[0]).nl;
   var article=metadata.article||dictionaryArticleFromTerm(word[0]).article;
-  var reviewKey=dictionaryReviewKey(term),saved=!!dictionaryReviews[reviewKey],favorite=isVocabularyFavorite(word[0]);
+  var reviewKey=dictionaryReviewKey(term),saved=!!dictionaryReviews[reviewKey],favorite=isVocabularyFavorite(word[0]),teacherAssigned=!!(window.zestAssignedWordKeys&&window.zestAssignedWordKeys[reviewKey]);
   var isGrammar=word[2]==='Grammaire'&&Array.isArray(metadata.grammarDetails||word[4]);
   var originalIndex=W.indexOf(word),details=metadata.grammarDetails||word[4];
   var classes=article==='de'?'de':article==='het'?'het':'none';
@@ -9000,9 +9541,10 @@ window.renderVocab=function(){
    (metadata.pluriel&&metadata.pluriel!=='—'?'<p class="dictionary-word-meta"><b>'+((metadata.categories||[]).indexOf('Temps primitifs')>=0?'Formes verbales':'Pluriel / formes')+':</b> '+esc(metadata.pluriel)+'</p>':'')+
    (word[3]||typeof word[4]==='string'&&word[4].trim()?'<div class="dictionary-example">'+(word[3]?'<span class="vocab-example-nl">« '+esc(word[3])+' »</span>':'')+(typeof word[4]==='string'&&word[4].trim()?'<span class="vocab-example-fr">'+esc(word[4])+'</span>':'')+'</div>':'')+
    (isGrammar?'<button class="link" type="button" data-dictionary-grammar="'+originalIndex+'">'+(expandedGrammar[originalIndex]?'Masquer les détails':'Afficher les détails de grammaire')+'</button>'+(expandedGrammar[originalIndex]?'<div class="dictionary-grammar-details"><ul>'+details.map(function(line){return '<li>'+esc(line)+'</li>';}).join('')+'</ul></div>':''):'')+
-   '<span class="tag">'+esc(word[2])+'</span>'+((metadata.categories||[]).filter(function(topic){return topic!==word[2]&&/Cap sur la 1ère|Temps primitifs|Vocabulaire — Les Animaux/.test(topic);}).map(function(topic){return '<span class="tag">'+esc(topic)+'</span>';}).join(''))+'<div class="dictionary-actions">'+
+   '<span class="tag">'+esc(word[2])+'</span>'+(teacherAssigned?'<span class="class-assignment-prof">Prof</span>':'')+((metadata.categories||[]).filter(function(topic){return topic!==word[2]&&/Cap sur la 1ère|Temps primitifs|Vocabulaire — Les Animaux/.test(topic);}).map(function(topic){return '<span class="tag">'+esc(topic)+'</span>';}).join(''))+'<div class="dictionary-actions">'+
    '<button class="btn sm green" type="button" data-dictionary-audio="'+esc(encodeURIComponent(term))+'">Écouter</button>'+
    '<button class="btn sm dictionary-review-button'+(saved?' is-saved':'')+'" type="button" data-dictionary-review="'+esc(encodeURIComponent(term))+'">'+(saved?'Retirer de la liste':'À réviser')+'</button>'+
+   (tch?'<button class="btn sm" type="button" data-class-assignment="word" data-target-id="'+esc(term)+'" data-label="'+esc(term+' — '+word[1])+'">Envoyer à la classe</button>':'')+
    '</div></article>';
  });
  if(filtered.length>dictionaryVisibleCount)html+='<div class="dictionary-ai-offer center"><button class="btn sm" type="button" data-dictionary-more>Afficher les 80 mots suivants ('+(filtered.length-dictionaryVisibleCount)+' restants)</button></div>';
