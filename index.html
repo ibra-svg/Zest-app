@@ -1243,10 +1243,6 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 
   <h3>🎯 Difficultés par sujet (Erreurs analysées)</h3><div id="mistakes"></div>
   <div id="mistake-practice" class="hide"></div>
-  <div class="teacher-mode-setting">
-   <label><input id="teacher-mode-toggle-student" type="checkbox" onchange="changeTeacherMode(this.checked)"> Mode Enseignant</label>
-   <p>Active cet espace pour créer une classe et donner des révisions.</p>
-  </div>
   <span class="acct-actions"><button class="btn red sm" onclick="zestLogout()">Se déconnecter</button><button class="btn sm btn-danger-outline" type="button" onclick="openDeleteAccount()">Supprimer mon compte</button></span>
  </div>
 
@@ -1272,10 +1268,11 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <div id="a-stats"></div>
    <button class="btn red full" onclick="factoryReset()">🗑 Reset total</button>
   </div>
-  <div class="teacher-mode-setting">
-   <label><input id="teacher-mode-toggle-teacher" type="checkbox" checked onchange="changeTeacherMode(this.checked)"> Mode Enseignant</label>
-   <p>Désactive-le pour revenir à ton espace élève.</p>
-  </div>
+ </div>
+
+ <div id="teacherModeContainer" class="teacher-mode-setting" style="display: none;">
+  <label><input type="checkbox" id="teacherModeToggle" checked disabled> Mode Enseignant</label>
+  <p>Ton compte est en mode enseignant.</p>
  </div>
 
  <div id="portail-direction" class="card hide" style="border-color:#d97706">
@@ -3664,9 +3661,6 @@ function renderClassroom(){
  show('classroom-guest',!isStudent&&!isTeacher);
  show('classroom-student',isStudent);
  show('classroom-teacher',isTeacher);
- var studentToggle=$('teacher-mode-toggle-student'),teacherToggle=$('teacher-mode-toggle-teacher');
- if(studentToggle)studentToggle.checked=isTeacher;
- if(teacherToggle)teacherToggle.checked=isTeacher;
  if(isStudent){
   var profile=me(),classData=window.zestLocal&&window.zestLocal.getStudentClass(stu);
   var activeOwner=window.zestFirebaseUser&&window.zestFirebaseUser.uid||profile&&profile.fbUid||stu;
@@ -3745,31 +3739,6 @@ window.createClassroomClass=function(){
  say(message,'Classe créée. Ton code à six caractères est prêt à partager.',true);
  renderClassroom();
  syncTeacherClass(record);
-};
-window.changeTeacherMode=function(enabled){
- var checkboxStudent=$('teacher-mode-toggle-student'),checkboxTeacher=$('teacher-mode-toggle-teacher');
- var desired=!!enabled,current=!!tch&&!dir;
- if(desired===current)return;
- if(!confirm(desired?'Activer l’espace professeur pour gérer une classe ?':'Revenir à ton espace élève ?')){
-  if(checkboxStudent)checkboxStudent.checked=current;if(checkboxTeacher)checkboxTeacher.checked=current;return;
- }
- var status=desired?'classroom-teacher-message':'firebase-session-message';
- if(checkboxStudent)checkboxStudent.disabled=true;if(checkboxTeacher)checkboxTeacher.disabled=true;
- if(typeof window.zestFirebaseSetRole!=='function'){
-  say(status,'Le changement de profil n’est pas disponible pour le moment.',false);
-  if(checkboxStudent)checkboxStudent.checked=current;if(checkboxTeacher)checkboxTeacher.checked=current;
-  if(checkboxStudent)checkboxStudent.disabled=false;if(checkboxTeacher)checkboxTeacher.disabled=false;return;
- }
- window.zestFirebaseSetRole(desired?'teacher':'student').then(function(){
-  say('firebase-session-message',desired?'Espace professeur activé.':'Espace élève activé.',true);
-  return window.refreshClassroom(true);
- }).catch(function(error){
-  console.error('[Zest] Changement de profil :',error);
-  say(status,'Le changement de profil n’a pas pu être enregistré. Réessaie.',false);
-  if(checkboxStudent)checkboxStudent.checked=current;if(checkboxTeacher)checkboxTeacher.checked=current;
- }).finally(function(){
-  if(checkboxStudent)checkboxStudent.disabled=false;if(checkboxTeacher)checkboxTeacher.disabled=false;
- });
 };
 function createClassAssignmentModal(type,targetId,label){
  var classes=teacherClassList(),modal=$('modal'),box=$('mbox');
@@ -6998,6 +6967,12 @@ if(trainingTab){
  };
 
  /* ===== Session locale ===== */
+ function setTeacherModeVisibility(role){
+  var container=$('teacherModeContainer'),toggle=$('teacherModeToggle');
+  var isTeacher=role==='teacher'||role==='professeur';
+  if(container)container.style.display=isTeacher?'block':'none';
+  if(toggle)toggle.checked=isTeacher;
+ }
  function setSession(role, key){
   stu = null; tch = null; dir = null;
   Object.keys(ZEST_SESSION_KEYS).forEach(function(r){ rm(ZEST_SESSION_KEYS[r]); });
@@ -7006,6 +6981,7 @@ if(trainingTab){
   renderAll();
  }
  function clearSession(){
+  setTeacherModeVisibility('');
   if(!(stu || tch || dir)) return;
   stu = null; tch = null; dir = null;
   Object.keys(ZEST_SESSION_KEYS).forEach(function(r){ rm(ZEST_SESSION_KEYS[r]); });
@@ -7014,6 +6990,7 @@ if(trainingTab){
 
  /* Charge le profil Firestore (users/{uid}) dans l’application et ouvre la session correspondante. */
  function applyCloudProfile(uid, email, d){
+  setTeacherModeVisibility(d&&d.role);
   var role = roleFromCloud(d && d.role);
   if(!role) return null;
   var cfg = ROLES[role], store = ld(cfg.store, {}), key = findKeyByUid(store, uid);
@@ -8009,72 +7986,6 @@ if(trainingTab){
     if (!joinedSnapshot.exists()) throw new Error("Cette classe n’est plus disponible.");
     joinedClass = classFromData(joinedSnapshot.id, joinedSnapshot.data());
     return joinedClass;
-  };
-
-  window.zestFirebaseSetRole = async function (targetRole) {
-    if (targetRole !== "student" && targetRole !== "teacher") {
-      throw new Error("Ce changement de profil n’est pas disponible.");
-    }
-    const user = await requireVerifiedFirebaseUser();
-    const userRef = profileRef(user.uid);
-    const current = await getDoc(userRef);
-    if (!current.exists()) throw new Error("Le profil est introuvable.");
-    const data = current.data();
-    const currentRole = ["teacher", "professeur"].includes(data.role) ? "teacher"
-      : ["student", "eleve"].includes(data.role) ? "student" : null;
-    if (!currentRole) throw new Error("Ce type de profil ne peut pas être modifié ici.");
-    if (currentRole === targetRole) return;
-    if (window.zestCloud && window.zestCloud.active) await window.zestCloud.flush();
-    const membershipId = String(data.classId || "");
-    const membershipRef = membershipId ? classRef(membershipId) : null;
-    await runTransaction(db, async function (transaction) {
-      const profileSnapshot = await transaction.get(userRef);
-      const membershipSnapshot = membershipRef ? await transaction.get(membershipRef) : null;
-      if (!profileSnapshot.exists()) throw new Error("Le profil est introuvable.");
-      const latest = profileSnapshot.data();
-      const latestRole = ["teacher", "professeur"].includes(latest.role) ? "teacher"
-        : ["student", "eleve"].includes(latest.role) ? "student" : null;
-      if (latestRole !== currentRole) throw new Error("Le profil a changé. Recharge la page et réessaie.");
-      const update = { role: targetRole, updatedAt: serverTimestamp() };
-      if (targetRole === "teacher") {
-        update.classId = "";
-        update.className = "";
-        update.annee = 0;
-        update.degre = 0;
-        update.teacherId = "";
-        update.classCode = String(latest.displayName || "Professeur");
-        update.inviteCode = "";
-      }
-      transaction.update(userRef, update);
-      if (targetRole === "teacher" && membershipRef && membershipSnapshot && membershipSnapshot.exists()) {
-        const students = Array.isArray(membershipSnapshot.data().studentIds)
-          ? membershipSnapshot.data().studentIds
-          : [];
-        if (students.indexOf(user.uid) >= 0) {
-          transaction.update(membershipRef, {
-            studentIds: students.filter(function (studentId) { return studentId !== user.uid; }),
-            updatedAt: serverTimestamp()
-          });
-        }
-      }
-    });
-    const refreshed = await getDoc(userRef);
-    if (!refreshed.exists()) throw new Error("Le profil mis à jour n’a pas pu être chargé.");
-    const result = window.zestLocal.applyCloudProfile(user.uid, user.email || "", refreshed.data());
-    window.zestFirebaseUser = user;
-    if (targetRole === "teacher" && result) {
-      const classes = await window.zestFirebaseLoadTeacherClasses();
-      window.zestLocal.setTeacherClasses(result.key, classes);
-    } else if (targetRole === "student") {
-      try {
-        const state = await window.zestFirebaseGetYayaState();
-        if (typeof window.applyYayaProfileState === "function") window.applyYayaProfileState(state);
-      } catch (error) {
-        console.warn("[Zest] Le solde de Yaya n’a pas pu être actualisé après le changement de profil.", error);
-      }
-    }
-    updateSessionBox(user);
-    if (typeof window.renderAll === "function") window.renderAll();
   };
 
   window.zestFirebaseListClassAssignments = async function (classId) {
