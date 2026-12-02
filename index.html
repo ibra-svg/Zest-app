@@ -1191,6 +1191,31 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <p id="pseudo-change-msg" class="msg" style="margin-top:6px"></p>
   </div>
 
+  <section class="box" id="friend-competition" aria-labelledby="friend-competition-title">
+   <div class="row"><div><h3 id="friend-competition-title">Top Amis &amp; Compétition</h3><p class="sub" style="margin:4px 0">Compare tes XP de la semaine avec tes amis.</p></div><span class="tag" id="friend-round-countdown">Fin du round dans…</span></div>
+   <div class="row" style="margin:10px 0">
+    <div><b id="friend-self-pseudo">Chargement…</b><div class="sub">Ton pseudo de compétition</div></div>
+    <button class="btn sm" type="button" id="friend-change-pseudo">Nouveau pseudo</button>
+   </div>
+   <div class="row hide" id="friend-pseudo-editor" style="gap:8px;margin-bottom:10px">
+    <input class="inp" id="friend-pseudo-input" type="text" maxlength="24" placeholder="Choisis un pseudo" autocomplete="off" style="margin:0;flex:1">
+    <button class="btn sm grad" type="button" id="friend-save-pseudo">Enregistrer</button>
+    <button class="btn sm" type="button" id="friend-cancel-pseudo">Annuler</button>
+   </div>
+   <div class="row" style="margin:8px 0 14px">
+    <code id="friend-self-code">ZST-----</code>
+    <button class="btn sm" type="button" id="friend-copy-code">Copier</button>
+   </div>
+   <div class="row" style="gap:8px">
+    <input class="inp" id="friend-code-input" type="text" maxlength="8" placeholder="Code d’un ami : ZST-1234" autocomplete="off" autocapitalize="characters" style="margin:0;flex:1">
+    <button class="btn sm grad" type="button" id="friend-add-button">Ajouter</button>
+   </div>
+   <p class="sub" style="margin:6px 0">Utilise un pseudo qui ne révèle pas ton nom ni ton adresse e-mail.</p>
+   <p class="msg" id="friend-action-message" role="status" aria-live="polite"></p>
+   <h4 style="margin:14px 0 8px">Classement de la semaine</h4>
+   <div id="friend-leaderboard" aria-live="polite"><p class="sub">Chargement du classement…</p></div>
+  </section>
+
   <div class="grid3" style="margin-bottom:14px">
    <div class="box"><small class="sub">PARTIES</small><h2 id="st-games" style="color:var(--accent);font-size:30px">0</h2></div>
    <div class="box"><small class="sub">XP TOTAL</small><h2 id="st-score" style="color:#f59e0b;font-size:30px">0 XP</h2></div>
@@ -1533,7 +1558,7 @@ var ZEST_THEME_LABELS={clair:'Clair',chaud:'Chaud',sombre:'Sombre'};
   } catch(e){}
 })();
 
-var stu = null, tch = null, dir = null;
+var stu = null, tch = null, dir = null, suppressAutoXpSync = false;
 var ZEST_SESSION_KEYS = {student:'zest-home-user', teacher:'zest-logged-teacher', direction:'zest-logged-dir'};
 rm('zest-otp-verified-sessions-v1');
 (function restoreLocalSession(){
@@ -1553,7 +1578,21 @@ rm('zest-otp-verified-sessions-v1');
 })();
 
 function me(){ return stu ? ld(K.users, {})[stu] : null; }
-function saveMe(fn){ var u = ld(K.users, {}); if (stu && u[stu]) { fn(u[stu]); sv(K.users, u); } }
+function saveMe(fn){
+ var u = ld(K.users, {}), user = stu && u[stu], oldScore = user ? Number(user.totalScore) || 0 : 0;
+ if(!user)return;
+ fn(user);
+ var earnedXp=Math.max(0,(Number(user.totalScore)||0)-oldScore);
+ sv(K.users,u);
+ if(earnedXp>0&&!suppressAutoXpSync&&window.zestFirebaseUser){
+  if(typeof window.zestFirebaseRecordExerciseXp==='function'){
+   window.zestFirebaseRecordExerciseXp(earnedXp).catch(function(error){
+    console.error('[Zest] Synchronisation des XP hebdomadaires :',error);
+    if(error&&error.code==='failed-precondition')say('friend-action-message','Prends le temps de bien terminer ton exercice avant de valider de nouveaux points.');
+   });
+  }else console.warn('[Zest] Le service de classement hebdomadaire n’est pas encore prêt.');
+ }
+}
 var MISTAKES_HISTORY_PREFIX='zest-mistakes-history-',mistakePracticeState=null;
 function mistakeText(value){return String(value==null?'':value).replace(/\s+/g,' ').trim();}
 function mistakeIdentity(subject,topic,question){
@@ -4130,7 +4169,11 @@ async function endQuiz(){
   var shareButton=resultArea.querySelector('button[onclick="shareQuizResult()"]');if(shareButton)resultArea.insertBefore(ring,shareButton);
   requestAnimationFrame(function(){value.style.strokeDashoffset=String(157*(1-ratio));});
  }
- if (stu) saveMe(function(u){ u.gamesPlayed = (u.gamesPlayed || 0) + 1; u.totalScore = (u.totalScore || 0) + score; });
+ if (stu) {
+  suppressAutoXpSync=true;
+  try{saveMe(function(u){ u.gamesPlayed = (u.gamesPlayed || 0) + 1; u.totalScore = (u.totalScore || 0) + score; });}
+  finally{suppressAutoXpSync=false;}
+ }
  if(score>0)triggerSuccessAnimation();
  renderAll();
  if(window.zestFirebaseUser&&typeof window.zestFirebaseAwardQuizCoins==='function'&&!sessionRewarded&&(score>0||sessionNetCoins>0)){
@@ -6632,6 +6675,17 @@ if(trainingTab){
  </div>
 </div>
 
+<div id="weekly-results-modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="weekly-results-title" aria-describedby="weekly-results-copy">
+ <div class="mbox" style="max-width:460px;width:100%">
+  <h2 id="weekly-results-title">Résultats de la semaine</h2>
+  <p class="sub" id="weekly-results-copy" style="margin:8px 0 16px;line-height:1.55"></p>
+  <p class="msg" id="weekly-results-message" role="status" aria-live="polite"></p>
+  <div class="auth-notice-actions">
+   <button class="btn grad" type="button" id="weekly-results-claim">Récupérer mes pièces</button>
+  </div>
+ </div>
+</div>
+
 <!-- COMPTE EN COURS DE SUPPRESSION : écran bloquant tant que le compte n'est pas récupéré -->
 <div id="account-lock" class="account-lock hide" role="alertdialog" aria-modal="true" aria-labelledby="account-lock-title" aria-describedby="account-lock-copy">
  <div class="mbox center">
@@ -6969,7 +7023,7 @@ if(trainingTab){
  /* ===== Session locale ===== */
  function setTeacherModeVisibility(role){
   var container=$('teacherModeContainer'),toggle=$('teacherModeToggle');
-  var isTeacher=role==='teacher'||role==='professeur';
+  var isTeacher=role==='teacher';
   if(container)container.style.display=isTeacher?'block':'none';
   if(toggle)toggle.checked=isTeacher;
  }
@@ -7094,6 +7148,117 @@ if(trainingTab){
   renderAll();
   say(msg, 'Pseudo modifié : ' + np, true);
  };
+
+window.renderFriendCompetition = function(data){
+  var pseudo=$('friend-self-pseudo'),code=$('friend-self-code'),list=$('friend-leaderboard');
+  if(!pseudo||!code||!list)return;
+  pseudo.textContent=data&&data.profile&&data.profile.pseudo||'Chargement…';
+  code.textContent=data&&data.profile&&data.profile.friendCode||'ZST-----';
+  while(list.firstChild)list.removeChild(list.firstChild);
+  var entries=data&&Array.isArray(data.leaderboard)?data.leaderboard:[];
+  if(!entries.length){
+   var empty=document.createElement('p');empty.className='sub';empty.textContent='Ajoute des amis pour voir le classement.';list.appendChild(empty);
+  }else{
+   entries.forEach(function(entry,index){
+    var row=document.createElement('div'),label=document.createElement('strong'),score=document.createElement('span');
+    row.className='friend-leaderboard-row';
+    row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0';
+    if(entry.isMe){row.style.borderColor='var(--accent)';row.style.background='color-mix(in srgb,var(--accent) 10%,var(--card))';}
+    label.textContent=(index+1)+'. '+(entry.isMe?'Toi':entry.pseudo||'Ami');
+    score.textContent=(Number(entry.weeklyXp)||0)+' XP';
+    row.appendChild(label);row.appendChild(score);list.appendChild(row);
+   });
+  }
+  var pending=data&&data.pending;
+  if(pending){
+   var copy=$('weekly-results-copy'),button=$('weekly-results-claim');
+   if(copy)copy.textContent=pending.reward>0
+    ?'Tu as terminé la semaine à la '+(pending.rank===1?'1re':pending.rank+'e')+' place et tu as gagné '+pending.reward+' Pièces.'
+    :'Tu as terminé la semaine à la '+(pending.rank===1?'1re':pending.rank+'e')+' place. Tu n’as pas gagné de Pièces cette semaine.';
+   if(button){button.dataset.weekId=pending.weekId;button.dataset.reward=String(pending.reward||0);button.textContent=pending.reward>0?'Récupérer mes pièces':'Terminer';button.disabled=false;}
+   say('weekly-results-message','');
+   show('weekly-results-modal',true);
+  }else show('weekly-results-modal',false);
+};
+
+window.refreshFriendCompetition = async function(){
+  if(!window.zestFirebaseUser||typeof window.zestFirebaseGetFriendCompetition!=='function')return;
+  try{
+   var data=await window.zestFirebaseGetFriendCompetition();
+   window.renderFriendCompetition(data);
+  }catch(error){
+   console.error('[Zest] Chargement du classement :',error);
+   say('friend-action-message','Le classement n’a pas pu être chargé. Réessaie dans un instant.');
+  }
+};
+
+function friendActionError(error){
+  if(error&&error.code) return 'Cette action n’a pas pu être terminée. Vérifie ta connexion et réessaie.';
+  var message=String(error&&error.message||'');
+  if(/is not a function|undefined|permission-denied|firestore|firebase|token|database|server/i.test(message))return 'Cette action n’a pas pu être terminée. Vérifie ta connexion et réessaie.';
+  return message||'Cette action n’a pas pu être terminée. Réessaie.';
+}
+var friendChangeButton=$('friend-change-pseudo'),friendPseudoEditor=$('friend-pseudo-editor');
+if(friendChangeButton)friendChangeButton.addEventListener('click',function(){
+  if(!friendPseudoEditor)return;
+  friendPseudoEditor.classList.remove('hide');
+  var input=$('friend-pseudo-input');
+  if(input){input.value=$('friend-self-pseudo')?$('friend-self-pseudo').textContent:'';input.focus();}
+});
+var friendCancelPseudo=$('friend-cancel-pseudo');
+if(friendCancelPseudo)friendCancelPseudo.addEventListener('click',function(){if(friendPseudoEditor)friendPseudoEditor.classList.add('hide');});
+var friendSavePseudo=$('friend-save-pseudo');
+if(friendSavePseudo)friendSavePseudo.addEventListener('click',async function(){
+  var input=$('friend-pseudo-input'),pseudo=String(input&&input.value||'').trim();
+  if(!pseudo||pseudo.length>24){say('friend-action-message','Choisis un pseudo de 1 à 24 caractères.');return;}
+  friendSavePseudo.disabled=true;
+  try{
+   await window.zestFirebaseChangeFriendPseudo(pseudo);
+   if(friendPseudoEditor)friendPseudoEditor.classList.add('hide');
+   say('friend-action-message','Ton pseudo de compétition a été modifié.',true);
+   await window.refreshFriendCompetition();
+  }catch(error){say('friend-action-message',friendActionError(error));console.error('[Zest] Changement du pseudo de compétition :',error);}
+  finally{friendSavePseudo.disabled=false;}
+});
+var friendAddButton=$('friend-add-button'),friendCodeInput=$('friend-code-input');
+if(friendAddButton)friendAddButton.addEventListener('click',async function(){
+  var code=String(friendCodeInput&&friendCodeInput.value||'').trim().toUpperCase();
+  friendAddButton.disabled=true;
+  try{
+   await window.zestFirebaseAddFriend(code);
+   if(friendCodeInput)friendCodeInput.value='';
+   say('friend-action-message','Ton ami a été ajouté.',true);
+   await window.refreshFriendCompetition();
+  }catch(error){say('friend-action-message',friendActionError(error));console.error('[Zest] Ajout d’un ami :',error);}
+  finally{friendAddButton.disabled=false;}
+});
+if(friendCodeInput)friendCodeInput.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();if(friendAddButton)friendAddButton.click();}});
+var friendCopyButton=$('friend-copy-code');
+if(friendCopyButton)friendCopyButton.addEventListener('click',async function(){
+  var code=$('friend-self-code')&&$('friend-self-code').textContent||'';
+  try{await navigator.clipboard.writeText(code);say('friend-action-message','Ton code a été copié.',true);}
+  catch(error){say('friend-action-message','La copie automatique n’est pas disponible. Note ton code pour le partager.');}
+});
+var weeklyClaimButton=$('weekly-results-claim');
+if(weeklyClaimButton)weeklyClaimButton.addEventListener('click',async function(){
+  weeklyClaimButton.disabled=true;
+  say('weekly-results-message','Enregistrement des résultats…');
+  try{
+   var result=await window.zestFirebaseClaimWeeklyReward(weeklyClaimButton.dataset.weekId);
+   say('weekly-results-message',result.reward>0?'Tes pièces ont été ajoutées à ton compte.':'Les résultats de la semaine ont été enregistrés.',true);
+   await window.refreshFriendCompetition();
+  }catch(error){say('weekly-results-message',friendActionError(error));console.error('[Zest] Récupération des résultats hebdomadaires :',error);weeklyClaimButton.disabled=false;}
+});
+
+function updateFriendRoundCountdown(){
+  var label=$('friend-round-countdown');if(!label)return;
+  var now=new Date(),end=new Date(now);
+  end.setDate(now.getDate()+(7-now.getDay())%7);end.setHours(23,59,59,999);
+  var remaining=Math.max(0,end.getTime()-now.getTime()),days=Math.floor(remaining/86400000),hours=Math.floor((remaining%86400000)/3600000);
+  label.textContent='Fin du round dans '+days+'j '+hours+'h';
+}
+updateFriendRoundCountdown();
+setInterval(updateFriendRoundCountdown,60000);
 
  /* Efface de cet appareil les données du compte supprimé (profil, flashcards, scans, suivi de synchronisation, session).
     Les autres profils présents sur l’appareil (autres élèves, données de classe) et les préférences ne sont pas touchés. */
@@ -7239,6 +7404,47 @@ if(trainingTab){
     "💎": 4500,
     "🚀": 4500
   });
+  const FRIEND_CODE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const FRIEND_PSEUDO_ANIMALS = ["Grenouille", "Renard", "Loutre", "Hibou", "Panda", "Faucon", "Koala", "Dauphin"];
+  const FRIEND_PSEUDO_TRAITS = ["Ninja", "Vif", "Zen", "Curieux", "Malin", "Rapide", "Calme", "Brillant"];
+
+  function makeFriendCode() {
+    const bytes = new Uint8Array(4);
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") window.crypto.getRandomValues(bytes);
+    else for (let index = 0; index < bytes.length; index += 1) bytes[index] = Math.floor(Math.random() * 256);
+    return "ZST-" + Array.from(bytes, function (byte) { return FRIEND_CODE_ALPHABET[byte % FRIEND_CODE_ALPHABET.length]; }).join("");
+  }
+
+  function makeFriendPseudo() {
+    const animal = FRIEND_PSEUDO_ANIMALS[Math.floor(Math.random() * FRIEND_PSEUDO_ANIMALS.length)];
+    const trait = FRIEND_PSEUDO_TRAITS[Math.floor(Math.random() * FRIEND_PSEUDO_TRAITS.length)];
+    return animal + trait;
+  }
+
+  function isFriendCode(value) {
+    return typeof value === "string" && /^ZST-[A-Z0-9]{4}$/.test(value);
+  }
+
+  function currentIsoWeekId(date) {
+    const value = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    const day = value.getUTCDay() || 7;
+    value.setUTCDate(value.getUTCDate() + 4 - day);
+    const year = value.getUTCFullYear();
+    const yearStart = new Date(Date.UTC(year, 0, 1));
+    const week = Math.ceil((((value - yearStart) / 86400000) + 1) / 7);
+    return year + "-W" + String(week).padStart(2, "0");
+  }
+
+  function previousIsoWeekId() {
+    const now = new Date();
+    const daysSinceMonday = (now.getDay() + 6) % 7;
+    const previousMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSinceMonday - 7);
+    return currentIsoWeekId(previousMonday);
+  }
+
+  function anonymousPseudoIsValid(value) {
+    return typeof value === "string" && value.trim().length > 0 && value.trim().length <= 24 && !value.includes("@");
+  }
 
   const byId = function (id) { return document.getElementById(id); };
   const loginForm = byId("auth-login-form");
@@ -7543,6 +7749,7 @@ if(trainingTab){
 
   // ===== Cloud Firestore : un document par utilisateur, users/{uid} =====
   function profileRef(uid) { return doc(db, "users", uid); }
+  function publicProfileRef(friendCode) { return doc(db, "publicProfiles", friendCode); }
 
   function classRef(classId) { return doc(db, "classes", classId); }
   function inviteRef(code) { return doc(db, "inviteCodes", code); }
@@ -7590,6 +7797,291 @@ if(trainingTab){
     return snapshot.data();
   }
 
+  async function ensureAnonymousFriendProfile(user) {
+    const userRef = profileRef(user.uid);
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      const currentSnapshot = await getDoc(userRef);
+      const currentData = requireStudentProfile(currentSnapshot);
+      const originalCode = currentData.friendCode || "";
+      let candidateCode = isFriendCode(originalCode) ? originalCode : makeFriendCode();
+      if (isFriendCode(originalCode)) {
+        const oldPublic = await getDoc(publicProfileRef(originalCode));
+        if (oldPublic.exists() && oldPublic.data().uid !== user.uid) candidateCode = makeFriendCode();
+      }
+      const candidateRef = publicProfileRef(candidateCode);
+      const result = await runTransaction(db, async function (transaction) {
+        const userSnapshot = await transaction.get(userRef);
+        const publicSnapshot = await transaction.get(candidateRef);
+        if (!userSnapshot.exists() || !["student", "eleve"].includes(userSnapshot.data().role)) {
+          throw new Error("Un profil élève est requis.");
+        }
+        const data = userSnapshot.data();
+        if ((data.friendCode || "") !== originalCode) return "retry";
+        if (publicSnapshot.exists() && publicSnapshot.data().uid !== user.uid) return "collision";
+        const pseudo = anonymousPseudoIsValid(data.pseudo) ? data.pseudo.trim() : makeFriendPseudo();
+        const friends = Array.isArray(data.friends)
+          ? Array.from(new Set(data.friends.filter(function (code) { return isFriendCode(code) && code !== candidateCode; }))).slice(0, 25)
+          : [];
+        const oldPublicData = publicSnapshot.exists() ? publicSnapshot.data() : {};
+        const nowWeek = currentIsoWeekId(new Date());
+        let progress = {};
+        if (typeof data.progressJson === "string") {
+          try { progress = JSON.parse(data.progressJson) || {}; } catch (error) { progress = {}; }
+        }
+        const streak = Number.isSafeInteger(data.loginStreak) ? data.loginStreak
+          : Number.isSafeInteger(progress.loginStreak) ? progress.loginStreak
+          : Number.isSafeInteger(oldPublicData.streak) && oldPublicData.streak >= 0 ? oldPublicData.streak : 0;
+        const publicData = {
+          uid: user.uid,
+          pseudo: pseudo,
+          avatar: String(data.equippedSkin || data.avatar || "🦊").slice(0, 40),
+          weeklyXp: Number.isSafeInteger(oldPublicData.weeklyXp) && oldPublicData.weeklyXp >= 0 ? oldPublicData.weeklyXp : 0,
+          weekId: typeof oldPublicData.weekId === "string" ? oldPublicData.weekId : nowWeek,
+          streak: streak,
+          updatedAt: serverTimestamp()
+        };
+        transaction.update(userRef, {
+          friendCode: candidateCode,
+          pseudo: pseudo,
+          friends: friends,
+          lastClaimedWeek: typeof data.lastClaimedWeek === "string" ? data.lastClaimedWeek : "",
+          updatedAt: serverTimestamp()
+        });
+        transaction.set(candidateRef, publicData);
+        return { friendCode: candidateCode, pseudo: pseudo };
+      });
+      if (result === "collision" || result === "retry") continue;
+      return result;
+    }
+    throw new Error("Impossible de préparer ton profil de compétition. Réessaie.");
+  }
+
+  function competitionRank(entries, ownUid) {
+    const ordered = entries.slice().sort(function (left, right) {
+      return right.weeklyXp - left.weeklyXp || left.pseudo.localeCompare(right.pseudo, "fr");
+    });
+    const rank = ordered.findIndex(function (entry) { return entry.uid === ownUid; }) + 1;
+    return { ordered: ordered, rank: rank };
+  }
+
+  async function readFriendProfiles(friendCodes) {
+    const snapshots = await Promise.all(friendCodes.map(function (code) { return getDoc(publicProfileRef(code)); }));
+    return snapshots.map(function (snapshot, index) {
+      return snapshot.exists() ? Object.assign({ friendCode: friendCodes[index] }, snapshot.data()) : null;
+    }).filter(Boolean);
+  }
+
+  function weeklyRewardForRank(rank) {
+    return rank === 1 ? 100 : rank === 2 ? 50 : rank === 3 ? 25 : 0;
+  }
+
+  async function settleExpiredFriendWeek(user, userData, publicData) {
+    const currentWeek = currentIsoWeekId(new Date());
+    const previousWeek = previousIsoWeekId();
+    if (!publicData.weekId || publicData.weekId === currentWeek || publicData.weekId === previousWeek
+        || userData.lastClaimedWeek === publicData.weekId) return false;
+    const userRef = profileRef(user.uid);
+    const publicRef = publicProfileRef(userData.friendCode);
+    return runTransaction(db, async function (transaction) {
+      const currentUser = await transaction.get(userRef);
+      const currentPublic = await transaction.get(publicRef);
+      const latestUser = requireStudentProfile(currentUser);
+      if (!currentPublic.exists() || currentPublic.data().uid !== user.uid
+          || currentPublic.data().weekId !== publicData.weekId
+          || latestUser.lastClaimedWeek === publicData.weekId) return false;
+      transaction.update(userRef, {
+        lastClaimedWeek: publicData.weekId,
+        updatedAt: serverTimestamp()
+      });
+      transaction.update(publicRef, {
+        weeklyXp: 0,
+        weekId: currentWeek,
+        updatedAt: serverTimestamp()
+      });
+      return true;
+    });
+  }
+
+  function publicWeeklyState(profile, userData, increment) {
+    const nowWeek = currentIsoWeekId(new Date());
+    const priorWeek = previousIsoWeekId();
+    if (profile.weekId === nowWeek) {
+      return { weekId: nowWeek, weeklyXp: profile.weeklyXp + increment };
+    }
+    if (profile.weekId === priorWeek && userData.lastClaimedWeek !== priorWeek) {
+      throw yayaOperationError("failed-precondition", "Récupère d’abord tes Pièces de la semaine dernière.");
+    }
+    return { weekId: nowWeek, weeklyXp: increment };
+  }
+
+  window.zestFirebaseGetFriendCompetition = async function () {
+    const user = await requireVerifiedFirebaseUser();
+    await ensureAnonymousFriendProfile(user);
+    let userSnapshot = await getDoc(profileRef(user.uid));
+    let userData = requireStudentProfile(userSnapshot);
+    let ownSnapshot = await getDoc(publicProfileRef(userData.friendCode));
+    if (!ownSnapshot.exists() || ownSnapshot.data().uid !== user.uid) {
+      throw new Error("Ton classement n’est pas encore prêt. Réessaie dans un instant.");
+    }
+    let own = ownSnapshot.data();
+    if (await settleExpiredFriendWeek(user, userData, own)) {
+      userSnapshot = await getDoc(profileRef(user.uid));
+      userData = requireStudentProfile(userSnapshot);
+      ownSnapshot = await getDoc(publicProfileRef(userData.friendCode));
+      if (!ownSnapshot.exists()) throw new Error("Ton classement n’est pas encore prêt.");
+      own = ownSnapshot.data();
+    }
+    const codes = Array.isArray(userData.friends) ? userData.friends.filter(function (code) { return isFriendCode(code) && code !== userData.friendCode; }).slice(0, 25) : [];
+    const friends = await readFriendProfiles(codes);
+    const currentWeek = currentIsoWeekId(new Date());
+    const previousWeek = previousIsoWeekId();
+    const leaderboard = [{ uid: user.uid, pseudo: own.pseudo, weeklyXp: own.weekId === currentWeek ? own.weeklyXp : 0, isMe: true }]
+      .concat(friends.map(function (friend) {
+        return { uid: friend.uid, pseudo: String(friend.pseudo || "Ami"), weeklyXp: friend.weekId === currentWeek ? Number(friend.weeklyXp) || 0 : 0, isMe: false };
+      }));
+    leaderboard.sort(function (left, right) {
+      return right.weeklyXp - left.weeklyXp || (left.isMe ? -1 : right.isMe ? 1 : left.pseudo.localeCompare(right.pseudo, "fr"));
+    });
+    let pending = null;
+    if (own.weekId === previousWeek && userData.lastClaimedWeek !== previousWeek) {
+      const priorEntries = [{ uid: user.uid, pseudo: own.pseudo, weeklyXp: Number(own.weeklyXp) || 0 }]
+        .concat(friends.filter(function (friend) { return friend.weekId === previousWeek; }).map(function (friend) {
+          return { uid: friend.uid, pseudo: String(friend.pseudo || "Ami"), weeklyXp: Number(friend.weeklyXp) || 0 };
+        }));
+      const ranked = competitionRank(priorEntries, user.uid);
+      const qualified = codes.length >= 2 && Number(own.weeklyXp) >= 100;
+      pending = {
+        weekId: previousWeek,
+        rank: ranked.rank || priorEntries.length,
+        reward: qualified ? weeklyRewardForRank(ranked.rank) : 0
+      };
+    }
+    return {
+      profile: { pseudo: own.pseudo, friendCode: userData.friendCode },
+      leaderboard: leaderboard.map(function (entry) { return { pseudo: entry.pseudo, weeklyXp: entry.weeklyXp, isMe: entry.isMe }; }),
+      pending: pending
+    };
+  };
+
+  window.zestFirebaseAddFriend = async function (friendCode) {
+    const user = await requireVerifiedFirebaseUser();
+    const code = String(friendCode || "").trim().toUpperCase();
+    if (!isFriendCode(code)) throw new Error("Saisis un code au format ZST-1234.");
+    await ensureAnonymousFriendProfile(user);
+    const userRef = profileRef(user.uid);
+    const friendRef = publicProfileRef(code);
+    await runTransaction(db, async function (transaction) {
+      const userSnapshot = await transaction.get(userRef);
+      const friendSnapshot = await transaction.get(friendRef);
+      const data = requireStudentProfile(userSnapshot);
+      if (!friendSnapshot.exists()) throw new Error("Ce code n’existe pas. Vérifie-le auprès de ton ami.");
+      if (code === data.friendCode) throw new Error("C’est ton propre code.");
+      const friends = Array.isArray(data.friends) ? data.friends : [];
+      if (friends.includes(code)) throw new Error("Cet ami est déjà dans ta liste.");
+      if (friends.length >= 25) throw new Error("Ta liste peut contenir au maximum 25 amis.");
+      transaction.update(userRef, { friends: arrayUnion(code), updatedAt: serverTimestamp() });
+    });
+  };
+
+  window.zestFirebaseChangeFriendPseudo = async function (value) {
+    const user = await requireVerifiedFirebaseUser();
+    const pseudo = String(value || "").trim().replace(/\s+/g, " ");
+    if (!anonymousPseudoIsValid(pseudo)) throw new Error("Choisis un pseudo de 1 à 24 caractères, sans adresse e-mail.");
+    await ensureAnonymousFriendProfile(user);
+    const userRef = profileRef(user.uid);
+    const snapshot = await getDoc(userRef);
+    const data = requireStudentProfile(snapshot);
+    const publicRef = publicProfileRef(data.friendCode);
+    await runTransaction(db, async function (transaction) {
+      const userSnapshot = await transaction.get(userRef);
+      const publicSnapshot = await transaction.get(publicRef);
+      if (!userSnapshot.exists() || !publicSnapshot.exists() || publicSnapshot.data().uid !== user.uid) {
+        throw new Error("Ton profil de compétition n’est pas disponible.");
+      }
+      transaction.update(userRef, { pseudo: pseudo, updatedAt: serverTimestamp() });
+      transaction.update(publicRef, { pseudo: pseudo, updatedAt: serverTimestamp() });
+    });
+  };
+
+  window.zestFirebaseRecordExerciseXp = async function (earnedXp) {
+    const user = await requireVerifiedFirebaseUser();
+    if (!Number.isSafeInteger(earnedXp) || earnedXp <= 0) return;
+    const userRef = profileRef(user.uid);
+    let remaining = earnedXp;
+    while (remaining > 0) {
+      const amount = Math.min(150, remaining);
+      const userSnapshot = await getDoc(userRef);
+      const userData = requireStudentProfile(userSnapshot);
+      const publicRef = publicProfileRef(userData.friendCode);
+      await runTransaction(db, async function (transaction) {
+        const currentUser = await transaction.get(userRef);
+        const publicSnapshot = await transaction.get(publicRef);
+        const data = requireStudentProfile(currentUser);
+        if (!publicSnapshot.exists() || publicSnapshot.data().uid !== user.uid) {
+          throw new Error("Ton classement n’est pas encore prêt.");
+        }
+        const publicData = publicSnapshot.data();
+        const weekly = publicWeeklyState(publicData, data, amount);
+        transaction.update(publicRef, {
+          weeklyXp: weekly.weeklyXp,
+          weekId: weekly.weekId,
+          updatedAt: serverTimestamp()
+        });
+      });
+      remaining -= amount;
+    }
+  };
+
+  window.zestFirebaseClaimWeeklyReward = async function (weekId) {
+    const user = await requireVerifiedFirebaseUser();
+    const userRef = profileRef(user.uid);
+    const userSnapshot = await getDoc(userRef);
+    const userData = requireStudentProfile(userSnapshot);
+    const publicRef = publicProfileRef(userData.friendCode);
+    const ownSnapshot = await getDoc(publicRef);
+    if (!ownSnapshot.exists() || ownSnapshot.data().uid !== user.uid || ownSnapshot.data().weekId !== weekId) {
+      throw new Error("Les résultats de cette semaine ne sont plus disponibles.");
+    }
+    const own = ownSnapshot.data();
+    const codes = Array.isArray(userData.friends) ? userData.friends.filter(function (code) { return isFriendCode(code) && code !== userData.friendCode; }).slice(0, 25) : [];
+    const friends = await readFriendProfiles(codes);
+    const entries = [{ uid: user.uid, pseudo: own.pseudo, weeklyXp: Number(own.weeklyXp) || 0 }]
+      .concat(friends.filter(function (friend) { return friend.weekId === weekId; }).map(function (friend) {
+        return { uid: friend.uid, pseudo: String(friend.pseudo || "Ami"), weeklyXp: Number(friend.weeklyXp) || 0 };
+      }));
+    const ranked = competitionRank(entries, user.uid);
+    const reward = codes.length >= 2 && own.weeklyXp >= 100 ? weeklyRewardForRank(ranked.rank) : 0;
+    const currentWeek = currentIsoWeekId(new Date());
+    const result = await runTransaction(db, async function (transaction) {
+      const currentUser = await transaction.get(userRef);
+      const currentPublic = await transaction.get(publicRef);
+      const data = requireStudentProfile(currentUser);
+      const publicData = currentPublic.exists() ? currentPublic.data() : null;
+      if (!publicData || publicData.uid !== user.uid || publicData.weekId !== weekId
+          || data.lastClaimedWeek === weekId || currentWeek === weekId
+          || JSON.stringify(data.friends || []) !== JSON.stringify(userData.friends || [])
+          || publicData.weeklyXp !== own.weeklyXp) {
+        throw new Error("Ces résultats ont déjà été récupérés ou ont changé.");
+      }
+      const oldCoins = Number.isSafeInteger(data.coins) ? data.coins : Number(data.xpBalance) || 0;
+      if (!Number.isSafeInteger(oldCoins) || oldCoins + reward > Number.MAX_SAFE_INTEGER) {
+        throw new Error("Le solde de Pièces n’est pas valide.");
+      }
+      transaction.update(userRef, {
+        coins: oldCoins + reward,
+        lastClaimedWeek: weekId,
+        updatedAt: serverTimestamp()
+      });
+      transaction.update(publicRef, {
+        weeklyXp: 0,
+        weekId: currentWeek,
+        updatedAt: serverTimestamp()
+      });
+      return { reward: reward, rank: ranked.rank, coins: oldCoins + reward };
+    });
+    return result;
+  };
+
   function readYayaBalances(data) {
     const xpBalance = data.xpBalance === undefined ? 0 : data.xpBalance;
     const coins = data.coins === undefined ? xpBalance : data.coins;
@@ -7625,16 +8117,19 @@ if(trainingTab){
     const user = await requireVerifiedFirebaseUser();
     if (!Number.isSafeInteger(sessionXp) || sessionXp < 0 || sessionXp > 200
         || !Number.isSafeInteger(sessionNetCoins) || sessionNetCoins < 0 || sessionNetCoins > 200
+        || (sessionXp === 0 && sessionNetCoins > 0)
         || (sessionXp === 0 && sessionNetCoins === 0)) {
       throw new Error("Le gain de Pièces de cette session est invalide.");
     }
     const userRef = profileRef(user.uid);
-    return runTransaction(db, async function (transaction) {
+    const result = await runTransaction(db, async function (transaction) {
       const snapshot = await transaction.get(userRef);
       if (!snapshot.exists() || !["student", "eleve"].includes(snapshot.data().role)) {
         throw new Error("Un profil élève est requis.");
       }
       const data = snapshot.data();
+      const friendRef = publicProfileRef(data.friendCode);
+      const friendSnapshot = sessionXp > 0 ? await transaction.get(friendRef) : null;
       const currentXp = data.xpBalance === undefined ? 0 : data.xpBalance;
       const currentCoins = data.coins === undefined ? currentXp : data.coins;
       const energy = Number(data.yayaEnergy);
@@ -7656,12 +8151,25 @@ if(trainingTab){
         coins: updatedCoinBalance,
         lastRewardAt: serverTimestamp()
       });
+      if (sessionXp > 0) {
+        if (!friendSnapshot || !friendSnapshot.exists() || friendSnapshot.data().uid !== user.uid) {
+          throw new Error("Ton classement n’est pas encore prêt. Réessaie dans un instant.");
+        }
+        const weekly = publicWeeklyState(friendSnapshot.data(), data, Math.min(150, sessionXp));
+        transaction.update(friendRef, {
+          weeklyXp: weekly.weeklyXp,
+          weekId: weekly.weekId,
+          updatedAt: serverTimestamp()
+        });
+      }
       return {
         xpBalance: updatedXpBalance,
         coins: updatedCoinBalance,
         yayaEnergy: Number.isFinite(energy) ? energy : 100
       };
     });
+    if (sessionXp > 150) await window.zestFirebaseRecordExerciseXp(sessionXp - 150);
+    return result;
   };
   window.zestFirebasePurchaseYayaFood = async function (itemId, purchaseId) {
     const item = typeof itemId === "string" && Object.prototype.hasOwnProperty.call(YAYA_FOOD_ITEMS, itemId)
@@ -8064,7 +8572,10 @@ if(trainingTab){
   function buildProfileDoc(user, role, displayName, classCode, membership, inviteCode) {
     const progress = window.zestLocal.initialProgress(role, user.email || "", classCode, membership, inviteCode);
     const classInfo = role === "student" && membership ? membership : {};
-    return {
+    const anonymousFriendFields = role === "student"
+      ? { friendCode: makeFriendCode(), pseudo: makeFriendPseudo(), friends: [], lastClaimedWeek: "" }
+      : {};
+    return Object.assign({
       uid: user.uid,
       email: user.email || "",
       displayName: displayName,
@@ -8093,7 +8604,7 @@ if(trainingTab){
       mistakesHistory: Array.isArray(progress.mistakesHistory) ? progress.mistakesHistory : [],
       dataJson: "{}",
       progressTs: 0
-    };
+    }, anonymousFriendFields);
   }
 
   // Le document users/{uid} n’existe pas (écriture refusée à l’inscription, compte ancien…) : on le crée.
@@ -8408,6 +8919,13 @@ if(trainingTab){
       } catch (yayaError) {
         logFirebaseError("chargement du solde de Pièces et de l’énergie de Yaya", yayaError);
         if (sessionMessage) sessionMessage.textContent = "Le solde de Pièces de Yaya n’a pas pu être chargé. Le reste de ta session reste disponible.";
+      }
+      try {
+        const competition = await window.zestFirebaseGetFriendCompetition();
+        if (typeof window.renderFriendCompetition === "function") window.renderFriendCompetition(competition);
+      } catch (competitionError) {
+        logFirebaseError("chargement du classement des amis", competitionError);
+        if (sessionMessage) sessionMessage.textContent = "Le classement des amis n’a pas pu être chargé. Tu peux continuer à utiliser Zest.";
       }
     }
 
