@@ -260,7 +260,8 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .home-hero-intro{min-width:0;padding:18px 20px;border:1px solid var(--bd);border-radius:18px;background:var(--card)}
 .home-hero-intro h2{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.25}
 .home-hero-copy{max-width:820px;margin:8px 0 0;color:var(--sub);font-size:15px;line-height:1.6}
-.home-how-toggle{margin:12px 0 0}
+.home-help-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.home-help-actions .btn{margin:0}
 .home-how-panel{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
 .home-how-panel h3{margin:0 0 10px;font-size:15px}
 .home-how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding-left:22px}
@@ -731,6 +732,39 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 .welcome-tour-card p{margin:0;line-height:1.55}
 .welcome-tour-actions{justify-content:flex-end;flex-wrap:wrap}
 .welcome-tour-actions .btn:first-child{margin-right:auto}
+.zest-guide-modal{z-index:140}
+.zest-guide-modal .mbox{width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;padding:22px}
+.zest-guide-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.zest-guide-header h2{margin:3px 0 0;font-size:clamp(21px,3vw,26px)}
+.zest-guide-header p{margin:0}
+.zest-guide-header .btn{flex:0 0 auto;margin:0}
+.zest-guide-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.zest-guide-tab{min-width:0;min-height:46px;margin:0;padding:8px;border:1px solid var(--bd);border-radius:11px;background:var(--box);color:var(--txt);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.zest-guide-tab[aria-selected="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent)}
+.zest-guide-tab:focus-visible,.zest-level-answer:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.zest-guide-panel h3{margin:0 0 10px;font-size:17px}
+.zest-guide-steps{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.zest-guide-steps li{padding:0 0 11px;border-bottom:1px solid var(--bd);line-height:1.55}
+.zest-guide-steps li:last-child{padding-bottom:0;border-bottom:0}
+.zest-guide-steps strong{display:block;margin-bottom:2px}
+.zest-guide-panel-copy{margin:0 0 14px;line-height:1.55}
+.zest-guide-footer{display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
+.zest-guide-footer .btn{min-width:140px;margin:0}
+.zest-level-intro{padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--box)}
+.zest-level-intro p{margin:0;line-height:1.5}
+.zest-level-intro .btn{margin:12px 0 0}
+.zest-level-progress{height:8px;margin:10px 0 14px;overflow:hidden;border-radius:99px;background:var(--bd)}
+.zest-level-progress span{display:block;width:0;height:100%;border-radius:inherit;background:var(--accent);transition:width .2s ease}
+.zest-level-question{margin:0 0 12px;font-size:17px;line-height:1.45}
+.zest-level-answers{display:grid;gap:8px}
+.zest-level-answer{min-height:48px;margin:0;padding:11px 13px;border:1px solid var(--bd);border-radius:11px;background:var(--card);color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+.zest-level-answer[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.zest-level-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.zest-level-actions .btn{min-width:110px;margin:0}
+.zest-level-result{padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--box)}
+.zest-level-result h3{margin:0 0 7px}
+.zest-level-result p{margin:0;line-height:1.55}
+.zest-level-result .btn{margin:14px 0 0}
 @media(max-width:768px){
  .dictionary-cards{grid-template-columns:minmax(0,1fr)}
  .dictionary-toolbar{align-items:stretch}
@@ -739,6 +773,12 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  .welcome-onboarding-choices{grid-template-columns:minmax(0,1fr);gap:8px}
  .welcome-onboarding-choice{min-height:68px;padding:12px}
  .welcome-tour-card{padding:16px}
+ #zest-guide-modal{align-items:center;padding:10px}
+ #zest-guide-modal .mbox{width:100%;max-width:100%;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);padding:16px}
+ .zest-guide-tabs{gap:5px;margin:14px 0}
+ .zest-guide-tab{min-height:48px;padding:6px 3px;font-size:11px;line-height:1.25}
+ .zest-guide-footer .btn{width:100%}
+ .zest-level-actions .btn{flex:1}
 }
 </style>
 <script>
@@ -859,7 +899,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <div class="home-hero-intro">
     <h2>Le néerlandais, à ton rythme</h2>
     <p class="home-hero-copy">La plateforme gratuite pour maîtriser le vocabulaire et la grammaire néerlandaise : révise tes cours de classe, entraîne-toi avec des quiz adaptés à ton niveau et défie tes amis chaque semaine.</p>
-    <button class="btn sm home-how-toggle" id="home-how-toggle" type="button" aria-expanded="false" aria-controls="home-how-panel" onclick="toggleHomeHowItWorks()">Comment ça marche ?</button>
+    <div class="home-help-actions">
+     <button class="btn sm home-how-toggle" id="home-how-toggle" type="button" aria-expanded="false" aria-controls="home-how-panel" onclick="toggleHomeHowItWorks()">Comment ça marche ?</button>
+     <button class="btn sm" type="button" onclick="openZestHelp()">Pas tout compris ? Réexpliquer Zest</button>
+    </div>
     <div class="home-how-panel hide" id="home-how-panel">
      <h3>Démarrer en 30 secondes</h3>
      <ol class="home-how-steps">
@@ -1578,6 +1621,56 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   </div>
  </section>
 </div>
+<div id="zest-guide-modal" class="modal zest-guide-modal hide" role="dialog" aria-modal="true" aria-labelledby="zest-guide-title" onclick="if(event.target===this)closeZestHelp()">
+ <div class="mbox">
+  <div class="zest-guide-header">
+   <div><p class="sub">Aide rapide</p><h2 id="zest-guide-title">Réexpliquer Zest</h2></div>
+   <button class="btn sm" type="button" onclick="closeZestHelp()">Fermer</button>
+  </div>
+  <div class="zest-guide-tabs" role="tablist" aria-label="Choisir une aide">
+   <button class="zest-guide-tab" id="zest-guide-tab-read" type="button" role="tab" aria-selected="true" aria-controls="zest-guide-panel-read" tabindex="0" onclick="setZestHelpTab('read')">Lire le guide rapide</button>
+   <button class="zest-guide-tab" id="zest-guide-tab-tour" type="button" role="tab" aria-selected="false" aria-controls="zest-guide-panel-tour" tabindex="-1" onclick="setZestHelpTab('tour')">Visite guidée</button>
+   <button class="zest-guide-tab" id="zest-guide-tab-level" type="button" role="tab" aria-selected="false" aria-controls="zest-guide-panel-level" tabindex="-1" onclick="setZestHelpTab('level')">Test de niveau</button>
+  </div>
+  <section class="zest-guide-panel" id="zest-guide-panel-read" role="tabpanel" aria-labelledby="zest-guide-tab-read">
+   <ol class="zest-guide-steps">
+    <li><strong>Parcours et programme secondaire</strong>« Cap sur la 1ère » reprend les bases. Le programme secondaire rassemble les chapitres et révisions publiés par ton professeur.</li>
+    <li><strong>Flashcards et Dictionnaire</strong>Utilise les Flashcards pour mémoriser les mots. Dans le Dictionnaire, vérifie leur traduction, leurs exemples et leurs notes grammaticales.</li>
+    <li><strong>XP, Pièces et Top Amis</strong>Fais des exercices pour gagner des XP et des Pièces. Suis ta progression, équipe Yaya et compare ton score hebdomadaire avec tes amis.</li>
+   </ol>
+  </section>
+  <section class="zest-guide-panel hide" id="zest-guide-panel-tour" role="tabpanel" aria-labelledby="zest-guide-tab-tour" hidden>
+   <h3>Lancer la visite guidée (3 étapes)</h3>
+   <p class="zest-guide-panel-copy sub">Trois bulles te montrent la navigation, tes objectifs du jour et ta progression avec Yaya.</p>
+   <button class="btn grad" type="button" onclick="launchZestGuideTour()">Lancer la visite guidée (3 étapes)</button>
+  </section>
+  <section class="zest-guide-panel hide" id="zest-guide-panel-level" role="tabpanel" aria-labelledby="zest-guide-tab-level" hidden>
+   <h3>Refaire le test de niveau (10 questions)</h3>
+   <div class="zest-level-intro" id="zest-level-test-intro">
+    <p>Réponds à dix questions de néerlandais. Ton résultat te proposera un niveau de départ : Facile, Normal ou Difficile.</p>
+    <button class="btn grad" id="zest-level-test-start" type="button" onclick="startZestLevelTest()">Commencer les 10 questions</button>
+   </div>
+   <div id="zest-level-test-questions" class="hide">
+    <div class="row"><span class="sub" id="zest-level-test-count">Question 1 sur 10</span><span class="sub" id="zest-level-test-score">0 bonne réponse</span></div>
+    <div class="zest-level-progress" role="progressbar" aria-label="Progression du test de niveau" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="zest-level-test-progress"></span></div>
+    <h4 class="zest-level-question" id="zest-level-test-question" tabindex="-1"></h4>
+    <div class="zest-level-answers" id="zest-level-test-answers" role="group" aria-labelledby="zest-level-test-question"></div>
+    <div class="zest-level-actions">
+     <button class="btn" id="zest-level-test-back" type="button" onclick="previousZestLevelQuestion()" disabled>Précédente</button>
+     <button class="btn grad" id="zest-level-test-next" type="button" onclick="nextZestLevelQuestion()" disabled>Suivante</button>
+    </div>
+   </div>
+   <div class="zest-level-result hide" id="zest-level-test-result" aria-live="polite">
+    <h3 id="zest-level-result-title" tabindex="-1"></h3>
+    <p id="zest-level-result-copy"></p>
+    <p class="msg" id="zest-level-result-status" role="status"></p>
+    <button class="btn sm" type="button" onclick="startZestLevelTest()">Refaire le test</button>
+    <button class="btn" type="button" onclick="openRecommendedZestPath()">Voir les parcours Cap sur la 1ère</button>
+   </div>
+  </section>
+  <div class="zest-guide-footer"><button class="btn grad" type="button" onclick="closeZestHelp()">J’ai compris</button></div>
+ </div>
+</div>
 <div id="yaya-flashcard-coach" class="yaya-flashcard-coach" role="status" aria-live="polite" aria-atomic="true">
  <span class="yaya-flashcard-avatar" aria-hidden="true">😃</span>
  <p class="yaya-flashcard-message" id="yaya-flashcard-message"></p>
@@ -1971,6 +2064,8 @@ window.addEventListener('resize',positionWelcomeTour);
 window.addEventListener('scroll',positionWelcomeTour,true);
 document.addEventListener('keydown',function(event){
  if(welcomeTourActive&&event.key==='Escape')finishWelcomeTour();
+ var guide=$('zest-guide-modal');
+ if(event.key==='Escape'&&guide&&!guide.classList.contains('hide'))closeZestHelp();
 });
 window.restartWelcomeOnboarding=restartWelcomeOnboarding;
 window.maybeStartWelcomeOnboardingIfNeeded=maybeStartWelcomeOnboardingIfNeeded;
@@ -2958,6 +3053,197 @@ function toggleHomeHowItWorks(){
  var opening=panel.classList.contains('hide');
  panel.classList.toggle('hide',!opening);
  button.setAttribute('aria-expanded',String(opening));
+}
+
+var ZEST_LEVEL_CHECK_QUESTIONS=[
+ {question:'Que signifie « hond » ?',answers:['Un chien','Un chat','Un cheval'],correct:0},
+ {question:'Quel article va avec « boek » ?',answers:['de boek','het boek','een boek het'],correct:1},
+ {question:'Complète : Ik ___ een broer. (J’ai un frère.)',answers:['heeft','heb','hebben'],correct:1},
+ {question:'Complète : Morgen ___ we naar school. (Demain, nous allons à l’école.)',answers:['gaan','gaat','ga'],correct:0},
+ {question:'Complète : De kinderen ___ in de tuin. (Les enfants jouent dans le jardin.)',answers:['speelt','spelen','speel'],correct:1},
+ {question:'Complète : Ik blijf thuis omdat ik ziek ___. (Je reste à la maison parce que je suis malade.)',answers:['ben','is','bent'],correct:0},
+ {question:'Complète : Hij heeft een ___ fiets. (Il a un nouveau vélo.)',answers:['nieuw','nieuwe','nieuws'],correct:1},
+ {question:'Choisis le mot qui signifie « donc » : We zijn laat, ___ nemen we de bus.',answers:['maar','omdat','dus'],correct:2},
+ {question:'Complète : Hoewel het regent, ___ we buiten. (Bien qu’il pleuve, nous marchons dehors.)',answers:['wandelen','wandelt','wandel'],correct:0},
+ {question:'Complète : Als ik tijd heb, ___ ik mijn oma. (Si j’ai le temps, je rends visite à ma grand-mère.)',answers:['ik bezoek','bezoek','bezoek ik'],correct:2}
+];
+var zestLevelTestIndex=0,zestLevelTestAnswers=[];
+var zestHelpReturnFocus=null;
+function setZestHelpTab(tabName){
+ var tabs=document.querySelectorAll('.zest-guide-tab'),panels={
+  read:$('zest-guide-panel-read'),
+  tour:$('zest-guide-panel-tour'),
+  level:$('zest-guide-panel-level')
+ };
+ if(!Object.prototype.hasOwnProperty.call(panels,tabName)||!panels[tabName])return;
+ tabs.forEach(function(tab){
+  var selected=tab.getAttribute('aria-controls')==='zest-guide-panel-'+tabName;
+  tab.setAttribute('aria-selected',String(selected));
+  tab.setAttribute('tabindex',selected?'0':'-1');
+ });
+ Object.keys(panels).forEach(function(name){
+  var selected=name===tabName;
+  panels[name].classList.toggle('hide',!selected);
+  if(selected)panels[name].removeAttribute('hidden');
+  else panels[name].setAttribute('hidden','');
+ });
+}
+function openZestHelp(){
+ var modal=$('zest-guide-modal');
+ if(!modal)return;
+ zestHelpReturnFocus=document.activeElement;
+ resetZestLevelTest();
+ setZestHelpTab('read');
+ modal.classList.remove('hide');
+ var tab=$('zest-guide-tab-read');if(tab)tab.focus();
+}
+function closeZestHelp(){
+ var modal=$('zest-guide-modal');
+ if(modal)modal.classList.add('hide');
+ if(zestHelpReturnFocus&&typeof zestHelpReturnFocus.focus==='function')zestHelpReturnFocus.focus();
+}
+function openRecommendedZestPath(){
+ zestHelpReturnFocus=null;
+ closeZestHelp();
+ switchTab('mondes');
+}
+function launchZestGuideTour(){
+ closeZestHelp();
+ welcomeTourReturnTab='accueil';
+ startWelcomeTour();
+}
+function resetZestLevelTest(){
+ zestLevelTestIndex=0;
+ zestLevelTestAnswers=new Array(ZEST_LEVEL_CHECK_QUESTIONS.length);
+ var intro=$('zest-level-test-intro'),questions=$('zest-level-test-questions'),result=$('zest-level-test-result');
+ if(intro)intro.classList.remove('hide');
+ if(questions)questions.classList.add('hide');
+ if(result)result.classList.add('hide');
+ var start=$('zest-level-test-start');if(start)start.textContent='Commencer les 10 questions';
+}
+function startZestLevelTest(){
+ zestLevelTestIndex=0;
+ zestLevelTestAnswers=new Array(ZEST_LEVEL_CHECK_QUESTIONS.length);
+ var intro=$('zest-level-test-intro'),questions=$('zest-level-test-questions'),result=$('zest-level-test-result');
+ if(intro)intro.classList.add('hide');
+ if(result)result.classList.add('hide');
+ if(questions)questions.classList.remove('hide');
+ renderZestLevelQuestion();
+ var question=$('zest-level-test-question');if(question)question.focus();
+}
+function renderZestLevelQuestion(){
+ var item=ZEST_LEVEL_CHECK_QUESTIONS[zestLevelTestIndex],question=$('zest-level-test-question');
+ var answers=$('zest-level-test-answers'),count=$('zest-level-test-count');
+ var scoreLabel=$('zest-level-test-score'),progress=$('zest-level-test-progress');
+ var progressBar=document.querySelector('#zest-level-test-questions [role="progressbar"]');
+ var back=$('zest-level-test-back'),next=$('zest-level-test-next');
+ if(!item||!question||!answers||!count||!scoreLabel||!progress||!back||!next)return;
+ question.textContent=item.question;
+ count.textContent='Question '+(zestLevelTestIndex+1)+' sur '+ZEST_LEVEL_CHECK_QUESTIONS.length;
+ var correctSoFar=zestLevelTestAnswers.slice(0,zestLevelTestIndex+1).reduce(function(total,answer,index){
+  return total+(answer===ZEST_LEVEL_CHECK_QUESTIONS[index].correct?1:0);
+ },0);
+ scoreLabel.textContent=correctSoFar+(correctSoFar===1?' bonne réponse':' bonnes réponses');
+ progress.style.width=(zestLevelTestIndex/ZEST_LEVEL_CHECK_QUESTIONS.length*100)+'%';
+ if(progressBar)progressBar.setAttribute('aria-valuenow',String(zestLevelTestIndex));
+ back.disabled=zestLevelTestIndex===0;
+ next.disabled=typeof zestLevelTestAnswers[zestLevelTestIndex]!=='number';
+ next.textContent=zestLevelTestIndex===ZEST_LEVEL_CHECK_QUESTIONS.length-1?'Voir mon niveau':'Suivante';
+ answers.textContent='';
+ item.answers.forEach(function(answer,index){
+  var option=document.createElement('button');
+  option.type='button';
+  option.className='zest-level-answer';
+  option.textContent=answer;
+  option.setAttribute('data-zest-level-answer',String(index));
+  option.setAttribute('aria-pressed',String(zestLevelTestAnswers[zestLevelTestIndex]===index));
+  answers.appendChild(option);
+ });
+}
+function chooseZestLevelAnswer(index){
+ if(index<0||index>=ZEST_LEVEL_CHECK_QUESTIONS[zestLevelTestIndex].answers.length)return;
+ zestLevelTestAnswers[zestLevelTestIndex]=index;
+ renderZestLevelQuestion();
+ var selected=document.querySelector('#zest-level-test-answers [aria-pressed="true"]');
+ if(selected)selected.focus();
+}
+function previousZestLevelQuestion(){
+ if(zestLevelTestIndex<=0)return;
+ zestLevelTestIndex--;
+ renderZestLevelQuestion();
+}
+function nextZestLevelQuestion(){
+ if(typeof zestLevelTestAnswers[zestLevelTestIndex]!=='number')return;
+ if(zestLevelTestIndex<ZEST_LEVEL_CHECK_QUESTIONS.length-1){
+  zestLevelTestIndex++;
+  renderZestLevelQuestion();
+  var question=$('zest-level-test-question');if(question)question.focus();
+  return;
+ }
+ finishZestLevelTest();
+}
+function finishZestLevelTest(){
+ var score=zestLevelTestAnswers.reduce(function(total,answer,index){
+  return total+(answer===ZEST_LEVEL_CHECK_QUESTIONS[index].correct?1:0);
+ },0);
+ var difficulty=score<=3?'facile':score<=7?'moyen':'difficile';
+ var level=difficulty==='facile'?'debutant':difficulty==='moyen'?'moyen':'a_laise';
+ var label=difficulty==='moyen'?'Normal (Moyen)':difficulty.charAt(0).toUpperCase()+difficulty.slice(1);
+ var titles={facile:'Commence par les bases',moyen:'Tu as un bon niveau intermédiaire',difficile:'Tu peux essayer le niveau avancé'};
+ var copies={
+  facile:'Ton résultat conseille le niveau Facile. Prends le temps de consolider les mots et les règles de base.',
+  moyen:'Ton résultat conseille le niveau Normal (Moyen). Tu peux continuer à développer tes bases et ta grammaire.',
+  difficile:'Ton résultat conseille le niveau Difficile. Tu peux te mesurer aux questions plus complexes.'
+ };
+ var questions=$('zest-level-test-questions'),result=$('zest-level-test-result');
+ var title=$('zest-level-result-title'),copy=$('zest-level-result-copy'),status=$('zest-level-result-status');
+ if(questions)questions.classList.add('hide');
+ if(result)result.classList.remove('hide');
+ if(title)title.textContent=score+'/10 · '+titles[difficulty];
+ if(copy)copy.textContent=copies[difficulty];
+ if(status){
+  try{
+   localStorage.setItem('zest_recommended_difficulty',difficulty);
+   localStorage.setItem('zest_onboarding_level',level);
+   status.textContent='Niveau conseillé : '+label+'. Il sera indiqué dans tes choix de difficulté sur cet appareil.';
+   status.className='msg ok';
+  }catch(error){
+   console.error('Impossible d’enregistrer le niveau conseillé :',error);
+   status.textContent='Ton résultat est prêt, mais le niveau conseillé n’a pas pu être enregistré sur cet appareil.';
+   status.className='msg';
+  }
+ }
+ var restart=$('zest-level-test-start');if(restart)restart.textContent='Recommencer les 10 questions';
+ if(title)title.focus();
+}
+function getZestRecommendedDifficulty(){
+ try{
+  var difficulty=localStorage.getItem('zest_recommended_difficulty');
+  return ['facile','moyen','difficile'].indexOf(difficulty)>=0?difficulty:'';
+ }catch(error){
+  console.error('Impossible de lire le niveau conseillé :',error);
+  return '';
+ }
+}
+var zestGuideModal=$('zest-guide-modal');
+if(zestGuideModal){
+ zestGuideModal.addEventListener('click',function(event){
+  var answer=event.target.closest?event.target.closest('[data-zest-level-answer]'):null;
+  if(answer)chooseZestLevelAnswer(Number(answer.getAttribute('data-zest-level-answer')));
+ });
+ zestGuideModal.addEventListener('keydown',function(event){
+  var current=event.target.closest?event.target.closest('[role="tab"]'):null;
+  if(!current)return;
+  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+  event.preventDefault();
+  var tabs=Array.prototype.slice.call(zestGuideModal.querySelectorAll('[role="tab"]'));
+  var index=tabs.indexOf(current),step=event.key==='ArrowRight'?1:-1;
+  var next=tabs[(index+step+tabs.length)%tabs.length];
+  if(next){
+   setZestHelpTab(next.id==='zest-guide-tab-read'?'read':next.id==='zest-guide-tab-tour'?'tour':'level');
+   next.focus();
+  }
+ });
 }
 
 function switchTab(t){
@@ -6637,10 +6923,11 @@ function renderSecondaryProgram(){
 function renderCapLevels(palierId){
   var palier=CAP_PALIERS.filter(function(item){return item.id===Number(palierId);})[0],u=U();
   if(!palier){renderMap();return;}
+  var recommendedDifficulty=getZestRecommendedDifficulty();
   var html='<div class="card"><button class="btn sm" type="button" data-m="back">← Tous les paliers</button><h2>'+palier.emoji+' Palier '+palier.id+'</h2><p class="sub">'+E(palier.title)+'</p><p>Choisis un niveau de 10 questions. Chaque erreur reçoit une correction expliquée.</p></div><div class="grid3">';
   CAP_LEVELS.forEach(function(level){
     var p=capLevelProgress(u,palier.id,level);
-    html+='<button class="card center" type="button" data-m="cap-level" data-p="'+palier.id+'" data-level="'+level+'" style="cursor:pointer"><b style="font-size:20px">'+CAP_LEVEL_LABELS[level]+'</b><p>10 questions</p><span class="tag '+(p.bestScore>=10?'g':'v')+'">Meilleur score : '+(p.bestScore||0)+'/10</span><p class="sub">Séries terminées : '+(p.runs||0)+'</p></button>';
+    html+='<button class="card center" type="button" data-m="cap-level" data-p="'+palier.id+'" data-level="'+level+'" style="cursor:pointer"><b style="font-size:20px">'+CAP_LEVEL_LABELS[level]+'</b>'+(level===recommendedDifficulty?'<span class="tag g">Niveau conseillé</span>':'')+'<p>10 questions</p><span class="tag '+(p.bestScore>=10?'g':'v')+'">Meilleur score : '+(p.bestScore||0)+'/10</span><p class="sub">Séries terminées : '+(p.runs||0)+'</p></button>';
   });
   html+='</div>';bodyM(html);
 }
@@ -6729,6 +7016,7 @@ function finishCap(){
 function renderClassProgramMap(user,classroom){
   S=null;C=null;
   var active=Array.isArray(classroom.activeChapterIds)?classroom.activeChapterIds:[];
+  var recommendedDifficulty=getZestRecommendedDifficulty();
   var chapters=(classroom.chapters||[]).filter(function(chapter){return active.indexOf(chapter.id)>=0;});
   var year=Number(classroom.annee||classroom.year)||Number(user.annee)||0;
   var degree=Number(classroom.degre||classroom.degree)||Number(user.degre)||0;
@@ -6742,7 +7030,7 @@ function renderClassProgramMap(user,classroom){
    if(chapter.content)html+='<p style="white-space:pre-wrap">'+E(chapter.content)+'</p>';
    if(topic){
     var levels=progress&&progress.levels||{};
-    html+='<p class="sub">Exercice : '+E(topic.n)+' · Choisis un niveau :</p><div class="row">'+CAP_LEVELS.map(function(level){var levelProgress=levels[level]||{};return '<button class="btn '+(level==='moyen'?'grad':'')+'" type="button" data-m="play" data-v="'+E(topic.id)+'" data-level="'+level+'">'+CAP_LEVEL_LABELS[level]+' · '+(levelProgress.best||0)+'%</button>';}).join('')+'</div>';
+    html+='<p class="sub">Exercice : '+E(topic.n)+' · Choisis un niveau :</p><div class="row">'+CAP_LEVELS.map(function(level){var levelProgress=levels[level]||{},isRecommended=level===recommendedDifficulty;return '<button class="btn '+((isRecommended||(!recommendedDifficulty&&level==='moyen'))?'grad':'')+'" type="button" data-m="play" data-v="'+E(topic.id)+'" data-level="'+level+'">'+CAP_LEVEL_LABELS[level]+' · '+(levelProgress.best||0)+'%'+(isRecommended?' · conseillé':'')+'</button>';}).join('')+'</div>';
    }else{
     html+='<p class="sub">Modèle d’exercice : '+CAP_LEVELS.map(function(level){return CAP_LEVEL_LABELS[level];}).join(' · ')+'</p><button class="btn '+(done?'':'grad')+'" type="button" data-m="complete" data-v="'+E(chapter.id)+'">'+(done?'Chapitre terminé':'Marquer comme terminé')+'</button>';
    }
