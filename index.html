@@ -151,7 +151,7 @@ body.dark .mistake-answer-wrong{color:#fda4af}
 body.dark .mistake-answer-correct{color:#6ee7b7}
 @keyframes pulseGlow{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 .msg{min-height:20px;font-size:14px;font-weight:600;margin:0 0 8px;color:#f43f5e}.msg.ok{color:#10b981}
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cats{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;max-height:120px;margin-bottom:16px;overflow-y:auto;scrollbar-width:thin}
 .cat{padding:8px 14px;border-radius:20px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--txt);border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:600}
 .cat.on{background:var(--accent);color:#fff}
 .tw{overflow:auto;max-height:560px}
@@ -1399,10 +1399,14 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <option value="all">Tous</option><option value="de">de</option><option value="het">het</option>
   </select>
  </div>
- <div class="cats" id="cats"></div>
+ <div class="category-select-row hide" id="ce1d-theme-filter-row">
+  <label for="ce1d-theme-filter"><strong>Thème CE1D :</strong></label>
+  <select class="inp" id="ce1d-theme-filter" aria-label="Filtrer par thème CE1D" onchange="setCE1DThemeFilter(this.value)"></select>
+ </div>
+ <div class="cats" id="cats" role="group" aria-label="Catégories principales du dictionnaire"></div>
  <div class="dictionary-category-review" id="dictionary-category-review">
   <div><h3 id="dictionary-category-title">Tous les thèmes</h3><p class="sub" id="dictionary-category-count"></p></div>
-  <button class="btn grad" id="dictionary-test-button" type="button" onclick="lancerFlashcards(cat)">Se tester</button>
+  <button class="btn grad" id="dictionary-test-button" type="button" onclick="startDictionaryFlashcards()">Se tester</button>
  </div>
  <div id="vocab" class="dictionary-cards" aria-live="polite"></div>
 </section>
@@ -5968,7 +5972,29 @@ var W = [
  ['Opnieuw','De nouveau','Maladie','Oh nee, Yaya is opnieuw ziek!']
 ];
 
-var cat = 'all', CATS = ['all','Grammaire','Verbes','Verbes irréguliers','Vocabulaire','Phrases','Fêtes religieuses','Vêtements','Maison','Électronique','Outils','École','Stress','Résolutions','Météo','Maladie','Nourriture','Loisirs'];
+var CE1D_VOCAB_CATEGORY='Cap sur le vocabulaire (CE1D)';
+var DICTIONARY_PRIMARY_CATEGORIES=['all','Grammaire','Verbes','Verbes irréguliers','Vocabulaire','Phrases',CE1D_VOCAB_CATEGORY,'Temps primitifs','1er degré','2e degré','3e degré'];
+var cat = 'all', CATS = ['all','Grammaire','Verbes','Verbes irréguliers','Vocabulaire','Phrases',CE1D_VOCAB_CATEGORY,'Fêtes religieuses','Vêtements','Maison','Électronique','Outils','École','Stress','Résolutions','Météo','Maladie','Nourriture','Loisirs'];
+var selectedCE1DTheme='all';
+function isCE1DThemeCategoryLabel(topic){
+ return topic==='CE1D — Vocabulaire'||/^Cap sur le vocabulaire — THÈME \d+\s*·/i.test(topic||'');
+}
+function dictionaryCE1DThemeCategory(theme){
+ return 'Cap sur le vocabulaire — '+theme.code+' · '+theme.title;
+}
+function dictionaryCE1DThemeForId(id){
+ var themes=window.CE1D_VOCAB_THEMES;
+ if(!Array.isArray(themes))return null;
+ for(var i=0;i<themes.length;i++)if(String(themes[i].id)===String(id))return themes[i];
+ return null;
+}
+function dictionaryCE1DThemeCategoryForId(id){
+ var theme=dictionaryCE1DThemeForId(id);
+ return theme?dictionaryCE1DThemeCategory(theme):'';
+}
+function dictionaryPrimaryCategories(){
+ return DICTIONARY_PRIMARY_CATEGORIES.filter(function(topic){return topic==='all'||CATS.indexOf(topic)>=0;});
+}
 var expandedGrammar = {};
 var favoritesOnly=!!ld('zest-favorites-only',false),vocabularyFavorites=ld('zest-vocab-favorites',{});
 function vocabularyFavoriteKey(term){return String(term||'').toLowerCase().replace(/\s+/g,' ').trim();}
@@ -6001,7 +6027,7 @@ function topicWordCount(topic,flashOnly){
 function renderTopicSelect(select,selected,flashOnly){
  if(!select)return;
  select.textContent='';
- CATS.forEach(function(topic){
+ CATS.filter(function(topic){return flashOnly||!isCE1DThemeCategoryLabel(topic);}).forEach(function(topic){
   var count=topicWordCount(topic,flashOnly);
   if(topic!=='all'&&!count)return;
   var option=document.createElement('option');option.value=topic;
@@ -6010,12 +6036,37 @@ function renderTopicSelect(select,selected,flashOnly){
  });
  syncCustomSelect(select);
 }
+function renderCE1DThemeSelect(){
+ var row=$('ce1d-theme-filter-row'),select=$('ce1d-theme-filter');
+ if(row)row.classList.toggle('hide',cat!==CE1D_VOCAB_CATEGORY);
+ if(!select)return;
+ var themes=window.CE1D_VOCAB_THEMES;
+ select.textContent='';
+ var allOption=document.createElement('option');allOption.value='all';allOption.textContent='Tous les thèmes CE1D';select.appendChild(allOption);
+ if(Array.isArray(themes))themes.forEach(function(theme){
+  var option=document.createElement('option');option.value=String(theme.id);option.textContent=theme.code+' · '+theme.title;select.appendChild(option);
+ });
+ if(selectedCE1DTheme!=='all'&&(!Array.isArray(themes)||!themes.some(function(theme){return String(theme.id)===String(selectedCE1DTheme);})))selectedCE1DTheme='all';
+ select.value=String(selectedCE1DTheme);
+ syncCustomSelect(select);
+}
 function renderTopicSelectors(){
  renderTopicSelect($('vocab-topic-filter'),cat,false);
  renderTopicSelect($('flashcard-topic-filter'),flashcardCategory,true);
+ renderCE1DThemeSelect();
+}
+function setCE1DThemeFilter(themeId){
+ var theme=dictionaryCE1DThemeForId(themeId);
+ selectedCE1DTheme=themeId==='all'||theme?String(themeId):'all';
+ renderVocab();
+}
+function startDictionaryFlashcards(){
+ var themeCategory=cat===CE1D_VOCAB_CATEGORY?dictionaryCE1DThemeCategoryForId(selectedCE1DTheme):'';
+ lancerFlashcards(themeCategory||cat);
 }
 function afficherDictionnaireParCategorie(topic){
  cat=CATS.indexOf(topic)>=0?topic:'all';
+ selectedCE1DTheme='all';
  var current=$('breadcrumb-current');if(current&&$('tab-vocabulaire')&&!$('tab-vocabulaire').classList.contains('hide'))current.textContent=cat==='all'?'Tous les thèmes':cat;
  renderVocab();
 }
@@ -6232,7 +6283,7 @@ function renderVocab(){
     var c = $('cats'); if(!c) return;
     renderTopicSelectors();
     c.innerHTML = '';
-    CATS.forEach(function(k){
+    dictionaryPrimaryCategories().forEach(function(k){
       var group=document.createElement('span');group.className='category-filter';
       var b = document.createElement('button'); b.type='button';b.className = 'cat' + (k === cat ? ' on' : ''); b.textContent = k === 'all' ? 'Tous' : k;
       b.onclick = function(){ afficherDictionnaireParCategorie(k); };
@@ -11243,8 +11294,8 @@ function extractDictionaryCE1D(index){
   ['beginner','intermediate','expert'].forEach(function(level){
    (theme[level]||[]).forEach(function(item){
     if(!item||typeof item.nl!=='string'||typeof item.fr!=='string')return;
-    var parsed=dictionaryArticleFromTerm(item.nl),category='Cap sur le vocabulaire — '+theme.code+' · '+theme.title;
-    addDictionaryEntry(index,{nl:parsed.nl,fr:item.fr,article:parsed.article,categorie:category,categories:[category,'CE1D — Vocabulaire'],exempleNl:'',exempleFr:'',source:'CE1D · '+theme.code});
+    var parsed=dictionaryArticleFromTerm(item.nl),category=dictionaryCE1DThemeCategory(theme);
+    addDictionaryEntry(index,{nl:parsed.nl,fr:item.fr,article:parsed.article,categorie:CE1D_VOCAB_CATEGORY,categories:[CE1D_VOCAB_CATEGORY,category],exempleNl:'',exempleFr:'',source:'CE1D · '+theme.code});
    });
   });
  });
@@ -11340,11 +11391,12 @@ window.renderVocab=function(){
  if(!container||!chips)return;
  var searchInput=$('search'),query=searchInput?searchInput.value.trim():'',normalizedQuery=normalizeDictionaryText(query);
  if(dictionaryAIState.query&&dictionaryAIState.query!==query)dictionaryAIState={query:'',loading:false,error:'',success:false};
- var signature=[query,cat,dictionaryArticleFilter,favoritesOnly,dictionaryReviewsOnly].join('|');
+ var selectedCE1DThemeCategory=cat===CE1D_VOCAB_CATEGORY?dictionaryCE1DThemeCategoryForId(selectedCE1DTheme):'';
+ var signature=[query,cat,selectedCE1DTheme,dictionaryArticleFilter,favoritesOnly,dictionaryReviewsOnly].join('|');
  if(signature!==dictionaryRenderSignature){dictionaryVisibleCount=80;dictionaryRenderSignature=signature;}
  renderTopicSelectors();
  chips.textContent='';
- CATS.forEach(function(topic){
+ dictionaryPrimaryCategories().forEach(function(topic){
   var group=document.createElement('span');group.className='category-filter';
   var button=document.createElement('button');button.type='button';button.className='cat'+(topic===cat?' on':'');button.textContent=topic==='all'?'Tous':topic;
   button.addEventListener('click',function(){afficherDictionnaireParCategorie(topic);});
@@ -11356,6 +11408,7 @@ window.renderVocab=function(){
   var reviewKey=dictionaryReviewKey(metadata.nl||word[0]);
   var teacherAssigned=!!(window.zestAssignedWordKeys&&window.zestAssignedWordKeys[reviewKey]);
   return (cat==='all'||topics.indexOf(cat)>=0)&&
+   (!selectedCE1DThemeCategory||(metadata.categories||[]).indexOf(selectedCE1DThemeCategory)>=0)&&
    (dictionaryArticleFilter==='all'||article===dictionaryArticleFilter)&&
    (!favoritesOnly||isVocabularyFavorite(word[0]))&&
    (!dictionaryReviewsOnly||!!dictionaryReviews[reviewKey]||teacherAssigned)&&
@@ -11369,7 +11422,9 @@ window.renderVocab=function(){
  if(count)count.textContent=total+' mot'+(total===1?'':'s')+' disponibles';
  var title=$('dictionary-category-title'),summary=$('dictionary-category-count'),testButton=$('dictionary-test-button');
  var categoryName=cat==='all'?'Tous les thèmes':cat;
- var flashCount=allFlashcardsList.filter(function(card){return (!favoritesOnly||isVocabularyFavorite(card.nl))&&(cat==='all'||card.topics.indexOf(cat)>=0);}).length;
+ var selectedCE1DThemeData=cat===CE1D_VOCAB_CATEGORY?dictionaryCE1DThemeForId(selectedCE1DTheme):null;
+ if(selectedCE1DThemeData)categoryName+=' — '+selectedCE1DThemeData.code;
+ var flashCount=allFlashcardsList.filter(function(card){return (!favoritesOnly||isVocabularyFavorite(card.nl))&&(cat==='all'||card.topics.indexOf(cat)>=0)&&(!selectedCE1DThemeCategory||card.topics.indexOf(selectedCE1DThemeCategory)>=0);}).length;
  if(title)title.textContent=dictionaryReviewsOnly?'À réviser — '+categoryName:categoryName;
  if(summary)summary.textContent=(filtered.length>dictionaryVisibleCount?'Affichage de '+dictionaryVisibleCount+' sur ':'')+filtered.length+' résultat'+(filtered.length===1?'':'s')+(query?' pour cette recherche':' dans ce thème')+' · '+flashCount+' carte'+(flashCount===1?'':'s')+' de révision';
  if(testButton){testButton.disabled=flashCount===0;testButton.textContent=flashCount?'Se tester':'Aucune flashcard disponible';testButton.setAttribute('aria-label',flashCount?'Se tester avec les flashcards du thème '+categoryName:'Aucune flashcard disponible pour '+categoryName);}
@@ -11403,7 +11458,7 @@ window.renderVocab=function(){
    (metadata.pluriel&&metadata.pluriel!=='—'?'<p class="dictionary-word-meta"><b>'+((metadata.categories||[]).indexOf('Temps primitifs')>=0?'Formes verbales':'Pluriel / formes')+':</b> '+esc(metadata.pluriel)+'</p>':'')+
    (word[3]||typeof word[4]==='string'&&word[4].trim()?'<div class="dictionary-example">'+(word[3]?'<span class="vocab-example-nl">« '+esc(word[3])+' »</span>':'')+(typeof word[4]==='string'&&word[4].trim()?'<span class="vocab-example-fr">'+esc(word[4])+'</span>':'')+'</div>':'')+
    (isGrammar?'<button class="link" type="button" data-dictionary-grammar="'+originalIndex+'">'+(expandedGrammar[originalIndex]?'Masquer les détails':'Afficher les détails de grammaire')+'</button>'+(expandedGrammar[originalIndex]?'<div class="dictionary-grammar-details"><ul>'+details.map(function(line){return '<li>'+esc(line)+'</li>';}).join('')+'</ul></div>':''):'')+
-   '<span class="tag">'+esc(word[2])+'</span>'+(teacherAssigned?'<span class="class-assignment-prof">Prof</span>':'')+((metadata.categories||[]).filter(function(topic){return topic!==word[2]&&/Cap sur le vocabulaire|CE1D — Vocabulaire|Temps primitifs|Vocabulaire — Les Animaux/.test(topic);}).map(function(topic){return '<span class="tag">'+esc(topic)+'</span>';}).join(''))+'<div class="dictionary-actions">'+
+   '<span class="tag">'+esc(word[2])+'</span>'+(teacherAssigned?'<span class="class-assignment-prof">Prof</span>':'')+((metadata.categories||[]).filter(function(topic){return topic!==word[2]&&!isCE1DThemeCategoryLabel(topic)&&/Cap sur le vocabulaire|Temps primitifs|Vocabulaire — Les Animaux/.test(topic);}).map(function(topic){return '<span class="tag">'+esc(topic)+'</span>';}).join(''))+'<div class="dictionary-actions">'+
    '<button class="btn sm green" type="button" data-dictionary-audio="'+esc(encodeURIComponent(term))+'">Écouter</button>'+
    '<button class="btn sm dictionary-review-button'+(saved?' is-saved':'')+'" type="button" data-dictionary-review="'+esc(encodeURIComponent(term))+'">'+(saved?'Retirer de la liste':'À réviser')+'</button>'+
    (tch?'<button class="btn sm" type="button" data-class-assignment="word" data-target-id="'+esc(term)+'" data-label="'+esc(term+' — '+word[1])+'">Envoyer à la classe</button>':'')+
