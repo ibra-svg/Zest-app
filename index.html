@@ -336,6 +336,11 @@ body.dark .class-live-header-badge.is-live .class-live-header-status,:root[data-
 .weather-town .town-house-roof{fill:#926957;stroke:#765247;stroke-width:2;transition:fill .8s ease,stroke .8s ease}
 .weather-town .town-house-roof--blue{fill:#667d85;stroke:#526970}
 .weather-town .town-house-roof--red{fill:#a35f4e;stroke:#82483e}
+.weather-town .town-roof-snow,.weather-town .town-snow-ledge,.weather-town .town-snow-bank{display:none;fill:#f4fbff;stroke:#d9eef7;stroke-width:2;stroke-linejoin:round}
+.weather-town .town-snow-bank{stroke-width:1}
+.weather-town .town-roof-rain,.weather-town .town-window-runoff{display:none;fill:none;stroke:#daf4ff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.weather-town .town-roof-rain{animation:townRoofDrop 1.25s ease-in var(--town-rain-delay,0s) infinite}
+.weather-town .town-window-runoff{opacity:.9;stroke-width:3.4;stroke-dasharray:8 10;animation:townWindowRunoff 1.8s linear var(--town-rain-delay,0s) infinite}
 .weather-town .town-door{fill:#765342;stroke:#624431;stroke-width:1.5}
 .weather-town .town-window{fill:#60777a;stroke:#d9e3d6;stroke-width:2;transition:fill .8s ease,filter .8s ease}
 .weather-town .town-window-cross{stroke:#d9e3d6;stroke-width:1.4;transition:stroke .8s ease}
@@ -365,6 +370,8 @@ body.dark .class-live-header-badge.is-live .class-live-header-status,:root[data-
 .weather-window[data-weather="snowy"] .weather-town .town-ground{fill:#e4edf0}
 .weather-window[data-weather="snowy"] .weather-town .town-path{fill:#f4f7f5;stroke:#dbe5e8}
 .weather-window[data-weather="snowy"] .weather-town .town-tree-crown{fill:#6e9a80;stroke:#527c65}
+.weather-window[data-weather="snowy"] .weather-town .town-snow-bank,.weather-window[data-weather="snowy"] .weather-town .town-roof-snow,.weather-window[data-weather="snowy"] .weather-town .town-snow-ledge{display:block}
+.weather-window[data-weather="rainy"] .weather-town .town-roof-rain,.weather-window[data-weather="stormy"] .weather-town .town-roof-rain,.weather-window[data-weather="rainy"] .weather-town .town-window-runoff,.weather-window[data-weather="stormy"] .weather-town .town-window-runoff{display:block}
 .weather-window[data-weather="rainy"] .weather-town .town-ground,.weather-window[data-weather="stormy"] .weather-town .town-ground{fill:#456b62}
 .weather-window[data-weather="rainy"] .weather-town .town-path,.weather-window[data-weather="stormy"] .weather-town .town-path{fill:#8c9a91;stroke:#6f7e77}
 .weather-window[data-weather="foggy"] .weather-town{opacity:.72}
@@ -461,12 +468,17 @@ body.dark .class-live-header-badge.is-live .class-live-header-status,:root[data-
 .weather-ground-mist{position:absolute;right:-20%;bottom:21%;left:-20%;z-index:4;height:18px;border-radius:50%;background:#f8fafc99;filter:blur(7px);animation:weatherGroundMist 8s ease-in-out infinite alternate}
 .weather-window[data-weather="foggy"] .weather-ground-mist,.weather-window[data-windy="true"] .weather-ground-mist{display:block}
 .weather-window[data-weather="foggy"] .weather-hill--front{fill:#82958f}
-.weather-yaya{position:absolute;bottom:12px;left:12px;z-index:6;width:64px;height:70px;filter:drop-shadow(0 3px 4px #0f172a55);animation:weatherYayaBob 3s ease-in-out infinite}
-.weather-yaya svg{display:block;width:100%;height:100%;overflow:visible}
-.weather-yaya-bubble{position:absolute;right:14px;bottom:76px;left:91px;z-index:6;display:grid;gap:4px;max-height:calc(100% - 112px);overflow:auto;padding:9px 11px;border:1px solid #fff9;border-radius:12px 12px 12px 4px;background:#f8faf2ef;color:#203044;box-shadow:0 3px 10px #0f172a22;font-size:clamp(11px,1.05vw,13px);line-height:1.35}
+.weather-yaya{position:absolute;bottom:12px;left:12px;z-index:6;display:block;width:64px;height:70px;margin:0;padding:0;border:0;background:transparent;filter:drop-shadow(0 3px 4px #0f172a55);cursor:pointer}
+.weather-yaya:focus-visible{outline:2px solid #facc15;outline-offset:3px;border-radius:12px}
+.weather-yaya svg{display:block;width:100%;height:100%;overflow:visible;animation:weatherYayaBob 3s ease-in-out infinite}
+.weather-yaya-bubble{position:absolute;right:auto;bottom:76px;left:86px;z-index:6;display:grid;gap:4px;width:fit-content;max-width:min(340px,calc(100% - 112px));min-width:0;max-height:calc(100% - 84px);overflow:auto;padding:8px 12px;border:1px solid #fff9;border-radius:12px 12px 12px 4px;background:#f8faf2ed;color:#203044;box-shadow:0 3px 10px #0f172a22;font-size:clamp(11px,1.05vw,13px);line-height:1.35;overflow-wrap:anywhere}
 .weather-yaya-bubble::after{position:absolute;bottom:2px;left:7px;width:8px;height:8px;transform:rotate(45deg);border-right:1px solid #fff9;border-bottom:1px solid #fff9;background:#f8faf2;content:""}
 .weather-yaya-bubble strong{font-weight:800}
 .weather-yaya-bubble span{color:#526276}
+.weather-yaya-bubble.is-changing strong,.weather-yaya-bubble.is-changing span{animation:weatherPhraseIn .24s ease-out both}
+.weather-next-phrase{position:absolute;right:14px;bottom:44px;z-index:7;display:flex;align-items:center;gap:4px;min-height:23px;padding:3px 7px;border:1px solid #fff9;border-radius:8px;background:#f8faf2ed;color:#304258;box-shadow:0 2px 6px #0f172a22;font-size:10px;font-weight:750;line-height:1;cursor:pointer}
+.weather-next-phrase:hover{background:#fff}
+.weather-next-phrase:focus-visible{outline:2px solid #facc15;outline-offset:2px}
 .weather-window[data-weather="rainy"] .weather-rain-drop,.weather-window[data-weather="stormy"] .weather-rain-drop{animation-name:weatherDrop}
 .weather-window[data-weather="rainy"],.weather-window[data-weather="stormy"]{--weather-rain-fall:118px}
 .weather-window[data-windy="true"]{--weather-wind-duration:3.2s;--weather-grass-lean:-16deg}
@@ -475,6 +487,9 @@ body.dark .class-live-header-badge.is-live .class-live-header-status,:root[data-
 @keyframes weatherWaterShimmer{to{fill:#d3f5ffbb;transform:scaleX(1.05)}}
 @keyframes weatherGroundMist{to{transform:translateX(17%);opacity:.38}}
 @keyframes weatherYayaBob{50%{transform:translateY(-2px)}}
+@keyframes weatherPhraseIn{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes townRoofDrop{0%{opacity:.18;transform:translateY(-8px)}20%{opacity:1}100%{opacity:.18;transform:translateY(13px)}}
+@keyframes townWindowRunoff{from{stroke-dashoffset:0}to{stroke-dashoffset:-34}}
 @media(prefers-reduced-motion:reduce){.weather-window *,.weather-window *::before,.weather-window *::after{animation:none!important;scroll-behavior:auto!important}.weather-town *{transition:none!important}}
 .weather-setting-control{display:inline-flex;align-items:center;gap:9px;font-weight:700;cursor:pointer}
 .weather-setting-control input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent)}
@@ -1393,6 +1408,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
       <svg class="weather-town" viewBox="0 0 960 360" preserveAspectRatio="none" aria-hidden="true">
        <g class="town-landscape">
         <path class="town-ground" d="M0 248Q90 221 178 246T357 244T535 235T716 246T960 229V360H0Z"/>
+        <path class="town-snow-bank" d="M0 266Q90 253 177 266T360 262T536 269T715 260T960 256V360H0Z"/>
         <path class="town-path" d="M432 360Q450 324 487 302T503 258Q539 285 530 311T492 360Z"/>
         <g>
          <path class="town-house-wall" d="M165 134 214 83 274 134V250H165Z"/>
@@ -1415,6 +1431,13 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
          <path class="town-lamp-head" d="M165 168h13v9h-18zm585 0h13v9h18z"/>
         </g>
        </g>
+       <g class="town-snow">
+        <path class="town-roof-snow" d="M149 137 210 71Q214 66 219 72L289 137 279 143 214 83 159 145Z"/>
+        <path class="town-roof-snow" d="m278 163 62-59q4-4 8 1l66 58-11 6-59-51-55 54z"/>
+        <path class="town-roof-snow" d="m550 148 62-68q4-5 9 1l73 67-12 7-66-62-55 61z"/>
+        <path class="town-roof-snow" d="m677 171 54-52q4-5 9 0l61 52-10 8-57-47-47 46z"/>
+        <path class="town-snow-ledge" d="M176 173h25l-3 4h-25zM236 173h25l-3 4h-25zM303 195h24l-3 4h-24zM363 195h24l-3 4h-24zM579 186h25l-3 4h-25zM642 186h25l-3 4h-25zM697 205h22l-3 4h-22zM756 205h22l-3 4h-22z"/>
+       </g>
        <g class="town-light-windows">
         <rect class="town-window town-window--early" x="179" y="151" width="18" height="20" rx="2"/><rect class="town-window-cross" x="187" y="151" width="2" height="20"/>
         <rect class="town-window" x="239" y="151" width="18" height="20" rx="2"/><rect class="town-window-cross" x="247" y="151" width="2" height="20"/>
@@ -1424,6 +1447,11 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
         <rect class="town-window" x="645" y="164" width="18" height="20" rx="2"/><rect class="town-window-cross" x="653" y="164" width="2" height="20"/>
         <rect class="town-window" x="700" y="185" width="16" height="18" rx="2"/><rect class="town-window-cross" x="707" y="185" width="2" height="18"/>
         <rect class="town-window" x="759" y="185" width="16" height="18" rx="2"/><rect class="town-window-cross" x="766" y="185" width="2" height="18"/>
+       </g>
+       <g class="town-rain">
+        <path class="town-roof-rain" d="m163 120-4 12m21-37-4 13m26-32-3 11m35 15-4 12m26 20-3 11m34 9-4 12m24-28-4 12m24-29-4 12m26 17-4 12m30 7-4 12m19-23-4 12m24-37-4 13m26-30-4 12m23 9-4 12m27 28-4 12m14-32-4 12m25-33-4 12m24 13-4 12m26 12-4 12"/>
+        <path class="town-roof-rain" style="--town-rain-delay:-.65s" d="m177 128-3 10m55-44-3 10m80 61-3 10m53-56-3 11m75 34-3 10m116-39-3 10m67-32-3 10m90 46-3 10m47-28-3 10"/>
+        <path class="town-window-runoff" d="M183 153v17m8-15v12m52-14v18m8-16v12m59 10v16m8-14v12m52-14v18m8-16v12m58-9v17m8-15v12m54-14v18m8-16v12m49-4v16m8-14v11m51-13v16m8-14v11"/>
        </g>
        <g class="town-lights">
         <circle class="town-lamp-glow town-lamp-glow--early" cx="165" cy="176" r="25"/><circle class="town-lamp-glow" cx="754" cy="176" r="25"/>
@@ -1440,7 +1468,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
        <circle cx="73" cy="82" r="3" fill="#fef08a"/><circle cx="77" cy="79" r="2" fill="#fff"/><circle cx="252" cy="96" r="3" fill="#fda4af"/><circle cx="256" cy="93" r="2" fill="#fff"/>
       </svg>
       <div class="weather-ground-mist" aria-hidden="true"></div>
-      <div class="weather-yaya" aria-hidden="true">
+      <button class="weather-yaya" id="zest-weather-mascot" type="button" aria-label="Afficher une autre phrase de Miya" title="Phrase suivante" onclick="nextYayaWeatherMessage()">
        <svg viewBox="0 0 80 88">
         <path d="M13 35 9 10q0-5 5-2l18 15M67 35l4-25q0-5-5-2L48 25" fill="#e99a61" stroke="#713f37" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="m15 17 15 11-13 1zm50 0L50 28l13 1z" fill="#f7c5ad"/>
@@ -1451,11 +1479,12 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
         <path d="M16 74q24-9 48 0l-5 13H21z" fill="#238b78" stroke="#17635d" stroke-width="2"/>
         <path d="m35 75 5 5 5-5" fill="#f6d46b"/>
        </svg>
-      </div>
+      </button>
       <div class="weather-yaya-bubble" role="status" aria-live="polite" aria-atomic="true">
        <strong id="zest-weather-yaya-message">C’est toujours un bon moment pour pratiquer le néerlandais !</strong>
        <span class="hide" id="zest-weather-yaya-extra"></span>
       </div>
+      <button class="weather-next-phrase" type="button" onclick="nextYayaWeatherMessage()" aria-label="Afficher la phrase suivante de Miya"><span aria-hidden="true">↻</span> Phrase suivante</button>
       <div class="weather-caption"><span id="zest-weather-label">Nuageux</span><span id="zest-weather-temperature"></span></div>
       <time class="weather-clock" id="zest-weather-clock" aria-label="Heure locale"></time>
      </div>
@@ -1500,9 +1529,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <h2>Quête collaborative de classe</h2>
     <p class="sub">La classe avance ensemble vers un objectif commun.</p>
     <div id="clan-quest-banner" class="home-clan-progress">
-     <b>Objectif de la classe : 2000 XP</b>
-     <div class="zp-prog"><i id="clan-bar" style="width:0%"></i></div>
+     <b id="clan-goal-label">Objectif adaptatif : en attente de l’effectif</b>
+     <div class="zp-prog"><i id="clan-bar" role="progressbar" aria-label="Progression XP de la classe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width:0%"></i></div>
      <span class="sub" id="clan-stats">Connecte-toi pour participer au score de ta classe.</span>
+     <span class="sub" id="clan-student-count">Le nombre d’élèves sera affiché après connexion à une classe.</span>
     </div>
     <button class="btn full grad" type="button" onclick="switchTab('quiz')">Jouer pour mon clan</button>
    </article>
@@ -2980,7 +3010,7 @@ function setYayaEnergy(value){
  yayaEnergy=Math.max(0,Math.min(YAYA_ENERGY_MAX,Math.round(Number(value)||0)));
  sv(YAYA_ENERGY_KEY,yayaEnergy);
  updateYayaEnergyDisplay();
- if(previous!==yayaEnergy)reactToYayaEnergy(previous);
+ if(previous!==yayaEnergy){reactToYayaEnergy(previous);refreshYayaWeatherMessagePool();}
 }
 function applyYayaProfileState(state){
  if(!state)return;
@@ -3005,6 +3035,7 @@ function applyYayaProfileState(state){
    if(equippedSkin===''||ownedSkins.indexOf(equippedSkin)>=0)user.equippedSkin=equippedSkin;
   });
  }
+ refreshYayaWeatherMessagePool();
  renderYayaShop(true);
  if(typeof renderAll==='function')renderAll();
  var lab=$('tab-labo');if(lab&&!lab.classList.contains('hide')&&typeof renderLabo==='function')renderLabo();
@@ -3085,6 +3116,7 @@ var weatherRequestPending=false;
 var weatherRequestVersion=0;
 var weatherClockInterval=null;
 var weatherClockLastHour=null;
+var yayaWeatherMessagePool=[],yayaWeatherMessageIndex=-1,yayaWeatherMessageSignature='',yayaWeatherMessageInterval=null;
 var brusselsWeather={word:'',emoji:'🌤️',temperature:null,kind:'cloudy',timeOfDay:'day',windSpeed:0,windDirection:0,precipitation:0};
 function readWeatherStorage(key){
  try{return localStorage.getItem(key);}
@@ -3134,27 +3166,134 @@ function getYayaTimePhrase(now){
  if(hour<18)return 'cet après-midi';
  return 'ce soir';
 }
-function setYayaWeatherMessage(weather,now){
- var temperature=weather&&typeof weather.temperature==='number'&&Number.isFinite(weather.temperature)?weather.temperature:null;
- var time=getYayaTimePhrase(now);
- var message=temperature===null?
-  'C’est toujours un bon moment pour pratiquer le néerlandais !':
-  temperature<5?
-   'Brr, il gèle presque '+time+' ! N’oublie pas ton écharpe et tes gants !':
-  temperature<13?
-   'Ouf, il fait froid '+time+' ! Mets un manteau chaud.':
-  temperature<19?
-   'Il fait un peu frais '+time+', mais le temps est idéal pour pratiquer le néerlandais !':
-  temperature<=25?
-   'Quel temps agréable '+time+' ! Il fait beau.':
-   'Pfiou, il fait chaud '+time+' ! N’oublie pas de boire suffisamment d’eau.';
- var extra=weather&&weather.kind==='snowy'?
-  'Regarde, il neige ! Le sol se couvre de blanc.':
-  weather&&(weather.kind==='rainy'||weather.kind==='stormy'||Number(weather.precipitation)>0)?
-   'Il pleut dehors : prends ton parapluie !':'';
+function getYayaDutchTimePhrase(now){
+ var hour=(now||new Date()).getHours();
+ if(hour<6)return 'vannacht';
+ if(hour<12)return 'vanochtend';
+ if(hour<18)return 'vanmiddag';
+ return 'vanavond';
+}
+function getYayaTimeGroup(now){
+ var hour=(now||new Date()).getHours();
+ return hour<6?'night':hour<12?'morning':hour<18?'afternoon':'evening';
+}
+function buildYayaWeatherMessagePool(weather,now){
+ var messages=[],temperature=weather&&typeof weather.temperature==='number'&&Number.isFinite(weather.temperature)?weather.temperature:null;
+ var timeFr=getYayaTimePhrase(now),timeNl=getYayaDutchTimePhrase(now),timeGroup=getYayaTimeGroup(now);
+ var kind=weather&&weather.kind||'',precipitation=Number(weather&&weather.precipitation)||0;
+ var profile=typeof me==='function'?me():null,apples=Math.max(0,Number(profile&&profile.applesCount)||0);
+ function add(nl,fr){messages.push({nl:nl,fr:fr});}
+ if(temperature!==null){
+  if(temperature<5){
+   add('Brr, het vriest bijna '+timeNl+'! Vergeet je sjaal en handschoenen niet.','Brr, il gèle presque '+timeFr+' ! N’oublie pas ton écharpe et tes gants.');
+   add('Ik blijf lekker warm binnen '+timeNl+'.','Je reste bien au chaud à l’intérieur '+timeFr+'.');
+  }else if(temperature<13){
+   add('Oef, het is koud '+timeNl+'! Doe een dikke jas aan.','Ouf, il fait froid '+timeFr+' ! Mets un gros manteau.');
+   add('Een warme jas en dan oefenen we samen verder!','Un manteau chaud, puis on continue à réviser ensemble !');
+  }else if(temperature<19){
+   add('Het is frisjes '+timeNl+', maar ideaal om Nederlands te oefenen!','Il fait un peu frais '+timeFr+', mais c’est idéal pour pratiquer le néerlandais !');
+   add('Met dit frisse weer leer ik graag een nieuw woord.','Avec ce temps frais, j’aime apprendre un nouveau mot.');
+  }else if(temperature<=25){
+   add('Wat een lekker weertje '+timeNl+'! Tijd om Nederlands te oefenen.','Quel temps agréable '+timeFr+' ! C’est le moment de pratiquer le néerlandais.');
+   add('De temperatuur is perfect voor een korte CE1D-herhaling!','La température est idéale pour une petite révision du CE1D !');
+  }else{
+   add('Pfoe, het is warm '+timeNl+'! Drink genoeg water.','Ouf, il fait chaud '+timeFr+' ! Bois suffisamment d’eau.');
+   add('Ik zoek wat schaduw en daarna oefenen we rustig verder.','Je cherche un peu d’ombre, puis nous reprendrons tranquillement.');
+  }
+ }
+ if(kind==='rainy'||kind==='stormy'||precipitation>0){
+  add('Het regent buiten, pak je paraplu!','Il pleut dehors, prends ton parapluie !');
+  add('De regendruppels glijden over de ramen. Tijd voor een woordje Nederlands!','Les gouttes ruissellent sur les vitres. C’est le moment de réviser un mot de néerlandais !');
+  add('Luister naar de regen en herhaal: « de regen » betekent « la pluie ».','Écoute la pluie et répète : « de regen » signifie « la pluie ».');
+ }
+ if(kind==='stormy')add('Bij onweer blijven we veilig binnen en oefenen we samen.','Pendant l’orage, restons bien à l’intérieur et révisons ensemble.');
+ if(kind==='snowy'){
+  add('Kijk, het sneeuwt! De daken worden helemaal wit.','Regarde, il neige ! Les toits deviennent tout blancs.');
+  add('De sneeuw valt zachtjes. Ken jij het woord « sneeuw »?','La neige tombe doucement. Connais-tu le mot « sneeuw » ?');
+  add('Ik maak een sneeuwengel en daarna oefenen we verder!','Je fais un ange dans la neige, puis nous reprenons les révisions !');
+ }
+ if(kind==='sunny'){
+  add('De zon schijnt '+timeNl+'! Perfect weer om nieuwe woorden te leren.','Le soleil brille '+timeFr+' ! Le temps est parfait pour apprendre de nouveaux mots.');
+  add('Wat een mooie dag! « De zon » betekent « le soleil ».','Quelle belle journée ! « De zon » signifie « le soleil ».');
+  add('Na een beetje frisse lucht oefenen we samen verder.','Après avoir pris un peu l’air, nous reprendrons les révisions ensemble.');
+ }
+ if(kind==='cloudy'){
+  add('De wolken schuiven voorbij, maar onze vooruitgang blijft!','Les nuages passent, mais nos progrès continuent !');
+  add('Ook als het bewolkt is, is er altijd tijd voor een Nederlands woord.','Même quand le ciel est couvert, on peut toujours apprendre un mot de néerlandais.');
+ }
+ if(kind==='foggy'){
+  add('Het is mistig buiten. We maken de Nederlandse woorden samen helder!','Il y a du brouillard dehors. Éclaircissons ensemble les mots de néerlandais !');
+  add('« De mist » betekent « le brouillard ». Weer een woord geleerd!','« De mist » signifie « le brouillard ». Un mot de plus appris !');
+ }
+ if(!kind)add('Wat voor weer het ook is, samen oefenen we stap voor stap.','Quel que soit le temps, nous avançons ensemble, étape par étape.');
+ if(timeGroup==='morning'){
+  add('Goedemorgen! Ik ben klaar voor een nieuwe Nederlandse les.','Bonjour ! Je suis prête pour une nouvelle leçon de néerlandais.');
+  add('Een nieuw woord vanochtend is een mooie start van de dag.','Un nouveau mot ce matin, c’est un bon début de journée.');
+ }else if(timeGroup==='afternoon'){
+  add('Goedemiddag! Een korte herhaling helpt je CE1D-woorden te onthouden.','Bon après-midi ! Une courte révision t’aide à retenir le vocabulaire du CE1D.');
+  add('Neem even pauze en oefen daarna nog één Nederlandse zin.','Fais une petite pause, puis entraîne-toi encore sur une phrase en néerlandais.');
+ }else if(timeGroup==='evening'){
+  add('Goedenavond! Wat heb je vandaag in het Nederlands geleerd?','Bonsoir ! Qu’as-tu appris aujourd’hui en néerlandais ?');
+  add('Een rustige avond is perfect om je moeilijke woorden te herhalen.','Une soirée calme est parfaite pour revoir tes mots difficiles.');
+ }else{
+  add('Vannacht rusten we uit; morgen oefenen we weer verder.','Cette nuit, on se repose ; demain, on reprendra les révisions.');
+  add('Nog één woord voor het slapengaan: « welterusten » betekent « bonne nuit ».','Encore un mot avant de dormir : « welterusten » signifie « bonne nuit ».');
+ }
+ add('Voor het CE1D oefen ik stap voor stap: beginner, gemiddeld en expert.','Pour le CE1D, je m’entraîne pas à pas : débutant, intermédiaire et expert.');
+ add('Na « omdat » staat het werkwoord achteraan: Ik blijf thuis omdat het regent.','Après « omdat », le verbe va à la fin : « Je reste à la maison parce qu’il pleut. »');
+ add('« Ik herhaal de woorden » betekent « Je révise les mots ».','« Ik herhaal de woorden » signifie « Je révise les mots ».');
+ add('Ik leer elke dag een beetje Nederlands.','J’apprends un peu de néerlandais chaque jour.');
+ add('Goed gedaan! Elke fout helpt je om vooruit te gaan.','Bravo ! Chaque erreur t’aide à progresser.');
+ if(apples>0)add('Ik zie nog '+apples+' '+(apples===1?'appel':'appels')+' in je voorraad. Dank je!','Il te reste '+apples+' '+(apples===1?'pomme':'pommes')+' en réserve. Merci !');
+ if(yayaEnergy<50){
+  add('Mijn energie is bijna op. Een appel geeft me weer nieuwe moed!','Mon énergie est presque épuisée. Une pomme me redonnerait du courage !');
+ }else if(yayaEnergy<120){
+  add('Een korte pauze geeft me weer energie om samen te oefenen.','Une petite pause me redonne de l’énergie pour réviser avec toi.');
+ }else{
+  add('Ik heb genoeg energie om met jou Nederlands te oefenen!','J’ai assez d’énergie pour pratiquer le néerlandais avec toi !');
+ }
+ return messages;
+}
+function showYayaWeatherMessage(){
+ if(!yayaWeatherMessagePool.length)return;
+ var message=yayaWeatherMessagePool[yayaWeatherMessageIndex];
  var messageNode=$('zest-weather-yaya-message'),extraNode=$('zest-weather-yaya-extra');
- if(messageNode)messageNode.textContent=message;
- if(extraNode){extraNode.textContent=extra;extraNode.classList.toggle('hide',!extra);}
+ if(messageNode)messageNode.textContent=message.nl;
+ if(extraNode){extraNode.textContent=message.fr;extraNode.classList.remove('hide');}
+ var bubble=messageNode&&messageNode.closest('.weather-yaya-bubble');
+ if(bubble){bubble.classList.remove('is-changing');void bubble.offsetWidth;bubble.classList.add('is-changing');}
+}
+function scheduleYayaWeatherMessage(){
+ if(yayaWeatherMessageInterval!==null)clearTimeout(yayaWeatherMessageInterval);
+ yayaWeatherMessageInterval=window.setTimeout(function(){yayaWeatherMessageInterval=null;nextYayaWeatherMessage();},11000);
+}
+function nextYayaWeatherMessage(){
+ if(!yayaWeatherMessagePool.length){refreshYayaWeatherMessagePool();if(!yayaWeatherMessagePool.length)return;}
+ yayaWeatherMessageIndex=(yayaWeatherMessageIndex+1)%yayaWeatherMessagePool.length;
+ showYayaWeatherMessage();
+ scheduleYayaWeatherMessage();
+}
+function setYayaWeatherMessage(weather,now){
+ now=now instanceof Date?now:new Date();
+ var temperature=weather&&typeof weather.temperature==='number'&&Number.isFinite(weather.temperature)?weather.temperature:null;
+ var tempBand=temperature===null?'unknown':temperature<5?'freezing':temperature<13?'cold':temperature<19?'cool':temperature<=25?'mild':'hot';
+ var energyBand=yayaEnergy<50?'low':yayaEnergy<120?'medium':'high';
+ var profile=typeof me==='function'?me():null,apples=Math.max(0,Number(profile&&profile.applesCount)||0);
+ var kind=weather&&weather.kind||'',wet=!!(weather&&(kind==='rainy'||kind==='stormy'||Number(weather.precipitation)>0));
+ var signature=JSON.stringify([kind,tempBand,wet,getYayaTimeGroup(now),energyBand,apples]);
+ if(signature!==yayaWeatherMessageSignature){
+  var current=yayaWeatherMessagePool[yayaWeatherMessageIndex];
+  yayaWeatherMessagePool=buildYayaWeatherMessagePool(weather,now);
+  yayaWeatherMessageSignature=signature;
+  var previousIndex=current?yayaWeatherMessagePool.findIndex(function(message){return message.nl===current.nl&&message.fr===current.fr;}):-1;
+  if(previousIndex>=0)yayaWeatherMessageIndex=previousIndex;
+  else{yayaWeatherMessageIndex=-1;nextYayaWeatherMessage();}
+ }
+ if(yayaWeatherMessageInterval===null)scheduleYayaWeatherMessage();
+}
+function refreshYayaWeatherMessagePool(){
+ if(!Array.isArray(yayaWeatherMessagePool)||typeof brusselsWeather==='undefined')return;
+ setYayaWeatherMessage(localWeatherEnabled&&brusselsWeather.word?brusselsWeather:null);
 }
 function renderZestWeather(){
  var icon=$('zest-weather-icon'),label=$('zest-weather-label'),temperature=$('zest-weather-temperature'),scene=$('zest-weather-scene'),action=$('zest-weather-action'),actionLabel=$('zest-weather-action-label');
