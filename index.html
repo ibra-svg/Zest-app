@@ -265,6 +265,8 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 .weather-caption span:first-child{max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .weather-caption span:first-child{text-transform:capitalize}
 .weather-expand{position:absolute;top:6px;right:6px;z-index:7;display:flex;align-items:center;justify-content:center;gap:5px;min-width:28px;height:27px;padding:0 7px;border:1px solid #fff9;border-radius:9px;background:#0f172a55;color:#fff;font-size:10px;font-weight:750;cursor:pointer;backdrop-filter:blur(4px)}
+.weather-clock{position:absolute;top:6px;left:6px;z-index:7;display:flex;align-items:center;justify-content:center;min-width:45px;height:27px;padding:0 7px;border:1px solid #fff9;border-radius:9px;background:#0f172a55;color:#fff;font-size:10px;font-weight:750;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #0f172a;backdrop-filter:blur(4px);pointer-events:none}
+.weather-window.is-expanded .weather-clock{min-width:56px;height:34px;font-size:12px}
 .weather-expand:hover{background:#0f172acc}
 .weather-expand:focus-visible,.weather-action:focus-visible{outline:2px solid #facc15;outline-offset:2px}
 .weather-expand svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1150,6 +1152,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
        <span class="hide" id="zest-weather-yaya-extra-fr"></span>
       </div>
       <div class="weather-caption"><span id="zest-weather-label">Bewolkt</span><span id="zest-weather-temperature"></span></div>
+      <time class="weather-clock" id="zest-weather-clock" aria-label="Heure locale"></time>
       <button class="weather-expand" id="zest-weather-expand" type="button" onclick="toggleWeatherScene()" aria-label="Agrandir la scène météo" aria-expanded="false" title="Agrandir la scène météo">
        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M3 13v4h4m10-4v4h-4"/></svg><span class="weather-expand-label" id="zest-weather-expand-label">Agrandir</span>
       </button>
@@ -2738,6 +2741,8 @@ var weatherRequestPending=false;
 var weatherRequestVersion=0;
 var weatherSceneUserChoice=false;
 var weatherSceneResizeBound=false;
+var weatherClockInterval=null;
+var weatherClockLastHour=null;
 var brusselsWeather={word:'',emoji:'🌤️',temperature:null,kind:'cloudy',timeOfDay:'day',windSpeed:0,windDirection:0,precipitation:0};
 function readWeatherStorage(key){
  try{return localStorage.getItem(key);}
@@ -2770,19 +2775,27 @@ function readLocalWeatherCache(){
   precipitation:Number.isFinite(Number(weather.precipitation))?Number(weather.precipitation):0
  };
 }
-function setYayaWeatherMessage(weather){
+function getYayaTimePhrase(now){
+ var hour=(now||new Date()).getHours();
+ if(hour<6)return {nl:'vannacht',fr:'cette nuit'};
+ if(hour<12)return {nl:'vanochtend',fr:'ce matin'};
+ if(hour<18)return {nl:'vanmiddag',fr:'cet après-midi'};
+ return {nl:'vanavond',fr:'ce soir'};
+}
+function setYayaWeatherMessage(weather,now){
  var temperature=weather&&typeof weather.temperature==='number'&&Number.isFinite(weather.temperature)?weather.temperature:null;
+ var time=getYayaTimePhrase(now);
  var message=temperature===null?
   {nl:'Het is altijd een goed moment om Nederlands te oefenen!',fr:'C’est toujours le bon moment pour pratiquer le néerlandais !'}:
   temperature<5?
-   {nl:'Brr, het vriest bijna! Vergeet je sjaal en handschoenen niet!',fr:'Brr, il gèle presque ! N’oublie pas ton écharpe et tes gants !'}:
+   {nl:'Brr, '+time.nl+' vriest het bijna! Vergeet je sjaal en handschoenen niet!',fr:'Brr, il gèle presque '+time.fr+' ! N’oublie pas ton écharpe et tes gants !'}:
   temperature<13?
-   {nl:'Oef, het is koud vandaag! Doe een dikke jas aan.',fr:'Ouf, il fait froid aujourd’hui ! Mets un gros manteau.'}:
+   {nl:'Oef, het is koud '+time.nl+'! Doe een dikke jas aan.',fr:'Ouf, il fait froid '+time.fr+' ! Mets un gros manteau.'}:
   temperature<19?
-   {nl:'Het is frisjes, maar aangenaam om Nederlands te oefenen!',fr:'Il fait un peu frais, mais agréable pour pratiquer le néerlandais !'}:
+   {nl:'Het is '+time.nl+' frisjes, maar aangenaam om Nederlands te oefenen!',fr:'Il fait un peu frais '+time.fr+', mais agréable pour pratiquer le néerlandais !'}:
   temperature<=25?
-   {nl:'Wat een lekker weertje! Het is mooi weer vandaag.',fr:'Quel temps agréable ! Il fait beau aujourd’hui.'}:
-   {nl:'Pfoe, het is warm! Vergeet niet genoeg water te drinken.',fr:'Pfiou, il fait chaud ! N’oublie pas de boire assez d’eau.'};
+   {nl:'Wat een lekker weertje '+time.nl+'! Het is mooi weer.',fr:'Quel temps agréable '+time.fr+' ! Il fait beau.'}:
+   {nl:'Pfoe, het is warm '+time.nl+'! Vergeet niet genoeg water te drinken.',fr:'Pfiou, il fait chaud '+time.fr+' ! N’oublie pas de boire assez d’eau.'};
  var extra=weather&&weather.kind==='snowy'?
   {nl:'Kijk, het sneeuwt! De grond wordt helemaal wit.',fr:'Regarde, il neige ! Le sol devient tout blanc.'}:
   weather&&(weather.kind==='rainy'||weather.kind==='stormy'||Number(weather.precipitation)>0)?
@@ -2873,6 +2886,18 @@ function updateWeatherToggle(){
  var toggle=$('zest-weather-toggle');
  if(toggle)toggle.checked=localWeatherEnabled;
 }
+function updateWeatherClock(){
+ var clock=$('zest-weather-clock'),now=new Date(),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),hour=now.getHours();
+ if(clock&&clock.textContent!==time)clock.textContent=time;
+ if(weatherClockLastHour!==hour){
+  weatherClockLastHour=hour;
+  setYayaWeatherMessage(localWeatherEnabled&&brusselsWeather.word?brusselsWeather:null,now);
+ }
+}
+function initializeWeatherClock(){
+ updateWeatherClock();
+ if(weatherClockInterval===null)weatherClockInterval=window.setInterval(updateWeatherClock,1000);
+}
 function initializeLocalWeather(){
  document.body.classList.toggle('seasonal-winter',new Date().getMonth()===11);
  localWeatherEnabled=readWeatherStorage(WEATHER_CONSENT_KEY)==='granted'&&readWeatherStorage(WEATHER_ENABLED_KEY)==='1';
@@ -2880,6 +2905,7 @@ function initializeLocalWeather(){
  updateWeatherToggle();
  initializeWeatherSceneExpansion();
  renderZestWeather();
+ initializeWeatherClock();
 }
 function closeWeatherConsent(){
  show('weather-consent-modal',false);
