@@ -20,6 +20,36 @@
 :root[data-zest-theme="sombre"]{--bg:#020617;--card:#0f172a;--box:#020617;--txt:#f1f5f9;--sub:#94a3b8;--bd:#1e293b;--inp:#020617}
 body.dark{--bg:#020617;--card:#0f172a;--box:#020617;--txt:#f1f5f9;--sub:#94a3b8;--bd:#1e293b;--inp:#020617}
 body.theme-light{--bg:#fffaf0;--card:#fff;--box:#fff7e8;--txt:#172033;--sub:#4b5563;--bd:#ded7c9;--inp:#fff}
+.zest-splash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,#0f9f9a 13%,var(--bg)),var(--bg) 68%);color:var(--txt);isolation:isolate;opacity:1;transform:scale(1)}
+.zest-splash::before{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,#bef264 13%,transparent),transparent 34%),radial-gradient(circle at 52% 54%,color-mix(in srgb,#f97316 7%,transparent),transparent 48%);content:"";pointer-events:none}
+.zest-splash-content{position:relative;z-index:1;display:grid;justify-items:center;gap:5px}
+.zest-splash-mark{position:relative;display:flex;align-items:center;justify-content:center;min-height:126px;padding:0 22px}
+.zest-splash-z{position:relative;z-index:2;display:grid;width:76px;height:76px;flex:0 0 76px;place-items:center;border:1px solid #ffffff99;border-radius:22px;background:linear-gradient(140deg,#0f9f9a 0%,var(--accent) 70%,#22c5b7 100%);box-shadow:0 12px 32px #0f9f9a55;color:#fff}
+.zest-splash-z svg{width:53px;height:53px;overflow:visible}
+.zest-splash-letters{position:relative;z-index:2;display:flex;align-items:center;margin-left:10px;color:var(--txt);font-size:clamp(60px,10vw,78px);font-weight:900;letter-spacing:-.065em;line-height:1}
+.zest-splash-letter{display:inline-block}
+.zest-splash-cube{position:absolute;top:50%;left:55%;z-index:1;width:150px;height:150px;overflow:visible;transform:translate(-38%,-53%) scale(1) rotate(-8deg);filter:drop-shadow(0 10px 24px #0f9f9a55)}
+.zest-splash-domain{margin:0;color:var(--sub);font-size:12px;font-weight:800;letter-spacing:.18em;line-height:1.5}
+.zest-splash-shine{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.zest-splash-shine::before{position:absolute;top:-35%;left:-35%;width:24%;height:170%;transform:translateX(-170%) rotate(18deg);background:linear-gradient(90deg,transparent,#fff0,#ffffffc9,#fff0,transparent);content:""}
+.zest-splash-pass{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:2;min-height:38px;padding:8px 14px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(8px);color:var(--sub);font-size:13px;font-weight:700;cursor:pointer}
+.zest-splash-pass:hover{border-color:#0f9f9a;color:var(--txt)}
+.zest-splash-pass:focus-visible{outline:3px solid #bef264;outline-offset:3px}
+.zest-splash.is-exiting{opacity:0;transform:scale(1.04);pointer-events:none;transition:opacity .3s cubic-bezier(.4,0,.2,1),transform .3s cubic-bezier(.4,0,.2,1)}
+.zest-splash.is-animating .zest-splash-z{animation:zestSplashRoll .65s cubic-bezier(.16,1,.3,1) both}
+.zest-splash.is-animating .zest-splash-letter--e{animation:zestSplashLetter .24s cubic-bezier(.2,.8,.2,1) .55s both}
+.zest-splash.is-animating .zest-splash-letter--s{animation:zestSplashLetter .24s cubic-bezier(.2,.8,.2,1) .67s both}
+.zest-splash.is-animating .zest-splash-letter--t{animation:zestSplashLetter .24s cubic-bezier(.2,.8,.2,1) .79s both}
+.zest-splash.is-animating .zest-splash-cube{animation:zestSplashCube .5s cubic-bezier(.16,1,.3,1) .95s both}
+.zest-splash.is-animating .zest-splash-domain{animation:zestSplashSignature .5s cubic-bezier(.2,.8,.2,1) 1.35s both}
+.zest-splash.is-animating .zest-splash-shine::before{animation:zestSplashShine .5s cubic-bezier(.2,.8,.2,1) 1.35s both}
+@keyframes zestSplashRoll{0%{opacity:0;transform:translate3d(-72vw,0,0) rotate(-540deg) scale(.72)}68%{opacity:1;transform:translate3d(12px,-3px,0) rotate(-16deg) scale(1.08)}84%{transform:translate3d(-5px,0,0) rotate(5deg) scale(.98)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+@keyframes zestSplashLetter{from{opacity:0;transform:translate3d(-14px,0,0) scale(.62)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes zestSplashCube{0%{opacity:0;transform:translate(-38%,-53%) scale(.3) rotate(-18deg);filter:drop-shadow(0 0 0 #0f9f9a00)}72%{opacity:.62;transform:translate(-38%,-53%) scale(1.08) rotate(8deg);filter:drop-shadow(0 0 28px #0f9f9a99)}100%{opacity:.48;transform:translate(-38%,-53%) scale(1) rotate(-8deg);filter:drop-shadow(0 10px 24px #0f9f9a66)}}
+@keyframes zestSplashSignature{from{opacity:0;transform:translateY(10px);letter-spacing:.3em}to{opacity:1;transform:translateY(0);letter-spacing:.18em}}
+@keyframes zestSplashShine{to{transform:translateX(670%) rotate(18deg)}}
+@media(max-width:480px){.zest-splash-mark{min-height:112px;padding:0 12px}.zest-splash-z{width:64px;height:64px;flex-basis:64px;border-radius:19px}.zest-splash-z svg{width:46px;height:46px}.zest-splash-letters{margin-left:8px;font-size:clamp(54px,15vw,68px)}.zest-splash-cube{width:122px;height:122px}.zest-splash-domain{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.zest-splash.is-exiting{transition:opacity .18s ease,transform .18s ease}}
 body.weather-sunny{--glass-tint:rgba(251,191,36,.09)}
 body.weather-rainy{--glass-tint:rgba(56,189,248,.1)}
 body.weather-cloudy{--glass-tint:rgba(148,163,184,.08)}
@@ -995,6 +1025,55 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 </head>
 <body class="dark yaya-home">
 
+<div class="zest-splash is-animating" id="zest-splash" role="dialog" aria-label="Animation de bienvenue Zest">
+ <div class="zest-splash-content">
+  <div class="zest-splash-mark" role="img" aria-label="Zest">
+   <svg class="zest-splash-cube" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 5 91 28 50 51 9 28Z" fill="#bef264" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M9 28 50 51v45L9 73Z" fill="#0f9f9a" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M91 28 50 51v45l41-23Z" fill="#f97316" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M50 5v46m0 0v45" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.5"/>
+   </svg>
+   <span class="zest-splash-z" aria-hidden="true">
+    <svg viewBox="0 0 80 80"><path d="M18 18h46L36 45h27v15H17l28-27H18z" fill="currentColor"/></svg>
+   </span>
+   <span class="zest-splash-letters" aria-hidden="true"><span class="zest-splash-letter zest-splash-letter--e">e</span><span class="zest-splash-letter zest-splash-letter--s">s</span><span class="zest-splash-letter zest-splash-letter--t">t</span></span>
+   <span class="zest-splash-shine" aria-hidden="true"></span>
+  </div>
+  <p class="zest-splash-domain">zesttaal.com</p>
+ </div>
+ <button class="zest-splash-pass" id="zest-splash-pass" type="button">Passer</button>
+</div>
+<script>
+(function(){
+ var splash=document.getElementById('zest-splash'),skipButton=document.getElementById('zest-splash-pass');
+ if(!splash)return;
+ try{
+  if(window.sessionStorage.getItem('zest_splash_seen')==='1'){
+   splash.parentNode.removeChild(splash);return;
+  }
+  window.sessionStorage.setItem('zest_splash_seen','1');
+ }catch(error){console.warn('Le splash screen ne peut pas mémoriser son affichage pour cet onglet.',error);}
+ var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reducedMotion){splash.classList.remove('is-animating');splash.classList.add('is-reduced-motion');}
+ var autoDismissTimer=null,removeTimer=null,exiting=false,removed=false;
+ function detachSplash(){
+  if(removed)return;
+  removed=true;
+  if(splash.parentNode){splash.style.display='none';splash.parentNode.removeChild(splash);}
+ }
+ function dismissSplash(skipAnimation){
+  if(removed)return;
+  if(autoDismissTimer!==null){window.clearTimeout(autoDismissTimer);autoDismissTimer=null;}
+  if(skipAnimation){if(removeTimer!==null)window.clearTimeout(removeTimer);detachSplash();return;}
+  if(exiting)return;
+  exiting=true;splash.classList.add('is-exiting');
+  removeTimer=window.setTimeout(detachSplash,reducedMotion?180:300);
+ }
+ if(skipButton)skipButton.addEventListener('click',function(){dismissSplash(true);});
+ autoDismissTimer=window.setTimeout(function(){dismissSplash(false);},reducedMotion?700:2100);
+})();
+</script>
 <div class="seasonal-effects" aria-hidden="true">
  <span class="seasonal-snow-layer seasonal-snow-far"></span>
  <span class="seasonal-snow-layer seasonal-snow-near"></span>
