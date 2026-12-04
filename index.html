@@ -85,12 +85,49 @@ body.yaya-home.seasonal-winter .seasonal-effects,body.yaya-home.weather-snowy .s
 .seasonal-snow-far{background-image:radial-gradient(1.5px 1.5px at 22px 35px,#fff 98%,transparent),radial-gradient(1px 1px at 83px 96px,#fff 98%,transparent);background-size:140px 150px,190px 210px;opacity:.34;animation-duration:26s}
 .seasonal-snow-near{background-image:radial-gradient(2px 2px at 35px 48px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 106px 120px,#fff 98%,transparent);background-size:170px 185px,230px 250px;opacity:.48;animation-duration:17s}
 body.yaya-home.seasonal-winter .seasonal-snow-layer,body.yaya-home.weather-snowy .seasonal-snow-layer{display:block}
+.seasonal-effects::before{position:absolute;inset:0;background:linear-gradient(180deg,#dbeafe08 0%,#dbeafe00 58%,#bfdbfe20 100%);content:""}
+.seasonal-landscape{position:absolute;right:0;bottom:-8px;left:0;z-index:0;width:100%;height:min(38vh,330px);min-height:180px;overflow:hidden;opacity:.72}
+.seasonal-landscape svg{display:block;width:100%;height:100%}
+.seasonal-landscape .scene-stars{display:none}
+.seasonal-landscape .scene-hill-far{fill:#eaf3f8}
+.seasonal-landscape .scene-hill-near{fill:#f4f9fc}
+.seasonal-landscape .scene-snow-shadow{fill:#cbdfea;opacity:.72}
+.seasonal-landscape .scene-chalet-wall{fill:#a76d4b}
+.seasonal-landscape .scene-chalet-roof{fill:#713f38}
+.seasonal-landscape .scene-chimney{fill:#754a40}
+.seasonal-landscape .scene-window{fill:#ffe7a3;filter:drop-shadow(0 0 7px #fbbf24aa)}
+.seasonal-landscape .scene-door{fill:#754a40}
+.seasonal-landscape .scene-snowman{display:block}
+.seasonal-landscape .scene-snowman-body{fill:#fff;stroke:#dbeafe;stroke-width:3}
+.seasonal-landscape .scene-snowman-scarf{fill:#dc5c52}
+.seasonal-landscape .scene-snowman-detail{fill:#334155}
+.seasonal-landscape .scene-snowman-nose{fill:#f97316}
+.seasonal-landscape .scene-snowman-arm{fill:none;stroke:#80543b;stroke-width:5;stroke-linecap:round}
+.seasonal-landscape .scene-smoke{fill:#9ca3af;opacity:.56;transform-box:fill-box;transform-origin:center;animation:seasonalSmokeRise 5.2s ease-in-out infinite}
+.seasonal-landscape .scene-smoke--two{animation-delay:-2.6s}
+:root[data-zest-theme="sombre"] .seasonal-effects::before,body.dark .seasonal-effects::before{background:linear-gradient(180deg,#0206173d 0%,#0f172a12 52%,#1e3a5f52 100%)}
+:root[data-zest-theme="sombre"] .seasonal-snow-far,body.dark .seasonal-snow-far{opacity:.42}
+:root[data-zest-theme="sombre"] .seasonal-snow-near,body.dark .seasonal-snow-near{opacity:.6}
+:root[data-zest-theme="sombre"] .seasonal-landscape,body.dark .seasonal-landscape{opacity:.62}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-stars,body.dark .seasonal-landscape .scene-stars{display:block;fill:#dbeafe;opacity:.72}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-hill-far,body.dark .seasonal-landscape .scene-hill-far{fill:#172b47}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-hill-near,body.dark .seasonal-landscape .scene-hill-near{fill:#223b5b}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-snow-shadow,body.dark .seasonal-landscape .scene-snow-shadow{fill:#345170;opacity:.56}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-chalet-wall,body.dark .seasonal-landscape .scene-chalet-wall{fill:#493b42}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-chalet-roof,body.dark .seasonal-landscape .scene-chalet-roof{fill:#182338}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-chimney,body.dark .seasonal-landscape .scene-chimney{fill:#29364d}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-window,body.dark .seasonal-landscape .scene-window{fill:#ffc96b;filter:drop-shadow(0 0 12px #f59e0b)}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-door,body.dark .seasonal-landscape .scene-door{fill:#293244}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-snowman,body.dark .seasonal-landscape .scene-snowman{display:none}
+:root[data-zest-theme="sombre"] .seasonal-landscape .scene-smoke,body.dark .seasonal-landscape .scene-smoke{fill:#8795a8;opacity:.4}
+.seasonal-winter .seasonal-landscape,.weather-snowy .seasonal-landscape{display:block}
 .seasonal-tree{position:absolute;bottom:12px;left:12px;display:none;width:38px;height:52px;opacity:.42}
 .seasonal-tree svg{display:block;width:100%;height:100%}
 body.yaya-home.seasonal-winter .seasonal-tree,body.yaya-home.weather-snowy .seasonal-tree{display:block}
 .seasonal-tree-right{left:auto;right:12px;transform:scale(.78)}
 @keyframes zestSnowfall{to{background-position:0 300px,70px 420px}}
-@media(prefers-reduced-motion:reduce){.seasonal-snow-layer{animation:none!important}}
+@keyframes seasonalSmokeRise{0%{opacity:0;transform:translateY(12px) scale(.8)}25%{opacity:.55}100%{opacity:0;transform:translateY(-34px) scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.seasonal-snow-layer,.seasonal-landscape .scene-smoke{animation:none!important}}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 .mobile-menu-toggle{display:none}
 .sidebar-edge-trigger{display:none}
@@ -257,6 +294,19 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 @keyframes zest-celebrate{0%,100%{transform:scale(1)}35%{transform:scale(1.035)}65%{transform:scale(.99)}}
 .mn-celebrate{animation:zest-celebrate .75s ease-in-out 2;border-color:#f59e0b!important;box-shadow:0 0 0 4px #f59e0b44,0 12px 36px #f59e0b33!important}
 .header-profile{position:fixed;top:15px;right:15px;z-index:9999;display:flex;align-items:center;gap:10px;min-width:0;max-width:calc(100vw - 30px);padding:8px 15px;border:1px solid var(--bd);border-radius:50px;background:var(--card);box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.class-live-header-badge{display:flex;flex:0 0 auto;align-items:center;gap:5px;min-height:36px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--card));color:var(--txt);text-align:left;cursor:pointer}
+.class-live-header-logo{display:grid;width:21px;height:21px;flex:0 0 21px;place-items:center;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;font-weight:900}
+.class-live-header-copy{display:grid;line-height:1.05}
+.class-live-header-copy strong{font-size:11px}
+.class-live-header-status{margin-top:3px;color:var(--sub);font-size:9px;font-weight:700;white-space:nowrap}
+.class-live-header-pointer{font-size:12px}
+.class-live-header-badge:hover{border-color:var(--accent)}
+.class-live-header-badge.is-live{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 16%,var(--card));box-shadow:0 0 0 2px #f59e0b2b;color:var(--txt)}
+.class-live-header-badge.is-live .class-live-header-logo{background:#d97706}
+.class-live-header-badge.is-live .class-live-header-status{color:#b45309}
+body.dark .class-live-header-badge.is-live .class-live-header-status,:root[data-zest-theme="sombre"] .class-live-header-badge.is-live .class-live-header-status{color:#fbbf24}
+@keyframes classLiveBadgePulse{50%{box-shadow:0 0 0 5px #f59e0b16,0 0 20px #f59e0b25}}
+.class-live-header-badge.is-live{animation:classLiveBadgePulse 2.4s ease-in-out infinite}
 .yaya-motion-toggle{min-height:36px;flex:0 0 auto;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer}
 .header-avatar{width:46px;height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;padding:4px;border:4px solid #64748b;border-radius:50%;background:linear-gradient(145deg,#fef3c7,#f9a8d4);color:#0f172a;font-size:27px;box-shadow:0 4px 14px rgba(236,72,153,.25);user-select:none;transition:border-color .3s ease,box-shadow .3s ease}
 .yaya-elf-costume{position:relative;display:flex;width:46px;height:46px;flex:0 0 46px;align-items:center;justify-content:center}
@@ -567,6 +617,7 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  header nav.mobile-collapsed>.nav{display:none}
  .nav{min-height:46px;width:100%;text-align:left}
  .header-profile{gap:6px;max-width:calc(100vw - 20px);padding:6px 10px}
+ .class-live-header-badge{min-height:34px;padding:4px 6px}
  .header-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
  .yaya-elf-costume{width:42px;height:42px;flex-basis:42px}
  .yaya-elf-hat{left:4px;width:32px;height:23px}
@@ -809,10 +860,23 @@ header nav .nav-extra .nav{width:100%;text-align:left}
  main{width:100%;max-width:1100px;margin:0 auto;padding:24px}
  footer{width:100%}
 }
+@media(max-width:420px){
+ .header-profile{gap:4px;padding:6px 5px}
+ .yaya-energy-widget{gap:3px;padding:3px 4px}
+ .yaya-energy-widget progress{width:36px}
+ .yaya-energy-value{min-width:35px;font-size:10px}
+ .yaya-motion-toggle{padding:0 6px;font-size:11px}
+ .class-live-header-status{display:none}
+ .class-live-header-badge{gap:3px;padding:3px 4px}
+ .class-live-header-logo{width:19px;height:19px;flex-basis:19px}
+ .class-live-header-copy strong{font-size:10px}
+ .class-live-header-pointer{font-size:10px}
+}
 @media(prefers-reduced-motion:reduce){
  body,header,main,button,.tab:not(.hide){transition:none!important;animation:none!important}
  .success-confetti{display:none}
  .btn.ripple::after,.skeleton-line,.modal .mbox,.flashcard-slide-in{animation:none!important}
+ .class-live-header-badge.is-live{animation:none}
 }
 .low-perf header,.low-perf .mbox{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--card)}
 .low-perf .modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(2,6,23,.6)}
@@ -1130,6 +1194,43 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <div class="seasonal-effects" aria-hidden="true">
  <span class="seasonal-snow-layer seasonal-snow-far"></span>
  <span class="seasonal-snow-layer seasonal-snow-near"></span>
+ <div class="seasonal-landscape">
+  <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax meet" focusable="false">
+   <g class="scene-stars">
+    <circle cx="142" cy="90" r="2"/><circle cx="300" cy="148" r="1.5"/><circle cx="478" cy="72" r="1.7"/>
+    <circle cx="682" cy="120" r="1.4"/><circle cx="824" cy="54" r="2"/><circle cx="1132" cy="89" r="1.6"/>
+    <circle cx="1290" cy="145" r="1.4"/>
+   </g>
+   <path class="scene-hill-far" d="M0 266Q145 210 297 250T600 242T900 260T1200 226T1440 250V360H0Z"/>
+   <path class="scene-hill-near" d="M0 305Q205 260 400 296T810 288T1160 280T1440 300V360H0Z"/>
+   <ellipse class="scene-snow-shadow" cx="360" cy="329" rx="72" ry="12"/>
+   <ellipse class="scene-snow-shadow" cx="1003" cy="326" rx="144" ry="13"/>
+   <g class="scene-chalet">
+    <path class="scene-chimney" d="M1010 128h28v48h-28z"/>
+    <g class="scene-smoke"><path d="M1023 131c-18-11 5-18-5-31s20-17 8-32 19-17 12-29c23 16-2 23 10 36s-18 17-5 30-10 15-3 26z"/></g>
+    <g class="scene-smoke scene-smoke--two"><path d="M1023 131c-18-11 5-18-5-31s20-17 8-32 19-17 12-29c23 16-2 23 10 36s-18 17-5 30-10 15-3 26z"/></g>
+    <path class="scene-chalet-wall" d="M900 214 1024 151l125 63v100H900z"/>
+    <path class="scene-chalet-roof" d="m880 218 144-84 145 84-13 18-132-75-131 75z"/>
+    <rect class="scene-window" x="933" y="239" width="36" height="38" rx="3"/>
+    <path class="scene-window" d="M1072 238h39v42h-39z"/>
+    <path class="scene-door" d="M990 251h34v63h-34z"/>
+    <path d="M1024 151v163" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+   </g>
+   <g class="scene-snowman">
+    <ellipse cx="355" cy="316" rx="32" ry="40" class="scene-snowman-body"/>
+    <circle cx="355" cy="266" r="25" class="scene-snowman-body"/>
+    <path class="scene-snowman-scarf" d="M331 282q24 12 48 0l-2 9q-23 11-45 0z"/>
+    <path class="scene-snowman-scarf" d="M363 287h9v28h-9z"/>
+    <path class="scene-snowman-arm" d="m328 303-27-15m81 15 27-16"/>
+    <circle cx="346" cy="263" r="2.5" class="scene-snowman-detail"/>
+    <circle cx="364" cy="263" r="2.5" class="scene-snowman-detail"/>
+    <path d="m355 268 17 5-17 5z" class="scene-snowman-nose"/>
+    <circle cx="355" cy="301" r="3" class="scene-snowman-detail"/>
+    <circle cx="355" cy="316" r="3" class="scene-snowman-detail"/>
+    <path d="M330 242h50l-5-8h-40z" class="scene-snowman-detail"/>
+   </g>
+  </svg>
+ </div>
  <span class="seasonal-tree">
   <svg viewBox="0 0 48 64" focusable="false"><path d="M24 3 10 23h8L7 41h12l-4 16h18l-4-16h12L30 23h8z" fill="#0f766e"/><path d="m24 3 5 8h-7l5 8h-7l5 8h-7l5 7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M19 58h10v4H19z" fill="#92400e"/></svg>
  </span>
@@ -1148,6 +1249,11 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
  <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Yaya">
  <progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Yaya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
+ </button>
+ <button class="class-live-header-badge" id="class-live-header-badge" type="button" onclick="openClassLiveFromHeader()" aria-label="Accéder au Quiz de Classe en Direct">
+  <span class="class-live-header-logo" aria-hidden="true">Z</span>
+  <span class="class-live-header-copy"><strong>Quiz</strong><small class="class-live-header-status" id="class-live-header-status" aria-live="polite">Ma Classe</small></span>
+  <span class="class-live-header-pointer" aria-hidden="true">👉</span>
  </button>
  <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours connectés"></span>
  <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya">Animations</button>
@@ -14040,7 +14146,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
 </script>
 <script>
 (function(){
- var liveQuizzes=[],liveClassId='',liveTeacherQuizUnsub=null,liveStudentQuizUnsub=null;
+ var liveQuizzes=[],liveDemoQuiz=null,liveClassId='',liveTeacherQuizUnsub=null,liveStudentQuizUnsub=null;
  var liveTeacherResponseUnsubs=Object.create(null),liveTeacherResponses=Object.create(null);
  var liveQuizById=Object.create(null),liveNotified=Object.create(null),livePlayer=null;
  var liveTeacherRoster=[],liveActivitySyncTimer=null,liveStudyTick=Date.now(),liveLastInteraction=0;
@@ -14059,6 +14165,27 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   node.textContent=message||'';
   node.className='msg'+(isOk?' ok':'');
  }
+ function updateClassLiveHeaderBadge(quizzes){
+  var badge=$('class-live-header-badge'),status=$('class-live-header-status');
+  if(!badge)return;
+  var active=(Array.isArray(quizzes)?quizzes:[]).filter(function(quiz){return quiz&&quiz.status==='active';})[0]||null;
+  badge.classList.toggle('is-live',!!active);
+  if(status)status.textContent=active?(active.demo?'Démo active':'En direct'):'Ma Classe';
+  badge.setAttribute('aria-label',active?'Quiz de classe en direct : '+(active.themeLabel||'Quiz CE1D')+'. Ouvrir Ma Classe.':'Accéder au Quiz de Classe en Direct dans Ma Classe.');
+  badge.title=active?'Un quiz de classe est en cours. Cliquer pour le rejoindre.':'Accès rapide au Quiz de Classe en Direct.';
+ }
+ window.openClassLiveFromHeader=function(){
+  var active=liveDemoQuiz||liveQuizzes.filter(function(quiz){return quiz.status==='active';})[0]||null;
+  if(typeof window.switchTab==='function')window.switchTab('ma-classe');
+  window.setTimeout(function(){
+   var target=tch?$('classroom-live-quiz-panel'):($('student-class-box')||$('tab-ma-classe'));
+   if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+   if(active&&!tch){
+    if(livePlayer&&livePlayer.quizId===active.quizId)window.startClassLiveQuiz(active.quizId);
+    else liveShowInvitation(active);
+   }
+  },80);
+ };
  function liveActivitySnapshot(){
   var user=typeof me==='function'?me():null;
   return user?{
@@ -14236,6 +14363,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   window.zestFirebaseListenClassLiveQuizzes(classId,function(quizzes){
    if(generation!==liveTeacherGeneration||liveClassId!==classId)return;
    liveQuizzes=Array.isArray(quizzes)?quizzes:[];
+   updateClassLiveHeaderBadge(liveQuizzes);
    liveQuizzes.forEach(function(quiz){liveQuizById[quiz.quizId]=quiz;});
    subscribeLiveTeacherResponses();
    renderLiveTeacherHistory();
@@ -14353,6 +14481,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  function liveShowInvitation(quiz){
   var modal=$('class-live-invitation');
   if(!modal||!quiz)return;
+  if(quiz.demo)liveDemoQuiz=quiz;
+  updateClassLiveHeaderBadge([quiz]);
   liveInviteId=quiz.quizId;
   var title=$('class-live-invitation-title'),copy=$('class-live-invitation-copy'),start=$('class-live-invitation-start');
   if(title)title.textContent=quiz.demo?'Démo locale · Quiz de classe':'Quiz en direct de la classe !';
@@ -14363,6 +14493,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  }
  function liveStudentQuizUpdate(quizzes){
   liveQuizzes=Array.isArray(quizzes)?quizzes:[];
+  updateClassLiveHeaderBadge(liveQuizzes);
   liveQuizzes.forEach(function(quiz){liveQuizById[quiz.quizId]=quiz;});
   var active=liveQuizzes.filter(function(quiz){return quiz.status==='active';});
   if(livePlayer&&!livePlayer.demo){
@@ -14383,7 +14514,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  }
  function liveStopAll(){
   stopLiveTeacherSubscriptions();stopLiveStudentSubscriptions();
-  liveTeacherGeneration++;liveStudentStartingClassId='';liveClassId='';liveQuizzes=[];livePlayer=null;
+  liveTeacherGeneration++;liveStudentStartingClassId='';liveClassId='';liveQuizzes=[];liveDemoQuiz=null;livePlayer=null;
+  updateClassLiveHeaderBadge([]);
   show('class-live-invitation',false);show('class-live-game-modal',false);
  }
  window.refreshClassLiveQuizRealtime=function(){
@@ -14568,6 +14700,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    else errors.push({question:question.prompt,answerGiven:question.level==='expert'?answer.answerText||'Aucune réponse':question.options[answer.choiceIndex]||'Aucune réponse',correctAnswer:question.level==='expert'?key.acceptedAnswers[0]:question.options[key.answerIndex],theme:quiz.themeLabel,level:question.level});
   });
   livePlayer.result={correctCount:correctCount,points:points,errorCount:errors.length,errors:errors,rank:0,rewardClaimed:true};
+  liveDemoQuiz=null;
+  updateClassLiveHeaderBadge(liveQuizzes);
   liveRenderPlayer();
  }
  async function liveSubmitAnswers(){
@@ -14615,6 +14749,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    var result=await window.zestFirebasePublishClassLiveQuiz(classId,{
     themeId:String(theme.id),themeLabel:theme.code+' · '+theme.title,questions:generated.questions,answerKey:generated.answerKey
    });
+   updateClassLiveHeaderBadge([result]);
    liveSetStatus('class-live-teacher-status','Quiz lancé : '+result.questionCount+' questions envoyées à la classe.',true);
   }catch(error){
    console.error('Impossible de publier le quiz de classe :',error);
