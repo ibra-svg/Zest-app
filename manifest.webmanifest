@@ -1,0 +1,17 @@
+{
+  "name": "Zest - Apprends le néerlandais",
+  "short_name": "Zest",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f9f9a",
+  "theme_color": "#0f9f9a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
