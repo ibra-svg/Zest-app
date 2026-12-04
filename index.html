@@ -1120,10 +1120,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya">Animations</button>
 </div>
 <header>
- <div class="logo" onclick="switchTab('accueil')"><b>Z<span class="seasonal-santa-hat" aria-hidden="true"></span><span class="seasonal-santa-beard" aria-hidden="true"></span></b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
+ <div class="logo" onclick="resetZestRouteToHome()"><b>Z<span class="seasonal-santa-hat" aria-hidden="true"></span><span class="seasonal-santa-beard" aria-hidden="true"></span></b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
  <nav id="site-nav" class="mobile-collapsed">
-  <button class="nav on" id="nav-accueil" onclick="switchTab('accueil')">🏠 Accueil</button>
+  <button class="nav on" id="nav-accueil" onclick="resetZestRouteToHome()">🏠 Accueil</button>
   <button class="nav" id="nav-ma-classe" onclick="switchTab('ma-classe')">🏫 Ma Classe <span class="class-nav-badge hide" id="class-nav-badge" aria-label="Devoirs non consultés"></span></button>
   <button class="nav" id="nav-flash" onclick="switchTab('flash')">⚡ Flashcards</button>
   <button class="nav" id="nav-vocabulaire" onclick="switchTab('vocabulaire')">📚 Dictionnaire</button>
@@ -1142,7 +1142,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 </header>
  <div class="sidebar-edge-trigger" id="sidebar-edge-trigger" aria-hidden="true"></div>
  <nav class="mobile-bottom-nav" aria-label="Navigation principale">
-  <button type="button" id="mobile-nav-home" class="on" onclick="switchTab('accueil')"><span>🏠</span><span>Apprendre</span></button>
+  <button type="button" id="mobile-nav-home" class="on" onclick="resetZestRouteToHome()"><span>🏠</span><span>Apprendre</span></button>
   <button type="button" id="mobile-nav-class" onclick="switchTab('ma-classe')"><span>🏫</span><span>Ma Classe</span><span class="class-nav-badge hide" id="mobile-class-nav-badge" aria-label="Devoirs non consultés"></span></button>
   <button type="button" id="mobile-nav-dictionary" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
   <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Menu</span></button>
@@ -1198,7 +1198,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <main>
 <!-- ACCUEIL -->
 <nav class="breadcrumb" id="page-breadcrumb" aria-label="Fil d’Ariane">
- <button type="button" onclick="switchTab('accueil')">Accueil</button><span aria-hidden="true">›</span><button type="button" onclick="switchTab('vocabulaire')">Dictionnaire</button><span id="breadcrumb-current">Accueil</span>
+ <button type="button" onclick="resetZestRouteToHome()">Accueil</button><span aria-hidden="true">›</span><button type="button" onclick="switchTab('vocabulaire')">Dictionnaire</button><span id="breadcrumb-current">Accueil</span>
 </nav>
 <section id="tab-accueil" class="tab">
  <div id="announcement-banner" class="box announcement-banner hide" role="status" aria-live="polite"></div>
@@ -3780,6 +3780,7 @@ if(mobileMoreGrid)mobileMoreGrid.addEventListener('click',function(event){
   if(!card)return;
   var target=card.getAttribute('data-mobile-more-target'),action=card.getAttribute('data-mobile-more-action')||'';
   closeMoreNav();
+  if(action==='friends'&&typeof window.setPendingZestRouteSubTab==='function')window.setPendingZestRouteSubTab('friends');
   switchTab(target);
   if(action){
     window.setTimeout(function(){
@@ -10772,6 +10773,7 @@ setInterval(updateFriendRoundCountdown,60000);
       if (window.zestLocal) window.zestLocal.clearSession();
       updateSessionBox(null);
       if (typeof window.renderAll === "function") window.renderAll();
+      if (typeof window.restoreZestLastRoute === "function") window.restoreZestLastRoute();
       return;
     }
 
@@ -10789,6 +10791,7 @@ setInterval(updateFriendRoundCountdown,60000);
     if (typeof window.maybeStartWelcomeOnboardingIfNeeded === "function") {
       window.maybeStartWelcomeOnboardingIfNeeded();
     }
+    if (typeof window.restoreZestLastRoute === "function") window.restoreZestLastRoute();
   }, function (error) {
     console.error("[Zest · diagnostic] La vérification de la session a échoué :", error);
     setMsg("login-msg", "Impossible de vérifier ta session. Recharge la page et réessaie.", false);
@@ -13384,7 +13387,267 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var breadcrumb=document.getElementById('breadcrumb-current');if(breadcrumb)breadcrumb.textContent='Cap sur le vocabulaire';
   window.scrollTo(0,0);ce1dRender();
  };
+ window.zestCE1DRoute={
+  getState:function(){return {themeId:state.themeId,level:state.level,subTab:state.mode};},
+  restore:function(route){
+   var mode=route.subTab||'overview';
+   if(mode==='overview'||mode==='legacy-map'){
+    state.themeId=null;state.level=null;state.mode=mode;ce1dRender();return true;
+   }
+   var theme=themes.filter(function(item){return Number(item.id)===Number(route.themeId);})[0];
+   var level=LEVELS.filter(function(item){return item.id===route.level;})[0];
+   if(!theme||['theme','study','quiz','result'].indexOf(mode)<0)return false;
+   if((mode==='study'||mode==='quiz'||mode==='result')&&!level)return false;
+   state.themeId=theme.id;state.level=level?level.id:null;
+   if(mode==='quiz'){
+    if(!ce1dUnlocked(theme,LEVELS.indexOf(level),ce1dGetProgress()))return false;
+    ce1dStart(level.id);return state.mode==='quiz';
+   }
+   state.mode=mode==='result'?'theme':mode;ce1dRender();return true;
+  }
+ };
  ce1dRender();
+})();
+</script>
+<script>
+(function(){
+ var STORAGE_KEY='zest_last_route',restoringRoute=false,routeRestorationAttempted=false;
+ var routeContext={view:'',subTab:null},pendingSubTab=null,portalScrollTimer=null;
+ function activeView(){
+  var section=document.querySelector('main > .tab:not(.hide)');
+  return section&&section.id.indexOf('tab-')===0?section.id.slice(4):'accueil';
+ }
+ function temporaryDialogOpen(){
+  return !!document.querySelector('.modal:not(.hide),[role="dialog"][aria-modal="true"]:not(.hide)')||
+   !!(window.welcomeOnboardingOpen||window.welcomeTourActive);
+ }
+ function currentRoute(){
+  var view=activeView();
+  if(!view||view==='connexion')return null;
+  var route={view:view,themeId:null,level:null,subTab:null};
+  if(view==='ce1d'&&window.zestCE1DRoute){
+   var ce1dState=window.zestCE1DRoute.getState();
+   route.themeId=ce1dState.themeId;route.level=ce1dState.level;route.subTab=ce1dState.subTab;
+  }else if(view==='vocabulaire'){
+   route.themeId=typeof cat==='string'?cat:'all';
+   route.subTab=typeof selectedCE1DTheme==='undefined'?'all':selectedCE1DTheme;
+  }else if(view==='flash'){
+   route.themeId=typeof flashcardCategory==='string'?flashcardCategory:'all';
+   route.subTab=String(typeof flashcardIndex==='number'?flashcardIndex:0);
+  }else if(view==='quiz'){
+   var quizTheme=document.getElementById('quiz-theme'),stamModule=document.getElementById('stam-module');
+   route.themeId=quizTheme?quizTheme.value:'all';
+   route.subTab=stamModule&&!stamModule.classList.contains('hide')?'stam:'+(typeof stamView==='string'?stamView:'study'):'lobby';
+  }else if(view==='cours-gram'){
+   var grammarSection=document.getElementById('tab-cours-gram');
+   route.subTab=grammarSection&&grammarSection.classList.contains('grammar-immersive')?'immersive':null;
+  }else if(view==='culture'){
+   var calendarButton=document.getElementById('cv-cal');
+   route.subTab=calendarButton&&calendarButton.classList.contains('on')?'calendar':'timeline';
+  }else if(routeContext.view===view)route.subTab=routeContext.subTab;
+  if(view==='portail'){
+   var friendsSection=document.getElementById('friend-competition');
+   if(friendsSection){
+    var rect=friendsSection.getBoundingClientRect();
+    if(rect.top<window.innerHeight*.55&&rect.bottom>0)route.subTab='friends';
+   }
+  }
+  return route;
+ }
+ function normalizeRoute(value){
+  if(!value||typeof value!=='object'||Array.isArray(value)||typeof value.view!=='string')return null;
+  var scalar=function(item){return typeof item==='string'||typeof item==='number';};
+  return {
+   view:value.view,
+   themeId:scalar(value.themeId)?value.themeId:null,
+   level:typeof value.level==='string'?value.level:null,
+   subTab:scalar(value.subTab)?String(value.subTab):null
+  };
+ }
+ function parseRouteJson(serialized,source){
+  if(!serialized)return null;
+  try{return normalizeRoute(JSON.parse(serialized));}
+  catch(error){console.warn('La route Zest enregistrée est illisible ('+source+').',error);return null;}
+ }
+ function readSavedRoute(){
+  var hash=window.location.hash||'';
+  if(hash.indexOf('#zest-challenge=')===0)return null;
+  if(hash.indexOf('#zest-route=')===0){
+   var routeFromHash=null;
+   try{routeFromHash=parseRouteJson(decodeURIComponent(hash.slice('#zest-route='.length)),'URL');}
+   catch(error){console.warn('La route Zest dans l’URL est illisible.',error);}
+   if(routeFromHash)return routeFromHash;
+  }
+  try{return parseRouteJson(window.localStorage.getItem(STORAGE_KEY),'localStorage');}
+  catch(error){console.warn('La route Zest ne peut pas être lue depuis cet appareil.',error);return null;}
+ }
+ function persistRoute(route){
+  if(!route)return;
+  var normalized=normalizeRoute(route);
+  if(!normalized)return;
+  var serialized=JSON.stringify(normalized);
+  try{window.localStorage.setItem(STORAGE_KEY,serialized);}
+  catch(error){console.warn('La route Zest ne peut pas être enregistrée sur cet appareil.',error);}
+  if((window.location.hash||'').indexOf('#zest-challenge=')===0)return;
+  var hash='#zest-route='+encodeURIComponent(serialized);
+  try{window.history.replaceState(window.history.state,'',hash);}
+  catch(error){
+   console.warn('La route Zest ne peut pas mettre à jour le fragment de l’URL.',error);
+   try{window.location.hash=hash;}
+   catch(hashError){console.error('Impossible de mettre à jour le fragment de l’URL Zest.',hashError);}
+  }
+ }
+ function saveCurrentRoute(){
+  if(restoringRoute||temporaryDialogOpen())return false;
+  var route=currentRoute();
+  if(!route)return false;
+  if(routeContext.view===route.view&&route.subTab===null)route.subTab=routeContext.subTab;
+  persistRoute(route);
+  return true;
+ }
+ function saveAfterSwitch(){
+  var route=currentRoute(),view=activeView();
+  routeContext={view:view,subTab:null};
+  if(pendingSubTab&&view==='portail')routeContext.subTab=pendingSubTab;
+  pendingSubTab=null;
+  if(!route||restoringRoute||temporaryDialogOpen())return;
+  if(route.subTab===null)route.subTab=routeContext.subTab;
+  persistRoute(route);
+ }
+ function hasOption(select,value){
+  if(!select)return false;
+  for(var i=0;i<select.options.length;i++)if(select.options[i].value===String(value))return true;
+  return false;
+ }
+ function restoreRouteState(route){
+  if(route.view==='vocabulaire'){
+   var category=route.themeId==null?'all':String(route.themeId);
+   if(CATS.indexOf(category)<0)return false;
+   afficherDictionnaireParCategorie(category);
+   if(category===CE1D_VOCAB_CATEGORY&&route.subTab&&route.subTab!=='all'){
+    if(!dictionaryCE1DThemeForId(route.subTab))return false;
+    selectedCE1DTheme=route.subTab;
+   }else selectedCE1DTheme='all';
+   if(typeof window.renderVocab==='function')window.renderVocab();
+  }else if(route.view==='flash'){
+   var flashTopic=route.themeId==null?'all':String(route.themeId);
+   if(CATS.indexOf(flashTopic)<0)return false;
+   setFlashcardCategory(flashTopic);
+   var index=Number(route.subTab);
+   flashcardIndex=Number.isInteger(index)&&index>=0&&index<flashcardsList.length?index:0;
+   flashcardFlipped=false;updateFlashcardDisplay();
+  }else if(route.view==='quiz'){
+   var quizTheme=document.getElementById('quiz-theme'),savedTheme=route.themeId==null?'all':String(route.themeId);
+   if(!hasOption(quizTheme,savedTheme))return false;
+   quizTheme.value=savedTheme;
+   if(route.subTab&&route.subTab.indexOf('stam:')===0){
+    var openButton=document.querySelector('#tab-quiz [data-stam-action="open"]');
+    if(!openButton)return false;
+    openButton.click();
+    var savedStamView=route.subTab.slice(5);
+    if(savedStamView!=='study'){
+     var configButton=document.querySelector('#tab-quiz [data-stam-action="quiz-config"]');
+     if(!configButton)return false;
+     configButton.click();
+    }
+   }
+  }else if(route.view==='cours-gram'&&route.subTab==='immersive'){
+   var grammarSection=document.getElementById('tab-cours-gram');
+   if(grammarSection)grammarSection.classList.add('grammar-immersive');
+  }else if(route.view==='culture'&&typeof window.setCV==='function'){
+   window.setCV(route.subTab==='calendar'?'cal':'tl');
+  }else if(route.view==='portail'&&route.subTab==='friends'){
+   var friendsSection=document.getElementById('friend-competition');
+   if(friendsSection)friendsSection.scrollIntoView({block:'start'});
+  }
+  return true;
+ }
+ function fallbackHome(){
+  restoringRoute=true;pendingSubTab=null;
+  routeContext={view:'accueil',subTab:null};
+  try{window.switchTab('accueil');}
+  catch(error){console.error('Impossible de revenir à l’accueil après la restauration de route.',error);}
+  restoringRoute=false;
+  persistRoute({view:'accueil',themeId:null,level:null,subTab:null});
+ }
+ function restoreLastRoute(){
+  if(routeRestorationAttempted)return;
+  routeRestorationAttempted=true;
+  var route=readSavedRoute();
+  if(!route)return;
+  var target=document.getElementById('tab-'+route.view),restored=false;
+  if(!target||!target.classList.contains('tab')||route.view==='connexion'){fallbackHome();return;}
+  if(route.view==='vocabulaire'&&route.themeId!=null&&CATS.indexOf(String(route.themeId))<0){
+   console.warn('Le thème du dictionnaire enregistré n’existe plus; retour à l’accueil.');
+   fallbackHome();return;
+  }
+  if(route.view==='flash'&&route.themeId!=null&&CATS.indexOf(String(route.themeId))<0){
+   console.warn('Le thème des flashcards enregistré n’existe plus; retour à l’accueil.');
+   fallbackHome();return;
+  }
+  restoringRoute=true;
+  try{
+   if(route.view==='ce1d'){
+    if(!window.zestCE1DRoute)throw new Error('Le parcours CE1D n’est pas encore prêt.');
+    window.switchTab('ce1d');
+    restored=window.zestCE1DRoute.restore(route);
+   }else{
+    window.switchTab(route.view);
+    restored=activeView()===route.view&&restoreRouteState(route);
+   }
+  }catch(error){console.error('La dernière vue Zest n’a pas pu être restaurée.',error);restored=false;}
+  finally{restoringRoute=false;}
+  if(!restored){fallbackHome();return;}
+  routeContext={view:route.view,subTab:route.subTab};
+  if(route.view==='portail'&&route.subTab==='friends'){
+   var section=document.getElementById('friend-competition');
+   if(section)window.setTimeout(function(){section.scrollIntoView({block:'start'});},0);
+  }
+  saveCurrentRoute();
+ }
+ window.restoreZestLastRoute=restoreLastRoute;
+ window.setPendingZestRouteSubTab=function(subTab){pendingSubTab=String(subTab||'')||null;};
+ window.resetZestRouteToHome=function(){pendingSubTab=null;window.switchTab('accueil');};
+ window.saveZestLastRoute=saveCurrentRoute;
+ if(typeof window.switchTab==='function'){
+  var previousSwitchTab=window.switchTab;
+  window.switchTab=function(){
+   var result=previousSwitchTab.apply(this,arguments);
+   if(!restoringRoute)saveAfterSwitch();
+   return result;
+  };
+ }
+ document.addEventListener('click',function(event){
+  var target=event.target;
+  if(!target||!target.closest||restoringRoute)return;
+  var view=activeView();
+  if(view==='ce1d'&&target.closest('#tab-ce1d [data-ce1d-action]'))window.setTimeout(saveCurrentRoute,0);
+  else if(view==='quiz'&&target.closest('#tab-quiz [data-stam-action]'))window.setTimeout(saveCurrentRoute,0);
+  else if(view==='flash'&&target.closest('#tab-flash'))window.setTimeout(saveCurrentRoute,0);
+  else if(view==='cours-gram'&&target.closest('#tab-cours-gram'))window.setTimeout(saveCurrentRoute,0);
+  else if(view==='culture'&&target.closest('#tab-culture'))window.setTimeout(saveCurrentRoute,0);
+ },true);
+ document.addEventListener('change',function(event){
+  if(restoringRoute)return;
+  var target=event.target,view=activeView();
+  if(view==='vocabulaire'&&(target.id==='vocab-topic-filter'||target.id==='ce1d-theme-filter'))window.setTimeout(saveCurrentRoute,0);
+  else if(view==='flash'&&target.id==='flashcard-topic-filter')window.setTimeout(saveCurrentRoute,0);
+  else if(view==='quiz'&&target.id==='quiz-theme')window.setTimeout(saveCurrentRoute,0);
+ });
+ window.addEventListener('scroll',function(){
+  if(activeView()!=='portail'||restoringRoute)return;
+  window.clearTimeout(portalScrollTimer);
+  portalScrollTimer=window.setTimeout(function(){
+   var friendsSection=document.getElementById('friend-competition');
+   if(!friendsSection)return;
+   var rect=friendsSection.getBoundingClientRect(),atFriends=rect.top<window.innerHeight*.55&&rect.bottom>0;
+   var nextSubTab=atFriends?'friends':null;
+   if(routeContext.view!=='portail'||routeContext.subTab!==nextSubTab){
+    routeContext={view:'portail',subTab:nextSubTab};
+    saveCurrentRoute();
+   }
+  },180);
+ },{passive:true});
 })();
 </script>
 </body>
