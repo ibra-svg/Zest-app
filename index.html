@@ -693,6 +693,39 @@ header nav .nav-extra .nav{width:100%;text-align:left}
 .class-assignment-card{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
 .class-assignment-card+.class-assignment-card{margin-top:8px}
 .class-assignment-prof{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent);font-size:11px;font-weight:800}
+.class-live-panel{margin-top:16px;padding:16px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--bd));border-radius:16px;background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+#class-live-invitation,#class-live-game-modal{z-index:10001}
+.class-live-form{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;align-items:end;gap:10px}
+.class-live-form .inp{margin:5px 0 0}
+.class-live-launch{position:relative}
+.class-live-pointer{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;border-radius:50%;background:#f59e0b22;color:#d97706;font-size:12px}
+.class-live-quiz-card{margin-top:10px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.class-live-question{margin:14px 0;padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.class-live-choice{display:block;width:100%;margin:7px 0;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--box);color:var(--txt);text-align:left;cursor:pointer}
+.class-live-choice.is-selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 20%,transparent)}
+.class-live-player-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.class-live-result{padding:14px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.class-live-level{display:inline-flex;padding:3px 8px;border-radius:99px;background:var(--box);font-size:11px;font-weight:800}
+.class-live-report{margin-top:14px}
+.class-live-report table{width:100%;border-collapse:collapse}
+.class-live-report th,.class-live-report td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.class-live-report th{font-size:12px;color:var(--sub)}
+.class-report-section{margin:14px 0;padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.class-report-section h3{margin:0 0 10px}
+.class-report-student{margin:10px 0;padding:12px;border:1px solid var(--bd);border-radius:12px}
+.class-activity-pill{display:inline-flex;margin:3px;padding:3px 8px;border-radius:99px;background:var(--box);font-size:12px}
+.class-demo-note{padding:10px 12px;border-left:3px solid #f59e0b;background:#f59e0b12}
+.yaya-apple-reserve{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--box)}
+.yaya-apple-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.yaya-apple-actions .btn{flex:1 1 190px}
+@media(max-width:620px){.class-live-form{grid-template-columns:1fr 100px}.class-live-form .class-live-launch{grid-column:1/-1}.class-live-report{overflow-x:auto}.class-live-report table{min-width:520px}.yaya-apple-reserve{align-items:flex-start;flex-direction:column}}
+@media print{
+ body.class-report-printing *{visibility:hidden!important}
+ body.class-report-printing #teacher-ai-report,body.class-report-printing #teacher-ai-report *{visibility:visible!important}
+ body.class-report-printing #teacher-ai-report{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;color:#111!important;box-shadow:none!important}
+ body.class-report-printing #teacher-ai-report .class-report-section,body.class-report-printing #teacher-ai-report .class-report-student{break-inside:avoid;background:#fff!important;color:#111!important}
+ body.class-report-printing #teacher-ai-report button{display:none!important}
+}
 @media(max-width:768px) and (orientation:landscape){
  main{max-width:none;padding:10px 12px calc(72px + env(safe-area-inset-bottom))}
  .grammar-immersive{padding:calc(8px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important}
@@ -1349,6 +1382,17 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <div id="classroom-guest" class="card hide">
   <h2>Ma Classe</h2><p class="sub">Connecte-toi pour rejoindre ta classe ou gérer les devoirs.</p>
   <button class="btn grad" type="button" onclick="switchTab('connexion')">Se connecter</button>
+  <button class="btn sm" type="button" onclick="toggleClassLiveTeacherDemo()">Tester le mode professeur (démo locale)</button>
+  <div id="classroom-demo-teacher" class="box hide" style="margin-top:14px">
+   <h3>Démo professeur · Quiz en direct</h3>
+   <p class="class-demo-note">Simulation locale uniquement : aucun quiz ni résultat n’est envoyé dans Firestore.</p>
+   <div class="class-live-form">
+    <label>Thème CE1D<select id="class-live-demo-theme" class="inp"></select></label>
+    <label>Questions<input id="class-live-demo-count" class="inp" type="number" min="3" max="30" value="9"></label>
+    <button class="btn grad class-live-launch" type="button" onclick="launchClassLiveQuizDemo()">Lancer la démo <span class="class-live-pointer" aria-hidden="true">➤</span></button>
+   </div>
+   <p id="class-live-demo-status" class="msg" role="status" aria-live="polite"></p>
+  </div>
  </div>
  <div id="classroom-student" class="card hide">
   <div class="row"><div><h2>Ma Classe</h2><p class="sub">Retrouve les révisions données par ton professeur.</p></div><span class="tag" id="student-class-name"></span></div>
@@ -2050,6 +2094,11 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <div class="row"><div><span class="tag a">⚡ Énergie de Yaya</span><h2 id="yaya-shop-title">🍎 Boutique de Yaya</h2></div><span class="tag a" id="yaya-shop-coins">🪙 0 Pièces</span><button class="btn sm" type="button" onclick="closeYayaShop()" aria-label="Fermer la boutique">✕ Fermer</button></div>
   <p class="sub">Dépense tes Pièces pour redonner de l’énergie à Yaya.</p>
   <p class="box" id="yaya-shop-balance" aria-live="polite"></p>
+  <div class="yaya-apple-reserve"><strong>🍎 Appels en réserve : <span id="yaya-apples-count">0</span></strong><span class="sub">Une pomme redonne de l’énergie à Yaya.</span></div>
+  <div class="yaya-apple-actions">
+   <button class="btn sm grad" id="yaya-buy-apple" type="button" onclick="buyYayaApple()">Acheter une pomme de réserve · 60 pièces</button>
+   <button class="btn sm" id="yaya-give-apple" type="button" onclick="giveYayaApple()">Donner une pomme à Yaya (appel)</button>
+  </div>
   <div class="row" style="margin-top:10px">
    <button class="btn sm on" id="yaya-shop-food-tab" type="button" onclick="setYayaShopTab('food')">Nourriture</button>
    <button class="btn sm" id="yaya-shop-skins-tab" type="button" onclick="setYayaShopTab('skins')">Skins</button>
@@ -2057,6 +2106,19 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <div class="yaya-shop-grid" id="yaya-shop-items"></div>
   <div class="grid3 avatar-shop-grid hide" id="yaya-shop-skins"></div>
   <p class="yaya-energy-status" id="yaya-shop-status" role="status" aria-live="polite"></p>
+ </div>
+</div>
+<div id="class-live-invitation" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="class-live-invitation-title">
+ <div class="mbox" style="max-width:520px">
+  <span class="tag g">⚡ En direct</span><h2 id="class-live-invitation-title">Quiz en direct de la classe !</h2>
+  <p id="class-live-invitation-copy" class="sub"></p>
+  <div class="row"><button id="class-live-invitation-dismiss" class="btn" type="button">Plus tard</button><button id="class-live-invitation-start" class="btn grad" type="button">Démarrer le quiz</button></div>
+ </div>
+</div>
+<div id="class-live-game-modal" class="modal fullscreen-modal hide" role="dialog" aria-modal="true" aria-labelledby="class-live-game-title">
+ <div class="mbox">
+  <div class="row"><div><span class="tag g">Quiz de classe</span><h2 id="class-live-game-title">Quiz en direct</h2></div><button id="class-live-game-close" class="btn sm" type="button">Fermer</button></div>
+  <div id="class-live-game-content" aria-live="polite"></div>
  </div>
 </div>
 <button class="scroll-top-button" id="scroll-to-top" type="button" onclick="scrollToTop()" aria-label="Remonter en haut de la page">⬆️</button>
@@ -2486,9 +2548,14 @@ function me(){ return stu ? ld(K.users, {})[stu] : null; }
 function saveMe(fn){
  var u = ld(K.users, {}), user = stu && u[stu], oldScore = user ? Number(user.totalScore) || 0 : 0;
  if(!user)return;
+ var oldGames=Number(user.gamesPlayed)||0,oldConjExercises=Number(user.conjExercises)||0;
  fn(user);
+ var completed=Math.max(0,(Number(user.gamesPlayed)||0)-oldGames)+Math.max(0,(Number(user.conjExercises)||0)-oldConjExercises);
+ if(!completed&&(Number(user.totalScore)||0)>oldScore)completed=1;
+ if(completed)user.exercisesCompleted=Math.min(10000000,Math.max(0,Number(user.exercisesCompleted)||0)+completed);
  var earnedXp=Math.max(0,(Number(user.totalScore)||0)-oldScore);
  sv(K.users,u);
+ if(completed&&typeof window.queueZestClassActivitySync==='function')window.queueZestClassActivitySync();
  if(earnedXp>0&&!suppressAutoXpSync&&window.zestFirebaseUser){
   if(typeof window.zestFirebaseRecordExerciseXp==='function'){
    window.zestFirebaseRecordExerciseXp(earnedXp).catch(function(error){
@@ -2724,7 +2791,7 @@ document.addEventListener('submit',function(event){
 });
 var YAYA_ENERGY_KEY='yayaEnergy',YAYA_ENERGY_MAX=200,YAYA_QUIZ_LIFE_COST=30,YAYA_QUIZ_TWO_LIVES_COST=20;
 var yayaEnergy=Math.max(0,Math.min(YAYA_ENERGY_MAX,Number(ld(YAYA_ENERGY_KEY,100))||0));
-var yayaCoinsBalance=0,yayaFoodPurchasePending=false,yayaSkinPurchasePending=false;
+var yayaCoinsBalance=0,yayaFoodPurchasePending=false,yayaSkinPurchasePending=false,yayaAppleActionPending=false;
 var yayaEnergyAlertTimer=null;
 var yayaShopItems=[
  {id:'apple',emoji:'🍎',name:'Une pomme',cost:60,energy:15},
@@ -2750,6 +2817,10 @@ function applyYayaProfileState(state){
  var coins=Number(state.coins===undefined?state.xpBalance:state.coins),energy=Number(state.yayaEnergy);
  if(Number.isFinite(coins))yayaCoinsBalance=Math.max(0,Math.floor(coins));
  if(Number.isFinite(energy))setYayaEnergy(energy);
+ if(Number.isSafeInteger(state.applesCount)&&state.applesCount>=0&&stu&&typeof saveMe==='function'){
+  var currentProfile=me();
+  if(currentProfile&&currentProfile.applesCount!==state.applesCount)saveMe(function(user){user.applesCount=state.applesCount;});
+ }
  if(Array.isArray(state.ownedSkins)&&stu&&typeof saveMe==='function'){
   var profile=me(),currentOwned=profile&&Array.isArray(profile.owned)?profile.owned:[];
   var unlockedSkins=Array.isArray(state.unlockedSkins)?state.unlockedSkins:state.ownedSkins;
@@ -3130,8 +3201,12 @@ function updateYayaGreeting(){
 }
 renderZestWeather();
 function renderYayaShop(preserveStatus){
- var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),coinBadge=$('yaya-shop-coins'),user=me(),coins=user?yayaCoinsBalance:0;
+ var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),coinBadge=$('yaya-shop-coins'),user=me(),coins=user?yayaCoinsBalance:0,apples=user?Math.max(0,Number(user.applesCount)||0):0;
  updateYayaEnergyDisplay();
+ var appleCount=$('yaya-apples-count'),buyAppleButton=$('yaya-buy-apple'),giveAppleButton=$('yaya-give-apple');
+ if(appleCount)appleCount.textContent=String(apples);
+ if(buyAppleButton)buyAppleButton.disabled=!user||!window.zestFirebaseUser||yayaAppleActionPending||coins<60;
+ if(giveAppleButton)giveAppleButton.disabled=!user||!window.zestFirebaseUser||yayaAppleActionPending||apples<1;
  if(!holder||!balance||!status)return;
  holder.textContent='';
  balance.textContent='⚡ Énergie de Yaya : '+yayaEnergy+' / '+YAYA_ENERGY_MAX;
@@ -3201,6 +3276,43 @@ function openYayaShop(){
  }
 }
 function closeYayaShop(){show('yaya-shop-modal',false);}
+async function buyYayaApple(){
+ var status=$('yaya-shop-status'),user=me();
+ if(!user||!window.zestFirebaseUser||typeof window.zestFirebaseBuyAppleReserve!=='function'){
+  if(status)status.textContent='Connecte-toi avec un compte élève pour acheter des pommes.';
+  return;
+ }
+ if(yayaAppleActionPending)return;
+ if(yayaCoinsBalance<60){if(status)status.textContent='Il te faut 60 Pièces pour acheter une pomme de réserve.';return;}
+ yayaAppleActionPending=true;renderYayaShop(true);
+ try{
+  var result=await window.zestFirebaseBuyAppleReserve('apple-buy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
+  applyYayaProfileState(result);
+  if(status)status.textContent='Une pomme a été ajoutée à ta réserve.';
+ }catch(error){
+  console.error('Achat d’une pomme de réserve refusé :',error);
+  if(status)status.textContent='La pomme n’a pas pu être achetée. Vérifie ton solde et réessaie.';
+ }finally{yayaAppleActionPending=false;renderYayaShop(true);}
+}
+async function giveYayaApple(){
+ var status=$('yaya-shop-status'),user=me();
+ if(!user||!window.zestFirebaseUser||typeof window.zestFirebaseGiveAppleToYaya!=='function'){
+  if(status)status.textContent='Connecte-toi avec un compte élève pour donner une pomme à Yaya.';
+  return;
+ }
+ if(yayaAppleActionPending)return;
+ if((Number(user.applesCount)||0)<1){if(status)status.textContent='Tu n’as plus de pomme en réserve.';return;}
+ yayaAppleActionPending=true;renderYayaShop(true);
+ try{
+  var result=await window.zestFirebaseGiveAppleToYaya('apple-give-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
+  applyYayaProfileState(result);
+  showYayaEnergyMessage('Lekker, een appel! Dank je wel! — Miam, une pomme ! Merci beaucoup !',5000);
+  if(status)status.textContent='Yaya te remercie : +'+(result.energyGained||0)+' énergie et beaucoup de joie !';
+ }catch(error){
+  console.error('Impossible de donner une pomme à Yaya :',error);
+  if(status)status.textContent='La pomme n’a pas pu être donnée. Vérifie ta connexion puis réessaie.';
+ }finally{yayaAppleActionPending=false;renderYayaShop(true);}
+}
 async function buyYayaFood(itemId){
  var item=yayaShopItems.find(function(food){return food.id===itemId;}),user=me(),status=$('yaya-shop-status');
  if(!item)return;
@@ -5001,6 +5113,7 @@ window.joinStudentClass=async function(){
   say(message,'Tu as rejoint la classe '+membership.name+'.',true);
   renderAll();
   if(typeof window.refreshClassroom==='function')await window.refreshClassroom(true);
+  if(typeof window.refreshClassLiveQuizRealtime==='function')window.refreshClassLiveQuizRealtime();
  }catch(error){
   console.error('[Zest] Rattachement à une classe :',error);
   say(message,'Impossible de rejoindre la classe. Vérifie le code et ta connexion puis réessaie.',false);
@@ -5069,15 +5182,26 @@ function renderTeacherClassroom(){
  detail.innerHTML='<div class="box center"><p class="sub">Code à partager</p><code style="font-size:clamp(28px,8vw,42px);font-weight:900;letter-spacing:.12em">'+esc(selected.code)+'</code><p class="sub">'+esc(selected.name)+' · '+schoolYearLabel(Number(selected.annee)||1)+'</p><p id="classroom-student-count" class="sub">'+studentCount+' élève'+(studentCount===1?'':'s')+' inscrit'+(studentCount===1?'':'s')+'</p></div>'+
   '<h4>Élèves inscrits</h4><div id="classroom-student-list"><p class="sub">Chargement…</p></div>'+
   '<h4>Chapitres</h4><div id="classroom-chapter-list">'+(chapters.length?chapters.map(function(chapter){return '<div class="class-assignment-card"><b>'+esc(chapter.title||'Chapitre')+'</b><button class="btn sm" type="button" data-class-assignment="chapter" data-target-id="'+esc(chapter.id)+'" data-label="'+esc(chapter.title||'Chapitre')+'">Assigner à une classe</button></div>';}).join(''):'<p class="sub">Aucun chapitre dans cette classe pour le moment.</p>')+'</div>'+
-  '<h4>Révisions données</h4><div id="classroom-teacher-assignments"><p class="sub">Chargement…</p></div>';
+  '<h4>Révisions données</h4><div id="classroom-teacher-assignments"><p class="sub">Chargement…</p></div>'+
+  '<section id="classroom-live-quiz-panel"></section>';
+ if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(classroomTeacherSelection);
 }
 function renderTeacherClassroomData(classId,students,assignments){
  if(classroomTeacherSelection!==classId)return;
+ if(typeof window.updateClassLiveTeacherRoster==='function')window.updateClassLiveTeacherRoster(students);
  var studentsBox=$('classroom-student-list'),count=$('classroom-student-count'),assignmentsBox=$('classroom-teacher-assignments');
  if(studentsBox){
   studentsBox.textContent='';
   if(!students.length){var emptyStudents=document.createElement('p');emptyStudents.className='sub';emptyStudents.textContent='Aucun élève inscrit pour le moment.';studentsBox.appendChild(emptyStudents);}
-  students.forEach(function(student){var row=document.createElement('p');row.className='class-assignment-card';row.textContent=student.displayName||student.name||'Élève';studentsBox.appendChild(row);});
+  students.forEach(function(student){
+   var row=document.createElement('article'),title=document.createElement('b'),summary=document.createElement('p'),topics=document.createElement('p');
+   var reviewed=Array.isArray(student.reviewedThemes)?student.reviewedThemes:[];
+   var seconds=Math.max(0,Number(student.studyTimeSeconds)||0),minutes=Math.floor(seconds/60),exercises=Math.max(0,Number(student.exercisesCompleted)||0);
+   row.className='class-assignment-card';title.textContent=student.displayName||student.name||'Élève';
+   summary.className='sub';summary.textContent=minutes+' min · '+exercises+' exos · '+reviewed.length+' thèmes revus';
+   topics.className='sub';topics.textContent=reviewed.slice(0,8).join(' · ')||'Aucun thème enregistré pour le moment.';
+   row.appendChild(title);row.appendChild(summary);row.appendChild(topics);studentsBox.appendChild(row);
+  });
  }
  if(count)count.textContent=students.length+' élève'+(students.length===1?'':'s')+' inscrit'+(students.length===1?'':'s');
  if(!assignmentsBox)return;
@@ -5163,6 +5287,7 @@ window.refreshClassroom=async function(force){
 window.selectClassroomTeacherClass=function(classId){
  classroomTeacherSelection=String(classId||'');
  renderTeacherClassroom();
+ if(typeof window.refreshClassLiveQuizRealtime==='function')window.refreshClassLiveQuizRealtime();
  loadTeacherClassroomData(classroomTeacherSelection).catch(function(error){
   console.error('[Zest] Chargement des devoirs de classe :',error);
   say('classroom-teacher-message','Cette classe n’a pas pu être chargée. Réessaie.',false);
@@ -8420,7 +8545,7 @@ if(trainingTab){
  function initialProgress(role, email, classCode, classInfo, inviteCode){
   if(role !== 'student') return {};
   var membership = classInfo || {};
-  return {email: email, teacherCode: classCode || membership.teacherCode || '', classId: membership.id || '', className: membership.name || membership.className || '', annee: Number(membership.annee || membership.year) || 0, degre: Number(membership.degre || membership.degree) || 0, teacherId: membership.teacherId || '', inviteCode: String(inviteCode || membership.code || '').toUpperCase(), chapterProgress: {}, totalScore: 0, gamesPlayed: 0, skin: '🦊', owned: [], mistakes: {}, mistakesHistory: [], createdAt: Date.now()};
+  return {email: email, teacherCode: classCode || membership.teacherCode || '', classId: membership.id || '', className: membership.name || membership.className || '', annee: Number(membership.annee || membership.year) || 0, degre: Number(membership.degre || membership.degree) || 0, teacherId: membership.teacherId || '', inviteCode: String(inviteCode || membership.code || '').toUpperCase(), chapterProgress: {}, totalScore: 0, gamesPlayed: 0, skin: '🦊', owned: [], applesCount:0, reviewedThemes:[], exercisesCompleted:0, studyTimeSeconds:0,lastQuizErrors:[], mistakes: {}, mistakesHistory: [], createdAt: Date.now()};
  }
 
  /* ===== Données en attente : secours si le document Firestore n’a pas pu être créé à l’inscription ===== */
@@ -8548,6 +8673,7 @@ if(trainingTab){
      degre: classInfo.degre,
      teacherId: classInfo.teacherId,
      inviteCode: String(classInfo.code || '').toUpperCase(),
+     applesCount: Number.isSafeInteger(d.applesCount)?Math.max(0,d.applesCount):Math.max(0,Number(progress.applesCount)||0),
      fbUid: uid
     });
     var data = parseJson(d.dataJson, {});
@@ -8817,11 +8943,13 @@ setInterval(updateFriendRoundCountdown,60000);
     getDocs,
     query,
     where,
+    onSnapshot,
     runTransaction,
     setDoc,
     deleteDoc,
     arrayUnion,
-    serverTimestamp
+    serverTimestamp,
+    writeBatch
   } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
   const firebaseConfig = {
     apiKey: "AIzaSyCxXFAD4vbOqkqT83HrhjS6HPS-pw5FSNU",
@@ -9564,6 +9692,7 @@ setInterval(updateFriendRoundCountdown,60000);
     const snapshot = await getDoc(profileRef(user.uid));
     const data = requireStudentProfile(snapshot);
     const state = readYayaBalances(data);
+    state.applesCount=Number.isSafeInteger(data.applesCount)?Math.max(0,data.applesCount):0;
     if (Array.isArray(data.ownedSkins)) state.ownedSkins = data.ownedSkins;
     if (Array.isArray(data.unlockedSkins)) state.unlockedSkins = data.unlockedSkins;
     state.equippedSkin = typeof data.equippedSkin === "string" ? data.equippedSkin : "";
@@ -9663,6 +9792,42 @@ setInterval(updateFriendRoundCountdown,60000);
         yayaAction: { type: "food", itemId: itemId, actionId: purchaseId }
       });
       return Object.assign({}, updatedState, { energyGained: energyGained, duplicate: false });
+    });
+  };
+  window.zestFirebaseBuyAppleReserve = async function (actionId) {
+    if(typeof actionId!=="string"||actionId.length<8)throw yayaOperationError("invalid-argument","L’identifiant de l’achat est invalide.");
+    const user=await requireVerifiedFirebaseUser(),userRef=profileRef(user.uid);
+    return runTransaction(db,async function(transaction){
+      const snapshot=await transaction.get(userRef),data=requireStudentProfile(snapshot),state=readYayaBalances(data);
+      const applesCount=Number.isSafeInteger(data.applesCount)?data.applesCount:0;
+      if(state.coins<60)throw yayaOperationError("failed-precondition","Il n’y a pas assez de Pièces.");
+      if(applesCount>=99)throw yayaOperationError("failed-precondition","Ta réserve contient déjà 99 pommes.");
+      const updated={xpBalance:state.xpBalance,coins:state.coins-60,yayaEnergy:state.yayaEnergy,applesCount:applesCount+1};
+      transaction.update(userRef,{
+        coins:updated.coins,
+        applesCount:updated.applesCount,
+        appleInventoryAction:{type:"purchase",amount:1,actionId:actionId},
+        updatedAt:serverTimestamp()
+      });
+      return Object.assign({},updated,{energyGained:0});
+    });
+  };
+  window.zestFirebaseGiveAppleToYaya = async function (actionId) {
+    if(typeof actionId!=="string"||actionId.length<8)throw yayaOperationError("invalid-argument","L’identifiant de l’action est invalide.");
+    const user=await requireVerifiedFirebaseUser(),userRef=profileRef(user.uid);
+    return runTransaction(db,async function(transaction){
+      const snapshot=await transaction.get(userRef),data=requireStudentProfile(snapshot),state=readYayaBalances(data);
+      const applesCount=Number.isSafeInteger(data.applesCount)?data.applesCount:0;
+      if(applesCount<1)throw yayaOperationError("failed-precondition","Tu n’as plus de pomme en réserve.");
+      const energyGained=Math.min(10,YAYA_ENERGY_LIMIT-state.yayaEnergy);
+      const updated={xpBalance:state.xpBalance,coins:state.coins,yayaEnergy:state.yayaEnergy+energyGained,applesCount:applesCount-1};
+      transaction.update(userRef,{
+        applesCount:updated.applesCount,
+        yayaEnergy:updated.yayaEnergy,
+        appleInventoryAction:{type:"give",amount:1,energy:energyGained,actionId:actionId},
+        updatedAt:serverTimestamp()
+      });
+      return Object.assign({},updated,{energyGained:energyGained});
     });
   };
   window.zestFirebasePurchaseYayaSkin = async function (itemId) {
@@ -9875,7 +10040,8 @@ setInterval(updateFriendRoundCountdown,60000);
     if (!classroom.exists() || classroom.data().teacherId !== owner.user.uid) {
       throw new Error("Cette classe n’existe pas ou ne t’appartient pas.");
     }
-    const snapshots = await getDocs(query(collection(db, "users"), where("classId", "==", String(classId))));
+    const snapshots = await getDocs(query(collection(db, "users"),
+      where("classId", "==", String(classId)), where("role", "in", ["student", "eleve"])));
     return snapshots.docs.map(function (snapshot) {
       const data = snapshot.data();
       let progress = {};
@@ -9889,9 +10055,48 @@ setInterval(updateFriendRoundCountdown,60000);
         classId: String(data.classId || ""),
         className: String(data.className || ""),
         annee: Number(data.annee) || 0,
-        degre: Number(data.degre) || 0
+        degre: Number(data.degre) || 0,
+        reviewedThemes: Array.isArray(data.reviewedThemes) ? data.reviewedThemes : progress.reviewedThemes,
+        exercisesCompleted: Number.isSafeInteger(data.exercisesCompleted) ? data.exercisesCompleted : progress.exercisesCompleted,
+        studyTimeSeconds: Number.isSafeInteger(data.studyTimeSeconds) ? data.studyTimeSeconds : progress.studyTimeSeconds,
+        lastQuizErrors: Array.isArray(data.lastQuizErrors) ? data.lastQuizErrors : progress.lastQuizErrors
       });
     });
+  };
+
+  window.zestFirebaseSyncClassActivity = async function (activity) {
+    const user = await requireVerifiedFirebaseUser();
+    const profileSnapshot = await getDoc(profileRef(user.uid));
+    requireStudentProfile(profileSnapshot);
+    const reviewedThemes = Array.isArray(activity && activity.reviewedThemes)
+      ? Array.from(new Set(activity.reviewedThemes.filter(function (theme) {
+        return typeof theme === "string" && theme.trim().length > 0;
+      }).map(function (theme) { return theme.trim().slice(0, 120); }))).slice(0, 80)
+      : [];
+    const exercisesCompleted = Number(activity && activity.exercisesCompleted);
+    const studyTimeSeconds = Number(activity && activity.studyTimeSeconds);
+    const lastQuizErrors = Array.isArray(activity && activity.lastQuizErrors)
+      ? activity.lastQuizErrors.slice(0, 30).map(function (error) {
+        return {
+          question: String(error && error.question || "").slice(0, 500),
+          answerGiven: String(error && error.answerGiven || "").slice(0, 300),
+          correctAnswer: String(error && error.correctAnswer || "").slice(0, 300),
+          theme: String(error && error.theme || "").slice(0, 120),
+          level: String(error && error.level || "").slice(0, 20)
+        };
+      })
+      : [];
+    if (!Number.isSafeInteger(exercisesCompleted) || exercisesCompleted < 0 ||
+        !Number.isSafeInteger(studyTimeSeconds) || studyTimeSeconds < 0) {
+      throw new Error("Les données d’activité ne sont pas valides.");
+    }
+    await setDoc(profileRef(user.uid), {
+      reviewedThemes: reviewedThemes,
+      exercisesCompleted: exercisesCompleted,
+      studyTimeSeconds: studyTimeSeconds,
+      lastQuizErrors: lastQuizErrors,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
   };
 
   window.zestFirebaseJoinClass = async function (value) {
@@ -10011,6 +10216,185 @@ setInterval(updateFriendRoundCountdown,60000);
     await deleteDoc(doc(db, "classes", id, "assignments", String(assignmentId || "")));
   };
 
+  function classLiveQuizRef(quizId) { return doc(db, "class_live_quizzes", String(quizId || "")); }
+  function classLiveAnswerKeyRef(quizId) { return doc(db, "class_live_quizzes", String(quizId || ""), "answerKeys", "main"); }
+  function classLiveResponsesRef(quizId) { return collection(db, "class_live_quizzes", String(quizId || ""), "responses"); }
+  function normalizeClassQuizAnswer(value) {
+    return String(value || "").toLocaleLowerCase("nl-BE").normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[.,!?;:()[\]{}"']/g, "").replace(/\s+/g, " ").trim();
+  }
+  window.zestFirebasePublishClassLiveQuiz = async function (classId, input) {
+    const owner=await requireTeacherProfile(),id=String(classId||"");
+    const classroom=await getDoc(classRef(id));
+    if(!classroom.exists()||classroom.data().teacherId!==owner.user.uid)throw new Error("Cette classe ne t’appartient pas.");
+    const themeId=String(input&&input.themeId||"").slice(0,40);
+    const themeLabel=String(input&&input.themeLabel||"").trim().slice(0,120);
+    const sourceQuestions=input&&input.questions,answerKey=input&&input.answerKey;
+    if(!themeId||!themeLabel||!Array.isArray(sourceQuestions)||sourceQuestions.length<3||sourceQuestions.length>30||
+       !Array.isArray(answerKey)||answerKey.length!==sourceQuestions.length)throw new Error("Le quiz doit contenir de 3 à 30 questions valides.");
+    const questions=sourceQuestions.map(function(question,index){
+      const levels=["beginner","intermediate","expert"],options=Array.isArray(question&&question.options)?question.options.map(function(option){return String(option).slice(0,180);}):[];
+      const prompt=String(question&&question.prompt||"").trim();
+      if(!prompt||prompt.length>500||levels.indexOf(question.level)<0||(question.level!=="expert"&&options.length<2)||options.length>6)throw new Error("Une question du quiz est invalide.");
+      return {id:String(question.id||"q"+index).slice(0,64),prompt:prompt,level:question.level,themeId:themeId,options:options};
+    });
+    const answers=answerKey.map(function(answer,index){
+      if(!answer||String(answer.questionId)!==questions[index].id)throw new Error("Le corrigé du quiz ne correspond pas aux questions.");
+      const accepted=Array.isArray(answer.acceptedAnswers)?answer.acceptedAnswers.map(normalizeClassQuizAnswer).filter(Boolean).slice(0,8):[];
+      const answerIndex=Number.isInteger(answer.answerIndex)?answer.answerIndex:-1;
+      if(questions[index].level==="expert"?!accepted.length:answerIndex<0||answerIndex>=questions[index].options.length)throw new Error("Une réponse attendue du quiz est invalide.");
+      return {questionId:questions[index].id,level:questions[index].level,answerIndex:answerIndex,acceptedAnswers:accepted};
+    });
+    const quizRef=doc(collection(db,"class_live_quizzes")),batch=writeBatch(db),quizId=quizRef.id;
+    batch.set(quizRef,{
+      quizId:quizId,classId:id,teacherId:owner.user.uid,themeId:themeId,themeLabel:themeLabel,
+      questionCount:questions.length,questions:questions,status:"active",createdAt:serverTimestamp()
+    });
+    batch.set(classLiveAnswerKeyRef(quizId),{
+      quizId:quizId,classId:id,teacherId:owner.user.uid,answers:answers,createdAt:serverTimestamp()
+    });
+    await batch.commit();
+    return {quizId:quizId,classId:id,themeLabel:themeLabel,questionCount:questions.length,status:"active"};
+  };
+  window.zestFirebaseListenClassLiveQuizzes = async function (classId, onChange, onError) {
+    const user=await requireVerifiedFirebaseUser(),id=String(classId||"");
+    const profileSnapshot=await getDoc(profileRef(user.uid));
+    const profile=profileSnapshot.exists()?profileSnapshot.data():{};
+    if(isStudentData(profile)&&profile.classId!==id)throw new Error("Tu n’es pas inscrit dans cette classe.");
+    if(isTeacherData(profile)){
+      const classroom=await getDoc(classRef(id));
+      if(!classroom.exists()||classroom.data().teacherId!==user.uid)throw new Error("Cette classe ne t’appartient pas.");
+    }else if(!isStudentData(profile))throw new Error("Un profil élève ou professeur est requis.");
+    return onSnapshot(query(collection(db,"class_live_quizzes"),where("classId","==",id)),function(snapshot){
+      const quizzes=snapshot.docs.map(function(item){return Object.assign({quizId:item.id},item.data());});
+      quizzes.sort(function(left,right){
+        const leftTime=left.createdAt&&typeof left.createdAt.toMillis==="function"?left.createdAt.toMillis():0;
+        const rightTime=right.createdAt&&typeof right.createdAt.toMillis==="function"?right.createdAt.toMillis():0;
+        return rightTime-leftTime;
+      });
+      if(typeof onChange==="function")onChange(quizzes);
+    },function(error){if(typeof onError==="function")onError(error);});
+  };
+  window.zestFirebaseSubmitClassLiveQuiz = async function (quizId, answers) {
+    const user=await requireVerifiedFirebaseUser();
+    if(!Array.isArray(answers)||answers.length<1||answers.length>30)throw new Error("Les réponses envoyées ne sont pas valides.");
+    const profileSnapshot=await getDoc(profileRef(user.uid)),profile=requireStudentProfile(profileSnapshot);
+    const quizSnapshot=await getDoc(classLiveQuizRef(quizId));
+    if(!quizSnapshot.exists())throw new Error("Ce quiz n’existe plus.");
+    const quiz=quizSnapshot.data();
+    if(quiz.status!=="active"||quiz.classId!==profile.classId)throw new Error("Ce quiz n’est plus ouvert pour ta classe.");
+    if(answers.length!==quiz.questionCount)throw new Error("Toutes les questions doivent être terminées.");
+    const safeAnswers=answers.map(function(answer){
+      const id=String(answer&&answer.questionId||"");
+      const question=quiz.questions.filter(function(item){return item.id===id;})[0];
+      if(!question)throw new Error("Une question envoyée n’appartient pas à ce quiz.");
+      const choiceIndex=Number.isInteger(answer.choiceIndex)?answer.choiceIndex:-1;
+      const answerText=String(answer.answerText||"").trim().slice(0,300);
+      if(question.level==="expert"?!answerText:choiceIndex<0||choiceIndex>=question.options.length)throw new Error("Une réponse est incomplète.");
+      return {questionId:id,choiceIndex:choiceIndex,answerText:answerText};
+    });
+    const responseRef=doc(db,"class_live_quizzes",String(quizId),"responses",user.uid);
+    await setDoc(responseRef,{uid:user.uid,quizId:String(quizId),classId:quiz.classId,answers:safeAnswers,submittedAt:serverTimestamp()});
+    return {submitted:true};
+  };
+  window.zestFirebaseListenMyClassLiveResponse = async function (quizId, onChange, onError) {
+    const user=await requireVerifiedFirebaseUser(),profileSnapshot=await getDoc(profileRef(user.uid));
+    const profile=requireStudentProfile(profileSnapshot),quizSnapshot=await getDoc(classLiveQuizRef(quizId));
+    if(!quizSnapshot.exists()||quizSnapshot.data().classId!==profile.classId)throw new Error("Ce quiz ne concerne pas ta classe.");
+    return onSnapshot(doc(db,"class_live_quizzes",String(quizId),"responses",user.uid),function(snapshot){
+      if(typeof onChange==="function")onChange(snapshot.exists()?Object.assign({uid:user.uid},snapshot.data()):null);
+    },function(error){if(typeof onError==="function")onError(error);});
+  };
+  window.zestFirebaseListenClassLiveResponses = async function (quizId, onChange, onError) {
+    const owner=await requireTeacherProfile(),quizSnapshot=await getDoc(classLiveQuizRef(quizId));
+    if(!quizSnapshot.exists()||quizSnapshot.data().teacherId!==owner.user.uid)throw new Error("Ce quiz ne t’appartient pas.");
+    return onSnapshot(classLiveResponsesRef(quizId),function(snapshot){
+      if(typeof onChange==="function")onChange(snapshot.docs.map(function(item){return Object.assign({uid:item.id},item.data());}));
+    },function(error){if(typeof onError==="function")onError(error);});
+  };
+  window.zestFirebaseFinalizeClassLiveQuiz = async function (quizId) {
+    const owner=await requireTeacherProfile(),quizRef=classLiveQuizRef(quizId);
+    const initial=await getDoc(quizRef);
+    if(!initial.exists()||initial.data().teacherId!==owner.user.uid)throw new Error("Ce quiz ne t’appartient pas.");
+    if(initial.data().status==="completed")return {completed:true};
+    if(initial.data().status==="active"){
+      await runTransaction(db,async function(transaction){
+        const current=await transaction.get(quizRef);
+        if(!current.exists()||current.data().teacherId!==owner.user.uid||current.data().status!=="active")throw new Error("Le quiz a déjà été clôturé.");
+        transaction.update(quizRef,{status:"closing",closingAt:serverTimestamp()});
+      });
+    }
+    const quizSnapshot=await getDoc(quizRef),quiz=quizSnapshot.data();
+    if(quiz.status!=="closing")throw new Error("Le quiz n’est pas prêt à être clôturé.");
+    const keySnapshot=await getDoc(classLiveAnswerKeyRef(quizId));
+    if(!keySnapshot.exists())throw new Error("Le corrigé privé du quiz est introuvable.");
+    const keyByQuestion=Object.create(null);
+    keySnapshot.data().answers.forEach(function(item){keyByQuestion[item.questionId]=item;});
+    const responseSnapshot=await getDocs(classLiveResponsesRef(quizId));
+    const results=responseSnapshot.docs.map(function(snapshot){
+      const response=snapshot.data(),answerById=Object.create(null);
+      (Array.isArray(response.answers)?response.answers:[]).forEach(function(item){answerById[item.questionId]=item;});
+      let correctCount=0,points=0,errors=[];
+      quiz.questions.forEach(function(question){
+        const key=keyByQuestion[question.id],answer=answerById[question.id];
+        const correct=!!(key&&answer&&(question.level==="expert"
+          ?key.acceptedAnswers.indexOf(normalizeClassQuizAnswer(answer.answerText))>=0
+          :Number(answer.choiceIndex)===key.answerIndex));
+        if(correct){correctCount++;points+=question.level==="expert"?3:question.level==="intermediate"?2:1;}
+        else errors.push({
+          question:question.prompt,
+          answerGiven:answer?(question.level==="expert"?String(answer.answerText||""):(question.options[answer.choiceIndex]||"")):"Aucune réponse",
+          correctAnswer:question.level==="expert"?(key&&key.acceptedAnswers[0]||""):(question.options[key&&key.answerIndex]||""),
+          theme:quiz.themeLabel,level:question.level
+        });
+      });
+      const submitted=response.submittedAt&&typeof response.submittedAt.toMillis==="function"?response.submittedAt.toMillis():Number.MAX_SAFE_INTEGER;
+      return {ref:snapshot.ref,uid:snapshot.id,correctCount:correctCount,points:points,errorCount:errors.length,errors:errors,submitted:submitted};
+    }).sort(function(left,right){return right.points-left.points||left.submitted-right.submitted||left.uid.localeCompare(right.uid);});
+    const chunks=[];
+    for(let index=0;index<results.length;index+=400)chunks.push(results.slice(index,index+400));
+    for(let chunkIndex=0;chunkIndex<chunks.length;chunkIndex++){
+      const batch=writeBatch(db);
+      chunks[chunkIndex].forEach(function(result,index){
+        const rank=chunkIndex*400+index+1,coins=rank===1?100:rank===2?60:rank===3?30:0;
+        const energy=rank===1?20:rank===2?10:rank===3?5:0,apples=rank>3?1:0;
+        batch.set(result.ref,{
+          correctCount:result.correctCount,points:result.points,errorCount:result.errorCount,errors:result.errors,
+          rank:rank,rewardCoins:coins,rewardEnergy:energy,rewardApples:apples,rewardClaimed:false,scoredAt:serverTimestamp()
+        },{merge:true});
+      });
+      await batch.commit();
+    }
+    await setDoc(quizRef,{status:"completed",closedAt:serverTimestamp()},{merge:true});
+    return {completed:true,participantCount:results.length};
+  };
+  window.zestFirebaseClaimClassLiveReward = async function (quizId) {
+    const user=await requireVerifiedFirebaseUser(),userRef=profileRef(user.uid);
+    const responseRef=doc(db,"class_live_quizzes",String(quizId),"responses",user.uid);
+    return runTransaction(db,async function(transaction){
+      const quizSnapshot=await transaction.get(classLiveQuizRef(quizId)),responseSnapshot=await transaction.get(responseRef),userSnapshot=await transaction.get(userRef);
+      const data=requireStudentProfile(userSnapshot),state=readYayaBalances(data),quiz=quizSnapshot.exists()?quizSnapshot.data():null;
+      if(!quiz||quiz.status!=="completed"||quiz.classId!==data.classId||!responseSnapshot.exists())throw new Error("Le résultat du quiz n’est pas encore disponible.");
+      const response=responseSnapshot.data();
+      if(response.rewardClaimed===true)return Object.assign({},state,{applesCount:Number.isSafeInteger(data.applesCount)?data.applesCount:0,alreadyClaimed:true});
+      const rank=Number(response.rank),rewardCoins=rank===1?100:rank===2?60:rank===3?30:0;
+      const rewardEnergy=rank===1?20:rank===2?10:rank===3?5:0,rewardApples=rank>3?1:0;
+      if(response.uid!==user.uid||response.quizId!==String(quizId)||response.rewardCoins!==rewardCoins||
+         response.rewardEnergy!==rewardEnergy||response.rewardApples!==rewardApples)throw new Error("La récompense du quiz n’est pas valide.");
+      const oldApples=Number.isSafeInteger(data.applesCount)?data.applesCount:0;
+      const newCoins=state.coins+rewardCoins,newEnergy=Math.min(YAYA_ENERGY_LIMIT,state.yayaEnergy+rewardEnergy),newApples=oldApples+rewardApples;
+      if(!Number.isSafeInteger(newCoins)||newCoins>Number.MAX_SAFE_INTEGER||newApples>1000000)throw new Error("La réserve ou le solde de Yaya a atteint sa limite.");
+      transaction.update(responseRef,{rewardClaimed:true,rewardClaimedAt:serverTimestamp()});
+      transaction.update(userRef,{
+        coins:newCoins,yayaEnergy:newEnergy,applesCount:newApples,lastClassQuizRewardId:String(quizId),
+        lastCompletedClassLiveQuizId:String(quizId),lastQuizErrors:Array.isArray(response.errors)?response.errors:[],
+        lastQuizErrorsQuizId:String(quizId),updatedAt:serverTimestamp()
+      });
+      return {xpBalance:state.xpBalance,coins:newCoins,yayaEnergy:newEnergy,applesCount:newApples,
+        energyGained:newEnergy-state.yayaEnergy,rewardCoins:rewardCoins,rewardApples:rewardApples,rank:rank,alreadyClaimed:false};
+    });
+  };
+
   window.zestFirebaseDeleteClass = async function (input) {
     const owner = await requireTeacherProfile();
     const classId = String(input && input.id || "");
@@ -10057,6 +10441,8 @@ setInterval(updateFriendRoundCountdown,60000);
       gamesPlayed: 0,
       xpBalance: 0,
       coins: 0,
+      applesCount: 0,
+      appleInventoryAction: {},
       ownedSkins: [],
       unlockedSkins: [],
       equippedSkin: "",
@@ -10773,6 +11159,7 @@ setInterval(updateFriendRoundCountdown,60000);
       if (window.zestLocal) window.zestLocal.clearSession();
       updateSessionBox(null);
       if (typeof window.renderAll === "function") window.renderAll();
+      if (typeof window.refreshClassLiveQuizRealtime === "function") window.refreshClassLiveQuizRealtime();
       if (typeof window.restoreZestLastRoute === "function") window.restoreZestLastRoute();
       return;
     }
@@ -10788,6 +11175,7 @@ setInterval(updateFriendRoundCountdown,60000);
     }
     updateSessionBox(user);
     if (typeof window.renderAll === "function") window.renderAll();
+    if (typeof window.refreshClassLiveQuizRealtime === "function") window.refreshClassLiveQuizRealtime();
     if (typeof window.maybeStartWelcomeOnboardingIfNeeded === "function") {
       window.maybeStartWelcomeOnboardingIfNeeded();
     }
@@ -13648,6 +14036,858 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    }
   },180);
  },{passive:true});
+})();
+</script>
+<script>
+(function(){
+ var liveQuizzes=[],liveClassId='',liveTeacherQuizUnsub=null,liveStudentQuizUnsub=null;
+ var liveTeacherResponseUnsubs=Object.create(null),liveTeacherResponses=Object.create(null);
+ var liveQuizById=Object.create(null),liveNotified=Object.create(null),livePlayer=null;
+ var liveTeacherRoster=[],liveActivitySyncTimer=null,liveStudyTick=Date.now(),liveLastInteraction=0;
+ var liveTeacherError='',liveTeacherGeneration=0,liveReportGeneration=0;
+ var liveTeacherStartingClassId='',liveStudentStartingClassId='';
+ var liveTeacherResponseStarting=Object.create(null);
+ var LIVE_LEVELS=['beginner','intermediate','expert'];
+ var LIVE_LEVEL_LABELS={beginner:'Débutant',intermediate:'Intermédiaire',expert:'Expert'};
+
+ function liveText(value){return String(value==null?'':value).replace(/\s+/g,' ').trim();}
+ function liveNormalize(value){return liveText(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('nl-BE').replace(/[.,!?;:()[\]{}"']/g,'').replace(/\s+/g,' ').trim();}
+ function liveThemeList(){return Array.isArray(window.CE1D_VOCAB_THEMES)?window.CE1D_VOCAB_THEMES:[];}
+ function liveThemeById(id){return liveThemeList().filter(function(theme){return String(theme.id)===String(id);})[0]||null;}
+ function liveSetStatus(id,message,isOk){
+  var node=$(id);if(!node)return;
+  node.textContent=message||'';
+  node.className='msg'+(isOk?' ok':'');
+ }
+ function liveActivitySnapshot(){
+  var user=typeof me==='function'?me():null;
+  return user?{
+   reviewedThemes:Array.isArray(user.reviewedThemes)?user.reviewedThemes.slice(0,80):[],
+   exercisesCompleted:Math.max(0,Number(user.exercisesCompleted)||0),
+   studyTimeSeconds:Math.max(0,Number(user.studyTimeSeconds)||0),
+   lastQuizErrors:Array.isArray(user.lastQuizErrors)?user.lastQuizErrors.slice(0,30):[]
+  }:null;
+ }
+ function queueLiveActivitySync(){
+  if(liveActivitySyncTimer)return;
+  if(!window.zestFirebaseUser||typeof window.zestFirebaseSyncClassActivity!=='function')return;
+  liveActivitySyncTimer=setTimeout(function(){
+   liveActivitySyncTimer=null;
+   var activity=liveActivitySnapshot();
+   if(!activity)return;
+   window.zestFirebaseSyncClassActivity(activity).catch(function(error){
+    console.warn('La synchronisation du suivi de révision a échoué.',error);
+   });
+  },20000);
+ }
+ window.queueZestClassActivitySync=queueLiveActivitySync;
+ function flushLiveActivitySync(){
+  if(liveActivitySyncTimer){clearTimeout(liveActivitySyncTimer);liveActivitySyncTimer=null;}
+  if(!window.zestFirebaseUser||typeof window.zestFirebaseSyncClassActivity!=='function')return;
+  var activity=liveActivitySnapshot();
+  if(!activity)return;
+  window.zestFirebaseSyncClassActivity(activity).catch(function(error){
+   console.warn('La synchronisation du suivi de révision à la fermeture a échoué.',error);
+  });
+ }
+ function mutateLiveActivity(change){
+  if(!stu||typeof saveMe!=='function')return;
+  saveMe(function(user){change(user);});
+  queueLiveActivitySync();
+ }
+ function recordLiveReviewedTheme(){
+  if(!stu)return;
+  var active=document.querySelector('.tab:not(.hide)');
+  if(!active)return;
+  var label='';
+  if(active.id==='tab-ce1d'){
+   var state=window.zestCE1DRoute&&window.zestCE1DRoute.getState?window.zestCE1DRoute.getState():null;
+   var theme=state&&state.themeId?liveThemeById(state.themeId):null;
+   label=theme?'CE1D · '+theme.code+' — '+theme.title:'Cap sur le vocabulaire';
+  }else if(active.id==='tab-vocabulaire'){
+   if(typeof cat==='string'&&cat==='Cap sur le vocabulaire (CE1D)'&&typeof selectedCE1DTheme!=='undefined'&&selectedCE1DTheme!=='all'){
+    var dictionaryTheme=liveThemeById(selectedCE1DTheme);
+    label=dictionaryTheme?'Dictionnaire · '+dictionaryTheme.code+' — '+dictionaryTheme.title:'Dictionnaire · CE1D';
+   }else label='Dictionnaire · '+(typeof cat==='string'&&cat!=='all'?cat:'Vocabulaire');
+  }else{
+   var labels={
+    'tab-quiz':'Quiz','tab-flash':'Flashcards','tab-ma-classe':'Ma Classe',
+    'tab-labo':'Labo','tab-secondaire':'Programme secondaire','tab-cours-gram':'Grammaire',
+    'tab-portail':'Top Amis','tab-coach':'Coach','tab-grammaire':'Grammaire'
+   };
+   label=labels[active.id]||'Module · '+active.id.replace(/^tab-/,'').replace(/-/g,' ');
+  }
+  if(!label||active.id==='tab-accueil'||active.id==='tab-connexion')return;
+  mutateLiveActivity(function(user){
+   var themes=Array.isArray(user.reviewedThemes)?user.reviewedThemes:[];
+   if(themes.indexOf(label)<0){themes.push(label);user.reviewedThemes=themes.slice(-80);}
+  });
+ }
+ function trackLiveInteraction(){
+  liveLastInteraction=Date.now();
+ }
+ function trackLiveStudyTime(){
+  var now=Date.now(),elapsed=Math.floor((now-liveStudyTick)/1000);
+  liveStudyTick=now;
+  if(!stu||document.visibilityState!=='visible'||!document.hasFocus()||
+     !liveLastInteraction||now-liveLastInteraction>60000||elapsed<1||elapsed>30)return;
+  mutateLiveActivity(function(user){
+   user.studyTimeSeconds=Math.min(1000000000,Math.max(0,Number(user.studyTimeSeconds)||0)+elapsed);
+  });
+ }
+
+ function liveThemeOptions(select){
+  if(!select)return;
+  var themes=liveThemeList();
+  select.textContent='';
+  themes.forEach(function(theme){
+   var option=document.createElement('option');
+   option.value=String(theme.id);option.textContent=theme.code+' · '+theme.title;
+   select.appendChild(option);
+  });
+ }
+ function initLiveDemo(){
+  var select=$('class-live-demo-theme');
+  if(select&&select.options.length!==liveThemeList().length)liveThemeOptions(select);
+ }
+ window.toggleClassLiveTeacherDemo=function(){
+  initLiveDemo();
+  var panel=$('classroom-demo-teacher');
+  if(panel)panel.classList.toggle('hide');
+ };
+ function liveLevelEntries(theme,level){
+  return (Array.isArray(theme&&theme[level])?theme[level]:[]).filter(function(item){
+   return item&&typeof item.fr==='string'&&item.fr.trim()&&typeof item.nl==='string'&&item.nl.trim();
+  });
+ }
+ function liveShuffle(items){
+  var copy=items.slice();
+  for(var i=copy.length-1;i>0;i--){
+   var j=Math.floor(Math.random()*(i+1)),item=copy[i];copy[i]=copy[j];copy[j]=item;
+  }
+  return copy;
+ }
+ function buildClassLiveQuestions(theme,count){
+  if(!theme)throw new Error('Choisis un thème CE1D valide.');
+  count=Math.max(3,Math.min(30,Math.floor(Number(count)||9)));
+  var levels=Object.create(null),all=[];
+  LIVE_LEVELS.forEach(function(level){
+   levels[level]=liveLevelEntries(theme,level);
+   levels[level].forEach(function(item){
+    if(!all.some(function(existing){return liveNormalize(existing.nl)===liveNormalize(item.nl)&&liveNormalize(existing.fr)===liveNormalize(item.fr);}))all.push(item);
+   });
+  });
+  if(all.length<2)throw new Error('Ce thème ne contient pas assez de vocabulaire pour créer un quiz.');
+  if(LIVE_LEVELS.some(function(level){return !levels[level].length;})){
+   LIVE_LEVELS.forEach(function(level){
+    if(!levels[level].length)levels[level]=all.slice();
+   });
+  }
+  var allThemes=liveThemeList();
+  allThemes.forEach(function(other){
+   if(String(other.id)===String(theme.id))return;
+   LIVE_LEVELS.forEach(function(level){
+    liveLevelEntries(other,level).forEach(function(item){
+     if(!all.some(function(existing){return liveNormalize(existing.nl)===liveNormalize(item.nl);}))all.push(item);
+    });
+   });
+  });
+  var questions=[],answerKey=[];
+  for(var index=0;index<count;index++){
+   var level=LIVE_LEVELS[index%LIVE_LEVELS.length],pool=levels[level],entry=pool[Math.floor(index/LIVE_LEVELS.length)%pool.length];
+   var id='q'+(index+1),prompt='Traduis en néerlandais : « '+liveText(entry.fr)+' »';
+   if(level==='expert'){
+    questions.push({id:id,prompt:prompt,level:level,options:[]});
+    answerKey.push({questionId:id,acceptedAnswers:[liveText(entry.nl)],answerIndex:-1});
+    continue;
+   }
+   var options=liveShuffle([entry.nl].concat(liveShuffle(all.filter(function(item){return liveNormalize(item.nl)!==liveNormalize(entry.nl);}).map(function(item){return liveText(item.nl);}).filter(function(value,index,list){return list.indexOf(value)===index;})).slice(0,3)));
+   if(options.length<2)throw new Error('Il manque des réponses alternatives pour créer le quiz.');
+   questions.push({id:id,prompt:prompt,level:level,options:options});
+   answerKey.push({questionId:id,answerIndex:options.indexOf(entry.nl),acceptedAnswers:[]});
+  }
+  return {questions:questions,answerKey:answerKey};
+ }
+
+ function currentTeacherClassId(){
+  return typeof classroomTeacherSelection==='string'?classroomTeacherSelection:'';
+ }
+ function stopLiveTeacherSubscriptions(){
+  if(liveTeacherQuizUnsub){liveTeacherQuizUnsub();liveTeacherQuizUnsub=null;}
+  liveTeacherStartingClassId='';
+  Object.keys(liveTeacherResponseUnsubs).forEach(function(id){
+   liveTeacherResponseUnsubs[id]();delete liveTeacherResponseUnsubs[id];
+  });
+  liveTeacherResponseStarting=Object.create(null);
+  liveTeacherResponses=Object.create(null);
+ }
+ function stopLiveStudentSubscriptions(){
+  if(liveStudentQuizUnsub){liveStudentQuizUnsub();liveStudentQuizUnsub=null;}
+  if(livePlayer&&livePlayer.responseUnsub){
+   livePlayer.responseUnsub();livePlayer.responseUnsub=null;
+  }
+ }
+ function subscribeLiveTeacherClass(classId){
+  if(!classId||!window.zestFirebaseUser||!tch||!window.zestFirebaseListenClassLiveQuizzes)return;
+  if(liveClassId===classId&&(liveTeacherQuizUnsub||liveTeacherStartingClassId===classId))return;
+  stopLiveTeacherSubscriptions();
+  liveClassId=classId;liveTeacherStartingClassId=classId;liveQuizzes=[];liveTeacherRoster=[];liveTeacherError='';
+  var generation=++liveTeacherGeneration;
+  window.zestFirebaseListenClassLiveQuizzes(classId,function(quizzes){
+   if(generation!==liveTeacherGeneration||liveClassId!==classId)return;
+   liveQuizzes=Array.isArray(quizzes)?quizzes:[];
+   liveQuizzes.forEach(function(quiz){liveQuizById[quiz.quizId]=quiz;});
+   subscribeLiveTeacherResponses();
+   renderLiveTeacherHistory();
+  },function(error){
+   console.error('Écoute des quiz de classe impossible :',error);
+   liveTeacherError='Impossible de suivre les quiz en direct. Vérifie tes droits et ta connexion.';
+   renderLiveTeacherHistory();
+  }).then(function(unsubscribe){
+   if(generation!==liveTeacherGeneration||liveClassId!==classId){unsubscribe();return;}
+   liveTeacherStartingClassId='';
+   liveTeacherQuizUnsub=unsubscribe;
+  }).catch(function(error){
+   if(generation!==liveTeacherGeneration)return;
+   liveTeacherStartingClassId='';
+   console.error('Abonnement aux quiz de classe refusé :',error);
+   liveTeacherError='Le suivi des quiz de cette classe a été refusé.';
+   renderLiveTeacherHistory();
+  });
+ }
+ function subscribeLiveTeacherResponses(){
+  var wanted=liveQuizzes.filter(function(quiz){return quiz.status==='active'||quiz.status==='closing'||quiz.status==='completed';})
+   .slice(0,8).map(function(quiz){return quiz.quizId;});
+  Object.keys(liveTeacherResponseUnsubs).forEach(function(id){
+   if(wanted.indexOf(id)<0){liveTeacherResponseUnsubs[id]();delete liveTeacherResponseUnsubs[id];delete liveTeacherResponses[id];}
+  });
+  wanted.forEach(function(quizId){
+   if(liveTeacherResponseUnsubs[quizId]||liveTeacherResponseStarting[quizId]||!window.zestFirebaseListenClassLiveResponses)return;
+   liveTeacherResponseStarting[quizId]=true;
+   window.zestFirebaseListenClassLiveResponses(quizId,function(responses){
+    liveTeacherResponses[quizId]=Array.isArray(responses)?responses:[];
+    renderLiveTeacherHistory();
+   },function(error){
+    console.error('Impossible de charger les réponses du quiz '+quizId+'.',error);
+    liveTeacherResponses[quizId]=[];
+    renderLiveTeacherHistory();
+   }).then(function(unsubscribe){
+    delete liveTeacherResponseStarting[quizId];
+    if(!liveQuizzes.some(function(quiz){return quiz.quizId===quizId;})){unsubscribe();return;}
+    liveTeacherResponseUnsubs[quizId]=unsubscribe;
+   }).catch(function(error){
+    delete liveTeacherResponseStarting[quizId];
+    console.error('Accès aux réponses du quiz refusé :',error);
+    liveTeacherError='Impossible de charger les réponses des élèves.';
+    renderLiveTeacherHistory();
+   });
+  });
+ }
+ function renderLiveTeacherHistory(){
+  var host=$('class-live-quiz-history');
+  if(!host)return;
+  host.textContent='';
+  if(liveTeacherError){
+   var error=document.createElement('p');error.className='msg';error.textContent=liveTeacherError;host.appendChild(error);
+  }
+  var visible=liveQuizzes.filter(function(quiz){return quiz.status!=='closing';});
+  if(!visible.length&&!liveTeacherError){
+   var empty=document.createElement('p');empty.className='sub';empty.textContent='Aucun quiz lancé pour cette classe.';host.appendChild(empty);return;
+  }
+  visible.slice(0,8).forEach(function(quiz){
+   var card=document.createElement('article'),title=document.createElement('b'),summary=document.createElement('p'),row=document.createElement('div');
+   var responses=liveTeacherResponses[quiz.quizId]||[];
+   card.className='class-live-quiz-card';
+   title.textContent=quiz.themeLabel||'Quiz CE1D';card.appendChild(title);
+   summary.className='sub';
+   summary.textContent=(quiz.status==='active'?'En direct':'Terminé')+' · '+(quiz.questionCount||0)+' questions · '+responses.length+' participant'+(responses.length===1?'':'s');
+   card.appendChild(summary);
+   row.className='row';
+   if(quiz.status==='active'){
+    var closeButton=document.createElement('button');closeButton.type='button';closeButton.className='btn sm red';
+    closeButton.textContent='Clôturer et calculer les récompenses';closeButton.setAttribute('data-live-finalize',quiz.quizId);row.appendChild(closeButton);
+   }
+   card.appendChild(row);
+   if(responses.length){
+    var report=document.createElement('div'),table=document.createElement('table'),thead=document.createElement('thead'),tbody=document.createElement('tbody');
+    report.className='class-live-report';table.appendChild(thead);table.appendChild(tbody);
+    thead.innerHTML='<tr><th>Élève</th><th>Score</th><th>Points</th><th>Erreurs</th><th>Rang</th></tr>';
+    responses.slice().sort(function(a,b){return (Number(a.rank)||Number.MAX_SAFE_INTEGER)-(Number(b.rank)||Number.MAX_SAFE_INTEGER)||String(a.uid).localeCompare(String(b.uid));}).forEach(function(response){
+     var student=liveTeacherRoster.filter(function(item){return item.fbUid===response.uid;})[0];
+     var tr=document.createElement('tr');
+     [student&& (student.displayName||student.name)||'Élève',Number(response.correctCount)||0,Number(response.points)||0,Number(response.errorCount)||0,response.rank||'—'].forEach(function(value){
+      var td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);
+     });
+     tbody.appendChild(tr);
+    });
+    report.appendChild(table);card.appendChild(report);
+   }
+   host.appendChild(card);
+  });
+ }
+ window.renderClassLiveQuizPanel=function(classId){
+  var panel=$('classroom-live-quiz-panel');
+  if(!panel)return;
+  if(!classId){
+   panel.textContent='';return;
+  }
+  var themes=liveThemeList();
+  panel.innerHTML='<div class="class-live-panel"><div class="row"><div><h3>Quiz de Classe en Direct</h3><p class="sub">Mélange automatiquement les niveaux Débutant, Intermédiaire et Expert.</p></div><span class="class-live-pointer" aria-hidden="true">➤</span></div>'+
+   '<div class="class-live-form"><label>Thème CE1D<select id="class-live-theme" class="inp">'+themes.map(function(theme){return '<option value="'+esc(String(theme.id))+'">'+esc(theme.code+' · '+theme.title)+'</option>';}).join('')+'</select></label>'+
+   '<label>Questions<input id="class-live-count" class="inp" type="number" min="3" max="30" value="9"></label>'+
+   '<button id="class-live-launch" class="btn grad class-live-launch" type="button">Lancer le quiz <span class="class-live-pointer" aria-hidden="true">➤</span></button></div>'+
+   '<p id="class-live-teacher-status" class="msg" role="status" aria-live="polite"></p><div id="class-live-quiz-history"></div></div>'+
+   '<div class="class-live-panel"><div class="row"><div><h3>Analyse Professeur &amp; Rapport IA</h3><p class="sub">Scores, erreurs et traces d’activité; le classement reste invisible aux élèves.</p></div>'+
+   '<button id="class-live-report-generate" class="btn sm grad" type="button">Générer l’analyse IA (Document Prof)</button></div>'+
+   '<p id="class-live-report-status" class="msg" role="status" aria-live="polite"></p></div>'+
+   '<section id="teacher-ai-report" class="class-live-panel hide"></section>';
+  if(window.zestFirebaseUser&&tch)subscribeLiveTeacherClass(classId);
+  renderLiveTeacherHistory();
+ };
+ window.updateClassLiveTeacherRoster=function(students){
+  liveTeacherRoster=Array.isArray(students)?students.slice():[];
+  renderLiveTeacherHistory();
+ };
+
+ function liveQuestionLevel(level){return LIVE_LEVEL_LABELS[level]||'Intermédiaire';}
+ function liveShowInvitation(quiz){
+  var modal=$('class-live-invitation');
+  if(!modal||!quiz)return;
+  liveInviteId=quiz.quizId;
+  var title=$('class-live-invitation-title'),copy=$('class-live-invitation-copy'),start=$('class-live-invitation-start');
+  if(title)title.textContent=quiz.demo?'Démo locale · Quiz de classe':'Quiz en direct de la classe !';
+  if(copy)copy.textContent=(quiz.themeLabel||'Quiz CE1D')+' · '+(quiz.questionCount||0)+' questions · Débutant, Intermédiaire et Expert.';
+  if(start)start.textContent=quiz.demo?'Tester le quiz':'Démarrer le quiz';
+  show('class-live-invitation',true);
+  if(typeof showYayaEnergyMessage==='function')showYayaEnergyMessage(quiz.demo?'Démo locale du quiz prête.':'Un quiz de classe vient de commencer !',4500);
+ }
+ function liveStudentQuizUpdate(quizzes){
+  liveQuizzes=Array.isArray(quizzes)?quizzes:[];
+  liveQuizzes.forEach(function(quiz){liveQuizById[quiz.quizId]=quiz;});
+  var active=liveQuizzes.filter(function(quiz){return quiz.status==='active';});
+  if(livePlayer&&!livePlayer.demo){
+   var currentQuiz=liveQuizzes.filter(function(quiz){return quiz.quizId===livePlayer.quizId;})[0];
+   if(currentQuiz)livePlayer.quiz=currentQuiz;
+   if(livePlayer.submitted&&!livePlayer.result&&currentQuiz&&currentQuiz.status==='completed')liveRenderPlayer();
+   if(livePlayer.result&&currentQuiz&&currentQuiz.status==='completed'&&
+      !livePlayer.result.rewardClaimed&&!livePlayer.claimAttempted){
+    livePlayer.claimAttempted=true;liveTryClaimReward();
+   }
+  }
+  if(!active.length)return;
+  var newest=active[0],uid=window.zestFirebaseUser&&window.zestFirebaseUser.uid||stu||'';
+  var notificationKey=uid+':'+newest.quizId;
+  if(liveNotified[notificationKey]||livePlayer&&livePlayer.quizId===newest.quizId)return;
+  liveNotified[notificationKey]=true;
+  liveShowInvitation(newest);
+ }
+ function liveStopAll(){
+  stopLiveTeacherSubscriptions();stopLiveStudentSubscriptions();
+  liveTeacherGeneration++;liveStudentStartingClassId='';liveClassId='';liveQuizzes=[];livePlayer=null;
+  show('class-live-invitation',false);show('class-live-game-modal',false);
+ }
+ window.refreshClassLiveQuizRealtime=function(){
+  if(!window.zestFirebaseUser){
+   liveStopAll();return;
+  }
+  if(tch){
+   stopLiveStudentSubscriptions();
+   var teacherClassId=currentTeacherClassId();
+   if(teacherClassId)subscribeLiveTeacherClass(teacherClassId);
+   else{stopLiveTeacherSubscriptions();liveClassId='';}
+   return;
+  }
+  stopLiveTeacherSubscriptions();
+  if(!stu||!window.zestFirebaseListenClassLiveQuizzes){liveClassId='';return;}
+  var profile=typeof me==='function'?me():null,classId=String(profile&&profile.classId||'');
+  if(!classId){stopLiveStudentSubscriptions();liveStudentStartingClassId='';liveClassId='';liveQuizzes=[];return;}
+  if(liveClassId===classId&&(liveStudentQuizUnsub||liveStudentStartingClassId===classId))return;
+  stopLiveStudentSubscriptions();liveClassId=classId;liveStudentStartingClassId=classId;
+  var uid=window.zestFirebaseUser.uid,generation=++liveTeacherGeneration;
+  window.zestFirebaseListenClassLiveQuizzes(classId,liveStudentQuizUpdate,function(error){
+   console.error('Écoute des quiz actifs impossible :',error);
+   liveSetStatus('student-class-msg','Impossible de suivre les quiz de la classe. Réessaie plus tard.',false);
+  }).then(function(unsubscribe){
+   if(generation!==liveTeacherGeneration||liveClassId!==classId||!window.zestFirebaseUser||window.zestFirebaseUser.uid!==uid){unsubscribe();return;}
+   liveStudentStartingClassId='';
+   liveStudentQuizUnsub=unsubscribe;
+  }).catch(function(error){
+   liveStudentStartingClassId='';
+   console.error('Abonnement aux quiz de la classe refusé :',error);
+   liveSetStatus('student-class-msg','Le suivi des quiz en direct a été refusé.',false);
+  });
+ };
+ function liveRenderPlayer(){
+  var host=$('class-live-game-content');
+  if(!host||!livePlayer)return;
+  var quiz=livePlayer.quiz,questions=Array.isArray(quiz.questions)?quiz.questions:[];
+  if(!quiz.demo&&quiz.status==='completed'&&!livePlayer.submitted&&!livePlayer.result){
+   host.innerHTML='<div class="class-live-result"><h3>Quiz clôturé</h3><p>Le quiz a été clôturé avant l’envoi de tes réponses.</p></div>';return;
+  }
+  if(livePlayer.result){
+   var response=livePlayer.result,rank=Number(response.rank)||0;
+   var rankText=rank===1?'1re place':rank===2?'2e place':rank===3?'3e place':rank>3?rank+'e place':'';
+   var reward=quiz.demo?'Aucune récompense réelle en mode démo':response.rewardApples?'+1 pomme (appel)':('+'+(Number(response.rewardEnergy)||0)+' énergie de Yaya · +'+(Number(response.rewardCoins)||0)+' pièces');
+   host.innerHTML='<div class="class-live-result"><h3>Ton résultat personnel</h3><p><strong>'+esc(String(response.correctCount||0))+' / '+esc(String(questions.length))+' bonnes réponses</strong> · '+esc(String(response.points||0))+' points</p>'+
+    (rankText?'<p>'+esc(rankText)+' · Récompense : '+esc(reward)+'</p>':
+     quiz.demo?'<p>'+esc(reward)+'</p>':'<p>Récompense : en cours de validation…</p>')+
+    '<p class="sub">Ce résultat est privé et visible uniquement par toi et ton professeur.</p>'+
+    (!response.rewardClaimed&&!quiz.demo?'<p id="class-live-reward-status" class="msg" role="status"></p><button class="btn sm grad" id="class-live-claim-reward" type="button">Récupérer la récompense</button>':'')+
+    (quiz.demo?'<p class="class-demo-note">Simulation locale : aucune récompense réelle n’a été attribuée.</p>':'')+
+    '<h4>À revoir</h4>'+(Array.isArray(response.errors)&&response.errors.length?'<ul>'+response.errors.map(function(error){return '<li>'+esc(error.question)+' — ta réponse : '+esc(error.answerGiven)+'; réponse attendue : '+esc(error.correctAnswer)+'</li>';}).join('')+'</ul>':'<p class="sub">Aucune erreur : bravo !</p>')+'</div>';
+   return;
+  }
+  if(livePlayer.submitted){
+   host.innerHTML='<div class="class-live-result"><h3>Réponses envoyées</h3><p>Attends que ton professeur clôture le quiz pour découvrir ton score et ta récompense.</p><p class="sub">La fenêtre peut être fermée : ton résultat apparaîtra dès qu’il sera prêt.</p></div>';
+   return;
+  }
+  var index=livePlayer.index;
+  if(index>=questions.length){
+   host.innerHTML='<div class="class-live-result"><h3>Terminé !</h3><p>Tu as répondu aux '+questions.length+' questions.</p><button class="btn grad" id="class-live-submit" type="button">Envoyer mes réponses</button><p id="class-live-player-status" class="msg" role="status"></p></div>';
+   return;
+  }
+  var question=questions[index],answer=livePlayer.answers[index]||{};
+  host.innerHTML='<div class="class-live-question"><div class="row"><span class="class-live-level">'+esc(liveQuestionLevel(question.level))+'</span><span class="sub">Question '+(index+1)+' / '+questions.length+'</span></div>'+
+   '<h3>'+esc(question.prompt)+'</h3>'+
+   (question.level==='expert'?'<label for="class-live-expert-answer">Ta réponse<input id="class-live-expert-answer" class="inp" type="text" maxlength="300" autocomplete="off" value="'+esc(answer.answerText||'')+'"></label>':
+    (question.options||[]).map(function(option,optionIndex){
+     return '<button class="class-live-choice'+(answer.choiceIndex===optionIndex?' is-selected':'')+'" type="button" data-live-choice="'+optionIndex+'">'+esc(option)+'</button>';
+    }).join(''))+
+   '<div class="class-live-player-actions"><span class="sub">Les réponses sont privées.</span><button class="btn grad" id="class-live-next" type="button">'+(index===questions.length-1?'Terminer':'Question suivante')+'</button></div><p id="class-live-player-status" class="msg" role="status"></p></div>';
+ }
+ function liveRecordQuizCompletion(quiz){
+  if(!stu||!quiz)return;
+  var changed=false;
+  mutateLiveActivity(function(user){
+   if(user.lastCompletedClassLiveQuizId===quiz.quizId)return;
+   user.lastCompletedClassLiveQuizId=quiz.quizId;
+   user.exercisesCompleted=Math.min(10000000,Math.max(0,Number(user.exercisesCompleted)||0)+1);
+   var themes=Array.isArray(user.reviewedThemes)?user.reviewedThemes:[];
+   var label='CE1D · '+(quiz.themeLabel||'Quiz de classe');
+   if(themes.indexOf(label)<0)themes.push(label);
+   user.reviewedThemes=themes.slice(-80);changed=true;
+  });
+  if(!changed)return;
+ }
+ function liveRecordQuizErrors(quiz,response){
+  if(!stu||!response||!Array.isArray(response.errors))return;
+  var user=me();
+  if(user&&user.lastQuizErrorsQuizId===quiz.quizId)return;
+  mutateLiveActivity(function(profile){
+   profile.lastQuizErrors=response.errors.slice(0,30).map(function(error){
+    return {question:String(error.question||'').slice(0,500),answerGiven:String(error.answerGiven||'').slice(0,300),
+     correctAnswer:String(error.correctAnswer||'').slice(0,300),theme:String(error.theme||quiz.themeLabel||'').slice(0,120),level:String(error.level||'').slice(0,20)};
+   });
+   profile.lastQuizErrorsQuizId=quiz.quizId;
+  });
+ }
+ async function liveTryClaimReward(){
+  if(!livePlayer||livePlayer.demo||!livePlayer.result||livePlayer.claiming)return;
+  livePlayer.claiming=true;
+  liveSetStatus('class-live-reward-status','Récompense en cours de validation…',true);
+  try{
+   var result=await window.zestFirebaseClaimClassLiveReward(livePlayer.quizId);
+   livePlayer.result.rewardClaimed=true;
+   if(typeof applyYayaProfileState==='function')applyYayaProfileState(result);
+   livePlayer.claiming=false;liveRenderPlayer();
+   showYayaEnergyMessage('Je suis ravi de ma récompense ! — Je suis content de ma récompense !',4500);
+  }catch(error){
+   console.error('La récompense du quiz n’a pas pu être attribuée :',error);
+   livePlayer.claiming=false;
+   liveSetStatus('class-live-reward-status','Impossible de valider la récompense. Vérifie la connexion puis réessaie.',false);
+  }
+ }
+ function liveHandleStudentResponse(response,quizId){
+  if(!livePlayer||livePlayer.quizId!==quizId)return;
+  if(!response)return;
+  if(Array.isArray(response.answers))livePlayer.submitted=true;
+  if(Number.isFinite(Number(response.points))&&response.rank){
+   livePlayer.result=response;
+   liveRecordQuizErrors(livePlayer.quiz,response);
+   liveRenderPlayer();
+   show('class-live-game-modal',true);
+   if(!response.rewardClaimed&&!livePlayer.demo&&livePlayer.quiz.status==='completed'&&!livePlayer.claimAttempted){
+    livePlayer.claimAttempted=true;
+    liveTryClaimReward();
+   }
+  }else liveRenderPlayer();
+ }
+ function liveOpenGameAfterInvitation(quizId){
+  var invitation=$('class-live-invitation');
+  var openGame=function(){
+  if(!livePlayer||livePlayer.quizId!==quizId)return;
+  show('class-live-game-modal',true);liveRenderPlayer();
+  };
+  if(invitation&&!invitation.classList.contains('hide')&&history.state&&history.state.zestModal==='class-live-invitation'){
+  var opened=false;
+  window.addEventListener('popstate',function(){
+   opened=true;openGame();
+  },{once:true});
+  show('class-live-invitation',false);
+  window.setTimeout(function(){
+   if(!opened&&history.state&&history.state.zestModal!=='class-live-invitation')openGame();
+  },500);
+  }else{
+  show('class-live-invitation',false);openGame();
+  }
+ }
+ window.startClassLiveQuiz=function(quizId){
+  var quiz=liveQuizById[String(quizId||'')];
+  if(!quiz)return;
+  var modal=$('class-live-game-modal'),title=$('class-live-game-title');
+  if(!livePlayer||livePlayer.quizId!==quiz.quizId){
+   if(livePlayer&&livePlayer.responseUnsub){livePlayer.responseUnsub();livePlayer.responseUnsub=null;}
+   livePlayer={quizId:quiz.quizId,quiz:quiz,index:0,answers:[],submitted:false,result:null,responseUnsub:null,demo:!!quiz.demo,claimAttempted:false,claiming:false};
+  }
+  if(title)title.textContent=quiz.themeLabel||'Quiz en direct';
+  liveOpenGameAfterInvitation(quiz.quizId);
+  if(!quiz.demo&&window.zestFirebaseListenMyClassLiveResponse&&!livePlayer.responseUnsub){
+   var currentQuizId=quiz.quizId;
+   window.zestFirebaseListenMyClassLiveResponse(currentQuizId,function(response){
+    liveHandleStudentResponse(response,currentQuizId);
+   },function(error){
+    console.error('Le résultat personnel du quiz ne peut pas être suivi :',error);
+    var status=$('class-live-player-status');if(status)status.textContent='Impossible de suivre ton résultat en direct.';
+   }).then(function(unsubscribe){
+    if(!livePlayer||livePlayer.quizId!==currentQuizId){unsubscribe();return;}
+    livePlayer.responseUnsub=unsubscribe;
+   }).catch(function(error){
+    console.error('Accès à ton résultat de quiz refusé :',error);
+    var status=$('class-live-player-status');if(status)status.textContent='Impossible de charger ton résultat. Réessaie plus tard.';
+   });
+  }
+ };
+ function liveSubmitLocalDemo(){
+  if(!livePlayer)return;
+  var quiz=livePlayer.quiz,correctCount=0,points=0,errors=[];
+  quiz.questions.forEach(function(question,index){
+   var answer=livePlayer.answers[index]||{},key=quiz.answerKey[index],correct=question.level==='expert'
+    ?liveNormalize(answer.answerText)===liveNormalize(key.acceptedAnswers[0])
+    :answer.choiceIndex===key.answerIndex;
+   if(correct){correctCount++;points+=question.level==='expert'?3:question.level==='intermediate'?2:1;}
+   else errors.push({question:question.prompt,answerGiven:question.level==='expert'?answer.answerText||'Aucune réponse':question.options[answer.choiceIndex]||'Aucune réponse',correctAnswer:question.level==='expert'?key.acceptedAnswers[0]:question.options[key.answerIndex],theme:quiz.themeLabel,level:question.level});
+  });
+  livePlayer.result={correctCount:correctCount,points:points,errorCount:errors.length,errors:errors,rank:0,rewardClaimed:true};
+  liveRenderPlayer();
+ }
+ async function liveSubmitAnswers(){
+  if(!livePlayer)return;
+  var quiz=livePlayer.quiz;
+  if(livePlayer.index<quiz.questions.length){liveSetStatus('class-live-player-status','Réponds aux questions avant d’envoyer tes réponses.',false);return;}
+  if(livePlayer.demo){liveSubmitLocalDemo();return;}
+  var button=$('class-live-submit');if(button)button.disabled=true;
+  try{
+   await window.zestFirebaseSubmitClassLiveQuiz(quiz.quizId,livePlayer.answers);
+   livePlayer.submitted=true;
+   liveRecordQuizCompletion(quiz);
+   liveRenderPlayer();
+  }catch(error){
+   console.error('Envoi des réponses du quiz refusé :',error);
+   var status=$('class-live-player-status');
+   if(status)status.textContent=error&&error.message?error.message:'Impossible d’envoyer tes réponses. Réessaie.';
+   if(button)button.disabled=false;
+  }
+ }
+ window.launchClassLiveQuizDemo=function(){
+  initLiveDemo();
+  var select=$('class-live-demo-theme'),countInput=$('class-live-demo-count'),theme=liveThemeById(select&&select.value);
+  try{
+   var generated=buildClassLiveQuestions(theme,countInput&&countInput.value),id='demo-'+Date.now().toString(36);
+   var quiz={quizId:id,classId:'local-demo',themeId:String(theme.id),themeLabel:theme.code+' · '+theme.title,questionCount:generated.questions.length,
+    questions:generated.questions,answerKey:generated.answerKey,status:'active',demo:true};
+   liveQuizById[id]=quiz;liveSetStatus('class-live-demo-status','Démo prête : réponds au quiz pour voir le calcul des points. Aucune donnée ne quitte cet appareil.',true);
+   liveShowInvitation(quiz);
+  }catch(error){
+   console.error('Impossible de préparer la démo du quiz :',error);
+   liveSetStatus('class-live-demo-status',error.message||'La démo n’a pas pu être créée.',false);
+  }
+ };
+ async function createClassLiveQuiz(){
+  var classId=currentTeacherClassId(),select=$('class-live-theme'),countInput=$('class-live-count'),theme=liveThemeById(select&&select.value);
+  var button=$('class-live-launch');
+  if(!classId||!theme||!window.zestFirebaseUser||!tch){
+   liveSetStatus('class-live-teacher-status','Connecte-toi avec un compte professeur et sélectionne une classe.',false);return;
+  }
+  try{
+   var generated=buildClassLiveQuestions(theme,countInput&&countInput.value);
+   if(button)button.disabled=true;
+   liveSetStatus('class-live-teacher-status','Création et publication du quiz…',true);
+   var result=await window.zestFirebasePublishClassLiveQuiz(classId,{
+    themeId:String(theme.id),themeLabel:theme.code+' · '+theme.title,questions:generated.questions,answerKey:generated.answerKey
+   });
+   liveSetStatus('class-live-teacher-status','Quiz lancé : '+result.questionCount+' questions envoyées à la classe.',true);
+  }catch(error){
+   console.error('Impossible de publier le quiz de classe :',error);
+   liveSetStatus('class-live-teacher-status',error.message||'Le quiz n’a pas pu être lancé. Vérifie ta connexion et tes droits.',false);
+  }finally{if(button)button.disabled=false;}
+ }
+ async function finalizeClassLiveQuiz(quizId,button){
+  if(!window.zestFirebaseUser||!tch)return;
+  if(button)button.disabled=true;
+  try{
+   var result=await window.zestFirebaseFinalizeClassLiveQuiz(quizId);
+   liveSetStatus('class-live-teacher-status','Quiz clôturé : '+(result.participantCount||0)+' participant(s), scores et récompenses calculés.',true);
+  }catch(error){
+   console.error('Clôture du quiz impossible :',error);
+   liveSetStatus('class-live-teacher-status',error.message||'Le quiz n’a pas pu être clôturé.',false);
+  }finally{if(button)button.disabled=false;}
+ }
+
+ function liveActivityLabel(student){
+  var themes=Array.isArray(student.reviewedThemes)?student.reviewedThemes:[],exercises=Math.max(0,Number(student.exercisesCompleted)||0),seconds=Math.max(0,Number(student.studyTimeSeconds)||0);
+  var traceLevel=(themes.length>=3||exercises>=10||seconds>=900)?'Traces d’activité régulières':(themes.length||exercises||seconds?'Quelques traces enregistrées':'Peu de traces enregistrées');
+  return {themes:themes,exercises:exercises,seconds:seconds,label:traceLevel};
+ }
+ function liveCommonErrors(data){
+  var counts=Object.create(null);
+  (data.errorSamples||[]).forEach(function(error){
+   var key=liveNormalize(error.question)+'|'+liveNormalize(error.correctAnswer);
+   if(!key)return;
+   if(!counts[key])counts[key]={question:error.question,correctAnswer:error.correctAnswer,theme:error.theme,level:error.level,count:0};
+   counts[key].count++;
+  });
+  return Object.keys(counts).map(function(key){return counts[key];}).sort(function(a,b){return b.count-a.count;}).slice(0,5);
+ }
+ function liveBuildReportData(students){
+  var completed=liveQuizzes.filter(function(quiz){return quiz.status==='completed';});
+  var latest=completed[0]||null,responses=latest?(liveTeacherResponses[latest.quizId]||[]):[];
+  var errors=responses.length?responses.reduce(function(all,response){return all.concat(Array.isArray(response.errors)?response.errors:[]);},[]):students.reduce(function(all,student){return all.concat(Array.isArray(student.lastQuizErrors)?student.lastQuizErrors:[]);},[]);
+  var errorsByQuestion=Object.create(null);
+  errors.forEach(function(error){
+   var key=liveNormalize(error.question)+'|'+liveNormalize(error.correctAnswer);
+   if(!key)return;
+   errorsByQuestion[key]=(errorsByQuestion[key]||0)+1;
+  });
+  var questionSuccess=[];
+  if(latest&&Array.isArray(latest.questions)){
+   latest.questions.forEach(function(question){
+    var errorsCount=responses.reduce(function(total,response){
+     return total+(Array.isArray(response.errors)&&response.errors.some(function(error){return error.question===question.prompt;})?1:0);
+    },0);
+    questionSuccess.push({question:question.prompt,success:Math.max(0,responses.length-errorsCount),total:responses.length});
+   });
+  }
+  var participants=responses.length,correct=responses.reduce(function(total,response){return total+(Number(response.correctCount)||0);},0);
+  var questionAttempts=participants&&latest?participants*latest.questionCount:0;
+  var studentsData=students.map(function(student){
+   var response=responses.filter(function(item){return item.uid===student.fbUid;})[0]||null;
+   var activity=liveActivityLabel(student);
+   return {name:student.displayName||student.name||'Élève',uid:student.fbUid,activity:activity,
+    response:response,errors:response&&Array.isArray(response.errors)?response.errors:Array.isArray(student.lastQuizErrors)?student.lastQuizErrors:[]};
+  });
+  return {
+   students:studentsData,latestQuiz:latest,responses:responses,participants:participants,questionAttempts:questionAttempts,
+   correct:correct,accuracy:questionAttempts?Math.round(correct/questionAttempts*100):0,
+   errors:liveCommonErrors({errorSamples:errors}),questionSuccess:questionSuccess.sort(function(a,b){return b.success-a.success;}),
+   errorCount:errors.length
+  };
+ }
+ function liveBuildAnonymousAnalysisPayload(data){
+  return {
+   participants:data.participants,questions:data.latestQuiz?data.latestQuiz.questionCount:0,accuracyPercent:data.accuracy,
+   commonErrors:data.errors.map(function(error){return {question:error.question,correctAnswer:error.correctAnswer,theme:error.theme,level:error.level,count:error.count};}),
+   strongestQuestions:data.questionSuccess.slice(0,5)
+  };
+ }
+ function liveCreateReportElement(tag,className,text){
+  var node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;
+ }
+ function liveRenderTeacherReport(data,aiSummary,aiSource){
+  var report=$('teacher-ai-report');if(!report)return;
+  report.classList.remove('hide');report.textContent='';
+  var title=liveCreateReportElement('h2','', 'Rapport de classe — Analyse Professeur');
+  var toolbar=liveCreateReportElement('div','row');
+  var copy=liveCreateReportElement('button','btn sm','Copier le rapport');copy.type='button';copy.id='class-live-report-copy';
+  var print=liveCreateReportElement('button','btn sm','Imprimer / Exporter en PDF');print.type='button';print.id='class-live-report-print';
+  toolbar.appendChild(copy);toolbar.appendChild(print);report.appendChild(title);report.appendChild(toolbar);
+  var status=liveCreateReportElement('p','sub',aiSource);report.appendChild(status);
+  var sectionA=liveCreateReportElement('section','class-report-section');
+  sectionA.appendChild(liveCreateReportElement('h3','','A. Synthèse globale de la classe'));
+  sectionA.appendChild(liveCreateReportElement('p','',data.participants+' participant(s) · '+data.accuracy+' % de réussite ('+data.correct+' bonnes réponses sur '+data.questionAttempts+' réponses évaluées).'));
+  sectionA.appendChild(liveCreateReportElement('p','',aiSummary));
+  sectionA.appendChild(liveCreateReportElement('h4','','Erreurs les plus fréquentes et pièges à revoir'));
+  if(data.errors.length){
+   var list=document.createElement('ul');
+   data.errors.forEach(function(error){
+    list.appendChild(liveCreateReportElement('li','',error.count+' fois · '+error.question+' — réponse attendue : '+error.correctAnswer+'. Piège : vérifier le sens du vocabulaire et la forme néerlandaise avant de valider.'));
+   });
+   sectionA.appendChild(list);
+  }else sectionA.appendChild(liveCreateReportElement('p','sub','Aucune erreur récente exploitable dans les résultats enregistrés.'));
+  sectionA.appendChild(liveCreateReportElement('h4','','Points forts et acquis'));
+  var strengths=data.questionSuccess.filter(function(item){return item.total&&item.success===item.total;}).slice(0,4);
+  if(strengths.length){
+   var strengthList=document.createElement('ul');
+   strengths.forEach(function(item){strengthList.appendChild(liveCreateReportElement('li','',item.question+' — réussi par tous les participants à ce quiz.'));});
+   sectionA.appendChild(strengthList);
+  }else sectionA.appendChild(liveCreateReportElement('p','sub',data.accuracy>=70?'La classe montre une bonne maîtrise globale sur les réponses disponibles.':'Les résultats sont encore hétérogènes; les notions réussies se consolideront avec une nouvelle série courte.'));
+  report.appendChild(sectionA);
+  var sectionB=liveCreateReportElement('section','class-report-section');
+  sectionB.appendChild(liveCreateReportElement('h3','','B. « A étudié ou pas ? » — traces d’activité'));
+  sectionB.appendChild(liveCreateReportElement('p','sub','Indicateurs factuels du compte, sans interpréter les temps de connexion comme une preuve de travail.'));
+  data.students.forEach(function(item){
+   var entry=liveCreateReportElement('article','class-report-student');
+   entry.appendChild(liveCreateReportElement('b','',item.name));
+   entry.appendChild(liveCreateReportElement('p','',item.activity.label+' · '+item.activity.themes.length+' thèmes revus · '+item.activity.exercises+' exercices · '+Math.floor(item.activity.seconds/60)+' min actives.'));
+   if(item.activity.themes.length)entry.appendChild(liveCreateReportElement('p','sub',item.activity.themes.slice(0,12).join(' · ')));
+   sectionB.appendChild(entry);
+  });
+  if(!data.students.length)sectionB.appendChild(liveCreateReportElement('p','sub','Aucun élève inscrit dans cette classe.'));
+  report.appendChild(sectionB);
+  var sectionC=liveCreateReportElement('section','class-report-section');
+  sectionC.appendChild(liveCreateReportElement('h3','','C. Fiche détaillée par élève'));
+  data.students.forEach(function(item){
+   var entry=liveCreateReportElement('article','class-report-student');
+   entry.appendChild(liveCreateReportElement('h4','',item.name));
+   entry.appendChild(liveCreateReportElement('p','',item.response?'Score : '+(item.response.correctCount||0)+' bonne(s) réponse(s) · '+(item.response.points||0)+' points · '+(item.response.errorCount||0)+' erreur(s).':'Aucun score de quiz récent associé.'));
+   if(item.errors.length){
+    var errorList=document.createElement('ul');
+    item.errors.slice(0,8).forEach(function(error){
+     errorList.appendChild(liveCreateReportElement('li','',error.question+' — réponse donnée : '+(error.answerGiven||'non renseignée')+'; réponse attendue : '+(error.correctAnswer||'non renseignée')+'.'));
+    });
+    entry.appendChild(errorList);
+    entry.appendChild(liveCreateReportElement('p','', 'Remédiation : reprendre ces mots en flashcards, les traduire une fois dans chaque sens, puis refaire un quiz court sur '+(item.errors[0].theme||'le thème concerné')+'.'));
+   }else entry.appendChild(liveCreateReportElement('p','', 'Conseil : poursuivre avec une série de questions de niveau supérieur et vérifier les acquis lors du prochain quiz.'));
+   sectionC.appendChild(entry);
+  });
+  report.appendChild(sectionC);
+  report.appendChild(liveCreateReportElement('p','sub','Les statistiques envoyées au service IA sont agrégées et anonymisées. Les fiches nominatives sont construites localement pour le professeur.'));
+ }
+ async function generateClassLiveReport(){
+  var classId=currentTeacherClassId(),status=$('class-live-report-status'),button=$('class-live-report-generate');
+  if(!classId||!tch||!window.zestFirebaseUser){liveSetStatus('class-live-report-status','Connecte-toi avec un compte professeur et sélectionne une classe.',false);return;}
+  var generation=++liveReportGeneration;
+  if(button)button.disabled=true;
+  liveSetStatus('class-live-report-status','Chargement des données de classe…',true);
+  try{
+   var students=await window.zestFirebaseListClassStudents(classId);
+   if(generation!==liveReportGeneration)return;
+   liveTeacherRoster=students;
+   var data=liveBuildReportData(students),fallback='Analyse locale : '+data.participants+' participant(s), '+data.accuracy+' % de réussite moyenne sur le dernier quiz disponible. Les erreurs fréquentes et les conseils ciblés ci-dessous sont calculés à partir des réponses enregistrées.';
+   var summary=fallback,source='Analyse analytique locale (service IA non sollicité).';
+   if(typeof isGeminiProxyConfigured==='function'&&isGeminiProxyConfigured()){
+    try{
+     var anonymousPayload=liveBuildAnonymousAnalysisPayload(data);
+     var requestBody=JSON.stringify({
+      systemInstruction:{parts:[{text:'Tu es un conseiller pédagogique en néerlandais pour des classes du secondaire belge. Analyse uniquement ces statistiques agrégées, sans inventer d’informations individuelles. En français, explique les pièges récurrents et les acquis de la classe en 3 à 5 phrases. Ne demande ni ne déduis d’identité.'}]},
+      contents:[{role:'user',parts:[{text:'Analyse ces statistiques anonymisées : '+JSON.stringify(anonymousPayload)}]}],
+      generationConfig:{temperature:0.25}
+     });
+     var response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});
+     var result=null;try{result=await response.json();}catch(parseError){result=null;}
+     if(!response.ok)throw new Error(describeGeminiProxyError(response.status));
+     var generated=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts?
+      result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim():'';
+     if(!generated)throw new Error('Le service IA n’a pas retourné d’analyse.');
+     summary=generated;source='Analyse IA fondée uniquement sur des statistiques de classe anonymisées.';
+    }catch(error){
+     console.warn('Analyse IA professeur indisponible; utilisation du générateur local.',error);
+     source=('Service IA indisponible — rapport analytique local utilisé : '+(error.message||'erreur du service')).slice(0,200);
+    }
+   }else source='Service IA non configuré — générateur analytique local utilisé.';
+   if(generation!==liveReportGeneration)return;
+   liveRenderTeacherReport(data,summary,source);
+   liveSetStatus('class-live-report-status','Le rapport est prêt.',true);
+  }catch(error){
+   console.error('Impossible de générer le rapport professeur :',error);
+   liveSetStatus('class-live-report-status',error.message||'Le rapport n’a pas pu être généré.',false);
+  }finally{if(button)button.disabled=false;}
+ }
+ async function copyClassLiveReport(){
+  var report=$('teacher-ai-report'),status=$('class-live-report-status');
+  if(!report||report.classList.contains('hide'))return;
+  try{
+   await navigator.clipboard.writeText(report.innerText||report.textContent||'');
+   liveSetStatus('class-live-report-status','Rapport copié dans le presse-papiers.',true);
+  }catch(error){
+   console.error('Copie du rapport impossible :',error);
+   liveSetStatus('class-live-report-status','La copie automatique est indisponible. Sélectionne le texte du rapport pour le copier.',false);
+  }
+ }
+ function printClassLiveReport(){
+  var report=$('teacher-ai-report');
+  if(!report||report.classList.contains('hide'))return;
+  document.body.classList.add('class-report-printing');
+  window.addEventListener('afterprint',function(){document.body.classList.remove('class-report-printing');},{once:true});
+  window.print();
+ }
+ function initLiveClassHandlers(){
+  initLiveDemo();
+  document.addEventListener('pointerdown',trackLiveInteraction,{passive:true});
+  document.addEventListener('keydown',trackLiveInteraction);
+  document.addEventListener('click',function(event){
+   var target=event.target&&event.target.closest?event.target.closest('button,a,[role="button"],input,select,textarea'):null;
+   if(target)trackLiveInteraction();
+   var button=event.target&&event.target.closest?event.target.closest('#class-live-launch'):null;
+   if(button){createClassLiveQuiz();return;}
+   button=event.target&&event.target.closest?event.target.closest('[data-live-finalize]'):null;
+   if(button){finalizeClassLiveQuiz(button.getAttribute('data-live-finalize'),button);return;}
+   button=event.target&&event.target.closest?event.target.closest('#class-live-report-generate'):null;
+   if(button){generateClassLiveReport();return;}
+   button=event.target&&event.target.closest?event.target.closest('#class-live-report-copy'):null;
+   if(button){copyClassLiveReport();return;}
+   button=event.target&&event.target.closest?event.target.closest('#class-live-report-print'):null;
+   if(button){printClassLiveReport();return;}
+   button=event.target&&event.target.closest?event.target.closest('#class-live-invitation-start'):null;
+   if(button){window.startClassLiveQuiz(liveInviteId);return;}
+   button=event.target&&event.target.closest?event.target.closest('#class-live-invitation-dismiss'):null;
+   if(button){show('class-live-invitation',false);return;}
+   button=event.target&&event.target.closest?event.target.closest('#class-live-game-close'):null;
+   if(button){show('class-live-game-modal',false);return;}
+   button=event.target&&event.target.closest?event.target.closest('[data-live-choice]'):null;
+   if(button&&livePlayer&&!livePlayer.submitted){
+    var choice=Number(button.getAttribute('data-live-choice')),question=livePlayer.quiz.questions[livePlayer.index];
+    if(question&&Number.isInteger(choice)&&choice>=0&&choice<question.options.length){
+     livePlayer.answers[livePlayer.index]={questionId:question.id,choiceIndex:choice,answerText:''};
+     liveRenderPlayer();
+    }
+    return;
+   }
+   button=event.target&&event.target.closest?event.target.closest('#class-live-next'):null;
+   if(button&&livePlayer){
+    var current=livePlayer.quiz.questions[livePlayer.index],answer=livePlayer.answers[livePlayer.index]||{};
+    if(current.level==='expert'){
+     var input=$('class-live-expert-answer'),value=liveText(input&&input.value);
+     if(!value){liveSetStatus('class-live-player-status','Écris ta réponse avant de continuer.',false);return;}
+     livePlayer.answers[livePlayer.index]={questionId:current.id,choiceIndex:-1,answerText:value};
+    }else if(!Number.isInteger(answer.choiceIndex)){
+     liveSetStatus('class-live-player-status','Choisis une réponse avant de continuer.',false);return;
+    }
+    livePlayer.index++;liveRenderPlayer();return;
+   }
+   button=event.target&&event.target.closest?event.target.closest('#class-live-submit'):null;
+   if(button){liveSubmitAnswers();return;}
+   button=event.target&&event.target.closest?event.target.closest('#class-live-claim-reward'):null;
+   if(button){liveTryClaimReward();return;}
+   var activeTab=document.querySelector('.tab:not(.hide)');
+   if(stu&&activeTab&&activeTab.id==='tab-ce1d'&&event.target.closest&&event.target.closest('#tab-ce1d'))recordLiveReviewedTheme();
+  });
+  document.addEventListener('change',function(event){
+   if(stu&&event.target&&event.target.closest&&event.target.closest('#tab-vocabulaire'))recordLiveReviewedTheme();
+  });
+  document.addEventListener('input',function(event){
+   if(livePlayer&&event.target&&event.target.id==='class-live-expert-answer'){
+    livePlayer.answers[livePlayer.index]={questionId:livePlayer.quiz.questions[livePlayer.index].id,choiceIndex:-1,answerText:event.target.value};
+   }
+  });
+  if(typeof window.switchTab==='function'){
+   var previousSwitch=window.switchTab;
+   window.switchTab=function(){
+    var result=previousSwitch.apply(this,arguments);
+    window.setTimeout(recordLiveReviewedTheme,0);
+    return result;
+   };
+  }
+  window.setInterval(trackLiveStudyTime,15000);
+  window.addEventListener('focus',function(){liveStudyTick=Date.now();});
+  document.addEventListener('visibilitychange',function(){
+   liveStudyTick=Date.now();
+   if(document.visibilityState==='hidden')flushLiveActivitySync();
+  });
+  window.addEventListener('pagehide',flushLiveActivitySync);
+  recordLiveReviewedTheme();
+ }
+ document.addEventListener('DOMContentLoaded',initLiveClassHandlers);
+ if(document.readyState!=='loading')initLiveClassHandlers();
 })();
 </script>
 </body>
