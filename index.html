@@ -369,6 +369,39 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .home-action-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px}
 .home-action-card h2,.home-clan-card h2,.home-shortcuts h2{margin:0;font-size:19px}
 .home-action-card p,.home-clan-card p{margin:0}
+.ce1d-page{max-width:1000px;margin:0 auto}
+.ce1d-header{margin-bottom:16px}
+.ce1d-header h2{margin:8px 0}
+.ce1d-global-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-top:16px}
+.ce1d-progress-track{height:10px;overflow:hidden;border-radius:99px;background:var(--bd)}
+.ce1d-progress-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#0f9f9a,#22c55e);transition:width .25s ease}
+.ce1d-theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.ce1d-theme-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--txt);text-align:left;cursor:pointer;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.ce1d-theme-card:hover,.ce1d-theme-card:focus-visible{border-color:var(--accent);outline:none;transform:translateY(-2px);box-shadow:0 6px 18px #00000012}
+.ce1d-theme-card strong{font-size:15px;line-height:1.35}
+.ce1d-theme-card .sub{font-size:12px;line-height:1.4}
+.ce1d-theme-card-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px}
+.ce1d-theme-badge{padding:4px 8px;border-radius:99px;background:#10b98122;color:#047857;font-size:11px;font-weight:800}
+.ce1d-level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.ce1d-level-card{min-width:0;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.ce1d-level-card h3{margin:0 0 6px;font-size:16px}
+.ce1d-level-card p{min-height:38px;margin:5px 0;color:var(--sub);font-size:12px;line-height:1.45}
+.ce1d-level-card .btn{width:100%;margin:6px 0 0}
+.ce1d-level-card.is-complete{border-color:#10b981}
+.ce1d-tip{margin:14px 0;padding:13px 15px;border:1px solid #f59e0b66;border-left:4px solid #f59e0b;border-radius:12px;background:#f59e0b12;color:var(--txt);line-height:1.5}
+.ce1d-vocab-list{display:grid;gap:7px;margin:12px 0;padding:0;list-style:none}
+.ce1d-vocab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+.ce1d-vocab-row strong{overflow-wrap:anywhere}
+.ce1d-vocab-row span{color:var(--sub);overflow-wrap:anywhere}
+.ce1d-quiz-choice{display:block;width:100%;min-height:46px;margin:7px 0;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--txt);text-align:left;cursor:pointer}
+.ce1d-quiz-choice:hover:not(:disabled),.ce1d-quiz-choice:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.ce1d-quiz-choice.is-correct{border-color:#10b981;background:#10b98122}
+.ce1d-quiz-choice.is-wrong{border-color:#ef4444;background:#ef444422}
+.ce1d-quiz-feedback{min-height:24px;margin:10px 0;font-weight:700}
+.ce1d-quiz-feedback.is-correct{color:#059669}
+.ce1d-quiz-feedback.is-wrong{color:#dc2626}
+.ce1d-answer-input{margin:10px 0 4px!important}
+@media(max-width:620px){.ce1d-level-grid{grid-template-columns:1fr}.ce1d-vocab-row{grid-template-columns:1fr;gap:3px}.ce1d-global-progress{grid-template-columns:1fr}}
 .home-action-card .btn{margin-top:auto}
 .home-clan-progress{margin:12px 0 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--box);text-align:left}
 .home-clan-progress .zp-prog{margin:10px 0}
@@ -977,6 +1010,9 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <button class="mobile-more-card" type="button" data-mobile-more-target="labo">
     <span class="mobile-more-icon" aria-hidden="true">🧪</span><span class="mobile-more-copy"><strong>Labo</strong><small>Retrouve tes outils de révision</small></span>
    </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="ce1d">
+    <span class="mobile-more-icon" aria-hidden="true">📚</span><span class="mobile-more-copy"><strong>Cap sur le vocabulaire</strong><small>Prépare ton CE1D en néerlandais</small></span>
+   </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="mondes">
     <span class="mobile-more-icon" aria-hidden="true">🚀</span><span class="mobile-more-copy"><strong>Cap sur la 1ère</strong><small>Avance dans les parcours de révision</small></span>
    </button>
@@ -1057,9 +1093,9 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 
   <section class="home-path-grid" aria-label="Mes parcours d’apprentissage">
    <article class="card home-action-card">
-    <h2>Cap sur la 1ère</h2>
-    <p class="sub">Revois les bases du néerlandais avec des parcours progressifs.</p>
-    <button class="btn grad" type="button" onclick="switchTab('mondes')">Commencer le parcours</button>
+    <h2>Cap sur le vocabulaire</h2>
+    <p class="sub">Prépare ton CE1D (2e secondaire) : apprends les mots, la structure des phrases et réussis les 3 niveaux de chaque thème.</p>
+    <button class="btn grad" type="button" onclick="switchTab('ce1d')">Commencer le parcours</button>
    </article>
    <article class="card home-action-card">
     <h2>Mon programme secondaire</h2>
@@ -3456,7 +3492,7 @@ function closeMoreNav(){
   document.body.classList.remove('mobile-more-open');
   if(desktop)desktop.setAttribute('aria-expanded','false');
   if(mobile)mobile.setAttribute('aria-expanded','false');
-  var moreSectionActive=['nav-culture','nav-coach','nav-quiz','nav-ai-cours','nav-cours-gram','nav-labo','nav-mondes','nav-secondaire'].some(function(id){
+  var moreSectionActive=['nav-culture','nav-coach','nav-quiz','nav-ai-cours','nav-cours-gram','nav-labo','nav-mondes','nav-secondaire','nav-ce1d'].some(function(id){
     var button=$(id);return button&&button.classList.contains('on');
   });
   if(desktop)desktop.classList.toggle('on',moreSectionActive);
@@ -10946,6 +10982,19 @@ function extractDictionaryCap(index){
   });
  });
 }
+function extractDictionaryCE1D(index){
+ var themes=window.CE1D_VOCAB_THEMES;
+ if(!Array.isArray(themes))return;
+ themes.forEach(function(theme){
+  ['beginner','intermediate','expert'].forEach(function(level){
+   (theme[level]||[]).forEach(function(item){
+    if(!item||typeof item.nl!=='string'||typeof item.fr!=='string')return;
+    var parsed=dictionaryArticleFromTerm(item.nl),category='Cap sur le vocabulaire — '+theme.code+' · '+theme.title;
+    addDictionaryEntry(index,{nl:parsed.nl,fr:item.fr,article:parsed.article,categorie:category,categories:[category,'CE1D — Vocabulaire'],exempleNl:'',exempleFr:'',source:'CE1D · '+theme.code});
+   });
+  });
+ });
+}
 function readCustomDictionary(){
  var custom=ld('zest_custom_dict',[]);
  if(!Array.isArray(custom))return [];
@@ -10963,6 +11012,7 @@ function rebuildDictionaryIndex(){
  DICTIONARY_EXTENDED.forEach(function(item){addDictionaryEntry(index,item);});
  extractDictionaryWorlds(index);
  extractDictionaryCap(index);
+ extractDictionaryCE1D(index);
  var verbs=window.STAMTIJDEN_VERBS;
  if(Array.isArray(verbs))verbs.forEach(function(verb){
   addDictionaryEntry(index,{nl:verb.inf,fr:verb.fr,article:'-',pluriel:'OVT sg : '+verb.ovtSg+' · OVT pl : '+verb.ovtPl+' · participe passé : '+verb.vd+' · auxiliaire : '+verb.aux,categorie:'Temps primitifs',categories:['Temps primitifs',verb.niveau],exempleNl:'Het werkwoord '+verb.inf+' is onregelmatig.',exempleFr:'Le verbe « '+verb.fr+' » est irrégulier.',source:'Temps primitifs'});
@@ -11099,7 +11149,7 @@ window.renderVocab=function(){
    (metadata.pluriel&&metadata.pluriel!=='—'?'<p class="dictionary-word-meta"><b>'+((metadata.categories||[]).indexOf('Temps primitifs')>=0?'Formes verbales':'Pluriel / formes')+':</b> '+esc(metadata.pluriel)+'</p>':'')+
    (word[3]||typeof word[4]==='string'&&word[4].trim()?'<div class="dictionary-example">'+(word[3]?'<span class="vocab-example-nl">« '+esc(word[3])+' »</span>':'')+(typeof word[4]==='string'&&word[4].trim()?'<span class="vocab-example-fr">'+esc(word[4])+'</span>':'')+'</div>':'')+
    (isGrammar?'<button class="link" type="button" data-dictionary-grammar="'+originalIndex+'">'+(expandedGrammar[originalIndex]?'Masquer les détails':'Afficher les détails de grammaire')+'</button>'+(expandedGrammar[originalIndex]?'<div class="dictionary-grammar-details"><ul>'+details.map(function(line){return '<li>'+esc(line)+'</li>';}).join('')+'</ul></div>':''):'')+
-   '<span class="tag">'+esc(word[2])+'</span>'+(teacherAssigned?'<span class="class-assignment-prof">Prof</span>':'')+((metadata.categories||[]).filter(function(topic){return topic!==word[2]&&/Cap sur la 1ère|Temps primitifs|Vocabulaire — Les Animaux/.test(topic);}).map(function(topic){return '<span class="tag">'+esc(topic)+'</span>';}).join(''))+'<div class="dictionary-actions">'+
+   '<span class="tag">'+esc(word[2])+'</span>'+(teacherAssigned?'<span class="class-assignment-prof">Prof</span>':'')+((metadata.categories||[]).filter(function(topic){return topic!==word[2]&&/Cap sur la 1ère|Cap sur le vocabulaire|CE1D — Vocabulaire|Temps primitifs|Vocabulaire — Les Animaux/.test(topic);}).map(function(topic){return '<span class="tag">'+esc(topic)+'</span>';}).join(''))+'<div class="dictionary-actions">'+
    '<button class="btn sm green" type="button" data-dictionary-audio="'+esc(encodeURIComponent(term))+'">Écouter</button>'+
    '<button class="btn sm dictionary-review-button'+(saved?' is-saved':'')+'" type="button" data-dictionary-review="'+esc(encodeURIComponent(term))+'">'+(saved?'Retirer de la liste':'À réviser')+'</button>'+
    (tch?'<button class="btn sm" type="button" data-class-assignment="word" data-target-id="'+esc(term)+'" data-label="'+esc(term+' — '+word[1])+'">Envoyer à la classe</button>':'')+
@@ -11162,6 +11212,1850 @@ window.lookupDictionaryWithAI=async function(){
 rebuildDictionaryIndex();
 if($('dictionary-article-filter'))syncCustomSelect($('dictionary-article-filter'));
 renderVocab();
+</script>
+<script>
+var CE1D_VOCAB_THEMES_PART1 = [
+  {
+    id: 1,
+    code: "THÈME 1",
+    title: "Se présenter",
+    subtitle: "Hallo! Aangenaam!",
+    ce1dTip: "PIÈGE CE1D : On dit 'Ik woon in Brussel' (sans 's' à la fin de Brussel !). Date de naissance : 'op + date' ('op 14 april 2011') ; Lieu : 'in + lieu' ('in Brussel').",
+    beginner: [
+      { fr: "Bonjour", nl: "Hallo / Goedendag" },
+      { fr: "Salut", nl: "Hoi / Hallo" },
+      { fr: "Au revoir", nl: "Tot ziens" },
+      { fr: "À bientôt", nl: "Tot binnenkort" },
+      { fr: "Enchanté(e)", nl: "Aangenaam" },
+      { fr: "Monsieur", nl: "Meneer" },
+      { fr: "Madame", nl: "Mevrouw" },
+      { fr: "Mademoiselle", nl: "Mejuffrouw" },
+      { fr: "Je m'appelle...", nl: "Ik heet..." },
+      { fr: "Mon prénom est...", nl: "Mijn voornaam is..." },
+      { fr: "Mon nom de famille est...", nl: "Mijn familienaam is..." },
+      { fr: "Je suis un garçon / une fille", nl: "Ik ben een jongen / een meisje" },
+      { fr: "J'ai ... ans", nl: "Ik ben ... jaar (oud)" },
+      { fr: "J'habite à...", nl: "Ik woon in..." },
+      { fr: "J'habite en Belgique", nl: "Ik woon in België" }
+    ],
+    intermediate: [
+      { fr: "Je suis né(e) le...", nl: "Ik ben geboren op..." },
+      { fr: "Je suis né(e) à...", nl: "Ik ben geboren in..." },
+      { fr: "Je suis belge / français(e)...", nl: "Ik ben Belg / Frans(e)..." },
+      { fr: "J'habite dans une maison / un appartement", nl: "Ik woon in een huis / een appartement" },
+      { fr: "J'ai un frère / une sœur", nl: "Ik heb een broer / een zus" },
+      { fr: "Je suis enfant unique", nl: "Ik ben enig kind" },
+      { fr: "Mes parents s'appellent...", nl: "Mijn ouders heten..." },
+      { fr: "Mon père s'appelle...", nl: "Mijn vader heet..." },
+      { fr: "Ma mère s'appelle...", nl: "Mijn moeder heet..." },
+      { fr: "Je suis en 2e secondaire", nl: "Ik zit in het tweede middelbaar" },
+      { fr: "Je vais à l'école ...", nl: "Ik ga naar de ...school" },
+      { fr: "Ma classe est 2B/2C, etc.", nl: "Mijn klas is 2B/2C, enzovoort" },
+      { fr: "Mon/ma professeur.e de néerlandais s'appelle...", nl: "Mijn leraar Nederlands heet..." },
+      { fr: "J'aime l'école", nl: "Ik hou van school" },
+      { fr: "Je n'aime pas l'école", nl: "Ik hou niet van school" },
+      { fr: "J'aime...", nl: "Ik hou van..." },
+      { fr: "Je n'aime pas...", nl: "Ik hou niet van..." },
+      { fr: "Mes hobbies sont...", nl: "Mijn hobby's zijn..." },
+      { fr: "J'aime écouter de la musique", nl: "Ik luister graag naar muziek" },
+      { fr: "J'aime faire du sport", nl: "Ik sport graag" },
+      { fr: "J'aime lire", nl: "Ik lees graag" },
+      { fr: "J'aime regarder des films", nl: "Ik kijk graag naar films" },
+      { fr: "J'aime jouer aux jeux vidéo", nl: "Ik speel graag videospelletjes" }
+    ],
+    expert: [
+      { fr: "Je parle français et un peu néerlandais", nl: "Ik spreek Frans en een beetje Nederlands" },
+      { fr: "Je parle aussi espagnol", nl: "Ik spreek ook Spaans" },
+      { fr: "Je suis timide / sociable / gentil", nl: "Ik ben verlegen / sociaal / lief" },
+      { fr: "Je suis drôle / sportif / calme", nl: "Ik ben grappig / sportief / rustig" },
+      { fr: "Mon animal préféré est...", nl: "Mijn lievelingsdier is..." },
+      { fr: "Ma couleur préférée est...", nl: "Mijn lievelingskleur is..." },
+      { fr: "Comment tu t'appelles ?", nl: "Hoe heet jij?" },
+      { fr: "Tu as quel âge ?", nl: "Hoe oud ben jij?" },
+      { fr: "Où habites-tu ?", nl: "Waar woon jij?" },
+      { fr: "Quelle est ta nationalité ?", nl: "Wat is jouw nationaliteit?" },
+      { fr: "Tu parles quelles langues ?", nl: "Welke talen spreek jij?" },
+      { fr: "Quelle est ta date de naissance ?", nl: "Wat is jouw geboortedatum?" },
+      { fr: "Tu as des frères ou des sœurs ?", nl: "Heb jij broers of zussen?" },
+      { fr: "Tu as des hobbies ?", nl: "Heb jij hobby's?" },
+      { fr: "Tu aimes faire quoi ?", nl: "Wat doe jij graag?" },
+      { fr: "Tu es comment ? (caractère)", nl: "Hoe ben jij?" },
+      { fr: "Quelle est ta couleur préférée ?", nl: "Wat is jouw lievelingskleur?" },
+      { fr: "Quel est ton animal préféré ?", nl: "Wat is jouw lievelingsdier?" }
+    ]
+  },
+  {
+    id: 2,
+    code: "THÈME 2",
+    title: "La famille",
+    subtitle: "Mijn familie, mijn steun!",
+    ce1dTip: "Attention : 'de neef' = le cousin ou le neveu ; 'de nicht' = la cousine ou la nièce.",
+    beginner: [
+      { fr: "la famille", nl: "de familie" },
+      { fr: "les parents", nl: "de ouders" },
+      { fr: "le père", nl: "de vader" },
+      { fr: "la mère", nl: "de moeder" },
+      { fr: "les enfants", nl: "de kinderen" },
+      { fr: "le fils", nl: "de zoon" },
+      { fr: "la fille", nl: "de dochter" },
+      { fr: "les frères et sœurs", nl: "de broers en zussen" },
+      { fr: "le frère", nl: "de broer" },
+      { fr: "la sœur", nl: "de zus" },
+      { fr: "le bébé", nl: "de baby" },
+      { fr: "l'enfant unique", nl: "het enig kind" },
+      { fr: "les grands-parents", nl: "de grootouders" },
+      { fr: "le grand-père", nl: "de grootvader / opa" },
+      { fr: "la grand-mère", nl: "de grootmoeder / oma" },
+      { fr: "le petit-fils", nl: "de kleinzoon" },
+      { fr: "la petite-fille", nl: "de kleindochter" },
+      { fr: "l'oncle", nl: "de oom" },
+      { fr: "la tante", nl: "de tante" },
+      { fr: "le cousin", nl: "de neef (cousin)" },
+      { fr: "la cousine", nl: "de nicht (cousine)" },
+      { fr: "le neveu", nl: "de neef (neveu)" },
+      { fr: "la nièce", nl: "de nicht (nièce)" }
+    ],
+    intermediate: [
+      { fr: "la famille recomposée", nl: "het nieuw samengesteld gezin" },
+      { fr: "la belle-mère", nl: "de stiefmoeder / schoonmoeder" },
+      { fr: "le beau-père", nl: "de stiefvader / schoonvader" },
+      { fr: "le demi-frère", nl: "de halfbroer" },
+      { fr: "la demi-sœur", nl: "de halfzus" },
+      { fr: "les beaux-parents", nl: "de schoonouders" },
+      { fr: "les parents divorcés", nl: "gescheiden ouders" },
+      { fr: "mari / femme", nl: "man / vrouw" },
+      { fr: "la relation", nl: "de relatie" },
+      { fr: "être proche de quelqu'un", nl: "dicht bij iemand staan" },
+      { fr: "s'entendre bien", nl: "goed overeenkomen" },
+      { fr: "se disputer", nl: "ruzie maken" },
+      { fr: "aimer", nl: "houden van" },
+      { fr: "aider", nl: "helpen" },
+      { fr: "gentil / gentille", nl: "lief" },
+      { fr: "sévère / strict", nl: "streng" },
+      { fr: "drôle", nl: "grappig" },
+      { fr: "calme", nl: "rustig" },
+      { fr: "bavard", nl: "praatziek" },
+      { fr: "actif / active", nl: "actief" },
+      { fr: "sympa", nl: "aardig / sympathiek" },
+      { fr: "paresseux / paresseuse", nl: "lui" },
+      { fr: "sportif / sportive", nl: "sportief" },
+      { fr: "intelligent / intelligente", nl: "slim / intelligent" },
+      { fr: "travailleur / -euse", nl: "ijverig" },
+      { fr: "timide", nl: "verlegen" }
+    ],
+    expert: [
+      { fr: "J'ai une grande famille.", nl: "Ik heb een grote familie." },
+      { fr: "Je vis avec ma mère et mon frère.", nl: "Ik woon met mijn moeder en mijn broer." },
+      { fr: "Mon père s'appelle Marc.", nl: "Mijn vader heet Marc." },
+      { fr: "As-tu des frères et sœurs ?", nl: "Heb jij broers of zussen?" },
+      { fr: "J'ai deux sœurs et pas de frère.", nl: "Ik heb twee zussen en geen broer." },
+      { fr: "Mes grands-parents habitent à Gand.", nl: "Mijn grootouders wonen in Gent." },
+      { fr: "Je vois souvent ma famille.", nl: "Ik zie mijn familie vaak." },
+      { fr: "Nous faisons souvent des activités ensemble.", nl: "We doen vaak dingen samen." },
+      { fr: "Ma sœur est très gentille.", nl: "Mijn zus is heel lief." },
+      { fr: "Mon père est un peu strict.", nl: "Mijn vader is een beetje streng." },
+      { fr: "Mon frère est très drôle, il me fait rire.", nl: "Mijn broer is heel grappig, hij laat me lachen." },
+      { fr: "Ma mère est calme et toujours patiente.", nl: "Mijn moeder is rustig en altijd geduldig." }
+    ]
+  },
+  {
+    id: 3,
+    code: "THÈME 3",
+    title: "Les amis & relations sociales",
+    subtitle: "Vriendschap maakt het leven mooier!",
+    ce1dTip: "Echte vrienden zijn goud waard !",
+    beginner: [
+      { fr: "un ami / une amie", nl: "een vriend / een vriendin" },
+      { fr: "les amis", nl: "de vrienden" },
+      { fr: "le meilleur ami", nl: "de beste vriend" },
+      { fr: "la meilleure amie", nl: "de beste vriendin" },
+      { fr: "un copain / une copine", nl: "een kameraad / een vriendin" },
+      { fr: "un camarade de classe", nl: "een klasgenoot" },
+      { fr: "un voisin / une voisine", nl: "een buurman / buurvrouw" },
+      { fr: "un pote (familier)", nl: "een maat / een makker" }
+    ],
+    intermediate: [
+      { fr: "être ami avec quelqu'un", nl: "bevriend zijn met iemand" },
+      { fr: "bien s'entendre avec quelqu'un", nl: "goed overeenkomen met iemand" },
+      { fr: "passer du temps ensemble", nl: "tijd samen doorbrengen" },
+      { fr: "faire des activités ensemble", nl: "samen dingen doen" },
+      { fr: "rigoler ensemble", nl: "samen lachen" },
+      { fr: "partager des secrets", nl: "geheimen delen" },
+      { fr: "faire confiance", nl: "vertrouwen" },
+      { fr: "se disputer", nl: "ruzie maken" },
+      { fr: "se réconcilier", nl: "zich verzoenen" },
+      { fr: "rester en contact", nl: "contact houden" }
+    ],
+    expert: [
+      { fr: "Mon meilleur ami s'appelle Simon.", nl: "Mijn beste vriend heet Simon." },
+      { fr: "Nous jouons souvent ensemble après l'école.", nl: "We spelen vaak samen na school." },
+      { fr: "Je m'entends bien avec mes amis.", nl: "Ik kom goed overeen met mijn vrienden." },
+      { fr: "On rigole toujours beaucoup.", nl: "We lachen altijd veel." },
+      { fr: "J'ai rencontré ma meilleure amie à l'école.", nl: "Ik heb mijn beste vriendin op school ontmoet." }
+    ]
+  },
+  {
+    id: 5,
+    code: "THÈME 5",
+    title: "L'apparence physique",
+    subtitle: "Iedereen is anders en dat is fantastisch!",
+    ce1dTip: "Attention : 'het haar' (les cheveux) est singulier en néerlandais : 'Hij heeft kort bruin haar'.",
+    beginner: [
+      { fr: "grand / petit", nl: "groot / klein" },
+      { fr: "gros / mince", nl: "dik / dun" },
+      { fr: "jeune / vieux", nl: "jong / oud" },
+      { fr: "beau / belle", nl: "knap / mooi" },
+      { fr: "moche (familier)", nl: "lelijk" },
+      { fr: "fort / musclé", nl: "sterk / gespierd" },
+      { fr: "faible", nl: "zwak" },
+      { fr: "élégant", nl: "elegant" },
+      { fr: "soigné", nl: "verzorgd" },
+      { fr: "mal habillé", nl: "slordig gekleed" },
+      { fr: "le visage", nl: "het gezicht" },
+      { fr: "les cheveux", nl: "het haar" },
+      { fr: "les yeux", nl: "de ogen" },
+      { fr: "bleus / verts / marron", nl: "blauw / groen / bruin" },
+      { fr: "des lunettes", nl: "een bril" },
+      { fr: "une barbe / une moustache", nl: "een baard / een snor" }
+    ],
+    intermediate: [
+      { fr: "le teint clair / foncé", nl: "een lichte / donkere huid" },
+      { fr: "courts / longs / mi-longs", nl: "kort / lang / halflang" },
+      { fr: "raides / bouclés / ondulés", nl: "steil / krullend / golvend" },
+      { fr: "blonds / bruns / roux", nl: "blond / bruin / ros" },
+      { fr: "chauve", nl: "kaal" },
+      { fr: "une frange", nl: "een pony" },
+      { fr: "une queue de cheval", nl: "een paardenstaart" },
+      { fr: "une tresse", nl: "een vlecht" },
+      { fr: "des taches de rousseur", nl: "sproeten" },
+      { fr: "la taille", nl: "de lengte" },
+      { fr: "le poids", nl: "het gewicht" },
+      { fr: "la peau (claire / foncée)", nl: "de huid (licht / donker)" },
+      { fr: "le style vestimentaire", nl: "de kledingstijl" },
+      { fr: "bien habillé / mal habillé", nl: "goed gekleed / slordig gekleed" },
+      { fr: "élégant / décontracté", nl: "elegant / casual" },
+      { fr: "sportif / classique / moderne", nl: "sportief / klassiek / modern" },
+      { fr: "un pantalon / un jean", nl: "een broek / een jeans" },
+      { fr: "un t-shirt / un pull", nl: "een T-shirt / een trui" },
+      { fr: "une robe / une jupe", nl: "een jurk / een rok" },
+      { fr: "une veste / un manteau", nl: "een jas / een mantel" },
+      { fr: "des baskets / des bottes", nl: "sportschoenen / laarzen" },
+      { fr: "un chapeau / une casquette", nl: "een hoed / een pet" },
+      { fr: "des boucles d'oreilles", nl: "oorbellen" },
+      { fr: "un collier / un bracelet", nl: "een ketting / een armband" },
+      { fr: "un sac / un sac à dos", nl: "een tas / een rugzak" }
+    ],
+    expert: [
+      { fr: "Elle est grande et mince.", nl: "Ze is groot en slank." },
+      { fr: "Il a les cheveux courts et bruns.", nl: "Hij heeft kort bruin haar." },
+      { fr: "Il porte des lunettes.", nl: "Hij draagt een bril." },
+      { fr: "Mon frère a une barbe et des yeux verts.", nl: "Mijn broer heeft een baard en groene ogen." },
+      { fr: "Je suis petit mais très fort.", nl: "Ik ben klein maar heel sterk." },
+      { fr: "Elle a des taches de rousseur.", nl: "Ze heeft sproeten." },
+      { fr: "Je porte souvent des vêtements décontractés.", nl: "Ik draag vaak casual kleding." },
+      { fr: "Elle / il porte ...", nl: "Zij / hij draagt ..." },
+      { fr: "Il a un style sportif.", nl: "Hij heeft een sportieve stijl." }
+    ]
+  },
+  {
+    id: 6,
+    code: "THÈME 6",
+    title: "Sentiments & émotions",
+    subtitle: "Exprime ce que tu ressens !",
+    ce1dTip: "Structure : 'Ik voel me...' (Je me sens...) ; 'Dat maakt me...' (Ça me rend...).",
+    beginner: [
+      { fr: "heureux / contente", nl: "blij / gelukkig" },
+      { fr: "enthousiaste", nl: "enthousiast" },
+      { fr: "fier / fière de moi", nl: "trots op mezelf" },
+      { fr: "calme", nl: "rustig" },
+      { fr: "détendu", nl: "ontspannen" },
+      { fr: "joyeux / joyeuse", nl: "vrolijk" },
+      { fr: "soulagé.e", nl: "opgelucht" },
+      { fr: "amoureux", nl: "verliefd" },
+      { fr: "triste", nl: "verdrietig" },
+      { fr: "en colère / fâché", nl: "boos / kwaad" },
+      { fr: "stressé", nl: "gestrest" },
+      { fr: "nerveux / anxieux", nl: "zenuwachtig / angstig" },
+      { fr: "jaloux", nl: "jaloers" },
+      { fr: "fatigué", nl: "moe" },
+      { fr: "frustré", nl: "gefrustreerd" },
+      { fr: "déçu", nl: "teleurgesteld" },
+      { fr: "inquiet / inquiète", nl: "ongerust" },
+      { fr: "honteux / honteuse", nl: "beschaamd" },
+      { fr: "gêné.e", nl: "verlegen" },
+      { fr: "surpris / étonné", nl: "verrast / verbaasd" }
+    ],
+    intermediate: [
+      { fr: "ressentir quelque chose", nl: "iets voelen" },
+      { fr: "être de bonne / mauvaise humeur", nl: "goed / slecht gehumeurd zijn" },
+      { fr: "avoir peur", nl: "bang zijn" },
+      { fr: "tomber amoureux", nl: "verliefd worden" },
+      { fr: "s'inquiéter pour quelqu'un", nl: "zich zorgen maken over iemand" },
+      { fr: "se sentir mal / bien", nl: "zich slecht / goed voelen" },
+      { fr: "je me sens...", nl: "ik voel me..." },
+      { fr: "ça me rend heureux / triste", nl: "dat maakt me blij / verdrietig" }
+    ],
+    expert: [
+      { fr: "Qu'est-ce que tu ressens ?", nl: "Wat voel je?" },
+      { fr: "Je suis content(e) de te voir.", nl: "Ik ben blij je te zien." },
+      { fr: "Tu as l'air fatigué.", nl: "Je ziet er moe uit." },
+      { fr: "Ça m'énerve !", nl: "Dat irriteert me! / Dat maakt me boos!" }
+    ]
+  },
+  {
+    id: 8,
+    code: "THÈME 8",
+    title: "Anniversaire & âge",
+    subtitle: "Verjaardag = een speciale dag!",
+    ce1dTip: "Date d'anniversaire : toujours 'op + chiffre + mois' : 'Mijn verjaardag is op 3 mei'.",
+    beginner: [
+      { fr: "l'anniversaire", nl: "de verjaardag" },
+      { fr: "la fête d'anniversaire", nl: "het verjaardagsfeest" },
+      { fr: "l'âge", nl: "de leeftijd" },
+      { fr: "avoir ... ans", nl: "... jaar oud zijn" },
+      { fr: "le gâteau", nl: "de taart" },
+      { fr: "les bougies", nl: "de kaarsjes" },
+      { fr: "les invités", nl: "de gasten" }
+    ],
+    intermediate: [
+      { fr: "offrir un cadeau", nl: "een cadeau geven" },
+      { fr: "recevoir un cadeau", nl: "een cadeau krijgen" },
+      { fr: "souhaiter un joyeux anniversaire", nl: "een gelukkige verjaardag wensen" },
+      { fr: "souffler les bougies", nl: "de kaarsjes uitblazen" },
+      { fr: "organiser une fête", nl: "een feestje organiseren" },
+      { fr: "préparer un gâteau", nl: "een taart klaarmaken" },
+      { fr: "inviter des amis", nl: "vrienden uitnodigen" },
+      { fr: "chanter une chanson", nl: "een lied zingen" },
+      { fr: "ouvrir un cadeau", nl: "een cadeau openen" },
+      { fr: "faire une surprise", nl: "een verrassing maken / doen" },
+      { fr: "faire un vœu", nl: "een wens doen" }
+    ],
+    expert: [
+      { fr: "J'ai 14 ans.", nl: "Ik ben veertien jaar oud." },
+      { fr: "Mon anniversaire est le 3 mai.", nl: "Mijn verjaardag is op 3 mei." },
+      { fr: "Joyeux anniversaire !", nl: "Gelukkige verjaardag!" },
+      { fr: "Tu veux venir à ma fête ?", nl: "Wil je naar mijn feestje komen?" },
+      { fr: "Je vais souffler mes bougies.", nl: "Ik ga de kaarsjes uitblazen." },
+      { fr: "J'ai invité mes amis.", nl: "Ik heb mijn vrienden uitgenodigd." },
+      { fr: "On a chanté « Joyeux anniversaire ».", nl: "We hebben \"Gelukkige verjaardag\" gezongen." },
+      { fr: "J'ai reçu beaucoup de cadeaux.", nl: "Ik heb veel cadeaus gekregen." },
+      { fr: "C'était une super fête !", nl: "Het was een leuk feestje!" },
+      { fr: "Je veux organiser une fête.", nl: "Ik wil een feestje organiseren." }
+    ]
+  },
+  {
+    id: 9,
+    code: "THÈME 9",
+    title: "Activités quotidiennes",
+    subtitle: "Een goede routine, een belle journée !",
+    ce1dTip: "Au début d'une phrase = ''s Morgens / 's Middags / 's Avonds...' suivi directement du verbe conjugué !",
+    beginner: [
+      { fr: "se réveiller", nl: "wakker worden" },
+      { fr: "se lever", nl: "opstaan" },
+      { fr: "se laver", nl: "zich wassen" },
+      { fr: "se brosser les dents", nl: "tanden poetsen" },
+      { fr: "s'habiller", nl: "zich aankleden" },
+      { fr: "prendre le petit-déjeuner", nl: "ontbijten" },
+      { fr: "se coiffer", nl: "zich kammen" },
+      { fr: "préparer son sac", nl: "zijn tas klaarmaken" },
+      { fr: "partir de la maison", nl: "huis verlaten" },
+      { fr: "toujours", nl: "altijd" },
+      { fr: "souvent", nl: "vaak" },
+      { fr: "parfois", nl: "soms" },
+      { fr: "rarement", nl: "zelden" },
+      { fr: "jamais", nl: "nooit" },
+      { fr: "rien", nl: "niets" },
+      { fr: "chaque jour", nl: "elke dag" },
+      { fr: "le week-end", nl: "in het weekend" },
+      { fr: "le matin / le midi / le soir", nl: "'s morgens / 's middags / 's avonds" }
+    ],
+    intermediate: [
+      { fr: "aller à l'école / au travail", nl: "naar school / werk gaan" },
+      { fr: "étudier", nl: "studeren" },
+      { fr: "suivre les cours", nl: "lessen volgen" },
+      { fr: "déjeuner", nl: "lunchen" },
+      { fr: "faire ses devoirs", nl: "huiswerk maken" },
+      { fr: "jouer avec des amis", nl: "met vrienden spelen" },
+      { fr: "rentrer à la maison", nl: "naar huis gaan" },
+      { fr: "aider à la maison", nl: "thuis helpen" },
+      { fr: "être en retard", nl: "te laat zijn" },
+      { fr: "jouer à des jeux vidéo", nl: "videospelletjes spelen" },
+      { fr: "aller à l'entraînement", nl: "naar de training gaan" },
+      { fr: "promener le chien", nl: "met de hond wandelen" },
+      { fr: "dîner", nl: "avondeten / dineren" },
+      { fr: "se détendre", nl: "ontspannen" },
+      { fr: "regarder la télé / des séries", nl: "tv / series kijken" },
+      { fr: "prendre une douche / un bain", nl: "een douche / bad nemen" },
+      { fr: "aller dormir / se coucher", nl: "gaan slapen / naar bed gaan" },
+      { fr: "lire un livre", nl: "een boek lezen" },
+      { fr: "discuter avec la famille", nl: "met de familie praten" },
+      { fr: "écouter de la musique", nl: "naar muziek luisteren" },
+      { fr: "aller sur son téléphone / les réseaux sociaux", nl: "op zijn gsm / sociale media zitten" }
+    ],
+    expert: [
+      { fr: "Je me lève à 7h.", nl: "Ik sta op om zeven uur." },
+      { fr: "Je vais à l'école à pied.", nl: "Ik ga te voet naar school." },
+      { fr: "Après l'école, je fais mes devoirs.", nl: "Na school maak ik mijn huiswerk." },
+      { fr: "Le soir, je regarde un film.", nl: "'s Avonds kijk ik een film." },
+      { fr: "Je rentre à la maison à 16h.", nl: "Ik ga om vier uur naar huis." },
+      { fr: "Je joue souvent à des jeux vidéo.", nl: "Ik speel vaak videospelletjes." },
+      { fr: "Le week-end, je me lève tard.", nl: "In het weekend sta ik laat op." },
+      { fr: "Je n'aide jamais à la maison.", nl: "Ik help nooit thuis." },
+      { fr: "Je me douche le soir.", nl: "Ik douche me 's avonds." }
+    ]
+  },
+  {
+    id: 10,
+    code: "THÈME 10",
+    title: "Les animaux de compagnie",
+    subtitle: "Nos amis à quatre pattes et à plumes !",
+    ce1dTip: "De dieren maken ons gelukkig !",
+    beginner: [
+      { fr: "un chien", nl: "een hond" },
+      { fr: "un chat", nl: "een kat" },
+      { fr: "un oiseau", nl: "een vogel" },
+      { fr: "un poisson", nl: "een vis" },
+      { fr: "un hamster", nl: "een hamster" },
+      { fr: "un lapin", nl: "een konijn" },
+      { fr: "une tortue", nl: "een schildpad" },
+      { fr: "un cochon d'Inde", nl: "een cavia" },
+      { fr: "un perroquet", nl: "een papegaai" },
+      { fr: "un cheval", nl: "een paard" },
+      { fr: "une souris", nl: "een muis" },
+      { fr: "un poussin / une poule", nl: "een kuiken / kip" }
+    ],
+    intermediate: [
+      { fr: "une laisse", nl: "een leiband" },
+      { fr: "une niche", nl: "een hondenhok" },
+      { fr: "une litière", nl: "een kattenbak" },
+      { fr: "des croquettes", nl: "honden- / kattenvoer" },
+      { fr: "une gamelle", nl: "een eetbak / drinkbak" },
+      { fr: "un vétérinaire", nl: "een dierenarts" },
+      { fr: "prendre soin de son animal", nl: "voor zijn dier zorgen" },
+      { fr: "promener le chien", nl: "de hond uitlaten" },
+      { fr: "un panier", nl: "een mand" },
+      { fr: "des jouets pour animaux", nl: "dierenspeelgoed" },
+      { fr: "laver / nettoyer la litière / la cage", nl: "de kattenbak / de kooi schoonmaken" }
+    ],
+    expert: [
+      { fr: "J'ai un chien et un chat.", nl: "Ik heb een hond en een kat." },
+      { fr: "Mon lapin s'appelle Fluffy.", nl: "Mijn konijn heet Fluffy." },
+      { fr: "Je dois nourrir mon chat tous les jours.", nl: "Ik moet mijn kat elke dag eten geven." },
+      { fr: "Je vais chez le vétérinaire.", nl: "Ik ga naar de dierenarts." },
+      { fr: "Mon animal est très mignon.", nl: "Mijn dier is heel schattig." },
+      { fr: "Je joue souvent avec mon chien.", nl: "Ik speel vaak met mijn hond." },
+      { fr: "Il dort dans son panier.", nl: "Hij slaapt in zijn mand." },
+      { fr: "J'adore les animaux.", nl: "Ik hou van dieren." },
+      { fr: "Je dois nettoyer la cage.", nl: "Ik moet de kooi schoonmaken." }
+    ]
+  },
+  {
+    id: 11,
+    code: "THÈME 11",
+    title: "Les pièces de la maison",
+    subtitle: "Een huis, een thuis !",
+    ce1dTip: "Attention : 'het huis' (la maison), 'het raam' (la fenêtre), 'het plafond', 'het balkon', 'het terras', mais 'de kamer', 'de keuken', 'de tuin'.",
+    beginner: [
+      { fr: "la maison", nl: "het huis" },
+      { fr: "une pièce", nl: "een kamer" },
+      { fr: "le salon", nl: "de woonkamer" },
+      { fr: "la salle à manger", nl: "de eetkamer" },
+      { fr: "la cuisine", nl: "de keuken" },
+      { fr: "la salle de bains", nl: "de badkamer" },
+      { fr: "la chambre", nl: "de slaapkamer" },
+      { fr: "les toilettes", nl: "het toilet / de wc" },
+      { fr: "le couloir", nl: "de gang" },
+      { fr: "l'entrée", nl: "de ingang" },
+      { fr: "le grenier", nl: "de zolder" },
+      { fr: "la cave", nl: "de kelder" },
+      { fr: "le garage", nl: "de garage" },
+      { fr: "le bureau", nl: "het bureau" },
+      { fr: "le hall d'entrée", nl: "de hal" }
+    ],
+    intermediate: [
+      { fr: "le mur", nl: "de muur" },
+      { fr: "le plafond", nl: "het plafond" },
+      { fr: "le sol / le plancher", nl: "de vloer" },
+      { fr: "la fenêtre", nl: "het raam" },
+      { fr: "l'escalier", nl: "de trap" },
+      { fr: "la porte", nl: "de deur" },
+      { fr: "le jardin", nl: "de tuin" },
+      { fr: "la terrasse", nl: "het terras" },
+      { fr: "le balcon", nl: "het balkon" },
+      { fr: "la porte d'entrée", nl: "de voordeur" },
+      { fr: "la pelouse", nl: "het gazon" },
+      { fr: "la clôture", nl: "de omheining" },
+      { fr: "l'allée / le chemin", nl: "het pad / de oprit" }
+    ],
+    expert: [
+      { fr: "Je dors dans ma chambre.", nl: "Ik slaap in mijn slaapkamer." },
+      { fr: "La cuisine est grande.", nl: "De keuken is groot." },
+      { fr: "Il y a un canapé dans le salon.", nl: "Er is een zetel in de woonkamer." },
+      { fr: "Mon frère a sa propre chambre.", nl: "Mijn broer heeft zijn eigen kamer." },
+      { fr: "Ma chambre est à l'étage.", nl: "Mijn slaapkamer is op de bovenverdieping." },
+      { fr: "Il y a deux fenêtres dans la salle de bains.", nl: "Er zijn twee ramen in de badkamer." },
+      { fr: "On mange dans la salle à manger.", nl: "We eten in de eetkamer." },
+      { fr: "Le jardin est derrière la maison.", nl: "De tuin is achter het huis." }
+    ]
+  },
+  {
+    id: 19,
+    code: "THÈME 19",
+    title: "Propreté & hygiène",
+    subtitle: "Être propre, c'est prendre soin de soi et des autres !",
+    ce1dTip: "Faux ami : en néerlandais, 'propre' se dit 'proper' ou 'schoon' (et jamais 'propre' !).",
+    beginner: [
+      { fr: "le savon", nl: "de zeep" },
+      { fr: "le shampooing", nl: "de shampoo" },
+      { fr: "le gel douche", nl: "de douchegel" },
+      { fr: "le dentifrice", nl: "de tandpasta" },
+      { fr: "la brosse à dents", nl: "de tandenborstel" },
+      { fr: "le peigne / la brosse", nl: "de kam / de borstel" },
+      { fr: "la serviette", nl: "de handdoek" },
+      { fr: "le papier toilette", nl: "het toiletpapier" },
+      { fr: "le mouchoir", nl: "de zakdoek" },
+      { fr: "les lingettes", nl: "de doekjes / de vochtige doekjes" },
+      { fr: "le déodorant", nl: "de deodorant" },
+      { fr: "le parfum", nl: "het parfum" },
+      { fr: "propre", nl: "proper / schoon" },
+      { fr: "sale", nl: "vuil" }
+    ],
+    intermediate: [
+      { fr: "se laver", nl: "zich wassen" },
+      { fr: "se doucher", nl: "douchen" },
+      { fr: "prendre un bain", nl: "een bad nemen" },
+      { fr: "se brosser les dents", nl: "tanden poetsen" },
+      { fr: "se coiffer", nl: "zich kammen" },
+      { fr: "se couper les ongles", nl: "zijn nagels knippen" },
+      { fr: "se laver les mains", nl: "zijn handen wassen" },
+      { fr: "utiliser du savon", nl: "zeep gebruiken" },
+      { fr: "mettre du déodorant", nl: "deodorant gebruiken" },
+      { fr: "se parfumer", nl: "zich parfumeren" },
+      { fr: "laver ses vêtements", nl: "zijn kleren wassen" },
+      { fr: "porter des vêtements propres", nl: "propere kleren dragen" },
+      { fr: "changer de vêtements", nl: "zich omkleden" },
+      { fr: "laver la vaisselle", nl: "de afwas doen" },
+      { fr: "garder sa chambre propre", nl: "zijn kamer schoon houden" },
+      { fr: "nettoyer ses affaires", nl: "zijn spullen schoonmaken" },
+      { fr: "hygiénique", nl: "hygiënisch" },
+      { fr: "lavé", nl: "gewassen" },
+      { fr: "brossé", nl: "gepoetst" }
+    ],
+    expert: [
+      { fr: "Je me brosse les dents deux fois par jour.", nl: "Ik poets mijn tanden twee keer per dag." },
+      { fr: "Je prends une douche tous les matins.", nl: "Ik neem elke ochtend een douche." },
+      { fr: "N'oublie pas de te laver les mains avant de manger.", nl: "Vergeet je handen niet te wassen voor het eten." },
+      { fr: "Mes vêtements sont sales, je dois les laver.", nl: "Mijn kleren zijn vuil, ik moet ze wassen." },
+      { fr: "Il faut garder la salle de bain propre.", nl: "We moeten de badkamer schoon houden." }
+    ]
+  },
+  {
+    id: 21,
+    code: "THÈME 21",
+    title: "Matières scolaires",
+    subtitle: "Chaque matière est une nouvelle aventure !",
+    ce1dTip: "N'oublie pas : devant un jour de cours, on met toujours OP ('op maandag', 'op dinsdag en donderdag').",
+    beginner: [
+      { fr: "le néerlandais", nl: "het Nederlands" },
+      { fr: "le français", nl: "het Frans" },
+      { fr: "l'anglais", nl: "het Engels" },
+      { fr: "les mathématiques", nl: "wiskunde" },
+      { fr: "les sciences", nl: "wetenschappen" },
+      { fr: "la biologie", nl: "biologie" },
+      { fr: "la chimie", nl: "chemie" },
+      { fr: "la physique", nl: "fysica" },
+      { fr: "l'histoire", nl: "geschiedenis" },
+      { fr: "la géographie", nl: "aardrijkskunde" }
+    ],
+    intermediate: [
+      { fr: "l'éducation physique (gym)", nl: "lichamelijke opvoeding (LO)" },
+      { fr: "l'informatique", nl: "informatica" },
+      { fr: "la religion", nl: "godsdienst" },
+      { fr: "la morale", nl: "zedenleer" },
+      { fr: "l'art / le dessin", nl: "tekenen / kunst" },
+      { fr: "la musique", nl: "muziek" },
+      { fr: "la technologie", nl: "technologie" },
+      { fr: "l'économie", nl: "economie" },
+      { fr: "l'éducation par la pratique", nl: "PAV (project algemene vakken)" }
+    ],
+    expert: [
+      { fr: "Quelle est ta matière préférée ?", nl: "Wat is je lievelingsvak?" },
+      { fr: "J'aime les maths.", nl: "Ik hou van wiskunde." },
+      { fr: "Je n'aime pas l'histoire.", nl: "Ik hou niet van geschiedenis." },
+      { fr: "J'ai deux heures de français le lundi.", nl: "Ik heb twee uur Frans op maandag." },
+      { fr: "On a sciences le mardi et le jeudi.", nl: "We hebben wetenschappen op dinsdag en donderdag." }
+    ]
+  },
+  {
+    id: 24,
+    code: "THÈME 24",
+    title: "Activités en classe",
+    subtitle: "Participer en classe, c'est s'ouvrir au savoir !",
+    ce1dTip: "Bien travailler ensemble pour réussir !",
+    beginner: [
+      { fr: "écouter", nl: "luisteren" },
+      { fr: "lire un texte", nl: "een tekst lezen" },
+      { fr: "écrire", nl: "schrijven" },
+      { fr: "parler", nl: "spreken" },
+      { fr: "poser une question", nl: "een vraag stellen" },
+      { fr: "répondre", nl: "antwoorden" },
+      { fr: "lever la main", nl: "de hand opsteken" },
+      { fr: "un manuel scolaire", nl: "een leerboek" },
+      { fr: "un cahier", nl: "een schrift" },
+      { fr: "une feuille", nl: "een blad" },
+      { fr: "un tableau (noir / blanc)", nl: "een bord" },
+      { fr: "une craie / un marqueur", nl: "een krijtje / een stift" }
+    ],
+    intermediate: [
+      { fr: "faire un exercice", nl: "een oefening maken" },
+      { fr: "corriger une erreur", nl: "een fout verbeteren" },
+      { fr: "travailler en groupe / seul", nl: "in groep / alleen werken" },
+      { fr: "présenter un exposé", nl: "een spreekbeurt houden" },
+      { fr: "étudier une leçon", nl: "een les studeren" },
+      { fr: "apprendre par cœur", nl: "vanbuiten leren" },
+      { fr: "expliquer un exercice", nl: "een oefening uitleggen" },
+      { fr: "donner un devoir", nl: "huiswerk geven" },
+      { fr: "corriger un test", nl: "een toets verbeteren" },
+      { fr: "poser une question au professeur", nl: "een vraag aan de leerkracht stellen" },
+      { fr: "écouter les explications", nl: "naar de uitleg luisteren" },
+      { fr: "comprendre la consigne", nl: "de instructie begrijpen" }
+    ],
+    expert: [
+      { fr: "Je ne comprends pas l'exercice.", nl: "Ik begrijp de oefening niet." },
+      { fr: "Peux-tu m'aider, s'il te plaît ?", nl: "Kan je me helpen, alsjeblieft?" },
+      { fr: "Je travaille avec mon voisin / ma voisine.", nl: "Ik werk met mijn buurman / buurvrouw." },
+      { fr: "Le professeur explique bien.", nl: "De leraar legt het goed uit." }
+    ]
+  }
+];
+var CE1D_VOCAB_THEMES_PART2 = [
+  {
+    id: 27,
+    code: "THÈME 27",
+    title: "Examens & devoirs",
+    subtitle: "Se préparer aujourd'hui, réussir demain !",
+    ce1dTip: "Organisation + Motivation = Réussite ! Bien réviser, c'est se donner toutes les chances de réussir.",
+    beginner: [
+      { fr: "un examen", nl: "een examen" },
+      { fr: "une interrogation", nl: "een toets" },
+      { fr: "un test", nl: "een test" },
+      { fr: "une évaluation", nl: "een evaluatie" },
+      { fr: "un devoir", nl: "een huiswerk" },
+      { fr: "une tâche", nl: "een taak" },
+      { fr: "une question", nl: "een vraag" },
+      { fr: "une réponse", nl: "een antwoord" },
+      { fr: "un exercice", nl: "een oefening" },
+      { fr: "la préparation", nl: "de voorbereiding" },
+      { fr: "une révision", nl: "een herhaling" },
+      { fr: "un corrigé", nl: "een correctie" },
+      { fr: "un travail à domicile", nl: "een thuiswerk" }
+    ],
+    intermediate: [
+      { fr: "étudier pour un examen", nl: "voor een examen studeren" },
+      { fr: "faire ses devoirs", nl: "zijn huiswerk maken" },
+      { fr: "rendre un devoir", nl: "een taak indienen" },
+      { fr: "réussir un examen", nl: "slagen voor een examen" },
+      { fr: "rater un examen", nl: "zakken voor een examen" },
+      { fr: "corriger un test", nl: "een toets verbeteren" },
+      { fr: "poser une question", nl: "een vraag stellen" },
+      { fr: "répondre à une question", nl: "op een vraag antwoorden" },
+      { fr: "préparer un test", nl: "een test voorbereiden" },
+      { fr: "se concentrer", nl: "zich concentreren" }
+    ],
+    expert: [
+      { fr: "Tu as étudié pour le test ?", nl: "Heb je voor de test gestudeerd?" },
+      { fr: "J'ai beaucoup de devoirs aujourd'hui.", nl: "Ik heb veel huiswerk vandaag." },
+      { fr: "Ce test était difficile.", nl: "Die toets was moeilijk." },
+      { fr: "Je dois réviser mes notes.", nl: "Ik moet mijn notities herhalen." },
+      { fr: "Quand est l'examen de néerlandais ?", nl: "Wanneer is het examen Nederlands?" },
+      { fr: "Le professeur a corrigé le test.", nl: "De leraar heeft de toets verbeterd." }
+    ]
+  },
+  {
+    id: 30,
+    code: "THÈME 30",
+    title: "Consignes scolaires courantes",
+    subtitle: "Écoute bien les consignes et tu réussiras !",
+    ce1dTip: "Indispensable pour comprendre les énoncés du CE1D : 'vul aan' (compléter), 'onderlijn' (souligner), 'vertaal' (traduire).",
+    beginner: [
+      { fr: "écouter", nl: "luisteren" },
+      { fr: "regarder", nl: "kijken" },
+      { fr: "lire", nl: "lezen" },
+      { fr: "écrire", nl: "schrijven" },
+      { fr: "parler", nl: "spreken" },
+      { fr: "répondre", nl: "antwoorden" },
+      { fr: "souligner", nl: "onderlijnen" },
+      { fr: "entourer", nl: "omcirkelen" },
+      { fr: "barrer", nl: "doorstrepen" },
+      { fr: "compléter", nl: "aanvullen" },
+      { fr: "corriger", nl: "verbeteren" },
+      { fr: "répéter", nl: "herhalen" },
+      { fr: "traduire", nl: "vertalen" },
+      { fr: "le tableau", nl: "het bord" },
+      { fr: "la craie / le marqueur", nl: "het krijtje / de stift" },
+      { fr: "le cahier", nl: "het schrift" },
+      { fr: "le livre", nl: "het boek" },
+      { fr: "le journal de classe", nl: "de schoolagenda" },
+      { fr: "une feuille", nl: "een blad" },
+      { fr: "une consigne", nl: "een instructie / een opdracht" }
+    ],
+    intermediate: [
+      { fr: "lever la main", nl: "je hand opsteken" },
+      { fr: "poser une question", nl: "een vraag stellen" },
+      { fr: "travailler en silence", nl: "in stilte werken" },
+      { fr: "se taire", nl: "stil zijn" },
+      { fr: "ouvrir son livre", nl: "je boek openen" },
+      { fr: "fermer son livre", nl: "je boek dichtdoen" },
+      { fr: "conjuguer un verbe", nl: "een werkwoord vervoegen" },
+      { fr: "apprendre par cœur", nl: "vanbuiten leren / uit het hoofd kennen" }
+    ],
+    expert: [
+      { fr: "Ouvrez vos livres à la page 10.", nl: "Open jullie boeken op bladzijde 10." },
+      { fr: "Faites l'exercice 3.", nl: "Maak oefening 3." },
+      { fr: "Travaillez deux par deux.", nl: "Werk per twee." },
+      { fr: "Ne parlez pas, s'il vous plaît.", nl: "Niet praten, alsjeblieft." },
+      { fr: "Lisez le texte à haute voix.", nl: "Lees de tekst luidop." },
+      { fr: "Notez la réponse dans votre cahier.", nl: "Noteer het antwoord in je schrift." },
+      { fr: "Répétez après moi.", nl: "Herhaal na mij." },
+      { fr: "Est-ce que tu peux répéter, s'il te plaît ?", nl: "Kan je dat herhalen, alsjeblieft?" },
+      { fr: "Je n'ai pas compris.", nl: "Ik heb het niet begrepen." },
+      { fr: "Puis-je aller aux toilettes, s'il vous plaît ?", nl: "Mag ik naar het toilet, alsjeblieft?" }
+    ]
+  },
+  {
+    id: 31,
+    code: "THÈME 31",
+    title: "Jours de la semaine",
+    subtitle: "Bien organiser sa semaine, et réussir !",
+    ce1dTip: "PIÈGE CE1D : Devant un jour de la semaine, on utilise toujours le mot OP avant le jour : 'Op maandag', 'Op dinsdag'.",
+    beginner: [
+      { fr: "lundi", nl: "maandag" },
+      { fr: "mardi", nl: "dinsdag" },
+      { fr: "mercredi", nl: "woensdag" },
+      { fr: "jeudi", nl: "donderdag" },
+      { fr: "vendredi", nl: "vrijdag" },
+      { fr: "samedi", nl: "zaterdag" },
+      { fr: "dimanche", nl: "zondag" },
+      { fr: "le week-end", nl: "het weekend" },
+      { fr: "la semaine", nl: "de week" }
+    ],
+    intermediate: [
+      { fr: "aujourd'hui", nl: "vandaag" },
+      { fr: "hier", nl: "gisteren" },
+      { fr: "demain", nl: "morgen" },
+      { fr: "tous les jours", nl: "elke dag" },
+      { fr: "en semaine", nl: "tijdens de week" },
+      { fr: "le lundi", nl: "op maandag" },
+      { fr: "chaque lundi", nl: "elke maandag" }
+    ],
+    expert: [
+      { fr: "Quel jour sommes-nous ?", nl: "Welke dag is het vandaag?" },
+      { fr: "Nous sommes lundi.", nl: "Het is maandag." },
+      { fr: "Je vais à l'école du lundi au vendredi.", nl: "Ik ga naar school van maandag tot vrijdag." },
+      { fr: "Je ne vais pas à l'école le week-end.", nl: "Ik ga niet naar school in het weekend." },
+      { fr: "J'ai cours de néerlandais le mardi.", nl: "Ik heb Nederlands op dinsdag." },
+      { fr: "Le mercredi, je termine plus tôt.", nl: "Op woensdag ben ik vroeger klaar." }
+    ]
+  },
+  {
+    id: 32,
+    code: "THÈME 32",
+    title: "Mois & saisons",
+    subtitle: "Apprenons les mois et les saisons !",
+    ce1dTip: "PIÈGE CE1D : Devant un mois de l'année, on utilise toujours le mot IN avant le mois : 'In januari', 'In februari', 'In maart'.",
+    beginner: [
+      { fr: "janvier", nl: "januari" },
+      { fr: "février", nl: "februari" },
+      { fr: "mars", nl: "maart" },
+      { fr: "avril", nl: "april" },
+      { fr: "mai", nl: "mei" },
+      { fr: "juin", nl: "juni" },
+      { fr: "juillet", nl: "juli" },
+      { fr: "août", nl: "augustus" },
+      { fr: "septembre", nl: "september" },
+      { fr: "octobre", nl: "oktober" },
+      { fr: "novembre", nl: "november" },
+      { fr: "décembre", nl: "december" },
+      { fr: "le mois", nl: "de maand" },
+      { fr: "le printemps", nl: "de lente" },
+      { fr: "l'été", nl: "de zomer" },
+      { fr: "l'automne", nl: "de herfst" },
+      { fr: "l'hiver", nl: "de winter" }
+    ],
+    intermediate: [
+      { fr: "en janvier", nl: "in januari" },
+      { fr: "en mars", nl: "in maart" },
+      { fr: "tous les mois", nl: "elke maand" },
+      { fr: "en été", nl: "in de zomer" },
+      { fr: "au printemps", nl: "in de lente" },
+      { fr: "en automne", nl: "in de herfst" },
+      { fr: "en hiver", nl: "in de winter" }
+    ],
+    expert: [
+      { fr: "Quel mois sommes-nous ?", nl: "Welke maand is het?" },
+      { fr: "Nous sommes en mars.", nl: "Het is maart. / We zijn in maart." },
+      { fr: "Mon anniversaire est en mai.", nl: "Mijn verjaardag is in mei." },
+      { fr: "En été, il fait chaud.", nl: "In de zomer is het warm." },
+      { fr: "J'aime l'hiver parce qu'il neige.", nl: "Ik hou van de winter omdat het sneeuwt." },
+      { fr: "L'automne commence en septembre.", nl: "De herfst begint in september." }
+    ]
+  },
+  {
+    id: 33,
+    code: "THÈME 33",
+    title: "Moments de la journée",
+    subtitle: "Chaque moment de la journée a son importance !",
+    ce1dTip: "Retiens la différence : 'de ochtend / de morgen' (le matin) vs ''s morgens' (le matin en général).",
+    beginner: [
+      { fr: "la journée", nl: "de dag" },
+      { fr: "le matin", nl: "de ochtend / de morgen" },
+      { fr: "l'après-midi", nl: "de namiddag" },
+      { fr: "le soir", nl: "de avond" },
+      { fr: "la nuit", nl: "de nacht" },
+      { fr: "tôt", nl: "vroeg" },
+      { fr: "tard", nl: "laat" },
+      { fr: "à midi", nl: "'s middags / om twaalf uur" },
+      { fr: "à minuit", nl: "om middernacht" }
+    ],
+    intermediate: [
+      { fr: "au lever du soleil", nl: "bij zonsopgang" },
+      { fr: "au coucher du soleil", nl: "bij zonsondergang" },
+      { fr: "avant l'école", nl: "voor school" },
+      { fr: "après l'école", nl: "na school" },
+      { fr: "pendant la pause", nl: "tijdens de pauze" },
+      { fr: "pendant le week-end", nl: "tijdens het weekend" },
+      { fr: "dans la matinée", nl: "in de ochtend" },
+      { fr: "en début d'après-midi", nl: "vroeg in de namiddag" },
+      { fr: "en fin de journée", nl: "op het einde van de dag" }
+    ],
+    expert: [
+      { fr: "Je me lève tôt le matin.", nl: "Ik sta 's morgens vroeg op." },
+      { fr: "L'après-midi, je fais mes devoirs.", nl: "In de namiddag maak ik mijn huiswerk." },
+      { fr: "Le soir, je regarde un film.", nl: "'s Avonds kijk ik een film." },
+      { fr: "Je vais dormir à 22h.", nl: "Ik ga om 22 uur slapen." },
+      { fr: "Il est tard, je suis fatigué.", nl: "Het is laat, ik ben moe." },
+      { fr: "On mange à midi à la cantine.", nl: "We eten 's middags in de refter." }
+    ]
+  },
+  {
+    id: 34,
+    code: "THÈME 34",
+    title: "L'heure",
+    subtitle: "Connaître l'heure, c'est essentiel !",
+    ce1dTip: "GROS PIÈGE CE1D : 1) 'half negen' = 8h30 (la moitié avant 9h, jamais 9h30 !). 2) Toujours mettre OM devant l'heure : 'Om 8 uur', 'om half 6'.",
+    beginner: [
+      { fr: "l'heure", nl: "het uur" },
+      { fr: "une montre", nl: "een horloge" },
+      { fr: "une horloge", nl: "een klok" },
+      { fr: "et quart", nl: "kwart over" },
+      { fr: "et demie", nl: "half" },
+      { fr: "moins le quart", nl: "kwart voor" },
+      { fr: "midi", nl: "twaalf uur ('s middags)" },
+      { fr: "minuit", nl: "twaalf uur ('s nachts)" }
+    ],
+    intermediate: [
+      { fr: "il est quelle heure ?", nl: "hoe laat is het?" },
+      { fr: "il est ... heures", nl: "het is ... uur" },
+      { fr: "à ... heures", nl: "om ... uur" },
+      { fr: "du matin", nl: "'s ochtends" },
+      { fr: "de l'après-midi", nl: "'s namiddags" },
+      { fr: "du soir", nl: "'s avonds" },
+      { fr: "pile (ex. 8h pile)", nl: "precies / stipt" },
+      { fr: "environ ... heures", nl: "ongeveer ... uur" },
+      { fr: "8h15", nl: "kwart over acht" },
+      { fr: "8h30", nl: "half negen" },
+      { fr: "8h45", nl: "kwart voor negen" },
+      { fr: "être à l'heure", nl: "op tijd zijn" },
+      { fr: "être en retard", nl: "te laat zijn" },
+      { fr: "arriver à l'heure", nl: "op tijd aankomen" },
+      { fr: "partir à ... heures", nl: "vertrekken om ... uur" },
+      { fr: "avoir rendez-vous à ...", nl: "een afspraak hebben om ..." },
+      { fr: "attendre quelqu'un", nl: "op iemand wachten" }
+    ],
+    expert: [
+      { fr: "À quelle heure ?", nl: "Hoe laat?" },
+      { fr: "Il est 7h du matin.", nl: "Het is zeven uur 's ochtends." },
+      { fr: "Je mange à midi.", nl: "Ik eet om twaalf uur." },
+      { fr: "Le film commence à 20h.", nl: "De film begint om acht uur." },
+      { fr: "Tu es en retard !", nl: "Je bent te laat!" },
+      { fr: "À quelle heure commence l'école ?", nl: "Hoe laat begint de school?" },
+      { fr: "J'ai rendez-vous à 16h15.", nl: "Ik heb een afspraak om kwart over vier." }
+    ]
+  },
+  {
+    id: 37,
+    code: "THÈME 37",
+    title: "Organisation d'une journée",
+    subtitle: "Une bonne organisation, c'est la clé du succès !",
+    ce1dTip: "STRUCTURE CE1D : Quand tu commences ta phrase par le temps ('s Ochtends, Eerst, Daarna...), le verbe se met juste après (inversion) : 'Eerst neem ik een douche'.",
+    beginner: [
+      { fr: "le matin", nl: "'s ochtends" },
+      { fr: "l'après-midi", nl: "'s namiddags" },
+      { fr: "le soir", nl: "'s avonds" },
+      { fr: "la nuit", nl: "'s nachts" },
+      { fr: "d'abord", nl: "eerst" },
+      { fr: "puis / alors", nl: "dan / daarna" },
+      { fr: "ensuite", nl: "daarna" },
+      { fr: "après", nl: "na" },
+      { fr: "avant", nl: "voor" },
+      { fr: "finalement", nl: "uiteindelijk" }
+    ],
+    intermediate: [
+      { fr: "se réveiller", nl: "wakker worden" },
+      { fr: "se lever", nl: "opstaan" },
+      { fr: "se laver", nl: "zich wassen" },
+      { fr: "s'habiller", nl: "zich aankleden" },
+      { fr: "prendre le petit-déjeuner", nl: "ontbijten" },
+      { fr: "aller à l'école / au travail", nl: "naar school / werk gaan" },
+      { fr: "suivre les cours", nl: "lessen volgen" },
+      { fr: "manger à midi", nl: "'s middags eten" },
+      { fr: "rentrer à la maison", nl: "naar huis gaan" },
+      { fr: "faire ses devoirs", nl: "huiswerk maken" },
+      { fr: "jouer ou se détendre", nl: "spelen of ontspannen" },
+      { fr: "prendre une douche / un bain", nl: "een douche / bad nemen" },
+      { fr: "dîner", nl: "avondeten / dineren" },
+      { fr: "regarder la télévision", nl: "televisie kijken" },
+      { fr: "aller dormir / se coucher", nl: "gaan slapen / naar bed gaan" }
+    ],
+    expert: [
+      { fr: "Je me lève à 7 heures.", nl: "Ik sta op om zeven uur." },
+      { fr: "D'abord, je me douche, puis je m'habille.", nl: "Eerst neem ik een douche, dan kleed ik me aan." },
+      { fr: "Je vais à l'école en bus.", nl: "Ik ga met de bus naar school." },
+      { fr: "Après les cours, je fais mes devoirs.", nl: "Na de lessen maak ik mijn huiswerk." },
+      { fr: "Le soir, je regarde un film ou je lis un livre.", nl: "'s Avonds kijk ik een film of lees ik een boek." },
+      { fr: "Je vais dormir vers 22h.", nl: "Ik ga slapen rond tien uur." }
+    ]
+  },
+  {
+    id: 39,
+    code: "THÈME 39",
+    title: "Fruits & légumes",
+    subtitle: "Manger des fruits et légumes, c'est bon pour la santé !",
+    ce1dTip: "Attention au pluriel : 'een aardbei' -> 'aardbeien' ; 'een appel' -> 'appels'.",
+    beginner: [
+      { fr: "une pomme", nl: "een appel" },
+      { fr: "une poire", nl: "een peer" },
+      { fr: "une banane", nl: "een banaan" },
+      { fr: "une orange", nl: "een sinaasappel" },
+      { fr: "une mandarine", nl: "een mandarijn" },
+      { fr: "un raisin", nl: "een druif" },
+      { fr: "une fraise", nl: "een aardbei" },
+      { fr: "une cerise", nl: "een kers" },
+      { fr: "une prune", nl: "een pruim" },
+      { fr: "une pastèque", nl: "een watermeloen" },
+      { fr: "un melon", nl: "een meloen" },
+      { fr: "un citron", nl: "een citroen" },
+      { fr: "un kiwi", nl: "een kiwi" },
+      { fr: "un ananas", nl: "een ananas" },
+      { fr: "une framboise", nl: "een framboos" },
+      { fr: "une myrtille", nl: "een bosbes / blauwe bes" }
+    ],
+    intermediate: [
+      { fr: "une carotte", nl: "een wortel" },
+      { fr: "une tomate", nl: "een tomaat" },
+      { fr: "un concombre", nl: "een komkommer" },
+      { fr: "une laitue / salade", nl: "een sla" },
+      { fr: "un poivron", nl: "een paprika" },
+      { fr: "un oignon", nl: "een ui" },
+      { fr: "une pomme de terre", nl: "een aardappel" },
+      { fr: "des haricots verts", nl: "sperziebonen" },
+      { fr: "des petits pois", nl: "erwtjes" },
+      { fr: "un chou", nl: "een kool" },
+      { fr: "un brocoli", nl: "een broccoli" },
+      { fr: "un chou-fleur", nl: "een bloemkool" },
+      { fr: "une courgette", nl: "een courgette" },
+      { fr: "une aubergine", nl: "een aubergine" },
+      { fr: "un champignon", nl: "een champignon" },
+      { fr: "un épinard", nl: "een spinazie" }
+    ],
+    expert: [
+      { fr: "J'aime les fraises.", nl: "Ik hou van aardbeien." },
+      { fr: "Je ne mange pas de légumes.", nl: "Ik eet geen groenten." },
+      { fr: "Les pommes sont bonnes pour la santé.", nl: "Appels zijn gezond." },
+      { fr: "Tu veux un morceau de pastèque ?", nl: "Wil je een stukje watermeloen?" }
+    ]
+  },
+  {
+    id: 41,
+    code: "THÈME 41",
+    title: "Repas de la journée",
+    subtitle: "Manger équilibré, c'est prendre soin de soi !",
+    ce1dTip: "En néerlandais belge, le goûter s'appelle 'het vieruurtje' (littéralement le petit repas de 4 heures).",
+    beginner: [
+      { fr: "le petit-déjeuner", nl: "het ontbijt" },
+      { fr: "le lunch / le déjeuner (midi)", nl: "het middageten" },
+      { fr: "le dîner (soir)", nl: "het avondeten" },
+      { fr: "un en-cas / une collation", nl: "een tussendoortje" },
+      { fr: "le goûter", nl: "het vieruurtje" },
+      { fr: "une tartine", nl: "een boterham" },
+      { fr: "un croissant", nl: "een croissant" },
+      { fr: "des céréales", nl: "ontbijtgranen" },
+      { fr: "une soupe", nl: "een soep" },
+      { fr: "une salade", nl: "een salade" },
+      { fr: "des pâtes", nl: "pasta" },
+      { fr: "de la viande", nl: "vlees" },
+      { fr: "du poisson", nl: "vis" },
+      { fr: "un yaourt", nl: "een yoghurt" },
+      { fr: "un fruit", nl: "een stuk fruit" }
+    ],
+    intermediate: [
+      { fr: "prendre le petit-déjeuner", nl: "ontbijten" },
+      { fr: "déjeuner", nl: "lunchen / middageten" },
+      { fr: "dîner", nl: "avondeten / dineren" },
+      { fr: "manger", nl: "eten" },
+      { fr: "boire", nl: "drinken" },
+      { fr: "avoir faim", nl: "honger hebben" },
+      { fr: "avoir soif", nl: "dorst hebben" },
+      { fr: "un repas chaud", nl: "een warme maaltijd" },
+      { fr: "un repas froid", nl: "een koude maaltijd" }
+    ],
+    expert: [
+      { fr: "Que manges-tu au petit-déjeuner ?", nl: "Wat eet jij als ontbijt?" },
+      { fr: "À midi, je mange un sandwich.", nl: "'s Middags eet ik een broodje." },
+      { fr: "Le soir, nous mangeons souvent des pâtes.", nl: "'s Avonds eten we vaak pasta." },
+      { fr: "Je prends une soupe comme entrée.", nl: "Ik neem soep als voorgerecht." },
+      { fr: "J'ai faim !", nl: "Ik heb honger!" },
+      { fr: "J'ai soif, je veux boire quelque chose.", nl: "Ik heb dorst, ik wil iets drinken." }
+    ]
+  },
+  {
+    id: 42,
+    code: "THÈME 42",
+    title: "Produits laitiers & viandes",
+    subtitle: "Choisis des produits de qualité pour bien manger !",
+    ce1dTip: "Attention : 'de melk' (le lait) et 'de kaas' (le fromage), mais 'het vlees' (la viande).",
+    beginner: [
+      { fr: "le lait", nl: "de melk" },
+      { fr: "le beurre", nl: "de boter" },
+      { fr: "le fromage", nl: "de kaas" },
+      { fr: "un yaourt", nl: "een yoghurt" },
+      { fr: "la crème", nl: "de room" },
+      { fr: "la crème fraîche", nl: "de zure room" },
+      { fr: "le lait chocolaté", nl: "de chocolademelk" },
+      { fr: "le lait d'amande", nl: "de amandelmelk" },
+      { fr: "le lait de soja", nl: "de sojamelk" }
+    ],
+    intermediate: [
+      { fr: "la viande", nl: "het vlees" },
+      { fr: "le poulet", nl: "de kip" },
+      { fr: "le bœuf", nl: "het rundvlees" },
+      { fr: "le porc", nl: "het varkensvlees" },
+      { fr: "le jambon", nl: "de ham" },
+      { fr: "le saucisson / la saucisse", nl: "de worst" },
+      { fr: "le steak", nl: "de biefstuk" },
+      { fr: "la dinde", nl: "de kalkoen" },
+      { fr: "le lard", nl: "het spek" },
+      { fr: "une boulette (de viande)", nl: "een gehaktbal" },
+      { fr: "végétarien (adj.)", nl: "vegetarisch" },
+      { fr: "un substitut de viande", nl: "een vleesvervanger" },
+      { fr: "le tofu", nl: "de tofu" },
+      { fr: "le seitan", nl: "de seitan" }
+    ],
+    expert: [
+      { fr: "Je ne mange pas de viande.", nl: "Ik eet geen vlees." },
+      { fr: "J'aime le fromage fort / doux.", nl: "Ik hou van sterke / zachte kaas." },
+      { fr: "Le yaourt est au frigo.", nl: "De yoghurt staat in de koelkast." },
+      { fr: "Je bois du lait le matin.", nl: "Ik drink 's ochtends melk." },
+      { fr: "Je suis végétarien / végétarienne.", nl: "Ik ben vegetariër." }
+    ]
+  },
+  {
+    id: 43,
+    code: "THÈME 43",
+    title: "Sucreries & snacks",
+    subtitle: "Se faire plaisir de temps en temps, avec équilibre !",
+    ce1dTip: "En Belgique on dit 'frieten', aux Pays-Bas 'patat'. Les deux sont acceptés !",
+    beginner: [
+      { fr: "un bonbon", nl: "een snoepje" },
+      { fr: "une sucette", nl: "een lolly" },
+      { fr: "du chocolat", nl: "chocolade" },
+      { fr: "une tablette de chocolat", nl: "een reep chocolade" },
+      { fr: "une praline", nl: "een praline" },
+      { fr: "une barre chocolatée", nl: "een chocoladereep" },
+      { fr: "du caramel", nl: "karamel" },
+      { fr: "un chewing-gum", nl: "een kauwgom" },
+      { fr: "un biscuit", nl: "een koekje" },
+      { fr: "une gaufre", nl: "een wafel" },
+      { fr: "une crêpe", nl: "een pannenkoek" },
+      { fr: "de la confiture", nl: "de confituur / jam" }
+    ],
+    intermediate: [
+      { fr: "des chips", nl: "chips" },
+      { fr: "des frites", nl: "frieten / patat" },
+      { fr: "un sandwich", nl: "een broodje" },
+      { fr: "une tartine", nl: "een boterham" },
+      { fr: "un hamburger", nl: "een hamburger" },
+      { fr: "un hot-dog", nl: "een hotdog" },
+      { fr: "une pizza", nl: "een pizza" },
+      { fr: "un croque-monsieur", nl: "een croque-monsieur" },
+      { fr: "une part de quiche", nl: "een stuk quiche" },
+      { fr: "un en-cas / un snack", nl: "een tussendoortje" },
+      { fr: "le goûter", nl: "het vieruurtje" },
+      { fr: "une collation", nl: "een hapje / snack" },
+      { fr: "un fruit comme collation", nl: "een stuk fruit als tussendoortje" }
+    ],
+    expert: [
+      { fr: "Je mange une crêpe au goûter.", nl: "Ik eet een pannenkoek als vieruurtje." },
+      { fr: "Tu veux un bonbon ?", nl: "Wil je een snoepje?" },
+      { fr: "J'adore les chips au paprika.", nl: "Ik ben gek op paprikachips." },
+      { fr: "Ce biscuit est trop sucré.", nl: "Dat koekje is te zoet." },
+      { fr: "Je préfère le chocolat noir.", nl: "Ik hou meer van pure chocolade." }
+    ]
+  },
+  {
+    id: 45,
+    code: "THÈME 45",
+    title: "Commander au restaurant",
+    subtitle: "Être poli et clair, c'est la clé pour passer un bon moment !",
+    ce1dTip: "POLITESSE CE1D : Pour commander poliment, utilise toujours 'Ik zou graag ... willen' ou 'alstublieft' (s'il vous plaît).",
+    beginner: [
+      { fr: "le restaurant", nl: "het restaurant" },
+      { fr: "le serveur / la serveuse", nl: "de ober / de serveerster" },
+      { fr: "le menu", nl: "het menu / de menukaart" },
+      { fr: "la carte", nl: "de kaart" },
+      { fr: "une table pour deux", nl: "een tafel voor twee" },
+      { fr: "une réservation", nl: "een reservatie" },
+      { fr: "le plat du jour", nl: "de dagschotel" },
+      { fr: "une entrée", nl: "een voorgerecht" },
+      { fr: "un plat principal", nl: "een hoofdgerecht" },
+      { fr: "un dessert", nl: "een nagerecht / een dessert" },
+      { fr: "une boisson", nl: "een drankje" },
+      { fr: "une addition", nl: "de rekening" },
+      { fr: "le pourboire", nl: "de fooi" }
+    ],
+    intermediate: [
+      { fr: "Je voudrais...", nl: "Ik zou graag... willen" },
+      { fr: "Je prendrai le plat du jour.", nl: "Ik neem de dagschotel." },
+      { fr: "Pour moi, ce sera une soupe.", nl: "Voor mij een soep, alstublieft." },
+      { fr: "C'était délicieux, merci !", nl: "Het was heerlijk, dank u wel!" },
+      { fr: "L'addition, s'il vous plaît.", nl: "De rekening, alstublieft." },
+      { fr: "On paie séparément.", nl: "We betalen apart." },
+      { fr: "Je paie en espèces / par carte.", nl: "Ik betaal cash / met de kaart." }
+    ],
+    expert: [
+      { fr: "Qu'est-ce que vous recommandez ?", nl: "Wat raadt u aan?" },
+      { fr: "Avez-vous des plats végétariens ?", nl: "Hebt u vegetarische gerechten?" },
+      { fr: "Ce plat contient-il du gluten ?", nl: "Zit er gluten in dit gerecht?" },
+      { fr: "Je suis allergique aux noix.", nl: "Ik ben allergisch voor noten." },
+      { fr: "Vous avez réservé ?", nl: "Hebt u gereserveerd?" },
+      { fr: "À l'intérieur ou en terrasse ?", nl: "Binnen of op het terras?" },
+      { fr: "Le service est compris.", nl: "De service is inbegrepen." },
+      { fr: "C'est trop salé / trop épicé.", nl: "Het is te zout / te pikant." },
+      { fr: "Vous avez une table libre ?", nl: "Hebt u een vrije tafel?" },
+      { fr: "Je peux avoir un verre d'eau ?", nl: "Mag ik een glas water?" },
+      { fr: "À quelle heure ouvrez-vous ?", nl: "Hoe laat gaat u open?" }
+    ]
+  },
+  {
+    id: 47,
+    code: "THÈME 47",
+    title: "Vêtements (été / hiver / sport)",
+    subtitle: "S'habiller selon la saison et l'activité, c'est important !",
+    ce1dTip: "Faux ami : 'een kleed' ou 'een jurk' = une robe ; 'een rok' = une jupe ; 'een hemd' = une chemise.",
+    beginner: [
+      { fr: "un pantalon", nl: "een broek" },
+      { fr: "un t-shirt", nl: "een T-shirt" },
+      { fr: "une chemise", nl: "een hemd" },
+      { fr: "un pull", nl: "een trui" },
+      { fr: "une veste", nl: "een jas" },
+      { fr: "un manteau", nl: "een mantel / winterjas" },
+      { fr: "une jupe", nl: "een rok" },
+      { fr: "une robe", nl: "een jurk" },
+      { fr: "un short", nl: "een short" },
+      { fr: "un jeans", nl: "een jeansbroek" }
+    ],
+    intermediate: [
+      { fr: "un maillot de bain (f.)", nl: "een badpak" },
+      { fr: "un maillot de bain (h.)", nl: "een zwembroek" },
+      { fr: "des sandales", nl: "sandalen" },
+      { fr: "des lunettes de soleil", nl: "een zonnebril" },
+      { fr: "un débardeur", nl: "een topje / hemdje" },
+      { fr: "une casquette", nl: "een pet" },
+      { fr: "un bonnet", nl: "een muts" },
+      { fr: "une écharpe", nl: "een sjaal" },
+      { fr: "des gants", nl: "handschoenen" },
+      { fr: "un gros manteau", nl: "een dikke jas" },
+      { fr: "des bottes", nl: "laarzen" },
+      { fr: "un chapeau", nl: "een hoed" },
+      { fr: "un survêtement", nl: "een trainingspak" },
+      { fr: "un short de sport", nl: "een sportshort" },
+      { fr: "un t-shirt de sport", nl: "een sport-T-shirt" },
+      { fr: "des baskets", nl: "sportschoenen / sneakers" },
+      { fr: "un maillot de sport", nl: "een sporttrui" }
+    ],
+    expert: [
+      { fr: "Je porte un pull et un pantalon.", nl: "Ik draag een trui en een broek." },
+      { fr: "En été, je mets souvent un short.", nl: "In de zomer draag ik vaak een short." },
+      { fr: "En hiver, je mets une écharpe et des gants.", nl: "In de winter draag ik een sjaal en handschoenen." },
+      { fr: "J'ai besoin de vêtements de sport.", nl: "Ik heb sportkleren nodig." }
+    ]
+  },
+  {
+    id: 48,
+    code: "THÈME 48",
+    title: "Couleurs",
+    subtitle: "Les couleurs rendent le monde plus beau et plus joyeux !",
+    ce1dTip: "STRUCTURE : Pour dire 'bleu clair' ou 'vert foncé', on colle 'licht' ou 'donker' devant la couleur en un seul mot : 'lichtblauw', 'donkergroen'.",
+    beginner: [
+      { fr: "noir", nl: "zwart" },
+      { fr: "blanc", nl: "wit" },
+      { fr: "gris", nl: "grijs" },
+      { fr: "rouge", nl: "rood" },
+      { fr: "bleu", nl: "blauw" },
+      { fr: "vert", nl: "groen" },
+      { fr: "jaune", nl: "geel" },
+      { fr: "orange", nl: "oranje" },
+      { fr: "rose", nl: "roze" },
+      { fr: "violet", nl: "paars" },
+      { fr: "brun / marron", nl: "bruin" }
+    ],
+    intermediate: [
+      { fr: "clair (ex: bleu clair)", nl: "licht (vb: lichtblauw)" },
+      { fr: "foncé (ex: vert foncé)", nl: "donker (vb: donkergroen)" },
+      { fr: "multicolore", nl: "veelkleurig" },
+      { fr: "à rayures", nl: "gestreept" },
+      { fr: "à pois", nl: "met stippen" }
+    ],
+    expert: [
+      { fr: "Quelle est ta couleur préférée ?", nl: "Wat is je lievelingskleur?" },
+      { fr: "Ma couleur préférée est le bleu.", nl: "Mijn lievelingskleur is blauw." },
+      { fr: "Il porte un t-shirt rouge.", nl: "Hij draagt een rood T-shirt." },
+      { fr: "J'aime les vêtements de couleur vive.", nl: "Ik hou van kleren met felle kleuren." },
+      { fr: "Le mur est peint en jaune clair.", nl: "De muur is lichtgeel geverfd." }
+    ]
+  },
+  {
+    id: 51,
+    code: "THÈME 51",
+    title: "Acheter des vêtements",
+    subtitle: "Un bon achat commence par bien choisir et se sentir à l'aise !",
+    ce1dTip: "Dialogue typique d'expression orale au CE1D : demander le prix ('Hoeveel kost het?'), payer ('met de kaart' / 'contant') ou échanger ('omruilen').",
+    beginner: [
+      { fr: "le magasin de vêtements", nl: "de kledingwinkel" },
+      { fr: "la boutique", nl: "de boetiek" },
+      { fr: "le vendeur / la vendeuse", nl: "de verkoper / de verkoopster" },
+      { fr: "le client / la cliente", nl: "de klant" },
+      { fr: "acheter", nl: "kopen" },
+      { fr: "payer", nl: "betalen" },
+      { fr: "coûter", nl: "kosten" },
+      { fr: "en promotion / soldé", nl: "in de aanbieding / afgeprijsd" },
+      { fr: "faire du shopping", nl: "gaan winkelen" }
+    ],
+    intermediate: [
+      { fr: "en espèces", nl: "contant" },
+      { fr: "par carte", nl: "met de kaart" },
+      { fr: "avec une carte de crédit", nl: "met een kredietkaart" },
+      { fr: "C'est combien ?", nl: "Hoeveel kost het?" },
+      { fr: "Ça coûte 20 euros.", nl: "Het kost 20 euro." },
+      { fr: "Il y a une réduction ?", nl: "Is er korting?" }
+    ],
+    expert: [
+      { fr: "Puis-je vous aider ?", nl: "Kan ik u helpen?" },
+      { fr: "Je regarde, merci.", nl: "Ik kijk even, bedankt." },
+      { fr: "Vous avez ce modèle en une autre couleur ?", nl: "Hebt u dit model in een andere kleur?" },
+      { fr: "Je le prends.", nl: "Ik neem het." },
+      { fr: "Je voudrais acheter ce pull.", nl: "Ik wil deze trui kopen." },
+      { fr: "Avez-vous quelque chose de moins cher ?", nl: "Hebt u iets goedkopers?" },
+      { fr: "Puis-je échanger cet article ?", nl: "Mag ik dit artikel omruilen?" },
+      { fr: "Je voudrais un ticket de caisse.", nl: "Ik wil graag een kassabon." }
+    ]
+  },
+  {
+    id: 53,
+    code: "THÈME 53",
+    title: "Parties du corps",
+    subtitle: "Connaître son corps, c'est prendre soin de soi !",
+    ce1dTip: "Attention aux genres : 'het hoofd' (la tête), 'het haar' (les cheveux), 'het gezicht' (le visage), 'het been' (la jambe), mais 'de hand', 'de voet', 'de arm'.",
+    beginner: [
+      { fr: "le corps", nl: "het lichaam" },
+      { fr: "la tête", nl: "het hoofd" },
+      { fr: "les cheveux", nl: "het haar" },
+      { fr: "le visage", nl: "het gezicht" },
+      { fr: "les yeux", nl: "de ogen" },
+      { fr: "les oreilles", nl: "de oren" },
+      { fr: "le nez", nl: "de neus" },
+      { fr: "la bouche", nl: "de mond" },
+      { fr: "les dents", nl: "de tanden" },
+      { fr: "le cou", nl: "de hals" }
+    ],
+    intermediate: [
+      { fr: "les épaules", nl: "de schouders" },
+      { fr: "le bras", nl: "de arm" },
+      { fr: "le coude", nl: "de elleboog" },
+      { fr: "la main", nl: "de hand" },
+      { fr: "les doigts", nl: "de vingers" },
+      { fr: "le pouce", nl: "de duim" },
+      { fr: "la poitrine", nl: "de borst" },
+      { fr: "le dos", nl: "de rug" },
+      { fr: "le ventre", nl: "de buik" },
+      { fr: "la jambe", nl: "het been" },
+      { fr: "le genou", nl: "de knie" },
+      { fr: "le pied", nl: "de voet" },
+      { fr: "les orteils", nl: "de tenen" }
+    ],
+    expert: [
+      { fr: "J'ai mal à la jambe.", nl: "Ik heb pijn aan mijn been." },
+      { fr: "Montre-moi ta main.", nl: "Laat mij je hand zien." },
+      { fr: "Il a les yeux bleus.", nl: "Hij heeft blauwe ogen." }
+    ]
+  },
+  {
+    id: 54,
+    code: "THÈME 54",
+    title: "Douleurs, symptômes & blessures",
+    subtitle: "Prends soin de ta santé, écoute ton corps !",
+    ce1dTip: "ASTUCE MOTS COMPOSÉS : En néerlandais, on colle 'pijn' (douleur) derrière la partie du corps : 'hoofdpijn' (mal de tête), 'buikpijn' (mal de ventre), 'keelpijn' (mal de gorge).",
+    beginner: [
+      { fr: "la douleur", nl: "de pijn" },
+      { fr: "avoir mal", nl: "pijn hebben" },
+      { fr: "être malade", nl: "ziek zijn" },
+      { fr: "la fièvre", nl: "de koorts" },
+      { fr: "la toux", nl: "de hoest" },
+      { fr: "le rhume", nl: "de verkoudheid" },
+      { fr: "un mal de tête", nl: "hoofdpijn" },
+      { fr: "un mal de ventre", nl: "buikpijn" },
+      { fr: "un mal de gorge", nl: "keelpijn" }
+    ],
+    intermediate: [
+      { fr: "une blessure", nl: "een wond / blessure" },
+      { fr: "être blessé", nl: "gewond zijn" },
+      { fr: "saigner", nl: "bloeden" },
+      { fr: "avoir des nausées", nl: "misselijk zijn" },
+      { fr: "vomir", nl: "overgeven" },
+      { fr: "être fatigué", nl: "moe zijn" },
+      { fr: "avoir le nez qui coule", nl: "een loopneus hebben" }
+    ],
+    expert: [
+      { fr: "J'ai mal à la tête.", nl: "Ik heb hoofdpijn." },
+      { fr: "Il est blessé à la jambe.", nl: "Hij is aan zijn been gewond." },
+      { fr: "Tu as de la fièvre ?", nl: "Heb je koorts?" }
+    ]
+  },
+  {
+    id: 60,
+    code: "THÈME 60",
+    title: "Moyens de transport",
+    subtitle: "Se déplacer nous permet d'aller partout !",
+    ce1dTip: "PRÉPOSITION CE1D : Pour dire le moyen de transport utilisé, on emploie toujours MET : 'met de bus', 'met de fiets', 'met de trein', SAUF à pied : 'te voet'.",
+    beginner: [
+      { fr: "la voiture", nl: "de auto" },
+      { fr: "le vélo", nl: "de fiets" },
+      { fr: "le scooter", nl: "de scooter" },
+      { fr: "la moto", nl: "de motor / de moto" },
+      { fr: "la trottinette", nl: "de step / de scooter" },
+      { fr: "le skateboard", nl: "het skateboard" },
+      { fr: "marcher à pied", nl: "te voet gaan" },
+      { fr: "le bus", nl: "de bus" },
+      { fr: "le tram", nl: "de tram" },
+      { fr: "le métro", nl: "de metro" },
+      { fr: "le train", nl: "de trein" }
+    ],
+    intermediate: [
+      { fr: "l'avion", nl: "het vliegtuig" },
+      { fr: "le bateau", nl: "de boot" },
+      { fr: "le taxi", nl: "de taxi" },
+      { fr: "le camion", nl: "de vrachtwagen" },
+      { fr: "la caravane", nl: "de caravan" },
+      { fr: "le camping-car", nl: "de camper" },
+      { fr: "le hélicoptère", nl: "de helikopter" },
+      { fr: "le ferry", nl: "de veerboot" }
+    ],
+    expert: [
+      { fr: "Comment vas-tu à l'école ?", nl: "Hoe ga jij naar school?" },
+      { fr: "Je vais à l'école en vélo.", nl: "Ik ga met de fiets naar school." },
+      { fr: "Nous allons à Paris en train.", nl: "We gaan met de trein naar Parijs." },
+      { fr: "L'avion part à 9 heures.", nl: "Het vliegtuig vertrekt om negen uur." },
+      { fr: "J'aime voyager en voiture.", nl: "Ik reis graag met de auto." },
+      { fr: "Le bus est en retard.", nl: "De bus is te laat." }
+    ]
+  },
+  {
+    id: 62,
+    code: "THÈME 62",
+    title: "Demander son chemin",
+    subtitle: "Bien se repérer, c'est la clé pour découvrir de nouveaux endroits !",
+    ce1dTip: "Indispensable pour la compréhension à l'audition et l'expression orale du CE1D : 'rechtdoor' (tout droit), 'links af' (à gauche), 'rechts af' (à droite).",
+    beginner: [
+      { fr: "la gare", nl: "het station" },
+      { fr: "l'arrêt de bus", nl: "de bushalte" },
+      { fr: "le supermarché", nl: "de supermarkt" },
+      { fr: "l'école", nl: "de school" },
+      { fr: "la poste", nl: "het postkantoor" },
+      { fr: "la pharmacie", nl: "de apotheek" },
+      { fr: "l'hôpital", nl: "het ziekenhuis" },
+      { fr: "le parc", nl: "het park" },
+      { fr: "la rue", nl: "de straat" },
+      { fr: "le rond-point", nl: "het rondpunt" }
+    ],
+    intermediate: [
+      { fr: "allez tout droit", nl: "ga rechtdoor" },
+      { fr: "tournez à gauche", nl: "sla links af" },
+      { fr: "tournez à droite", nl: "sla rechts af" },
+      { fr: "traversez la rue", nl: "steek de straat over" },
+      { fr: "au coin", nl: "op de hoek" },
+      { fr: "à côté de", nl: "naast" },
+      { fr: "en face de", nl: "tegenover" },
+      { fr: "entre ... et ...", nl: "tussen ... en ..." },
+      { fr: "à l'intersection", nl: "op het kruispunt" },
+      { fr: "continuez jusqu'au feu rouge", nl: "ga verder tot aan het rode licht" },
+      { fr: "prenez la première rue à gauche", nl: "neem de eerste straat links" },
+      { fr: "c'est au bout de la rue", nl: "het is aan het einde van de straat" },
+      { fr: "suivez les panneaux", nl: "volg de borden" }
+    ],
+    expert: [
+      { fr: "Excusez-moi, où est... ?", nl: "Excuseer, waar is...?" },
+      { fr: "Pouvez-vous m'aider ?", nl: "Kunt u mij helpen?" },
+      { fr: "Je cherche...", nl: "Ik zoek..." },
+      { fr: "Comment aller à... ?", nl: "Hoe ga ik naar...?" },
+      { fr: "C'est loin ?", nl: "Is het ver?" },
+      { fr: "C'est près d'ici ?", nl: "Is het hier dichtbij?" },
+      { fr: "À quelle distance est-ce ?", nl: "Hoe ver is het?" },
+      { fr: "Où se trouve la gare / le centre-ville ?", nl: "Waar is het station / het stadscentrum?" },
+      { fr: "C'est à dix minutes à pied.", nl: "Het is tien minuten te voet." },
+      { fr: "Prenez le bus numéro 5.", nl: "Neem bus nummer vijf." },
+      { fr: "Vous devez traverser le pont.", nl: "U moet de brug oversteken." },
+      { fr: "Merci pour votre aide.", nl: "Dank u voor uw hulp." }
+    ]
+  },
+  {
+    id: 66,
+    code: "THÈME 66",
+    title: "Météo",
+    subtitle: "Le temps change souvent, alors regarde bien par la fenêtre !",
+    ce1dTip: "STRUCTURE : En néerlandais, la météo s'exprime souvent avec 'Het is...' (Het is koud / warm / mistig) ou directement un verbe impersonnel (Het regent / Het sneeuwt / Het waait).",
+    beginner: [
+      { fr: "Il fait beau", nl: "Het is mooi weer" },
+      { fr: "Il fait chaud", nl: "Het is warm" },
+      { fr: "Il fait froid", nl: "Het is koud" },
+      { fr: "Il pleut", nl: "Het regent" },
+      { fr: "Il neige", nl: "Het sneeuwt" },
+      { fr: "Il y a du vent", nl: "Het waait" },
+      { fr: "Il y a des nuages", nl: "Er zijn wolken" },
+      { fr: "Il y a du brouillard", nl: "Het is mistig" }
+    ],
+    intermediate: [
+      { fr: "Quel temps fait-il ?", nl: "Hoe is het weer?" },
+      { fr: "Demain, il fera...", nl: "Morgen zal het... zijn" },
+      { fr: "Il y a un orage.", nl: "Er is een storm." },
+      { fr: "La température est de 20 degrés.", nl: "De temperatuur is 20 graden." }
+    ],
+    expert: [
+      { fr: "Il va pleuvoir ce soir.", nl: "Het gaat vanavond regenen." },
+      { fr: "Il y aura du soleil cet après-midi.", nl: "Het zal vanmiddag zonnig zijn." },
+      { fr: "Les températures seront élevées.", nl: "De temperaturen zullen hoog zijn." }
+    ]
+  },
+  {
+    id: 69,
+    code: "THÈME 69",
+    title: "Saluer & dire au revoir",
+    subtitle: "Un petit bonjour peut illuminer la journée !",
+    ce1dTip: "À l'oral du CE1D, commence toujours par 'Goedendag' ou 'Goedemorgen' (registre poli) et termine par 'Tot ziens' ou 'Fijne dag verder!'.",
+    beginner: [
+      { fr: "Bonjour", nl: "Goedendag" },
+      { fr: "Salut !", nl: "Hoi!" },
+      { fr: "Enchanté(e)", nl: "Aangenaam" },
+      { fr: "Bonsoir", nl: "Goedenavond" },
+      { fr: "Au revoir", nl: "Tot ziens" },
+      { fr: "À plus tard", nl: "Tot later" },
+      { fr: "À tout à l'heure", nl: "Tot zo" },
+      { fr: "À bientôt", nl: "Tot binnenkort" },
+      { fr: "À demain", nl: "Tot morgen" }
+    ],
+    intermediate: [
+      { fr: "Comment ça va ?", nl: "Hoe gaat het?" },
+      { fr: "Ça va bien, merci.", nl: "Het gaat goed, bedankt." },
+      { fr: "Bonne soirée", nl: "Fijne avond" },
+      { fr: "Bonne nuit", nl: "Welterusten" },
+      { fr: "Bonne journée !", nl: "Fijne dag verder!" }
+    ],
+    expert: [
+      { fr: "Bonjour, comment allez-vous ?", nl: "Goedemorgen, hoe gaat het met u?" },
+      { fr: "Passe une bonne journée !", nl: "Een fijne dag verder!" }
+    ]
+  },
+  {
+    id: 75,
+    code: "THÈME 75",
+    title: "Poser des questions",
+    subtitle: "Poser des questions, c'est mieux comprendre le monde !",
+    ce1dTip: "MOTS INTERROGATIFS : Ils commencent presque tous par W en néerlandais (Wie, Wat, Waar, Wanneer, Waarom, Welke) sauf Hoe (Comment) et Hoeveel (Combien).",
+    beginner: [
+      { fr: "Comment ?", nl: "Hoe?" },
+      { fr: "Pourquoi ?", nl: "Waarom?" },
+      { fr: "Où ?", nl: "Waar?" },
+      { fr: "Quand ?", nl: "Wanneer?" },
+      { fr: "Combien ?", nl: "Hoeveel?" },
+      { fr: "Qui ?", nl: "Wie?" },
+      { fr: "Que ?", nl: "Wat?" },
+      { fr: "Est-ce que ?", nl: "Is het?" }
+    ],
+    intermediate: [
+      { fr: "Oui, bien sûr.", nl: "Ja, natuurlijk." },
+      { fr: "Non, désolé.", nl: "Nee, sorry." },
+      { fr: "Je ne sais pas.", nl: "Ik weet het niet." },
+      { fr: "C'est à droite.", nl: "Het is rechts." },
+      { fr: "C'est loin.", nl: "Het is ver weg." }
+    ],
+    expert: [
+      { fr: "Pouvez-vous m'expliquer ?", nl: "Kunt u het mij uitleggen?" }
+    ]
+  },
+  {
+    id: 76,
+    code: "THÈME 76",
+    title: "Demander de l'aide",
+    subtitle: "Demander de l'aide, c'est être courageux et vouloir comprendre !",
+    ce1dTip: "Phrases de secours très utiles le jour du CE1D si tu n'as pas compris une question orale.",
+    beginner: [
+      { fr: "J'ai besoin d'aide.", nl: "Ik heb hulp nodig." },
+      { fr: "Où est... ?", nl: "Waar is...?" },
+      { fr: "Je ne comprends pas.", nl: "Ik begrijp het niet." }
+    ],
+    intermediate: [
+      { fr: "Pouvez-vous m'aider ?", nl: "Kunt u mij helpen?" },
+      { fr: "Excusez-moi, où se trouve... ?", nl: "Excuseer, waar is...?" },
+      { fr: "J'ai perdu mon téléphone.", nl: "Ik ben mijn telefoon kwijt." }
+    ],
+    expert: [
+      { fr: "Pouvez-vous répéter, s'il vous plaît ?", nl: "Kunt u dat herhalen, alstublieft?" },
+      { fr: "Pouvez-vous parler plus lentement ?", nl: "Kunt u langzamer spreken?" },
+      { fr: "Est-ce que vous pouvez me montrer ?", nl: "Kunt u het mij laten zien?" }
+    ]
+  },
+  {
+    id: 77,
+    code: "THÈME 77",
+    title: "Remercier / s'excuser",
+    subtitle: "Un mot qui vient du cœur fait toujours plaisir !",
+    ce1dTip: "Retiens : 'Het spijt me' (Je suis désolé) et 'Mijn excuses voor...' (Mes excuses pour...).",
+    beginner: [
+      { fr: "Merci beaucoup !", nl: "Heel erg bedankt!" },
+      { fr: "Excusez-moi !", nl: "Het spijt me!" },
+      { fr: "Je suis désolé(e)", nl: "Het spijt me heel erg" }
+    ],
+    intermediate: [
+      { fr: "Je vous remercie pour...", nl: "Ik dank u voor..." },
+      { fr: "Merci pour votre aide.", nl: "Bedankt voor je hulp." },
+      { fr: "Désolé pour l'attente.", nl: "Sorry voor het wachten." },
+      { fr: "Je m'excuse pour mon erreur.", nl: "Mijn excuses voor mijn fout." }
+    ],
+    expert: [
+      { fr: "C'est très gentil de votre part.", nl: "Dat is heel vriendelijk van u." },
+      { fr: "Je suis reconnaissant(e) pour...", nl: "Ik ben dankbaar voor..." },
+      { fr: "Pardonnez-moi, je ne voulais pas...", nl: "Excuseer me, ik wilde niet..." }
+    ]
+  },
+  {
+    id: 79,
+    code: "THÈME 79",
+    title: "Supermarché / marché",
+    subtitle: "Faire les courses peut être simple et agréable !",
+    ce1dTip: "Pour demander poliment un produit : 'Ik wil graag ...' (Je voudrais ...).",
+    beginner: [
+      { fr: "le rayon des fruits", nl: "de fruitafdeling" },
+      { fr: "du pain", nl: "brood" },
+      { fr: "des légumes frais", nl: "verse groenten" },
+      { fr: "le lait", nl: "melk" },
+      { fr: "des pommes", nl: "appels" },
+      { fr: "une botte de carottes", nl: "een bos wortels" },
+      { fr: "des herbes fraîches", nl: "verse kruiden" }
+    ],
+    intermediate: [
+      { fr: "Combien ça coûte ?", nl: "Hoeveel kost het?" },
+      { fr: "Est-ce que c'est frais ?", nl: "Is het vers?" },
+      { fr: "Je voudrais du pain, s'il vous plaît.", nl: "Ik wil graag brood." }
+    ],
+    expert: [
+      { fr: "Où se trouve le rayon des fruits ?", nl: "Waar is de fruitafdeling?" },
+      { fr: "Vous avez des légumes frais ?", nl: "Hebt u verse groenten?" },
+      { fr: "Où puis-je trouver le lait ?", nl: "Waar kan ik melk vinden?" },
+      { fr: "Combien coûtent ces pommes ?", nl: "Hoeveel kosten deze appels?" },
+      { fr: "Je voudrais une botte de carottes.", nl: "Ik wil een bos wortels." },
+      { fr: "Avez-vous des herbes fraîches ?", nl: "Heeft u verse kruiden?" }
+    ]
+  },
+  {
+    id: 80,
+    code: "THÈME 80",
+    title: "Professions / métiers",
+    subtitle: "Découvrons des métiers passionnants !",
+    ce1dTip: "FÉMININ DES MÉTIERS : On ajoute souvent '-es' ou '-ster' au féminin : 'leraar' -> 'lerares' (enseignant/e), 'kapper' -> 'kapster' (coiffeur/se).",
+    beginner: [
+      { fr: "Médecin", nl: "Arts" },
+      { fr: "Enseignant(e)", nl: "Leraar (homme) / Lerares (femme)" },
+      { fr: "Chef cuisinier", nl: "Chef-kok" },
+      { fr: "Coiffeur / coiffeuse", nl: "Kapper (homme) / Kapster (femme)" }
+    ],
+    intermediate: [
+      { fr: "Ingénieur", nl: "Ingenieur" },
+      { fr: "Avocat", nl: "Advocaat" },
+      { fr: "Infirmier / infirmière", nl: "Verpleegkundige" },
+      { fr: "Architecte", nl: "Architect" },
+      { fr: "Journaliste", nl: "Journalist" },
+      { fr: "Électricien", nl: "Elektricien" }
+    ],
+    expert: [
+      { fr: "Mon père est ingénieur et ma mère est infirmière.", nl: "Mijn vader is ingenieur en mijn moeder is verpleegkundige." },
+      { fr: "Plus tard, je veux devenir architecte ou avocat.", nl: "Later wil ik architect of advocaat worden." }
+    ]
+  }
+];
+var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
+</script>
+<script>
+(function(){
+ var themes=window.CE1D_VOCAB_THEMES;
+ if(!Array.isArray(themes)||themes.length!==38){
+  console.error('[CE1D] Les 38 fiches de vocabulaire ne sont pas disponibles.');
+  return;
+ }
+ if(typeof rebuildDictionaryIndex==='function'&&typeof renderVocab==='function'){
+  rebuildDictionaryIndex();
+  renderVocab();
+ }else console.error('[CE1D] Le dictionnaire n’a pas pu être synchronisé avec les thèmes.');
+
+ var LEVELS=[
+  {id:'beginner',label:'Débutant',description:'Choisis la traduction française du mot néerlandais.'},
+  {id:'intermediate',label:'Intermédiaire',description:'Associe les expressions françaises et néerlandaises.'},
+  {id:'expert',label:'Expert',description:'Traduis activement en néerlandais.'}
+ ];
+ var STORAGE_KEY='zest_ce1d_progress_v1',progressError='',state={themeId:null,level:null,mode:'overview',questions:[],questionIndex:0,score:0,answered:false,lastCorrect:false};
+ function ce1dEscape(value){
+  return String(value==null?'':value).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];});
+ }
+ function ce1dNormalize(value){
+  return String(value||'').toLocaleLowerCase('nl-BE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?;:()[\]{}"']/g,'').replace(/\s+/g,' ').trim();
+ }
+ function ce1dReadProgress(){
+  try{
+   var raw=localStorage.getItem(STORAGE_KEY);
+   if(!raw)return {};
+   var parsed=JSON.parse(raw);
+   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('format invalide');
+   return parsed;
+  }catch(error){
+   progressError='La progression CE1D n’a pas pu être lue sur cet appareil.';
+   console.error('[CE1D] Impossible de lire la progression :',error);
+   return {};
+  }
+ }
+ function ce1dGetProgress(){
+  return ce1dReadProgress();
+ }
+ function ce1dRecordResult(theme,level,score,total){
+  try{
+   var progress=ce1dReadProgress(),record=progress[theme.id]&&progress[theme.id][level]||{best:0,attempts:0};
+   if(!progress[theme.id])progress[theme.id]={};
+   progress[theme.id][level]={best:Math.max(Number(record.best)||0,Math.round(score/total*100)),attempts:(Number(record.attempts)||0)+1};
+   localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+   progressError='';
+  }catch(error){
+   progressError='Ton résultat est affiché, mais il n’a pas pu être enregistré sur cet appareil.';
+   console.error('[CE1D] Impossible d’enregistrer la progression :',error);
+  }
+ }
+ function ce1dRecord(themeId,level,progress){
+  return progress[themeId]&&progress[themeId][level]||null;
+ }
+ function ce1dPassed(themeId,level,progress){
+  var record=ce1dRecord(themeId,level,progress);
+  return !!record&&Number(record.best)>=80;
+ }
+ function ce1dUnlocked(theme,levelIndex,progress){
+  return levelIndex===0||ce1dPassed(theme.id,LEVELS[levelIndex-1].id,progress);
+ }
+ function ce1dFindTheme(){
+  for(var i=0;i<themes.length;i++)if(themes[i].id===state.themeId)return themes[i];
+  return null;
+ }
+ function ce1dWords(theme,level){
+  return theme&&Array.isArray(theme[level])?theme[level]:[];
+ }
+ function ce1dAllWords(level){
+  return themes.reduce(function(list,theme){return list.concat(ce1dWords(theme,level));},[]);
+ }
+ function ce1dShuffle(list){
+  var copy=list.slice();
+  for(var i=copy.length-1;i>0;i--){
+   var j=Math.floor(Math.random()*(i+1)),temp=copy[i];copy[i]=copy[j];copy[j]=temp;
+  }
+  return copy;
+ }
+ function ce1dRenderOverview(){
+  var progress=ce1dGetProgress(),passed=0,total=themes.length*LEVELS.length;
+  themes.forEach(function(theme){LEVELS.forEach(function(level){if(ce1dPassed(theme.id,level.id,progress))passed++;});});
+  var cards=themes.map(function(theme){
+   var themePassed=LEVELS.filter(function(level){return ce1dPassed(theme.id,level.id,progress);}).length;
+   return '<button class="ce1d-theme-card" type="button" data-ce1d-action="theme" data-theme="'+theme.id+'">'+
+    '<span class="ce1d-theme-card-top"><span class="sub">'+ce1dEscape(theme.code)+'</span><span class="ce1d-theme-badge">'+themePassed+'/3 validés</span></span>'+
+    '<strong>'+ce1dEscape(theme.title)+'</strong><span class="sub">'+ce1dEscape(theme.subtitle)+'</span></button>';
+  }).join('');
+  return '<div class="ce1d-page"><header class="ce1d-header">'+
+   '<p class="sub">Parcours de préparation</p><h2>Cap sur le vocabulaire — CE1D</h2>'+
+   '<p class="sub">Prépare le CE1D de 2e secondaire avec 38 thèmes et trois niveaux. Révise librement, puis valide chaque niveau avec au moins 80 %.</p>'+
+   '<div class="ce1d-global-progress"><div class="ce1d-progress-track" role="progressbar" aria-label="Thèmes validés" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+passed+'"><div class="ce1d-progress-fill" style="width:'+(passed/total*100)+'%"></div></div><strong>'+passed+' / '+total+' niveaux validés</strong></div>'+
+   (progressError?'<p class="msg" role="status">'+ce1dEscape(progressError)+'</p>':'')+
+   '</header><div class="ce1d-theme-grid">'+cards+'</div></div>';
+ }
+ function ce1dRenderTheme(theme){
+  var progress=ce1dGetProgress(),levels=LEVELS.map(function(level,index){
+   var words=ce1dWords(theme,level.id),record=ce1dRecord(theme.id,level.id,progress),unlocked=ce1dUnlocked(theme,index,progress);
+   return '<article class="ce1d-level-card'+(ce1dPassed(theme.id,level.id,progress)?' is-complete':'')+'">'+
+    '<h3>'+ce1dEscape(level.label)+'</h3><p>'+ce1dEscape(level.description)+'</p>'+
+    '<p>'+words.length+' expressions'+(record?' · Meilleur score : '+Number(record.best)+' %':'')+'</p>'+
+    '<button class="btn sm" type="button" data-ce1d-action="study" data-level="'+level.id+'">Réviser librement</button>'+
+    '<button class="btn sm '+(unlocked?'grad':'')+'" type="button" data-ce1d-action="start" data-level="'+level.id+'"'+(unlocked?'':' disabled aria-describedby="ce1d-lock-'+level.id+'"')+'>'+(unlocked?'Passer l’épreuve':'Épreuve verrouillée')+'</button>'+
+    (!unlocked?'<small id="ce1d-lock-'+level.id+'" class="sub">Valide le niveau précédent avec 80 % pour le débloquer.</small>':'')+
+    '</article>';
+  }).join('');
+  return '<div class="ce1d-page"><button class="btn sm" type="button" data-ce1d-action="overview">← Tous les thèmes</button>'+
+   '<header class="ce1d-header"><p class="sub">'+ce1dEscape(theme.code)+'</p><h2>'+ce1dEscape(theme.title)+'</h2><p class="sub">'+ce1dEscape(theme.subtitle)+'</p></header>'+
+   '<div class="ce1d-tip"><strong>Astuce CE1D</strong><br>'+ce1dEscape(theme.ce1dTip)+'</div>'+
+   '<div class="ce1d-level-grid">'+levels+'</div></div>';
+ }
+ function ce1dRenderStudy(theme,level){
+  var words=ce1dWords(theme,level),label=LEVELS.filter(function(item){return item.id===level;})[0].label;
+  return '<div class="ce1d-page"><button class="btn sm" type="button" data-ce1d-action="theme">← Retour au thème</button>'+
+   '<header class="ce1d-header"><h2>Révision libre · '+ce1dEscape(label)+'</h2><p class="sub">'+ce1dEscape(theme.title)+' — '+words.length+' expressions</p></header>'+
+   '<ul class="ce1d-vocab-list">'+words.map(function(item){return '<li class="ce1d-vocab-row"><strong>'+ce1dEscape(item.fr)+'</strong><span>'+ce1dEscape(item.nl)+'</span></li>';}).join('')+'</ul>'+
+   '<button class="btn grad" type="button" data-ce1d-action="start" data-level="'+level+'">Passer l’épreuve</button></div>';
+ }
+ function ce1dRenderQuiz(theme){
+  var level=LEVELS.filter(function(item){return item.id===state.level;})[0],total=state.questions.length,required=Math.ceil(total*.8);
+  if(state.mode==='result'){
+   var percent=Math.round(state.score/total*100),passed=percent>=80;
+   return '<div class="ce1d-page"><section class="box center"><p class="sub">'+ce1dEscape(theme.code)+' · '+ce1dEscape(level.label)+'</p>'+
+    '<h2>'+(passed?'Niveau validé !':'Continue tes révisions')+'</h2><p><strong>'+state.score+' / '+total+'</strong> bonnes réponses · '+percent+' %</p>'+
+    '<p class="sub">'+(passed?'Bravo, le niveau suivant est maintenant débloqué.':'Il faut au moins '+required+' bonnes réponses pour valider ce niveau.')+'</p>'+
+    (progressError?'<p class="msg" role="status">'+ce1dEscape(progressError)+'</p>':'')+
+    '<button class="btn grad" type="button" data-ce1d-action="theme">Retour au thème</button> <button class="btn" type="button" data-ce1d-action="start" data-level="'+state.level+'">Recommencer</button></section></div>';
+  }
+  var question=state.questions[state.questionIndex],isBeginner=state.level==='beginner',html='<div class="ce1d-page"><button class="btn sm" type="button" data-ce1d-action="theme">← Quitter l’épreuve</button>'+
+   '<header class="ce1d-header"><p class="sub">'+ce1dEscape(theme.title)+' · '+ce1dEscape(level.label)+'</p><h2>Question '+(state.questionIndex+1)+' / '+total+'</h2><div class="ce1d-progress-track" role="progressbar" aria-label="Progression de l’épreuve" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+state.questionIndex+'"><div class="ce1d-progress-fill" style="width:'+(state.questionIndex/total*100)+'%"></div></div></header>'+
+   '<section class="box"><p class="sub">'+(state.level==='expert'?'Traduis en néerlandais :':state.level==='intermediate'?'Associe l’expression française à sa traduction :':'Choisis la traduction française :')+'</p>'+
+   '<h3>'+ce1dEscape(isBeginner?question.nl:question.fr)+'</h3>';
+  if(state.level==='expert'){
+   html+='<label for="ce1d-answer">Ta traduction</label><input id="ce1d-answer" class="input ce1d-answer-input" type="text" autocomplete="off" placeholder="Écris ta réponse en néerlandais"'+(state.answered?' disabled':'')+'>'+
+    '<button class="btn grad" type="button" data-ce1d-action="submit-answer"'+(state.answered?' disabled':'')+'>Vérifier</button>';
+  }else{
+   html+='<div>'+question.options.map(function(option,index){
+    var optionValue=isBeginner?option.fr:option.nl,answerValue=isBeginner?question.fr:question.nl;
+    var status=state.answered?(ce1dNormalize(optionValue)===ce1dNormalize(answerValue)?' is-correct':index===question.selected?' is-wrong':''):'';
+    return '<button class="ce1d-quiz-choice'+status+'" type="button" data-ce1d-action="choose" data-choice="'+index+'"'+(state.answered?' disabled':'')+'>'+ce1dEscape(optionValue)+'</button>';
+   }).join('')+'</div>';
+  }
+  if(state.answered)html+=  '<p class="ce1d-quiz-feedback '+(state.lastCorrect?'is-correct':'is-wrong')+'" role="status">'+(state.lastCorrect?'Bonne réponse !':'Réponse : '+ce1dEscape(isBeginner?question.fr:question.nl))+'</p>'+
+   '<button class="btn grad" type="button" data-ce1d-action="next">'+(state.questionIndex+1===total?'Voir mon résultat':'Question suivante →')+'</button>';
+  html+='</section></div>';
+  return html;
+ }
+ function ce1dRender(){
+  var host=document.getElementById('ce1d-body');
+  if(!host)return;
+  var theme=ce1dFindTheme();
+  if(state.mode==='quiz'||state.mode==='result')host.innerHTML=theme?ce1dRenderQuiz(theme):ce1dRenderOverview();
+  else if(state.mode==='study')host.innerHTML=theme?ce1dRenderStudy(theme,state.level):ce1dRenderOverview();
+  else host.innerHTML=theme?ce1dRenderTheme(theme):ce1dRenderOverview();
+ }
+ function ce1dStart(level){
+  var theme=ce1dFindTheme(),progress=ce1dGetProgress(),levelIndex=LEVELS.map(function(item){return item.id;}).indexOf(level);
+  if(!theme||levelIndex<0||!ce1dUnlocked(theme,levelIndex,progress))return;
+  var words=ce1dShuffle(ce1dWords(theme,level)).slice(0,10),allAnswers=ce1dAllWords(level);
+  state.questions=words.map(function(word){
+   var question={fr:word.fr,nl:word.nl,options:[]};
+   if(level!=='expert'){
+    var answerKey=ce1dNormalize(level==='beginner'?word.fr:word.nl),seen=Object.create(null),distractors=[];
+    seen[answerKey]=true;
+    allAnswers.forEach(function(item){
+     var key=ce1dNormalize(level==='beginner'?item.fr:item.nl);
+     if(key&&!seen[key]){seen[key]=true;distractors.push(item);}
+    });
+    question.options=ce1dShuffle([word].concat(ce1dShuffle(distractors).slice(0,3)));
+   }
+   return question;
+  });
+  state.level=level;state.mode='quiz';state.questionIndex=0;state.score=0;state.answered=false;state.lastCorrect=false;ce1dRender();
+ }
+ function ce1dAnswer(isCorrect){
+  if(state.answered)return;
+  state.answered=true;state.lastCorrect=isCorrect;if(isCorrect)state.score++;
+  ce1dRender();
+ }
+ function ce1dFinish(){
+  var theme=ce1dFindTheme();
+  if(!theme)return;
+  ce1dRecordResult(theme,state.level,state.score,state.questions.length);
+  state.mode='result';ce1dRender();
+ }
+ function ce1dAct(action,button){
+  var theme=ce1dFindTheme(),level=button.getAttribute('data-level');
+  if(action==='overview'){state.themeId=null;state.mode='overview';state.level=null;}
+  else if(action==='theme'){
+   if(button.hasAttribute('data-theme'))state.themeId=Number(button.getAttribute('data-theme'));
+   state.mode='theme';state.level=null;
+  }else if(action==='study'){state.level=level;state.mode='study';}
+  else if(action==='start'){if(level)ce1dStart(level);}
+  else if(action==='choose'){
+   if(!state.answered&&theme){
+    var question=state.questions[state.questionIndex],choice=Number(button.getAttribute('data-choice'));
+    if(question&&question.options[choice]){
+     question.selected=choice;
+     var isBeginner=state.level==='beginner',selected=isBeginner?question.options[choice].fr:question.options[choice].nl,expected=isBeginner?question.fr:question.nl;
+     ce1dAnswer(ce1dNormalize(selected)===ce1dNormalize(expected));
+    }
+   }
+  }else if(action==='submit-answer'){
+   var input=document.getElementById('ce1d-answer'),question=state.questions[state.questionIndex];
+   if(input&&question)ce1dAnswer(ce1dAcceptedAnswers(question.nl).indexOf(ce1dNormalize(input.value))>=0);
+  }else if(action==='next'&&state.answered){
+   if(state.questionIndex+1<state.questions.length){state.questionIndex++;state.answered=false;state.lastCorrect=false;ce1dRender();}
+   else ce1dFinish();
+  }
+  ce1dRender();
+ }
+ function ce1dAcceptedAnswers(answer){
+  var normalized=ce1dNormalize(answer);
+  return [normalized].concat(String(answer).split('/').map(ce1dNormalize)).filter(function(value,index,list){return value&&list.indexOf(value)===index;});
+ }
+ var main=document.querySelector('main'),nav=document.querySelector('header nav');
+ if(!main||!nav){console.error('[CE1D] Impossible de créer le parcours : la navigation est introuvable.');return;}
+ var section=document.createElement('section');section.id='tab-ce1d';section.className='tab hide';section.innerHTML='<div id="ce1d-body"></div>';main.appendChild(section);
+ section.addEventListener('click',function(event){
+  var button=event.target.closest?event.target.closest('[data-ce1d-action]'):null;
+  if(button&&!button.disabled)ce1dAct(button.getAttribute('data-ce1d-action'),button);
+ });
+ section.addEventListener('keydown',function(event){
+  if(event.key==='Enter'&&event.target.id==='ce1d-answer'){
+   event.preventDefault();
+   var button=section.querySelector('[data-ce1d-action="submit-answer"]');if(button&&!button.disabled)ce1dAct('submit-answer',button);
+  }
+ });
+ var navButton=document.createElement('button');navButton.type='button';navButton.className='nav';navButton.id='nav-ce1d';navButton.textContent='📚 Cap sur le vocabulaire';navButton.addEventListener('click',function(){window.switchTab('ce1d');});
+ var anchor=document.getElementById('nav-secondaire')||document.getElementById('nav-mondes')||document.getElementById('nav-quiz');
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(navButton,anchor.nextSibling);else nav.appendChild(navButton);
+
+ var previousSwitch=window.switchTab;
+ window.switchTab=function(tabName){
+  var ce1dSection=document.getElementById('tab-ce1d'),ce1dNav=document.getElementById('nav-ce1d');
+  if(tabName!=='ce1d'){
+   if(ce1dSection)ce1dSection.classList.add('hide');
+   if(ce1dNav)ce1dNav.classList.remove('on');
+   return previousSwitch.apply(this,arguments);
+  }
+  document.body.classList.remove('yaya-home');
+  setMobileNavOpen(false);closeMoreNav();
+  document.querySelectorAll('.tab').forEach(function(tab){tab.classList.add('hide');});
+  document.querySelectorAll('.nav').forEach(function(navItem){navItem.classList.remove('on');});
+  ce1dSection.classList.remove('hide');ce1dNav.classList.add('on');
+  var plus=document.getElementById('nav-plus'),mobilePlus=document.getElementById('mobile-nav-plus');
+  if(plus)plus.classList.add('on');if(mobilePlus)mobilePlus.classList.add('on');
+  document.querySelectorAll('.mobile-bottom-nav button').forEach(function(button){if(button.id!=='mobile-nav-plus')button.classList.remove('on');});
+  var breadcrumb=document.getElementById('breadcrumb-current');if(breadcrumb)breadcrumb.textContent='Cap sur le vocabulaire';
+  window.scrollTo(0,0);ce1dRender();
+ };
+ ce1dRender();
+})();
 </script>
 </body>
 </html>
