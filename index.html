@@ -1221,15 +1221,15 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 </div>
 <div class="header-profile">
  <span class="yaya-elf-costume">
-  <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Yaya">😃</span>
+  <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Mia">😃</span>
   <span class="yaya-elf-ear yaya-elf-ear-left" aria-hidden="true"></span>
   <span class="yaya-elf-ear yaya-elf-ear-right" aria-hidden="true"></span>
   <span class="yaya-elf-hat" aria-hidden="true"></span>
   <span class="yaya-elf-collar" aria-hidden="true"></span>
  </span>
  <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
- <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Yaya">
- <progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Yaya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
+ <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Mia">
+ <progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Mia"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
  </button>
  <button class="class-live-header-badge" id="class-live-header-badge" type="button" onclick="openClassLiveFromHeader()" aria-label="Accéder au Quiz de Classe en Direct">
   <span class="class-live-header-logo" aria-hidden="true">Z</span>
@@ -1237,7 +1237,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <span class="class-live-header-pointer" aria-hidden="true">👉</span>
  </button>
  <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours connectés"></span>
- <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya">Animations</button>
+ <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Mia" aria-pressed="true" title="Désactiver les animations de Mia">Animations</button>
 </div>
 <header>
  <div class="logo" onclick="resetZestRouteToHome()"><b>Z<span class="seasonal-santa-hat" aria-hidden="true"></span><span class="seasonal-santa-beard" aria-hidden="true"></span></b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
@@ -1304,10 +1304,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <span class="mobile-more-icon" aria-hidden="true">📚</span><span class="mobile-more-copy"><strong>Mon secondaire</strong><small>Ouvre les chapitres de ta classe</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="portail" data-mobile-more-action="shop">
-    <span class="mobile-more-icon" aria-hidden="true">🛍️</span><span class="mobile-more-copy"><strong>Boutique de Yaya</strong><small>Nourriture et nouveaux avatars</small></span>
+    <span class="mobile-more-icon" aria-hidden="true">🛍️</span><span class="mobile-more-copy"><strong>Boutique de Mia</strong><small>Nourriture et nouveaux avatars</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="portail" data-mobile-more-action="avatars">
-    <span class="mobile-more-icon" aria-hidden="true">🦊</span><span class="mobile-more-copy"><strong>Avatars</strong><small>Choisis l’apparence de Yaya</small></span>
+    <span class="mobile-more-icon" aria-hidden="true">🦊</span><span class="mobile-more-copy"><strong>Avatars</strong><small>Choisis l’apparence de Mia</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="portail">
     <span class="mobile-more-icon" aria-hidden="true">👤</span><span class="mobile-more-copy"><strong>Profil &amp; Paramètres</strong><small>Gère tes préférences et ton compte</small></span>
@@ -1422,7 +1422,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <h2>Accès rapides</h2>
     <div class="home-quick-actions">
      <button class="btn gold" type="button" onclick="switchTab('vocabulaire')">Dictionnaire</button>
-     <button class="btn amber" type="button" onclick="openYayaShop()">Boutique de Yaya</button>
+     <button class="btn amber" type="button" onclick="openYayaShop()">Boutique de Mia</button>
      <button class="btn violet" type="button" onclick="switchTab('labo')">Explorer le Labo</button>
     </div>
    </article>
@@ -1435,7 +1435,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
      <div class="home-feature-card"><h3>Parcours adaptés à ton niveau</h3><p class="sub">Le parcours de bienvenue t’aide à choisir ton point de départ. Dans les exercices, sélectionne Facile, Normal ou Difficile pour avancer à ton rythme, des bases essentielles jusqu’aux règles de grammaire complexes.</p></div>
      <div class="home-feature-card"><h3>Révision active &amp; Dictionnaire</h3><p class="sub">Mémorise durablement tes listes de mots avec les Flashcards, vérifie chaque traduction avec des exemples concrets dans le Dictionnaire et corrige tes erreurs fréquentes.</p></div>
      <div class="home-feature-card"><h3>Suivi de ton programme scolaire</h3><p class="sub">Accède directement aux chapitres et révisions préparés par ton professeur, ou scanne tes propres cours pour créer des entraînements ciblés.</p></div>
-     <div class="home-feature-card"><h3>Défis hebdomadaires &amp; Récompenses</h3><p class="sub">Gagne des XP et des pièces à chaque session, garde ta série active, débloque des avatars pour Yaya et vise la première place du Top Amis chaque dimanche.</p></div>
+     <div class="home-feature-card"><h3>Défis hebdomadaires &amp; Récompenses</h3><p class="sub">Gagne des XP et des pièces à chaque session, garde ta série active, débloque des avatars pour Mia et vise la première place du Top Amis chaque dimanche.</p></div>
     </div>
    </article>
    <article class="card home-difference-panel">
@@ -1559,7 +1559,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <p class="sub" id="flashcard-hint" style="margin-bottom:0">Clique pour voir la traduction</p>
         <p class="sub hide" id="flashcard-example"></p>
         <p class="vocab-example-fr hide" id="flashcard-example-fr"></p>
-        <button class="btn gold sm hide" id="flashcard-example-listen" type="button" onclick="listenCurrentFlashcardExample(event)" onkeydown="event.stopPropagation()">🔊 Écouter l’exemple de Yaya</button>
+        <button class="btn gold sm hide" id="flashcard-example-listen" type="button" onclick="listenCurrentFlashcardExample(event)" onkeydown="event.stopPropagation()">🔊 Écouter l’exemple de Mia</button>
    </div>
   </div>
   <div class="row" style="justify-content:center;margin-top:14px">
@@ -1714,7 +1714,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <div class="card">
   <span class="tag v">🪄 Quiz personnalisé</span>
   <h2>Transforme ton cours en quiz</h2>
-  <p class="sub">Colle ton texte de cours ou ajoute une photo de tes notes. Yaya analyse le document et prépare trois niveaux de quiz. Ton contenu sera utilisé par l’assistant de Zest pour créer les questions.</p>
+  <p class="sub">Colle ton texte de cours ou ajoute une photo de tes notes. Mia analyse le document et prépare trois niveaux de quiz. Ton contenu sera utilisé par l’assistant de Zest pour créer les questions.</p>
   <label for="ai-cours-photo" class="sub" style="display:block;margin:12px 0 6px"><b>📷 Photo de ton cours</b></label>
   <input class="inp" id="ai-cours-photo" type="file" accept="image/*" capture="environment">
   <div class="box center hide" id="ai-cours-photo-preview-box">
@@ -1726,7 +1726,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <label for="ai-cours-text" class="sub" style="display:block;margin-bottom:6px"><b>Ton texte de cours</b></label>
   <textarea class="inp" id="ai-cours-text" rows="8" placeholder="Colle ici ton cours…" style="resize:vertical"></textarea>
   <p id="ai-cours-feedback" class="msg" role="status" aria-live="polite"></p>
-  <button class="btn grad full" onclick="analyserFeuilleCours(null)">Générer mon quiz magique avec Yaya ✨</button>
+  <button class="btn grad full" onclick="analyserFeuilleCours(null)">Générer mon quiz magique avec Mia ✨</button>
  </div>
  <div id="ai-cours-quiz" aria-live="polite"></div>
 </section>
@@ -1890,8 +1890,8 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <button class="btn sm" id="ui-sounds-toggle" type="button" onclick="toggleUISounds()">🔈 Sons doux : désactivés</button>
   </div>
    <div style="margin-top:12px">
-    <label class="weather-setting-control" for="zest-weather-toggle"><input id="zest-weather-toggle" type="checkbox" onchange="setLocalWeatherEnabled(this.checked)"><span>Météo de Bruxelles pour Yaya</span></label>
-    <p class="sub" style="margin:5px 0 0">Tu peux activer ou couper cette option quand tu veux. Yaya t’encourage sans météo si elle est désactivée.</p>
+    <label class="weather-setting-control" for="zest-weather-toggle"><input id="zest-weather-toggle" type="checkbox" onchange="setLocalWeatherEnabled(this.checked)"><span>Météo de Bruxelles pour Mia</span></label>
+    <p class="sub" style="margin:5px 0 0">Tu peux activer ou couper cette option quand tu veux. Mia t’encourage sans météo si elle est désactivée.</p>
     <p class="msg" id="zest-weather-setting-status" role="status" aria-live="polite"></p>
     <div style="margin-top:14px">
      <button class="btn sm" type="button" onclick="restartWelcomeOnboarding()">Relancer le guide de bienvenue</button>
@@ -1943,7 +1943,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <div class="box"><small class="sub">ERREURS</small><h2 id="st-err" style="color:#f43f5e;font-size:30px">0</h2></div>
   </div>
   <section class="box" id="yaya-notebook" aria-labelledby="yaya-notebook-title">
-   <div class="row"><div><span class="tag a">📘 Carnet de Yaya</span><h3 id="yaya-notebook-title">Ton tableau de progrès</h3></div><span class="tag g">Mis à jour en direct</span></div>
+   <div class="row"><div><span class="tag a">📘 Carnet de Mia</span><h3 id="yaya-notebook-title">Ton tableau de progrès</h3></div><span class="tag g">Mis à jour en direct</span></div>
    <div class="yaya-learning-grid">
     <div class="yaya-learning-stat"><strong id="yaya-words-reviewed">0</strong><span class="sub">révisions réalisées</span></div>
     <div class="yaya-learning-stat"><strong id="yaya-login-streak">0 🔥</strong><span class="sub">jours consécutifs</span></div>
@@ -1954,14 +1954,14 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   </section>
   <section class="box" aria-labelledby="yaya-mix-title">
    <span class="tag v">⚡ Coaching actif</span><h3 id="yaya-mix-title">Le Mix du Jour</h3>
-   <p class="sub">Sept questions mélangées parmi tes mots de plusieurs thèmes. Yaya t’encourage à chaque étape.</p>
+   <p class="sub">Sept questions mélangées parmi tes mots de plusieurs thèmes. Mia t’encourage à chaque étape.</p>
    <button class="btn grad full" type="button" onclick="startYayaDailyMix()">Lancer le Mix du Jour 🚀</button>
    <div id="yaya-mix-game" class="hide" aria-live="polite"></div>
   </section>
   <section class="box" aria-labelledby="yaya-translator-title">
-   <span class="tag a">💬 Assistant de Yaya</span><h3 id="yaya-translator-title">Traduire un mot</h3>
+   <span class="tag a">💬 Assistant de Mia</span><h3 id="yaya-translator-title">Traduire un mot</h3>
    <div class="row"><input class="inp" id="yaya-translate-input" type="search" placeholder="Un mot en français ou en néerlandais…" style="margin:0;flex:1"><button class="btn" type="button" onclick="translateWithYaya()">Chercher</button></div>
-   <div class="yaya-translator-result" id="yaya-translator-result" role="status" aria-live="polite">Écris un mot et Yaya te donnera sa traduction et un exemple.</div>
+   <div class="yaya-translator-result" id="yaya-translator-result" role="status" aria-live="polite">Écris un mot et Mia te donnera sa traduction et un exemple.</div>
   </section>
   <section class="box" aria-labelledby="yaya-scans-title">
    <div class="row"><div><span class="tag v">🪄 Labo IA</span><h3 id="yaya-scans-title">Mes cours scannés</h3></div><button class="btn sm" type="button" onclick="switchTab('ai-cours')">Scanner un cours</button></div>
@@ -2054,14 +2054,14 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
   <div class="yaya-intro-mascot" aria-hidden="true">😃</div>
   <span class="tag a">Ta nouvelle mascotte</span>
   <h2 id="yaya-intro-title">Bienvenue dans l’aventure Zest !</h2>
-  <p class="yaya-intro-copy" id="yaya-intro-copy">Salut ! Moi c'est Yaya, ta petite mascotte sur-vitaminée ! Prêt à exploser les scores en néerlandais ? C'est parti !</p>
+  <p class="yaya-intro-copy" id="yaya-intro-copy">Salut ! Moi c'est Mia, ta petite mascotte sur-vitaminée ! Prête à exploser les scores en néerlandais ? C'est parti !</p>
   <button class="btn grad full" id="yaya-intro-start" type="button">C'est parti !</button>
  </div>
 </div>
 <div id="weather-consent-modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="weather-consent-title" aria-describedby="weather-consent-description" onclick="if(event.target===this)closeWeatherConsent()">
  <div class="mbox" style="max-width:560px">
-  <h2 id="weather-consent-title">Afficher la météo de Bruxelles avec Yaya ?</h2>
-  <p id="weather-consent-description" class="sub">Zest récupère la température et les conditions météo de Bruxelles auprès d’Open-Meteo pour adapter les phrases de Yaya. Aucune position de ton appareil n’est demandée ni envoyée.</p>
+  <h2 id="weather-consent-title">Afficher la météo de Bruxelles avec Mia ?</h2>
+  <p id="weather-consent-description" class="sub">Zest récupère la température et les conditions météo de Bruxelles auprès d’Open-Meteo pour adapter les phrases de Mia. Aucune position de ton appareil n’est demandée ni envoyée.</p>
   <p class="msg" id="weather-consent-status" role="status" aria-live="polite"></p>
   <div class="row" style="justify-content:flex-end;margin-top:18px">
    <button class="btn" type="button" onclick="declineLocalWeather()">Non merci</button>
@@ -2131,12 +2131,12 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    <ol class="zest-guide-steps">
     <li><strong>Parcours et programme secondaire</strong>Cap sur le vocabulaire rassemble les thèmes du CE1D et les bases du néerlandais. Le programme secondaire regroupe les chapitres publiés par ton professeur.</li>
     <li><strong>Flashcards et Dictionnaire</strong>Utilise les Flashcards pour mémoriser les mots. Dans le Dictionnaire, vérifie leur traduction, leurs exemples et leurs notes grammaticales.</li>
-    <li><strong>XP, Pièces et Top Amis</strong>Fais des exercices pour gagner des XP et des Pièces. Suis ta progression, équipe Yaya et compare ton score hebdomadaire avec tes amis.</li>
+    <li><strong>XP, Pièces et Top Amis</strong>Fais des exercices pour gagner des XP et des Pièces. Suis ta progression, équipe Mia et compare ton score hebdomadaire avec tes amis.</li>
    </ol>
   </section>
   <section class="zest-guide-panel hide" id="zest-guide-panel-tour" role="tabpanel" aria-labelledby="zest-guide-tab-tour" hidden>
    <h3>Lancer la visite guidée (3 étapes)</h3>
-   <p class="zest-guide-panel-copy sub">Trois bulles te montrent la navigation, tes objectifs du jour et ta progression avec Yaya.</p>
+   <p class="zest-guide-panel-copy sub">Trois bulles te montrent la navigation, tes objectifs du jour et ta progression avec Mia.</p>
    <button class="btn grad" type="button" onclick="launchZestGuideTour()">Lancer la visite guidée (3 étapes)</button>
   </section>
   <section class="zest-guide-panel hide" id="zest-guide-panel-level" role="tabpanel" aria-labelledby="zest-guide-tab-level" hidden>
@@ -2173,13 +2173,13 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <div id="yaya-energy-alert" class="yaya-energy-alert hide" role="status" aria-live="polite"></div>
 <div id="yaya-shop-modal" class="modal yaya-shop-modal hide" role="dialog" aria-modal="true" aria-labelledby="yaya-shop-title" onclick="if(event.target===this)closeYayaShop()">
  <div class="mbox" style="max-width:720px">
-  <div class="row"><div><span class="tag a">⚡ Énergie de Yaya</span><h2 id="yaya-shop-title">🍎 Boutique de Yaya</h2></div><span class="tag a" id="yaya-shop-coins">🪙 0 Pièces</span><button class="btn sm" type="button" onclick="closeYayaShop()" aria-label="Fermer la boutique">✕ Fermer</button></div>
-  <p class="sub">Dépense tes Pièces pour redonner de l’énergie à Yaya.</p>
+  <div class="row"><div><span class="tag a">⚡ Énergie de Mia</span><h2 id="yaya-shop-title">🍎 Boutique de Mia</h2></div><span class="tag a" id="yaya-shop-coins">🪙 0 Pièces</span><button class="btn sm" type="button" onclick="closeYayaShop()" aria-label="Fermer la boutique">✕ Fermer</button></div>
+  <p class="sub">Dépense tes Pièces pour redonner de l’énergie à Mia.</p>
   <p class="box" id="yaya-shop-balance" aria-live="polite"></p>
-  <div class="yaya-apple-reserve"><strong>🍎 Appels en réserve : <span id="yaya-apples-count">0</span></strong><span class="sub">Une pomme redonne de l’énergie à Yaya.</span></div>
+  <div class="yaya-apple-reserve"><strong>🍎 Appels en réserve : <span id="yaya-apples-count">0</span></strong><span class="sub">Une pomme redonne de l’énergie à Mia.</span></div>
   <div class="yaya-apple-actions">
    <button class="btn sm grad" id="yaya-buy-apple" type="button" onclick="buyYayaApple()">Acheter une pomme de réserve · 60 pièces</button>
-   <button class="btn sm" id="yaya-give-apple" type="button" onclick="giveYayaApple()">Donner une pomme à Yaya (appel)</button>
+   <button class="btn sm" id="yaya-give-apple" type="button" onclick="giveYayaApple()">Donner une pomme à Mia (appel)</button>
   </div>
   <div class="row" style="margin-top:10px">
    <button class="btn sm on" id="yaya-shop-food-tab" type="button" onclick="setYayaShopTab('food')">Nourriture</button>
@@ -2328,7 +2328,7 @@ function updateYayaMotionControl(){
  document.body.classList.toggle('yaya-animations-disabled',yayaMotionDisabled);
  var button=$('yaya-motion-toggle'),icon=$('yaya-motion-toggle-icon');if(!button)return;
  button.setAttribute('aria-pressed',String(!yayaMotionDisabled));
- button.title=yayaMotionDisabled?'Activer les animations de Yaya':'Désactiver les animations de Yaya';
+ button.title=yayaMotionDisabled?'Activer les animations de Mia':'Désactiver les animations de Mia';
  if(icon)icon.textContent=yayaMotionDisabled?'▶️':'⏸️';
 }
 function toggleYayaAnimations(){
@@ -2840,7 +2840,7 @@ async function generateMistakeAnalysis(){
   alert(missing);return;
  }
  if(button){button.disabled=true;button.textContent='Analyse en cours…';}
- if(feedback){feedback.textContent='Yaya analyse tes erreurs…';feedback.className='msg ok';feedback.dataset.pending='true';}
+ if(feedback){feedback.textContent='Mia analyse tes erreurs…';feedback.className='msg ok';feedback.dataset.pending='true';}
  try{
   var summary=active.slice().sort(function(a,b){return Number(b.lastSeenAt||0)-Number(a.lastSeenAt||0);}).slice(0,40).map(function(entry){return {subject:entry.subject,topic:entry.topic,question:entry.question,userAnswer:entry.userAnswer,correctAnswer:entry.correctAnswer,ruleExplanation:entry.ruleExplanation,occurrences:entry.occurrences};});
   var requestBody=JSON.stringify({systemInstruction:{parts:[{text:'Tu es un assistant pédagogique spécialisé en néerlandais pour des élèves du secondaire belge. À partir des erreurs réelles fournies, formule un diagnostic concis, explique les règles, puis propose un plan en 2 ou 3 étapes avec 3 exercices courts et leurs corrigés. N’invente pas de faits sur l’élève et réponds en français.'}]},contents:[{role:'user',parts:[{text:'Analyse ces erreurs de l’élève et propose une remédiation personnalisée :\n'+JSON.stringify(summary)}]}],generationConfig:{temperature:0.35}});
@@ -2850,11 +2850,11 @@ async function generateMistakeAnalysis(){
   var result=null;try{result=await response.json();}catch(parseError){result=null;}
   if(!response.ok)throw new Error(describeGeminiProxyError(response.status));
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
-  if(!text)throw new Error('Yaya n’a pas pu analyser tes erreurs. Réessaie dans quelques instants.');
+  if(!text)throw new Error('Mia n’a pas pu analyser tes erreurs. Réessaie dans quelques instants.');
   if(feedback){feedback.textContent=text;feedback.className='msg ok';feedback.dataset.pending='';}
  }catch(error){
   console.error('Échec de l’analyse IA des erreurs :',error);
-  var message='Yaya n’a pas pu terminer l’analyse : '+error.message;
+  var message='Mia n’a pas pu terminer l’analyse : '+error.message;
   if(feedback){feedback.textContent=message;feedback.className='msg';feedback.dataset.pending='';}
   alert(message);
  }finally{
@@ -2923,7 +2923,7 @@ function applyYayaProfileState(state){
 }
 async function spendYayaEnergy(amount,reason){
  if(window.zestFirebaseUser){
-  if(typeof window.zestFirebaseSpendYayaEnergy!=='function')throw new Error('Yaya ne peut pas vérifier son énergie pour le moment.');
+  if(typeof window.zestFirebaseSpendYayaEnergy!=='function')throw new Error('Mia ne peut pas vérifier son énergie pour le moment.');
   var state=await window.zestFirebaseSpendYayaEnergy(amount,reason);
   applyYayaProfileState(state);
   return;
@@ -3073,7 +3073,7 @@ function renderZestWeather(){
  if(label)label.textContent=hasWeather?brusselsWeather.word:(localWeatherEnabled?'Météo à actualiser':'Météo désactivée');
  if(temperature)temperature.textContent=hasWeather&&typeof brusselsWeather.temperature==='number'?Math.round(brusselsWeather.temperature)+' °C':'';
  if(actionLabel)actionLabel.textContent=localWeatherEnabled?'Actualiser la météo de Bruxelles':'Activer la météo de Bruxelles';
- if(action){action.setAttribute('aria-label',hasWeather?'Actualiser la météo de Bruxelles : '+brusselsWeather.word+(typeof brusselsWeather.temperature==='number'?' à '+Math.round(brusselsWeather.temperature)+' degrés':'')+'.':localWeatherEnabled?'Actualiser la météo de Bruxelles.':'Activer la météo de Bruxelles avec Yaya.');action.title=hasWeather?'Actualiser la météo de Bruxelles':localWeatherEnabled?'Actualiser la météo de Bruxelles':'Régler la météo de Bruxelles avec Yaya';}
+ if(action){action.setAttribute('aria-label',hasWeather?'Actualiser la météo de Bruxelles : '+brusselsWeather.word+(typeof brusselsWeather.temperature==='number'?' à '+Math.round(brusselsWeather.temperature)+' degrés':'')+'.':localWeatherEnabled?'Actualiser la météo de Bruxelles.':'Activer la météo de Bruxelles avec Mia.');action.title=hasWeather?'Actualiser la météo de Bruxelles':localWeatherEnabled?'Actualiser la météo de Bruxelles':'Régler la météo de Bruxelles avec Mia';}
  if(scene){
   var sceneType=hasWeather&&['sunny','cloudy','rainy','stormy','snowy','foggy'].indexOf(brusselsWeather.kind)>=0?brusselsWeather.kind:'cloudy';
   var timeOfDay=hasWeather&&['day','dusk','night'].indexOf(brusselsWeather.timeOfDay)>=0?brusselsWeather.timeOfDay:getWeatherTimeOfDay({});
@@ -3149,7 +3149,7 @@ function setLocalWeatherEnabled(enabled){
  var saved=writeWeatherStorage(WEATHER_ENABLED_KEY,'0');
  removeWeatherStorage(WEATHER_CACHE_KEY);
  renderZestWeather();
- setWeatherSettingStatus(saved?'Météo de Bruxelles désactivée. Yaya reste là pour t’encourager.':'Impossible d’enregistrer ce choix sur cet appareil. La météo reste désactivée.');
+ setWeatherSettingStatus(saved?'Météo de Bruxelles désactivée. Mia reste là pour t’encourager.':'Impossible d’enregistrer ce choix sur cet appareil. La météo reste désactivée.');
 }
 function declineLocalWeather(){
  var consentSaved=writeWeatherStorage(WEATHER_CONSENT_KEY,'denied');
@@ -3159,7 +3159,7 @@ function declineLocalWeather(){
  removeWeatherStorage(WEATHER_CACHE_KEY);
  closeWeatherConsent();
  renderZestWeather();
- setWeatherSettingStatus(consentSaved&&settingSaved?'Météo de Bruxelles désactivée. Yaya reste là pour t’encourager.':'Ton choix est appliqué, mais n’a pas pu être mémorisé sur cet appareil.');
+ setWeatherSettingStatus(consentSaved&&settingSaved?'Météo de Bruxelles désactivée. Mia reste là pour t’encourager.':'Ton choix est appliqué, mais n’a pas pu être mémorisé sur cet appareil.');
 }
 function authorizeLocalWeather(){
  var status=$('weather-consent-status'),button=$('weather-consent-accept');
@@ -3217,16 +3217,16 @@ async function loadLocalWeather(latitude,longitude,requestVersion){
   weatherRequestPending=false;
   renderZestWeather();
   renderHeaderProfile();
-  setWeatherSettingStatus(cached?'La météo de Bruxelles et la réaction de Yaya sont à jour.':'La météo est affichée, mais ne peut pas être gardée en mémoire sur cet appareil.');
+  setWeatherSettingStatus(cached?'La météo de Bruxelles et la réaction de Mia sont à jour.':'La météo est affichée, mais ne peut pas être gardée en mémoire sur cet appareil.');
   if(!showYayaIntroIfNeeded())showAvatarBubble(getAvatarGreeting(),5500);
  }catch(error){
   if(requestVersion!==weatherRequestVersion)return;
   weatherRequestPending=false;
-  console.error('Impossible de récupérer la météo de Bruxelles pour Yaya :',error);
+  console.error('Impossible de récupérer la météo de Bruxelles pour Mia :',error);
   brusselsWeather={word:'',emoji:'🌤️',temperature:null,kind:'cloudy',timeOfDay:'day',windSpeed:0,windDirection:0,precipitation:0};
   renderZestWeather();
   renderHeaderProfile();
-  setWeatherSettingStatus('La météo de Bruxelles est momentanément indisponible. Yaya reste là pour t’encourager.');
+  setWeatherSettingStatus('La météo de Bruxelles est momentanément indisponible. Mia reste là pour t’encourager.');
  }
 }
 function fetchBrusselsWeather(){
@@ -3257,9 +3257,9 @@ function renderYayaShop(preserveStatus){
  if(giveAppleButton)giveAppleButton.disabled=!user||!window.zestFirebaseUser||yayaAppleActionPending||apples<1;
  if(!holder||!balance||!status)return;
  holder.textContent='';
- balance.textContent='⚡ Énergie de Yaya : '+yayaEnergy+' / '+YAYA_ENERGY_MAX;
+ balance.textContent='⚡ Énergie de Mia : '+yayaEnergy+' / '+YAYA_ENERGY_MAX;
  if(coinBadge)coinBadge.textContent='🪙 '+(user?coins:'—')+' Pièces';
- if(!preserveStatus)status.textContent=user?(yayaEnergy>=YAYA_ENERGY_MAX?'Yaya est au maximum d’énergie.':"Choisis un en-cas pour recharger son énergie."):'Connecte-toi avec un compte élève pour utiliser tes Pièces.';
+ if(!preserveStatus)status.textContent=user?(yayaEnergy>=YAYA_ENERGY_MAX?'Mia est au maximum d’énergie.':"Choisis un en-cas pour recharger son énergie."):'Connecte-toi avec un compte élève pour utiliser tes Pièces.';
  yayaShopItems.forEach(function(item){
   var button=document.createElement('button'),emoji=document.createElement('span'),name=document.createElement('b'),details=document.createElement('span'),currentGain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
   button.type='button';button.className='btn yaya-shop-item';button.setAttribute('data-food-id',item.id);button.setAttribute('aria-label',item.emoji+' '+item.name+' : '+item.cost+' Pièces, recharge jusqu’à '+item.energy+' énergie');
@@ -3318,7 +3318,7 @@ function openYayaShop(){
  setYayaShopTab(yayaShopTab);
  if(window.zestFirebaseUser&&window.zestFirebaseGetYayaState){
   window.zestFirebaseGetYayaState().then(applyYayaProfileState).then(function(){renderYayaShop(true);}).catch(function(error){
-   console.error('Impossible de charger le solde de Pièces de Yaya :',error);
+   console.error('Impossible de charger le solde de Pièces de Mia :',error);
    var status=$('yaya-shop-status');if(status)status.textContent='Impossible d’actualiser ton solde. Vérifie ta connexion puis réessaie.';
   });
  }
@@ -3345,7 +3345,7 @@ async function buyYayaApple(){
 async function giveYayaApple(){
  var status=$('yaya-shop-status'),user=me();
  if(!user||!window.zestFirebaseUser||typeof window.zestFirebaseGiveAppleToYaya!=='function'){
-  if(status)status.textContent='Connecte-toi avec un compte élève pour donner une pomme à Yaya.';
+  if(status)status.textContent='Connecte-toi avec un compte élève pour donner une pomme à Mia.';
   return;
  }
  if(yayaAppleActionPending)return;
@@ -3355,9 +3355,9 @@ async function giveYayaApple(){
   var result=await window.zestFirebaseGiveAppleToYaya('apple-give-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
   applyYayaProfileState(result);
   showYayaEnergyMessage('Miam, une pomme ! Merci beaucoup !',5000);
-  if(status)status.textContent='Yaya te remercie : +'+(result.energyGained||0)+' énergie et beaucoup de joie !';
+  if(status)status.textContent='Mia te remercie : +'+(result.energyGained||0)+' énergie et beaucoup de joie !';
  }catch(error){
-  console.error('Impossible de donner une pomme à Yaya :',error);
+  console.error('Impossible de donner une pomme à Mia :',error);
   if(status)status.textContent='La pomme n’a pas pu être donnée. Vérifie ta connexion puis réessaie.';
  }finally{yayaAppleActionPending=false;renderYayaShop(true);}
 }
@@ -3369,7 +3369,7 @@ async function buyYayaFood(itemId){
   return;
  }
  var coins=yayaCoinsBalance,gain=Math.min(item.energy,YAYA_ENERGY_MAX-yayaEnergy);
- if(gain<=0){if(status)status.textContent='Yaya est déjà au maximum d’énergie !';return;}
+ if(gain<=0){if(status)status.textContent='Mia est déjà au maximum d’énergie !';return;}
  if(coins<item.cost){if(status)status.textContent='Il te faut '+item.cost+' Pièces pour acheter '+item.name+'.';return;}
  if(yayaFoodPurchasePending)return;
  yayaFoodPurchasePending=true;
@@ -3379,10 +3379,10 @@ async function buyYayaFood(itemId){
   var result=await window.zestFirebasePurchaseYayaFood(item.id,'yaya-'+Date.now().toString(36)+'-'+purchaseNonce);
   applyYayaProfileState(result);
   animateYayaMeal(item);
-  if(status)status.textContent='Miam ! Yaya a repris '+result.energyGained+' énergie. Achat : '+item.name+' ('+item.cost+' Pièces).';
+  if(status)status.textContent='Miam ! Mia a repris '+result.energyGained+' énergie. Achat : '+item.name+' ('+item.cost+' Pièces).';
  }catch(error){
-  console.error('Achat de nourriture pour Yaya refusé :',error);
-  if(status)status.textContent=error&&error.code==='failed-precondition'?'Achat impossible : vérifie ton solde de Pièces et l’énergie de Yaya.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis actualise le solde avant de réessayer.';
+  console.error('Achat de nourriture pour Mia refusé :',error);
+  if(status)status.textContent=error&&error.code==='failed-precondition'?'Achat impossible : vérifie ton solde de Pièces et l’énergie de Mia.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis actualise le solde avant de réessayer.';
  }finally{
   yayaFoodPurchasePending=false;
   renderYayaShop(true);
@@ -3424,7 +3424,7 @@ function renderHeaderProfile(){
  updateStudentStreak();
  if(greeting)updateYayaGreeting();
  if(auth)auth.classList.toggle('hide',!!session);
- if(avatar){avatar.classList.toggle('is-online',!!session);avatar.classList.toggle('is-offline',!session);avatar.setAttribute('aria-label','Yaya, la mascotte de Zest, '+(session?'en ligne':'hors ligne'));avatar.title=session?'Yaya est en ligne':'Yaya est hors ligne';}
+ if(avatar){avatar.classList.toggle('is-online',!!session);avatar.classList.toggle('is-offline',!session);avatar.setAttribute('aria-label','Mia, la mascotte de Zest, '+(session?'en ligne':'hors ligne'));avatar.title=session?'Mia est en ligne':'Mia est hors ligne';}
  if(homePresence){homePresence.textContent=session?'🟢 En ligne':'🌙 Hors ligne';homePresence.className='tag '+(session?'g':'v');}
  var homeTitle=$('home-profile-title'),homeCopy=$('home-profile-copy');
  if(homeTitle)homeTitle.textContent=stu?'Mon profil & paramètres':tch?'Espace professeur':dir?'Espace direction':firebaseUser?'Mon compte':'Connexion et profil';
@@ -3445,7 +3445,7 @@ function updateStudentStreak(){
 }
 var headerAvatar=$('header-avatar');
 if(headerAvatar){
- headerAvatar.tabIndex=0;headerAvatar.setAttribute('role','button');headerAvatar.setAttribute('aria-label','Caresser Yaya');
+ headerAvatar.tabIndex=0;headerAvatar.setAttribute('role','button');headerAvatar.setAttribute('aria-label','Caresser Mia');
  function petYaya(){
   if(yayaEnergy<50){showYayaEnergyMessage('Une petite collation me ferait du bien !',4500);return;}
   if(isYayaAnimationEnabled()){headerAvatar.classList.remove('is-winking');void headerAvatar.offsetWidth;headerAvatar.classList.add('is-winking');}
@@ -3471,7 +3471,7 @@ var YAYA_INTRO_KEY='yaya_intro_seen';
 function showYayaIntroIfNeeded(){
  var modal=$('yaya-intro-modal');if(!modal)return false;
  try{if(localStorage.getItem(YAYA_INTRO_KEY)==='true')return false;}
- catch(error){console.error('Impossible de vérifier la première visite de Yaya :',error);}
+ catch(error){console.error('Impossible de vérifier la première visite de Mia :',error);}
  modal.classList.remove('hide');
  return true;
 }
@@ -4101,7 +4101,7 @@ function startCustomGrammarQuiz(){
    try{await spendYayaEnergy(hintCost,'grammarHint');}
    catch(error){
     console.error('Dépense d’énergie pour un indice refusée :',error);
-    hintFeedback.textContent='Impossible de confirmer la dépense d’énergie. Réessaie après avoir actualisé Yaya.';
+    hintFeedback.textContent='Impossible de confirmer la dépense d’énergie. Réessaie après avoir actualisé Mia.';
     hintButton.disabled=false;return;
    }
    grammarQuizHintsUsed++;
@@ -4195,7 +4195,7 @@ if(aiCoursPhotoInput)aiCoursPhotoInput.addEventListener('change',function(){
  if(box)box.classList.remove('hide');
  if(name)name.textContent=file.name+' · '+Math.max(1,Math.round(file.size/1024))+' Ko';
  if(analyze)analyze.disabled=false;
- if(feedback){feedback.textContent='Aperçu prêt. Lance l’analyse avec Yaya.';feedback.className='msg ok';}
+ if(feedback){feedback.textContent='Aperçu prêt. Lance l’analyse avec Mia.';feedback.className='msg ok';}
 });
 
 async function analyzeAICoursePhoto(){
@@ -4222,7 +4222,7 @@ function renderAICourseLoading(output){
  card.className='card center';
  loading.className='yaya-ai-loading';loading.setAttribute('role','status');loading.setAttribute('aria-live','polite');
  mascot.className='mascot';mascot.setAttribute('aria-hidden','true');mascot.textContent='😃';
- text.textContent='Laisse-moi lire ça... Yaya analyse ta feuille';
+ text.textContent='Laisse-moi lire ça... Mia analyse ta feuille';
  dots.className='loading-dots';dots.setAttribute('aria-hidden','true');
  loading.appendChild(mascot);loading.appendChild(text);loading.appendChild(dots);card.appendChild(loading);
  for(var i=0;i<3;i++){var line=document.createElement('div');line.className='skeleton-line';line.setAttribute('aria-hidden','true');card.appendChild(line);}
@@ -4300,10 +4300,10 @@ async function analyserFeuilleCours(imageFile){
   if(feedback){feedback.textContent='Le fichier choisi n’est pas une image prise en charge.';feedback.className='msg';}
   return;
  }
- if(feedback){feedback.textContent='Yaya prépare la lecture de ton cours…';feedback.className='msg ok';}
+ if(feedback){feedback.textContent='Mia prépare la lecture de ton cours…';feedback.className='msg ok';}
  renderAICourseLoading(output);
  try{
-  var systemPrompt='Tu es Yaya, le professeur virtuel de l’application Zest. Ton rôle est d’aider des élèves de l’enseignement secondaire belge (niveau 3e année technique/générale) à apprendre le néerlandais. RÈGLES STRICTES : 1. Analyse l’image ou le texte du cours fourni par l’élève. 2. Identifie les règles de grammaire (ex: rejet du verbe avec omdat, verbes irréguliers) et le vocabulaire clé du document. 3. Génère un quiz sur mesure structuré en 3 modes : RAPIDE (Échauffement) : exactement 3 questions QCM très simples sur le vocabulaire pur ; MOYEN (Entraînement) : exactement 3 phrases à trous pour tester la grammaire et le contexte ; DIFFICILE (Défi) : exactement 2 questions pièges ou de traduction (Français -> Néerlandais) nécessitant de la réflexion. 4. Réponds UNIQUEMENT en JSON valide, sans Markdown ni autre texte, selon exactement cette structure : {"rapide":[{"question":"...","options":["...","...","...","..."],"reponse":"..."}],"moyen":[{"question":"...","options":["...","...","...","..."],"reponse":"..."}],"difficile":[{"question":"...","options":[],"reponse":"..."}]}. Pour les QCM, la réponse doit être identique à l’une des options. Pour les questions difficiles à réponse libre, laisse options vide et fournis reponse comme réponse attendue.';
+  var systemPrompt='Tu es Mia, la professeure virtuelle de l’application Zest. Ton rôle est d’aider des élèves de l’enseignement secondaire belge (niveau 3e année technique/générale) à apprendre le néerlandais. RÈGLES STRICTES : 1. Analyse l’image ou le texte du cours fourni par l’élève. 2. Identifie les règles de grammaire (ex: rejet du verbe avec omdat, verbes irréguliers) et le vocabulaire clé du document. 3. Génère un quiz sur mesure structuré en 3 modes : RAPIDE (Échauffement) : exactement 3 questions QCM très simples sur le vocabulaire pur ; MOYEN (Entraînement) : exactement 3 phrases à trous pour tester la grammaire et le contexte ; DIFFICILE (Défi) : exactement 2 questions pièges ou de traduction (Français -> Néerlandais) nécessitant de la réflexion. 4. Réponds UNIQUEMENT en JSON valide, sans Markdown ni autre texte, selon exactement cette structure : {"rapide":[{"question":"...","options":["...","...","...","..."],"reponse":"..."}],"moyen":[{"question":"...","options":["...","...","...","..."],"reponse":"..."}],"difficile":[{"question":"...","options":[],"reponse":"..."}]}. Pour les QCM, la réponse doit être identique à l’une des options. Pour les questions difficiles à réponse libre, laisse options vide et fournis reponse comme réponse attendue.';
   if(text)parts.push({text:'Texte du cours fourni par l’élève :\n'+text});
   if(imageFile)parts.push({inlineData:await prepareImageForUpload(imageFile)});
   var requestBody=JSON.stringify({
@@ -4325,13 +4325,13 @@ async function analyserFeuilleCours(imageFile){
    console.error('Réponse d’erreur du proxy d’analyse (HTTP '+response.status+') :',result);
    throw new Error(describeGeminiProxyError(response.status));
   }
-  if(!result)throw new Error('Yaya n’a pas pu lire ton cours. Réessaie dans quelques instants.');
+  if(!result)throw new Error('Mia n’a pas pu lire ton cours. Réessaie dans quelques instants.');
   var generatedText=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('');
-  if(!generatedText)throw new Error('Yaya n’a pas pu préparer de quiz. Réessaie dans quelques instants.');
-  var modes;try{modes=JSON.parse(generatedText);}catch(parseError){throw new Error('Yaya n’a pas pu préparer ce quiz. Réessaie dans quelques instants.');}
+  if(!generatedText)throw new Error('Mia n’a pas pu préparer de quiz. Réessaie dans quelques instants.');
+  var modes;try{modes=JSON.parse(generatedText);}catch(parseError){throw new Error('Mia n’a pas pu préparer ce quiz. Réessaie dans quelques instants.');}
   ['rapide','moyen','difficile'].forEach(function(key){
    var expected=key==='difficile'?2:3;
-   if(!Array.isArray(modes[key])||modes[key].length!==expected)throw new Error('Yaya n’a pas préparé les questions attendues. Réessaie.');
+   if(!Array.isArray(modes[key])||modes[key].length!==expected)throw new Error('Mia n’a pas préparé les questions attendues. Réessaie.');
    modes[key]=modes[key].map(function(item){
     var answer=item&&String(item.reponse||item.answer||'').trim();
     var question=item&&String(item.question||item.prompt||'').trim();
@@ -4344,11 +4344,11 @@ async function analyserFeuilleCours(imageFile){
   aiCoursGeneratedModes=modes;
   saveYayaScannedCourse(modes,text||'');
   if(typeof window.updateTrophyProgress==='function')window.updateTrophyProgress(function(u){u.customAIQuizzes=(u.customAIQuizzes||0)+1;});
-  if(feedback){feedback.textContent='Yaya a préparé tes trois niveaux de quiz. Choisis par quoi commencer !';feedback.className='msg ok';}
+  if(feedback){feedback.textContent='Mia a préparé tes trois niveaux de quiz. Choisis par quoi commencer !';feedback.className='msg ok';}
   renderAICourseModes(modes);
  }catch(error){
   console.error('Erreur pendant l’analyse Gemini du cours :',error);
-  if(feedback){feedback.textContent='Yaya n’a pas pu analyser le cours : '+error.message;feedback.className='msg';}
+  if(feedback){feedback.textContent='Mia n’a pas pu analyser le cours : '+error.message;feedback.className='msg';}
   if(output)output.textContent='';
  }
 }
@@ -4357,7 +4357,7 @@ function renderAICourseModes(modes){
  var output=$('ai-cours-quiz');if(!output)return;
  output.textContent='';
  var card=document.createElement('div'),heading=document.createElement('h2'),copy=document.createElement('p'),row=document.createElement('div');
- card.className='card';heading.textContent='Choisis ton niveau';copy.className='sub';copy.textContent='Yaya a préparé trois parcours à partir de ton cours.';
+ card.className='card';heading.textContent='Choisis ton niveau';copy.className='sub';copy.textContent='Mia a préparé trois parcours à partir de ton cours.';
  row.className='opts';
  [{id:'rapide',label:'⚡ RAPIDE — Échauffement'},{id:'moyen',label:'🎯 MOYEN — Entraînement'},{id:'difficile',label:'🔥 DIFFICILE — Défi'}].forEach(function(mode){
   var button=document.createElement('button');button.type='button';button.className='btn grad';button.textContent=mode.label;button.setAttribute('data-ai-mode',mode.id);
@@ -4696,7 +4696,7 @@ function renderYayaNotebook(user){
   var lookup={};W.forEach(function(word){lookup[vocabularyFavoriteKey(word[0])]=word;});
   var hardest=entries.filter(function(item){return item.lapses>0;}).sort(function(a,b){return b.lapses-a.lapses||a.repetitions-b.repetitions;}).slice(0,3);
   priority.textContent='';
-  if(!hardest.length){var empty=document.createElement('p');empty.className='sub';empty.textContent='Pas encore de difficulté repérée : révise quelques cartes avec « Bof » ou « Je ne savais pas » et Yaya préparera ses conseils.';priority.appendChild(empty);}
+  if(!hardest.length){var empty=document.createElement('p');empty.className='sub';empty.textContent='Pas encore de difficulté repérée : révise quelques cartes avec « Bof » ou « Je ne savais pas » et Mia préparera ses conseils.';priority.appendChild(empty);}
   hardest.forEach(function(item){
    var word=lookup[item.key],row=document.createElement('div'),term=document.createElement('span'),count=document.createElement('span');
    row.className='yaya-priority-item';term.textContent=word?word[0]+' — '+word[1]:item.key;count.className='tag r';count.textContent=item.lapses+' à revoir';
@@ -4737,7 +4737,7 @@ function renderYayaDailyMixQuestion(){
    if(state.answered)return;
    state.answered=true;var correct=option===question.fr,topic=question.topics&&question.topics[0]||'Vocabulaire',subject=/animal|dieren/i.test(topic)?'Vocabulaire — Les Animaux':'Vocabulaire — '+topic,mistakeQuestion='Que signifie « '+question.nl+' » ?';if(correct){state.score++;resolveUserMistake(subject,topic,mistakeQuestion);}else recordUserMistake({subject:subject,topic:topic,question:mistakeQuestion,userAnswer:option,correctAnswer:question.fr,ruleExplanation:'Associe le mot néerlandais « '+question.nl+' » à sa traduction française.'});
    choices.querySelectorAll('button').forEach(function(choice){choice.disabled=true;if(choice.textContent===question.fr)choice.classList.add('correct');else if(choice===button)choice.classList.add('wrong');});
-   feedback.textContent=correct?'🥳 Oui, bien joué ! — Yaya':'😬 Presque : « '+question.nl+' » veut dire « '+question.fr+' ».';
+   feedback.textContent=correct?'🥳 Oui, bien joué ! — Mia':'😬 Presque : « '+question.nl+' » veut dire « '+question.fr+' ».';
    showAvatarBubble(correct?'Yeah ! Tu assures !':'Pas grave, on apprend en se trompant !',2600);
    var next=document.createElement('button');next.className='btn grad';next.textContent=state.index+1===state.questions.length?'Voir mon résultat':'Question suivante →';next.onclick=function(){state.index++;state.answered=false;renderYayaDailyMixQuestion();};panel.appendChild(next);
   };
@@ -4761,8 +4761,8 @@ function translateWithYaya(){
  output.textContent='';
  var face=document.createElement('span'),message=document.createElement('p');
  face.textContent='😃';face.setAttribute('aria-hidden','true');message.style.margin='0';
- if(match)message.textContent='Yaya explique : « '+match[0]+' » signifie « '+match[1]+' ». Catégorie : '+match[2]+'. Exemple : '+(match[3]||'À toi de créer une phrase !');
- else message.textContent='Yaya n’a pas trouvé « '+input.value.trim()+' » dans le dictionnaire. Essaie un autre mot ou une autre orthographe.';
+ if(match)message.textContent='Mia explique : « '+match[0]+' » signifie « '+match[1]+' ». Catégorie : '+match[2]+'. Exemple : '+(match[3]||'À toi de créer une phrase !');
+ else message.textContent='Mia n’a pas trouvé « '+input.value.trim()+' » dans le dictionnaire. Essaie un autre mot ou une autre orthographe.';
  output.appendChild(face);output.appendChild(message);
  if(match)showAvatarBubble('J’ai trouvé ! « '+match[0]+' » = « '+match[1]+' ».',4000);
 }
@@ -5855,7 +5855,7 @@ function showLifeReviewGate(){
  if(flip){flip.classList.remove('hide');flip.disabled=false;}
  if(restore)restore.classList.add('hide');
  if(restoreTwo)restoreTwo.classList.add('hide');
- if(status)status.textContent='Énergie de Yaya : '+yayaEnergy+' ⚡. Il faut 30 ⚡ pour 1 cœur ou 20 ⚡ pour 2 cœurs.';
+ if(status)status.textContent='Énergie de Mia : '+yayaEnergy+' ⚡. Il faut 30 ⚡ pour 1 cœur ou 20 ⚡ pour 2 cœurs.';
  gate.classList.remove('hide');
 }
 function flipLifeReview(){
@@ -5873,7 +5873,7 @@ async function restoreQuizLife(heartCount){
  var hearts=heartCount===2?2:1,cost=hearts===2?YAYA_QUIZ_TWO_LIVES_COST:YAYA_QUIZ_LIFE_COST;
  if(yayaEnergy<cost){
   var status=$('life-review-status');
-  if(status)status.textContent='Pas assez d’énergie : il faut '+cost+' ⚡ pour récupérer '+hearts+' cœur'+(hearts>1?'s':'')+'. Yaya en a '+yayaEnergy+' ; quitte le quiz pour aller la recharger.';
+  if(status)status.textContent='Pas assez d’énergie : il faut '+cost+' ⚡ pour récupérer '+hearts+' cœur'+(hearts>1?'s':'')+'. Mia en a '+yayaEnergy+' ; quitte le quiz pour aller la recharger.';
   return;
  }
  restoringQuizLife=true;
@@ -6014,11 +6014,11 @@ var W = [
  ['De map','Le classeur','École','Mijn map ligt in mijn rugzak.'],
  ['De stift','Le marqueur','École','Ik schrijf met een stift op het bord.'],
  ['De rekenmachine','La calculatrice','École','De rekenmachine ligt op de tafel.'],
- ['Het weer','La météo','Météo','Yaya kijkt naar het weer.'],
+ ['Het weer','La météo','Météo','Mia kijkt naar het weer.'],
  ['Zonnig','Ensoleillé','Météo','Vandaag is het zonnig.'],
  ['Bewolkt','Nuageux','Météo','Het is bewolkt buiten.'],
- ['Regenen','Pleuvoir','Météo','Het gaat regenen, Yaya neemt een paraplu.'],
- ['Sneeuwen','Neiger','Météo','Yaya houdt van sneeuw.'],
+ ['Regenen','Pleuvoir','Météo','Het gaat regenen, Mia neemt een paraplu.'],
+ ['Sneeuwen','Neiger','Météo','Mia houdt van sneeuw.'],
  ['De regen','La pluie','Météo','Ik hou niet van regen.'],
  ['De zon','Le soleil','Météo','Vandaag schijnt de zon mooi.'],
  ['De wind','Le vent','Météo','Er is veel wind vandaag.'],
@@ -6101,51 +6101,51 @@ var W = [
  ['Aan het + Infinitief','Être en train de (Forme progressive)','Grammaire',"Ik ben aan het schrijven (Je suis en train d'écrire)."],
  ['Staan, Zitten, Liggen, Hangen','Verbes de position','Grammaire','Er staat een jongen voor de deur (Il y a un garçon debout devant la porte).'],
  // === HABITUDES SCOLAIRES (Fiche 1) ===
- ['Opletten','Faire attention','Vocabulaire','Yaya let altijd goed op in de klas.'],
- ['Spieken','Tricher (copier)','Vocabulaire','Yaya maakt geen spiekbriefjes en spiekt nooit.'],
- ['Zijn best doen','Faire de son mieux','Vocabulaire','Yaya doet altijd zijn best om een goed rapport te krijgen.'],
- ['Babbelen','Bavarder','Vocabulaire','Yaya babbelt nooit met zijn buur.'],
+ ['Opletten','Faire attention','Vocabulaire','Mia let altijd goed op in de klas.'],
+ ['Spieken','Tricher (copier)','Vocabulaire','Mia maakt geen spiekbriefjes en spiekt nooit.'],
+ ['Zijn best doen','Faire de son mieux','Vocabulaire','Mia doet altijd haar best om een goed rapport te krijgen.'],
+ ['Babbelen','Bavarder','Vocabulaire','Mia babbelt nooit met haar buur.'],
  // === BONNES RÉSOLUTIONS : TE + INF (Fiche 2) ===
- ['Van plan zijn om... te',"Avoir l'intention de",'Grammaire','Yaya is van plan om meer te werken.'],
- ['Proberen te','Essayer de','Grammaire','Yaya zal proberen om zich respectvol te gedragen.'],
- ['Beslissen te','Décider de','Grammaire','Yaya heeft beslist om zijn klasgenoten te helpen.'],
+ ['Van plan zijn om... te',"Avoir l'intention de",'Grammaire','Mia is van plan om meer te werken.'],
+ ['Proberen te','Essayer de','Grammaire','Mia zal proberen om zich respectvol te gedragen.'],
+ ['Beslissen te','Décider de','Grammaire','Mia heeft beslist om haar klasgenoten te helpen.'],
  // === INTELLIGENCES & STRESS (Fiches 3 & 4) ===
- ['Taalknap','Doué en langues','Vocabulaire','Yaya is heel taalknap en houdt van lezen.'],
- ['Gestrest zijn','Être stressé','Vocabulaire','Yaya is gestrest als hij examens moet afleggen.'],
- ['Tot rust komen','Se détendre','Vocabulaire','Om beter met stress om te gaan, rust Yaya uit en doet hij aan sport.'],
- ['Hulp vragen',"Demander de l'aide",'Vocabulaire','Yaya vraagt hulp aan zijn leraren.'],
+ ['Taalknap','Doué en langues','Vocabulaire','Mia is heel taalknap en houdt van lezen.'],
+ ['Gestrest zijn','Être stressée','Vocabulaire','Mia is gestrest als ze examens moet afleggen.'],
+ ['Tot rust komen','Se détendre','Vocabulaire','Om beter met stress om te gaan, rust Mia uit en doet ze aan sport.'],
+ ['Hulp vragen',"Demander de l'aide",'Vocabulaire','Mia vraagt hulp aan haar leraren.'],
  // === ÉMOTIONS ET OMDAT (Fiche 5) ===
- ['Nieuwsgierig','Curieux','Vocabulaire','Yaya was nieuwsgierig bij het begin van het schooljaar.'],
- ['Zenuwachtig','Nerveux','Vocabulaire','Yaya was zenuwachtig, omdat hij nieuwe klasgenoten had.'],
- ['Omdat (rappel)','Parce que (Rejet du verbe)','Grammaire','Yaya was blij, omdat hij zijn vrienden wilde terugzien.'],
+ ['Nieuwsgierig','Curieux','Vocabulaire','Mia was nieuwsgierig bij het begin van het schooljaar.'],
+ ['Zenuwachtig','Nerveuse','Vocabulaire','Mia was zenuwachtig, omdat ze nieuwe klasgenoten had.'],
+ ['Omdat (rappel)','Parce que (Rejet du verbe)','Grammaire','Mia was blij, omdat ze haar vrienden wilde terugzien.'],
  // === LE PROF IDEAL (Fiche 6) ===
- ['Steunen','Soutenir','Vocabulaire','De ideale leerkracht steunt Yaya en luistert naar hem.'],
- ['Uitdagen','Mettre au défi','Vocabulaire','Een goede leerkracht daagt Yaya uit en motiveert hem.'],
+ ['Steunen','Soutenir','Vocabulaire','De ideale leerkracht steunt Mia en luistert naar haar.'],
+ ['Uitdagen','Mettre au défi','Vocabulaire','Een goede leerkracht daagt Mia uit en motiveert haar.'],
  // === L’ÉCOLE DE RÊVE : ZOUDEN (Fiche 7) ===
- ['Zouden','Conditionnel (Seraient/Voudraient)','Grammaire','In de droomschool van Yaya, zouden de lessen om 10 uur beginnen.'],
+ ['Zouden','Conditionnel (Seraient/Voudraient)','Grammaire','In de droomschool van Mia, zouden de lessen om 10 uur beginnen.'],
  ['Vrij hebben','Avoir congé / Être libre','Vocabulaire','We zouden elke namiddag vrij hebben.'],
  // === LA MALADIE (Ziekte) ===
- ['Zich niet goed voelen','Ne pas se sentir bien','Maladie','Yaya voelt zich vandaag niet goed.'],
- ['De keelpijn','Le mal de gorge','Maladie','Yaya heeft keelpijn omdat hij te veel heeft gezongen.'],
- ['Hoesten','Tousser','Maladie','Yaya stopt niet met hoesten.'],
- ['De koorts','La fièvre','Maladie','Oei, Yaya heeft hoge koorts!'],
- ['De temperatuur meten','Prendre / mesurer la température','Maladie','De dokter meet de temperatuur van Yaya.'],
- ['Honger hebben','Avoir faim','Maladie','Zelfs als hij ziek is, heeft Yaya honger.'],
- ['Moe zijn','Être fatigué','Maladie','Yaya is heel moe en wil slapen.'],
- ['Besluiten','Décider','Maladie','Yaya besluit in bed te blijven.'],
- ['Een afspraak maken','Prendre rendez-vous','Maladie','Yaya moet een afspraak maken bij de dokter.'],
- ['De huisarts','Le médecin généraliste','Maladie','De huisarts zegt dat Yaya moet rusten.'],
- ['Vertellen','Raconter / expliquer','Maladie','Yaya vertelt wat hij heeft gegeten.'],
- ['Wat er aan de hand is','Ce qui se passe / quel est le problème','Maladie','De dokter vraagt wat er aan de hand is met Yaya.'],
- ['Een vraag stellen','Poser une question','Maladie','Yaya stelt een vraag aan de verpleegster.'],
- ['Sinds wanneer','Depuis quand','Maladie','Sinds wanneer ben je ziek, Yaya?'],
- ['Pijn hebben','Avoir mal','Maladie','Yaya heeft overal pijn.'],
- ['Slikken','Avaler','Maladie','Yaya kan zijn pillen niet slikken.'],
- ['Onderzoeken','Examiner','Maladie','De dokter onderzoekt de oren van Yaya.'],
- ['De keel','La gorge','Maladie','Yaya heeft een rode keel.'],
- ['De longen','Les poumons','Maladie','De longen van Yaya zijn perfect.'],
- ['Luisteren naar','Écouter','Maladie','De arts luistert naar het hart van Yaya.'],
- ['Opnieuw','De nouveau','Maladie','Oh nee, Yaya is opnieuw ziek!']
+ ['Zich niet goed voelen','Ne pas se sentir bien','Maladie','Mia voelt zich vandaag niet goed.'],
+ ['De keelpijn','Le mal de gorge','Maladie','Mia heeft keelpijn omdat ze te veel heeft gezongen.'],
+ ['Hoesten','Tousser','Maladie','Mia stopt niet met hoesten.'],
+ ['De koorts','La fièvre','Maladie','Oei, Mia heeft hoge koorts!'],
+ ['De temperatuur meten','Prendre / mesurer la température','Maladie','De dokter meet de temperatuur van Mia.'],
+ ['Honger hebben','Avoir faim','Maladie','Zelfs als ze ziek is, heeft Mia honger.'],
+ ['Moe zijn','Être fatiguée','Maladie','Mia is heel moe en wil slapen.'],
+ ['Besluiten','Décider','Maladie','Mia besluit in bed te blijven.'],
+ ['Een afspraak maken','Prendre rendez-vous','Maladie','Mia moet een afspraak maken bij de dokter.'],
+ ['De huisarts','Le médecin généraliste','Maladie','De huisarts zegt dat Mia moet rusten.'],
+ ['Vertellen','Raconter / expliquer','Maladie','Mia vertelt wat ze heeft gegeten.'],
+ ['Wat er aan de hand is','Ce qui se passe / quel est le problème','Maladie','De dokter vraagt wat er aan de hand is met Mia.'],
+ ['Een vraag stellen','Poser une question','Maladie','Mia stelt een vraag aan de verpleegster.'],
+ ['Sinds wanneer','Depuis quand','Maladie','Sinds wanneer ben je ziek, Mia?'],
+ ['Pijn hebben','Avoir mal','Maladie','Mia heeft overal pijn.'],
+ ['Slikken','Avaler','Maladie','Mia kan haar pillen niet slikken.'],
+ ['Onderzoeken','Examiner','Maladie','De dokter onderzoekt de oren van Mia.'],
+ ['De keel','La gorge','Maladie','Mia heeft een rode keel.'],
+ ['De longen','Les poumons','Maladie','De longen van Mia zijn perfect.'],
+ ['Luisteren naar','Écouter','Maladie','De arts luistert naar het hart van Mia.'],
+ ['Opnieuw','De nouveau','Maladie','Oh nee, Mia is opnieuw ziek!']
 ];
 
 var CE1D_VOCAB_CATEGORY='Cap sur le vocabulaire (CE1D)';
@@ -6798,7 +6798,7 @@ var BADGES=[
  makeTrophy('score5000','👑','Légende de Zest','Atteindre 5 000 XP',5000,function(u){return trophyCount(u,'totalScore');}),
  makeTrophy('shop8','💎','VIP Boutique','Acheter 8 articles dans la boutique',8,function(u){return trophyCount(u,'shopPurchases');}),
  makeTrophy('relooking','🎨','Relooking','Activer un dégradé ou un style de caractères',1,function(u){return u&&u.styleActivated?1:0;}),
- makeTrophy('yaya1','🤖','Apprenti de Yaya','Générer 1 quiz personnalisé avec l\'IA',1,function(u){return trophyCount(u,'customAIQuizzes');}),
+ makeTrophy('yaya1','🤖','Apprenti de Mia','Générer 1 quiz personnalisé avec l\'IA',1,function(u){return trophyCount(u,'customAIQuizzes');}),
  makeTrophy('yaya5','🪄','Génie de l\'IA','Générer 5 quiz personnalisés avec l\'IA',5,function(u){return trophyCount(u,'customAIQuizzes');}),
  makeTrophy('dict25','✍️','Plume d\'argent','Réussir 25 dictées',25,function(u){return trophyCount(u,'dicteeOK');}),
  makeTrophy('conj25','🔤','Roi de la Conjugaison','Réussir 25 exercices de conjugaison',25,function(u){return trophyCount(u,'conjExercises');}),
@@ -6873,7 +6873,7 @@ function vocabSpk(){
   if(!exampleCell||exampleCell.querySelector('.yaya-example-spk'))continue;
   var exampleText=exampleCell.textContent.replace(/[«»]/g,'').trim();
   if(/\bYaya\b/i.test(exampleText)){
-   var exampleButton=mk(exampleText);exampleButton.classList.add('yaya-example-spk');exampleButton.setAttribute('aria-label','Écouter la phrase de Yaya');exampleCell.appendChild(exampleButton);
+   var exampleButton=mk(exampleText);exampleButton.classList.add('yaya-example-spk');exampleButton.setAttribute('aria-label','Écouter la phrase de Mia');exampleCell.appendChild(exampleButton);
   }
  }
 }
@@ -9728,7 +9728,7 @@ setInterval(updateFriendRoundCountdown,60000);
     if (!Number.isSafeInteger(xpBalance) || xpBalance < 0
         || !Number.isSafeInteger(coins) || coins < 0
         || !Number.isSafeInteger(yayaEnergy) || yayaEnergy < 0 || yayaEnergy > YAYA_ENERGY_LIMIT) {
-      throw yayaOperationError("failed-precondition", "Le solde ou l’énergie de Yaya est invalide.");
+      throw yayaOperationError("failed-precondition", "Le solde ou l’énergie de Mia est invalide.");
     }
     return { xpBalance: xpBalance, coins: coins, yayaEnergy: yayaEnergy };
   }
@@ -9829,7 +9829,7 @@ setInterval(updateFriendRoundCountdown,60000);
       }
       const energyGained = Math.min(item.energy, YAYA_ENERGY_LIMIT - state.yayaEnergy);
       if (energyGained <= 0) {
-        throw yayaOperationError("failed-precondition", "Yaya a déjà toute son énergie.");
+        throw yayaOperationError("failed-precondition", "Mia a déjà toute son énergie.");
       }
       const updatedState = {
         xpBalance: state.xpBalance,
@@ -9969,7 +9969,7 @@ setInterval(updateFriendRoundCountdown,60000);
       const data = requireStudentProfile(snapshot);
       const state = readYayaBalances(data);
       if (state.yayaEnergy < amount) {
-        throw yayaOperationError("failed-precondition", "Yaya n’a pas assez d’énergie.");
+        throw yayaOperationError("failed-precondition", "Mia n’a pas assez d’énergie.");
       }
       const updatedEnergy = state.yayaEnergy - amount;
       transaction.update(userRef, {
@@ -10433,7 +10433,7 @@ setInterval(updateFriendRoundCountdown,60000);
          response.rewardEnergy!==rewardEnergy||response.rewardApples!==rewardApples)throw new Error("La récompense du quiz n’est pas valide.");
       const oldApples=Number.isSafeInteger(data.applesCount)?data.applesCount:0;
       const newCoins=state.coins+rewardCoins,newEnergy=Math.min(YAYA_ENERGY_LIMIT,state.yayaEnergy+rewardEnergy),newApples=oldApples+rewardApples;
-      if(!Number.isSafeInteger(newCoins)||newCoins>Number.MAX_SAFE_INTEGER||newApples>1000000)throw new Error("La réserve ou le solde de Yaya a atteint sa limite.");
+      if(!Number.isSafeInteger(newCoins)||newCoins>Number.MAX_SAFE_INTEGER||newApples>1000000)throw new Error("La réserve ou le solde de Mia a atteint sa limite.");
       transaction.update(responseRef,{rewardClaimed:true,rewardClaimedAt:serverTimestamp()});
       transaction.update(userRef,{
         coins:newCoins,yayaEnergy:newEnergy,applesCount:newApples,lastClassQuizRewardId:String(quizId),
@@ -10814,8 +10814,8 @@ setInterval(updateFriendRoundCountdown,60000);
         const yayaState = await window.zestFirebaseGetYayaState();
         if (typeof window.applyYayaProfileState === "function") window.applyYayaProfileState(yayaState);
       } catch (yayaError) {
-        logFirebaseError("chargement du solde de Pièces et de l’énergie de Yaya", yayaError);
-        if (sessionMessage) sessionMessage.textContent = "Le solde de Pièces de Yaya n’a pas pu être chargé. Le reste de ta session reste disponible.";
+        logFirebaseError("chargement du solde de Pièces et de l’énergie de Mia", yayaError);
+        if (sessionMessage) sessionMessage.textContent = "Le solde de Pièces de Mia n’a pas pu être chargé. Le reste de ta session reste disponible.";
       }
       try {
         const competition = await window.zestFirebaseGetFriendCompetition();
@@ -14503,7 +14503,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   if(livePlayer.result){
    var response=livePlayer.result,rank=Number(response.rank)||0;
    var rankText=rank===1?'1re place':rank===2?'2e place':rank===3?'3e place':rank>3?rank+'e place':'';
-   var reward=quiz.demo?'Aucune récompense réelle en mode démo':response.rewardApples?'+1 pomme (appel)':('+'+(Number(response.rewardEnergy)||0)+' énergie de Yaya · +'+(Number(response.rewardCoins)||0)+' pièces');
+   var reward=quiz.demo?'Aucune récompense réelle en mode démo':response.rewardApples?'+1 pomme (appel)':('+'+(Number(response.rewardEnergy)||0)+' énergie de Mia · +'+(Number(response.rewardCoins)||0)+' pièces');
    host.innerHTML='<div class="class-live-result"><h3>Ton résultat personnel</h3><p><strong>'+esc(String(response.correctCount||0))+' / '+esc(String(questions.length))+' bonnes réponses</strong> · '+esc(String(response.points||0))+' points</p>'+
     (rankText?'<p>'+esc(rankText)+' · Récompense : '+esc(reward)+'</p>':
      quiz.demo?'<p>'+esc(reward)+'</p>':'<p>Récompense : en cours de validation…</p>')+
