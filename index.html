@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://ibra-svg.github.io; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.workers.dev https://api.open-meteo.com https://ibra-svg.github.io; upgrade-insecure-requests">
 <title id="page-title">Zest - Apprends le néerlandais sans stress</title>
 <meta name="theme-color" content="#4f46e5">
@@ -23,13 +23,13 @@ body.weather-sunny{--glass-tint:rgba(251,191,36,.09)}
 body.weather-rainy{--glass-tint:rgba(56,189,248,.1)}
 body.weather-cloudy{--glass-tint:rgba(148,163,184,.08)}
 :root{--glass-tint:transparent}
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 body,button,input,select,textarea{font-family:var(--app-font)}
 body{background-image:radial-gradient(ellipse at 20% 15%,var(--glass-tint),transparent 48%);background-attachment:fixed;background-position:calc(50% + var(--parallax-x,0px)) calc(50% + var(--parallax-y,0px));transition:background-color .25s ease,background-position .3s ease}
 button{transition:transform .1s ease}
 button:active{transform:scale(.95);transition:transform .1s ease}
-body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .hide{display:none!important}
 header{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;padding:78px 16px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;transition:padding .22s ease,background .22s ease}
 body.header-compact header{padding-bottom:8px;padding-top:72px}
@@ -44,9 +44,9 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .nav{padding:8px 12px;border-radius:12px;background:transparent;color:var(--txt);font-size:14px;font-weight:600}
 .nav:hover{background:var(--bd)}
 .nav.on{background:var(--accent);color:#fff}
-main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:24px 16px}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,24px) 16px}
 footer{text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top:1px solid var(--bd);background:var(--card)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:clamp(12px,3.5vw,20px);box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:20px}
 .tab:not(.hide){animation:tabFadeIn .3s ease both}
 @keyframes tabFadeIn{from{opacity:0}to{opacity:1}}
 .box{background:var(--box);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px}
@@ -54,9 +54,9 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center}
 .avatar-shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-h2{margin:6px 0}h3{margin:6px 0}
+h2{margin:6px 0;font-size:clamp(1.25rem,5vw,1.75rem)}h3{margin:6px 0}
 .big{font-size:40px;line-height:1.15;font-weight:800;margin:0 0 14px}
-.sub{color:var(--sub);font-size:14px;text-shadow:0 1px 1px color-mix(in srgb,var(--bg) 70%,transparent)}
+.sub{color:var(--sub);font-size:clamp(.95rem,3.8vw,1.05rem);text-shadow:0 1px 1px color-mix(in srgb,var(--bg) 70%,transparent)}
 .inp,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=file]):not([type=hidden]),textarea{width:100%;padding:12px 16px;margin-bottom:10px;border-radius:20px;border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--txt);font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
 .inp:focus,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=file]):not([type=hidden]):focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent),0 6px 18px rgba(0,0,0,.08)}
 .inp::placeholder,input::placeholder,textarea::placeholder{color:var(--sub);opacity:.85}
@@ -109,8 +109,8 @@ td{padding:12px;border-top:1px solid var(--bd)}
 .stam-study-table th{z-index:20;background-color:var(--box);background-clip:padding-box}
 .stam-study-table tbody td,.stam-study-table tbody button{position:relative;z-index:1}
 .stam-scroll-hint{display:none}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.opt{font-weight:700;padding:16px;border-radius:14px;border:1px solid var(--bd);background:var(--box);color:var(--txt);cursor:pointer;transition:all 0.2s ease}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.opt{width:100%;min-height:48px;font-size:clamp(.95rem,3.8vw,1.05rem);font-weight:700;padding:12px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--box);color:var(--txt);cursor:pointer;transition:all 0.2s ease}
 .opt:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
 .opt.correct{background:#10b981!important;color:#fff!important;border-color:#10b981!important;transform:scale(1.02)}
 .opt.wrong{background:#ef4444!important;color:#fff!important;border-color:#ef4444!important;transform:scale(0.98)}
@@ -164,7 +164,7 @@ td{padding:12px;border-top:1px solid var(--bd)}
 .announcement-banner{border:1px solid #f59e0b!important;background:color-mix(in srgb,#f59e0b 12%,var(--card))!important}
 .share-card-canvas{display:none}
 .challenge-link{overflow-wrap:anywhere}
-.quiz-life-gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.72)}
+.quiz-life-gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.72);min-height:100vh;min-height:100dvh}
 .quiz-xp-live-feedback{min-height:20px;margin:6px 0;color:var(--sub);font-size:13px;font-weight:800;opacity:0;transition:opacity .2s ease}
 .quiz-xp-live-feedback.is-visible{opacity:1}
 .quiz-xp-live-feedback.correct{color:#16a34a}
@@ -325,7 +325,7 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .dictionary-category-review h3{margin:0 0 4px}
 .dictionary-category-review p{margin:0}
 .dictionary-category-review .btn{flex:0 0 auto;min-width:180px}
-.grammar-immersive{position:fixed!important;inset:0!important;z-index:80!important;max-width:none!important;margin:0!important;overflow:auto!important;padding:calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))!important;background:var(--bg)}
+.grammar-immersive{position:fixed!important;inset:0!important;z-index:80!important;max-width:none!important;margin:0!important;overflow:auto!important;padding:calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))!important;background:var(--bg);min-height:100vh;min-height:100dvh}
 .grammar-immersive>.card{max-width:900px!important;margin:0 auto 20px!important}
 .yaya-shop-modal{z-index:120}
 #flashcard-box.is-flipping{animation:flashcardFlip .32s ease}
@@ -365,8 +365,8 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .home-theme-swatches{gap:12px}
  .dictionary-category-review{align-items:stretch;flex-direction:column}
  .dictionary-category-review .btn{width:100%}
- main{padding:16px 12px calc(82px + env(safe-area-inset-bottom))}
- .card{padding:18px;border-radius:16px}
+ main{padding:clamp(12px,3vw,16px) 12px calc(82px + env(safe-area-inset-bottom))}
+ .card{padding:clamp(12px,3.5vw,18px);border-radius:16px}
  header,.tab,.card,.box,.modal,.mbox{max-width:100%;min-width:0}
  .grid2,.grid3,.opts{grid-template-columns:minmax(0,1fr)}
  .avatar-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -388,8 +388,8 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .playlist-player{right:10px;bottom:calc(76px + env(safe-area-inset-bottom))}
  .yaya-flashcard-coach{left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));width:auto;max-width:none}
  footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
- .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
- .mobile-bottom-nav button{position:relative;display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;border:0;border-radius:10px;background:transparent;color:var(--sub);font-size:9px;font-weight:700;line-height:1.1;cursor:pointer}
+ .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .mobile-bottom-nav button{position:relative;display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;border:0;border-radius:10px;background:transparent;color:var(--sub);font-size:clamp(10px,2.8vw,12px);font-weight:700;line-height:1.1;cursor:pointer}
  .mobile-bottom-nav button span:first-child{font-size:18px;line-height:1}
  .mobile-bottom-nav button.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
  .nav-extra{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom)) auto;z-index:45;display:none;width:min(280px,calc(100vw - 16px));max-height:min(65vh,480px);overflow:auto;flex-direction:column;gap:5px;padding:10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 32px #0003}
@@ -473,9 +473,15 @@ header nav .nav-extra .nav{width:100%;text-align:left}
  #flashcard-box{min-height:150px}
  .mobile-bottom-nav button{min-height:44px;flex-direction:row}
 }
+@media(max-width:480px){
+ .opts{grid-template-columns:minmax(0,1fr);gap:10px}
+ .opts .opt{width:100%;min-height:48px}
+}
 @media(max-width:420px){
- main{padding:12px 10px}
- .card{padding:15px;border-radius:16px}
+ main{padding:clamp(10px,3vw,12px) 10px calc(82px + env(safe-area-inset-bottom))}
+ .card{padding:clamp(12px,3.5vw,15px);border-radius:16px}
+ .opts{grid-template-columns:minmax(0,1fr);gap:10px}
+ .opts .opt{min-height:48px}
  .big{font-size:clamp(30px,10vw,40px)}
  .inp{font-size:16px}
  .zp-pop{width:calc(100% - 20px)}
@@ -825,12 +831,10 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 </header>
  <div class="sidebar-edge-trigger" id="sidebar-edge-trigger" aria-hidden="true"></div>
  <nav class="mobile-bottom-nav" aria-label="Navigation principale">
-  <button type="button" id="mobile-nav-home" class="on" onclick="switchTab('accueil')"><span>🏠</span><span>Accueil</span></button>
+  <button type="button" id="mobile-nav-home" class="on" onclick="switchTab('accueil')"><span>🏠</span><span>Apprendre</span></button>
   <button type="button" id="mobile-nav-class" onclick="switchTab('ma-classe')"><span>🏫</span><span>Ma Classe</span><span class="class-nav-badge hide" id="mobile-class-nav-badge" aria-label="Devoirs non consultés"></span></button>
-  <button type="button" id="mobile-nav-flash" onclick="switchTab('flash')"><span>⚡</span><span>Flashcards</span></button>
   <button type="button" id="mobile-nav-dictionary" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
-  <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Plus...</span></button>
-  <button type="button" id="mobile-nav-profile" onclick="switchTab('portail')"><span>👤</span><span>Profil &amp; Paramètres</span></button>
+  <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Menu</span></button>
  </nav>
  <section id="mobile-more-page" class="mobile-more-page hide" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
   <div class="mobile-more-header">
@@ -843,6 +847,9 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="quiz">
     <span class="mobile-more-icon" aria-hidden="true">🎯</span><span class="mobile-more-copy"><strong>Quiz &amp; Entraînement</strong><small>Teste tes connaissances</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="flash">
+    <span class="mobile-more-icon" aria-hidden="true">⚡</span><span class="mobile-more-copy"><strong>Flashcards</strong><small>Révise ton vocabulaire</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="culture">
     <span class="mobile-more-icon" aria-hidden="true">🎨</span><span class="mobile-more-copy"><strong>Culture</strong><small>Découvre la langue et les habitudes</small></span>
@@ -3259,12 +3266,13 @@ function switchTab(t){
       if(nav) nav.className = 'nav' + (n === t ? ' on' : '');
     });
     var extraTabs=['culture','coach','quiz','ai-cours','cours-gram','labo','mondes','secondaire'];
+    var mobilePrimaryTabs=['accueil','ma-classe','vocabulaire'];
     [['mobile-nav-home','accueil'],['mobile-nav-class','ma-classe'],['mobile-nav-flash','flash'],['mobile-nav-dictionary','vocabulaire'],['mobile-nav-profile','portail']].forEach(function(item){
       var button=$(item[0]);if(button)button.classList.toggle('on',item[1]===t||(item[0]==='mobile-nav-profile'&&t==='connexion'));
     });
     var plus=$('nav-plus'),mobilePlus=$('mobile-nav-plus');
     if(plus)plus.classList.toggle('on',extraTabs.indexOf(t)>=0);
-    if(mobilePlus)mobilePlus.classList.toggle('on',extraTabs.indexOf(t)>=0);
+    if(mobilePlus)mobilePlus.classList.toggle('on',mobilePrimaryTabs.indexOf(t)<0);
     var breadcrumb=$('page-breadcrumb'),current=$('breadcrumb-current'),pageLabels={accueil:'Accueil','ma-classe':'Ma Classe',vocabulaire:'Dictionnaire',flash:'Flashcards','cours-gram':'Cours',quiz:'Quiz',culture:'Culture',coach:'Coach','ai-cours':'Labo IA',labo:'Labo',portail:'Profil',connexion:'Profil'};
     if(breadcrumb)breadcrumb.classList.toggle('is-dictionary',t==='vocabulaire');
     if(current)current.textContent=t==='vocabulaire'?(cat==='all'?'Tous les thèmes':cat):(pageLabels[t]||'Accueil');
