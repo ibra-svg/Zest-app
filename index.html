@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Zest">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f1f5f9;--card:#fff;--box:#f1f5f9;--txt:#0f172a;--sub:#64748b;--bd:#e2e8f0;--inp:#f1f5f9;--accent:#4f46e5;--accent-grad:linear-gradient(90deg,#4f46e5,#ec4899);--app-font:"Trebuchet MS","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{--bg:#f1f5f9;--card:#fff;--box:#f1f5f9;--txt:#0f172a;--sub:#64748b;--bd:#e2e8f0;--inp:#f1f5f9;--accent:#4f46e5;--accent-grad:linear-gradient(90deg,#4f46e5,#ec4899);--app-font:"Trebuchet MS","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-color:var(--bg);color:var(--txt)}
 :root[data-zest-theme="clair"]{--bg:#ffffff;--card:#f8fafc;--box:#f8fafc;--txt:#0f172a;--sub:#475569;--bd:#e2e8f0;--inp:#ffffff}
 :root[data-zest-theme="chaud"]{--bg:#fffaf0;--card:#fff;--box:#fff7e8;--txt:#172033;--sub:#4b5563;--bd:#ded7c9;--inp:#fff}
 :root[data-zest-theme="sombre"]{--bg:#020617;--card:#0f172a;--box:#020617;--txt:#f1f5f9;--sub:#94a3b8;--bd:#1e293b;--inp:#020617}
@@ -59,11 +59,12 @@ body.weather-snowy{--glass-tint:rgba(125,211,252,.14)}
 :root{--glass-tint:transparent}
 *,*::before,*::after{box-sizing:border-box}
 html,body{width:100%;max-width:100%;overflow-x:hidden}
+html{min-height:100%;background-color:var(--bg);color:var(--txt)}
 body,button,input,select,textarea{font-family:var(--app-font)}
 body{background-image:radial-gradient(ellipse at 20% 15%,var(--glass-tint),transparent 48%);background-attachment:fixed;background-position:calc(50% + var(--parallax-x,0px)) calc(50% + var(--parallax-y,0px));transition:background-color .25s ease,background-position .3s ease}
 button{transition:transform .1s ease}
 button:active{transform:scale(.95);transition:transform .1s ease}
-body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body{margin:0;background-color:var(--bg);color:var(--txt);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .hide{display:none!important}
 header{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;padding:78px 16px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;transition:padding .22s ease,background .22s ease}
 body.header-compact header{padding-bottom:8px;padding-top:72px}
@@ -723,12 +724,12 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  #site-nav{display:none!important}
  body.mobile-more-open{overflow:hidden}
  body.mobile-more-open .header-profile{display:none!important}
- .mobile-more-page{position:fixed;top:0;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9000;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;background:#f8fafc;color:#0f172a}
+ .mobile-more-page{position:fixed;top:0;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9000;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;background:var(--bg);color:var(--txt)}
  .mobile-more-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 18px;max-width:720px}
- .mobile-more-header h2{margin:0;color:#0f172a;font-size:24px}
+ .mobile-more-header h2{margin:0;color:var(--txt);font-size:24px}
  .mobile-more-header .btn{flex:0 0 auto;margin:0}
  .mobile-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:0 auto}
- .mobile-more-card{display:flex;min-height:104px;align-items:flex-start;gap:12px;padding:16px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;color:#0f172a;text-align:left;cursor:pointer}
+ .mobile-more-card{display:flex;min-height:104px;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--txt);text-align:left;cursor:pointer}
  .mobile-more-card:hover,.mobile-more-card:focus-visible{border-color:#4f46e5;outline:none}
  .mobile-more-icon{flex:0 0 38px;font-size:26px;line-height:1.2;text-align:center}
  .mobile-more-copy{min-width:0}
@@ -1363,7 +1364,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <span class="mobile-more-icon" aria-hidden="true">🧪</span><span class="mobile-more-copy"><strong>Labo</strong><small>Retrouve tes outils de révision</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="ce1d">
-    <span class="mobile-more-icon" aria-hidden="true">📚</span><span class="mobile-more-copy"><strong>Cap sur le vocabulaire</strong><small>Prépare ton CE1D en néerlandais</small></span>
+    <span class="mobile-more-icon" aria-hidden="true">🚀</span><span class="mobile-more-copy"><strong>Cap sur le vocabulaire</strong><small>Prépare ton CE1D en néerlandais</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="secondaire">
     <span class="mobile-more-icon" aria-hidden="true">📚</span><span class="mobile-more-copy"><strong>Mon secondaire</strong><small>Ouvre les chapitres de ta classe</small></span>
@@ -1661,7 +1662,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <section id="tab-flash" class="tab hide" style="max-width:760px;margin:0 auto">
  <div class="card center">
   <span class="tag a">⚡ Révision interactive</span>
-  <h2>Flashcards néerlandais — français</h2>
+  <h2>Flashcards français — néerlandais</h2>
   <p class="sub">Clique sur la carte pour afficher la traduction, puis indique si tu connaissais le mot.</p>
    <div class="category-select-row" style="justify-content:center">
     <label for="flashcard-topic-filter"><strong>Thème à réviser :</strong></label>
@@ -14065,7 +14066,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    event.preventDefault();window.actCE1DFoundation('cap-submit',event.target);
   }
  });
- var navButton=document.createElement('button');navButton.type='button';navButton.className='nav';navButton.id='nav-ce1d';navButton.textContent='📚 Cap sur le vocabulaire';navButton.addEventListener('click',function(){window.switchTab('ce1d');});
+ var navButton=document.createElement('button');navButton.type='button';navButton.className='nav';navButton.id='nav-ce1d';navButton.textContent='🚀 Cap sur le vocabulaire';navButton.addEventListener('click',function(){window.switchTab('ce1d');});
  var anchor=document.getElementById('nav-secondaire')||document.getElementById('nav-mondes')||document.getElementById('nav-quiz');
  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(navButton,anchor.nextSibling);else nav.appendChild(navButton);
 
