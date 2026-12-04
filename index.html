@@ -47,32 +47,18 @@ body.header-compact header{padding-bottom:8px;padding-top:72px}
 .seasonal-winter .seasonal-santa-hat::before{content:"";position:absolute;top:-3px;right:-5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0f172a44}
 .seasonal-winter .seasonal-santa-beard{position:absolute;bottom:-10px;left:50%;display:block;width:24px;height:12px;transform:translateX(-50%);border:1px solid #dbeafe;border-radius:4px 4px 10px 10px;background:#fff;clip-path:polygon(0 0,100% 0,94% 52%,78% 45%,68% 100%,50% 73%,32% 100%,22% 45%,6% 52%)}
 .seasonal-effects{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none}
-body.yaya-home.seasonal-winter .seasonal-effects,body.yaya-home.weather-rainy .seasonal-effects,body.yaya-home.weather-snowy .seasonal-effects,body.yaya-home.weather-sunny .seasonal-effects{display:block}
-.seasonal-snow-layer,.seasonal-rain-layer{position:absolute;inset:0;display:none;pointer-events:none}
+body.yaya-home.seasonal-winter .seasonal-effects,body.yaya-home.weather-snowy .seasonal-effects{display:block}
+.seasonal-snow-layer{position:absolute;inset:0;display:none;pointer-events:none}
 .seasonal-snow-layer{background-repeat:repeat;animation:zestSnowfall 16s linear infinite}
 .seasonal-snow-far{background-image:radial-gradient(1.5px 1.5px at 22px 35px,#fff 98%,transparent),radial-gradient(1px 1px at 83px 96px,#fff 98%,transparent);background-size:140px 150px,190px 210px;opacity:.34;animation-duration:26s}
 .seasonal-snow-near{background-image:radial-gradient(2px 2px at 35px 48px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 106px 120px,#fff 98%,transparent);background-size:170px 185px,230px 250px;opacity:.48;animation-duration:17s}
-body.yaya-home.seasonal-winter:not(.weather-observed) .seasonal-snow-layer,body.yaya-home.weather-snowy .seasonal-snow-layer{display:block}
-body.yaya-home.weather-rainy .seasonal-effects{background:linear-gradient(180deg,rgba(15,23,42,.08),transparent 72%)}
-body.yaya-home.weather-snowy .seasonal-effects{background:linear-gradient(180deg,rgba(186,230,253,.12),transparent 72%)}
-.seasonal-rain-layer{background-image:repeating-linear-gradient(105deg,transparent 0 28px,#7dd3fc66 29px,#7dd3fc66 30px,transparent 31px 58px);background-size:110px 180px;opacity:.3;animation:zestRainfall .9s linear infinite}
-body.yaya-home.weather-rainy .seasonal-rain-layer{display:block}
-.seasonal-sun{position:absolute;top:17vh;right:12vw;display:none;width:64px;height:64px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#fbbf2455 0 7deg,transparent 7deg 20deg);animation:zestSunTurn 32s linear infinite}
-.seasonal-sun::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#fbbf2477}
-body.yaya-home.weather-sunny .seasonal-sun{display:block}
-.seasonal-cloud{position:absolute;top:18vh;left:10vw;display:none;width:90px;height:22px;border-radius:99px;background:#94a3b833;filter:drop-shadow(0 8px 8px #0f172a12)}
-.seasonal-cloud::before,.seasonal-cloud::after{content:"";position:absolute;bottom:5px;border-radius:50%;background:inherit}
-.seasonal-cloud::before{left:18px;width:36px;height:34px}
-.seasonal-cloud::after{left:43px;width:27px;height:27px}
-body.yaya-home.weather-rainy .seasonal-cloud,body.yaya-home.weather-cloudy .seasonal-cloud{display:block}
+body.yaya-home.seasonal-winter .seasonal-snow-layer,body.yaya-home.weather-snowy .seasonal-snow-layer{display:block}
 .seasonal-tree{position:absolute;bottom:12px;left:12px;display:none;width:38px;height:52px;opacity:.42}
 .seasonal-tree svg{display:block;width:100%;height:100%}
-body.yaya-home.seasonal-winter:not(.weather-observed) .seasonal-tree,body.yaya-home.weather-snowy .seasonal-tree{display:block}
+body.yaya-home.seasonal-winter .seasonal-tree,body.yaya-home.weather-snowy .seasonal-tree{display:block}
 .seasonal-tree-right{left:auto;right:12px;transform:scale(.78)}
 @keyframes zestSnowfall{to{background-position:0 300px,70px 420px}}
-@keyframes zestRainfall{to{background-position:28px 180px}}
-@keyframes zestSunTurn{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.seasonal-snow-layer,.seasonal-rain-layer,.seasonal-sun{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.seasonal-snow-layer{animation:none!important}}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 .mobile-menu-toggle{display:none}
 .sidebar-edge-trigger{display:none}
@@ -255,8 +241,64 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 .yaya-elf-collar::after{position:absolute;top:6px;left:19px;width:5px;height:5px;border-radius:50%;background:#facc15;content:""}
 .header-avatar.is-online{border-color:#4caf50;box-shadow:0 0 0 2px #4caf5033,0 4px 14px rgba(236,72,153,.25)}
 .header-avatar.is-offline{border-color:#64748b;box-shadow:0 0 0 2px #64748b33,0 4px 14px rgba(236,72,153,.25)}
-.zest-weather-widget{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer}
-.zest-weather-icon{font-size:18px;animation:weatherFloat 3s ease-in-out infinite}
+.zest-weather-widget{display:grid;flex:0 0 190px;gap:6px;width:190px}
+.weather-window{position:relative;width:100%;height:112px;overflow:hidden;border:1px solid #ffffff55;border-radius:16px;background:linear-gradient(180deg,#7dd3fc,#dbeafe 76%,#bbf7d0);isolation:isolate;box-shadow:0 5px 14px #0f172a22;transition:height .25s ease,box-shadow .25s ease;--weather-rain-fall:52px;--weather-snow-fall:145px}
+.weather-sky{position:absolute;inset:0 0 27%;z-index:3;overflow:hidden;background:linear-gradient(180deg,#7dd3fc 0%,#bfdbfe 100%);transition:background .35s ease}
+.weather-meadow{position:absolute;inset:auto 0 0;width:100%;height:40%;z-index:2}
+.weather-sun{position:absolute;top:17%;left:68%;width:26px;height:26px;border-radius:50%;background:#fde68a;box-shadow:0 0 0 6px #fde68a44,0 0 22px 7px #fef08a66;animation:weatherSunGlow 4s ease-in-out infinite}
+.weather-sun::before{position:absolute;inset:-9px;border:2px dotted #fde68a99;border-radius:50%;content:"";animation:weatherSunRays 24s linear infinite}
+.weather-cloud{position:absolute;top:23%;left:-46px;width:58px;height:18px;border-radius:99px;background:#f8fafc;filter:drop-shadow(0 3px 3px #33415522);animation:weatherCloudDrift 24s linear infinite}
+.weather-cloud,.weather-rain-drop,.weather-ripple,.weather-flake,.weather-mist{display:none}
+.weather-cloud::before,.weather-cloud::after{position:absolute;bottom:5px;border-radius:50%;background:inherit;content:""}
+.weather-cloud::before{left:11px;width:24px;height:22px}
+.weather-cloud::after{left:29px;width:19px;height:18px}
+.weather-cloud.cloud-secondary{top:48%;left:-62px;transform:scale(.7);opacity:.78;animation-duration:32s;animation-delay:-13s}
+.weather-rain-drop{position:absolute;top:38%;left:var(--drop-x);width:2px;height:10px;border-radius:0 0 2px 2px;background:#38bdf8;opacity:0;transform:rotate(13deg);animation:weatherDrop 1s linear var(--drop-delay) infinite}
+.weather-ripple{position:absolute;top:94%;left:var(--ripple-x);width:11px;height:4px;border:1px solid #38bdf8aa;border-radius:50%;opacity:0;transform:scale(.3);animation:weatherRipple .9s ease-out var(--ripple-delay) infinite}
+.weather-ripple::after{position:absolute;top:-3px;left:3px;width:3px;height:3px;border-radius:50%;background:#7dd3fc;content:"";animation:weatherSplash .9s ease-out var(--ripple-delay) infinite}
+.weather-flake{position:absolute;top:-8px;left:var(--flake-x);color:#fff;font-size:10px;text-shadow:0 1px 3px #64748b88;opacity:.9;animation:weatherFlurry var(--flake-speed) linear var(--flake-delay) infinite}
+.weather-mist{position:absolute;top:37%;left:-35%;width:70%;height:8px;border-radius:99px;background:#fff9;filter:blur(2px);animation:weatherMistDrift 7s ease-in-out infinite alternate}
+.weather-caption{position:absolute;right:31px;bottom:8px;left:9px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 4px #0f172a;pointer-events:none}
+.weather-caption span:first-child{max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.weather-caption span:first-child{text-transform:capitalize}
+.weather-expand{position:absolute;top:6px;right:6px;z-index:5;display:grid;width:27px;height:27px;place-items:center;padding:0;border:1px solid #fff9;border-radius:9px;background:#0f172a55;color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
+.weather-expand:hover{background:#0f172acc}
+.weather-expand:focus-visible,.weather-action:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+.weather-expand svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.weather-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:28px;padding:3px 7px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--sub);font-size:11px;font-weight:700;cursor:pointer}
+.weather-action:hover{border-color:var(--accent);color:var(--txt)}
+.zest-weather-icon{font-size:14px}
+.weather-window[data-weather="sunny"] .weather-sky{background:linear-gradient(180deg,#38bdf8 0%,#bae6fd 100%)}
+.weather-window[data-weather="cloudy"] .weather-sky{background:linear-gradient(180deg,#94a3b8 0%,#dbeafe 100%)}
+.weather-window[data-weather="rainy"] .weather-sky,.weather-window[data-weather="stormy"] .weather-sky{background:linear-gradient(180deg,#334155 0%,#94a3b8 100%)}
+.weather-window[data-weather="snowy"] .weather-sky{background:linear-gradient(180deg,#7dd3fc 0%,#dbeafe 100%)}
+.weather-window[data-weather="foggy"] .weather-sky{background:linear-gradient(180deg,#94a3b8 0%,#e2e8f0 100%)}
+.weather-window[data-weather="cloudy"] .weather-cloud,.weather-window[data-weather="rainy"] .weather-cloud,.weather-window[data-weather="stormy"] .weather-cloud{display:block}
+.weather-window[data-weather="cloudy"] .weather-sun,.weather-window[data-weather="rainy"] .weather-sun,.weather-window[data-weather="stormy"] .weather-sun,.weather-window[data-weather="snowy"] .weather-sun,.weather-window[data-weather="foggy"] .weather-sun{opacity:.22}
+.weather-window[data-weather="rainy"] .weather-rain-drop,.weather-window[data-weather="stormy"] .weather-rain-drop,.weather-window[data-weather="rainy"] .weather-ripple,.weather-window[data-weather="stormy"] .weather-ripple{display:block}
+.weather-window[data-weather="snowy"] .weather-flake{display:block}
+.weather-window[data-weather="foggy"] .weather-mist{display:block}
+.weather-window:not([data-weather="rainy"]):not([data-weather="stormy"]) .weather-rain-drop,.weather-window:not([data-weather="rainy"]):not([data-weather="stormy"]) .weather-ripple,.weather-window:not([data-weather="snowy"]) .weather-flake,.weather-window:not([data-weather="foggy"]) .weather-mist{display:none}
+.weather-window[data-weather="rainy"] .weather-cloud,.weather-window[data-weather="stormy"] .weather-cloud{filter:drop-shadow(0 3px 3px #0f172a33);background:#cbd5e1}
+.weather-window[data-weather="snowy"] .weather-cloud{display:block;background:#f8fafc}
+.weather-window[data-weather="foggy"] .weather-cloud{display:block;background:#e2e8f0}
+.zest-weather-widget.is-expanded{flex-basis:min(420px,100%);width:min(420px,100%)}
+.weather-window.is-expanded{height:clamp(190px,32vw,250px);box-shadow:0 12px 30px #0f172a33;--weather-rain-fall:118px;--weather-snow-fall:250px}
+.weather-window.is-expanded .weather-sun{width:48px;height:48px}
+.weather-window.is-expanded .weather-cloud{transform:scale(1.55);transform-origin:left center}
+.weather-window.is-expanded .weather-cloud.cloud-secondary{transform:scale(1.1)}
+.weather-window.is-expanded .weather-caption{font-size:14px;right:42px;bottom:12px;left:14px}
+.weather-window.is-expanded .weather-expand{width:34px;height:34px}
+.weather-window.is-expanded .weather-expand svg{width:17px;height:17px}
+@keyframes weatherSunGlow{50%{box-shadow:0 0 0 9px #fde68a33,0 0 28px 10px #fef08a88}}
+@keyframes weatherSunRays{to{transform:rotate(360deg)}}
+@keyframes weatherCloudDrift{from{left:-48px}to{left:calc(100% + 50px)}}
+@keyframes weatherDrop{0%{opacity:0;transform:translate3d(0,-8px,0) rotate(13deg)}12%{opacity:.88}85%{opacity:.85}100%{opacity:0;transform:translate3d(-7px,var(--weather-rain-fall),0) rotate(13deg)}}
+@keyframes weatherRipple{0%,30%{opacity:0;transform:scale(.3)}45%{opacity:.8}100%{opacity:0;transform:scale(1.8)}}
+@keyframes weatherSplash{0%,32%{opacity:0;transform:translateY(-1px)}48%{opacity:.9}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes weatherFlurry{to{transform:translate3d(9px,var(--weather-snow-fall),0) rotate(220deg)}}
+@keyframes weatherMistDrift{to{transform:translateX(100%);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.weather-window *,.weather-window *::before,.weather-window *::after{animation:none!important;scroll-behavior:auto!important}}
 .weather-setting-control{display:inline-flex;align-items:center;gap:9px;font-weight:700;cursor:pointer}
 .weather-setting-control input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent)}
 @keyframes weatherFloat{50%{transform:translateY(-2px)}}
@@ -317,7 +359,8 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .home-how-steps li::marker{color:var(--accent);font-weight:800}
 #tab-accueil .header-greeting{display:block;max-width:100%;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 #tab-accueil .card-objectives{margin:0}
-.home-welcome-panel .zest-weather-widget{flex:0 0 auto}
+.home-welcome-panel .zest-weather-widget{flex:0 0 190px}
+.home-welcome-panel .zest-weather-widget.is-expanded{flex-basis:min(420px,100%)}
 .home-cards-section{display:grid;gap:16px}
 .card-today{margin:0;padding:0;border:0;background:transparent}
 .card-today-content{display:flex;align-items:center;gap:10px}
@@ -854,9 +897,6 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 <div class="seasonal-effects" aria-hidden="true">
  <span class="seasonal-snow-layer seasonal-snow-far"></span>
  <span class="seasonal-snow-layer seasonal-snow-near"></span>
- <span class="seasonal-rain-layer"></span>
- <span class="seasonal-sun"></span>
- <span class="seasonal-cloud"></span>
  <span class="seasonal-tree">
   <svg viewBox="0 0 48 64" focusable="false"><path d="M24 3 10 23h8L7 41h12l-4 16h18l-4-16h12L30 23h8z" fill="#0f766e"/><path d="m24 3 5 8h-7l5 8h-7l5 8h-7l5 7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M19 58h10v4H19z" fill="#92400e"/></svg>
  </span>
@@ -970,9 +1010,32 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
      <p class="home-date-line">Aujourd’hui en Belgique : <strong id="current-date-banner">Jeudi 8 octobre 2026</strong></p>
      <p class="header-greeting hide" id="header-greeting"></p>
     </div>
-    <button class="zest-weather-widget" id="zest-weather-widget" type="button" onclick="fetchBrusselsWeather()" aria-label="Activer la météo locale de Yaya">
-     <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-label">Météo locale désactivée</span>
-    </button>
+    <div class="zest-weather-widget" id="zest-weather-widget">
+     <div class="weather-window" id="zest-weather-scene" data-weather="cloudy" role="img" aria-label="Scène météo">
+      <div class="weather-sky" aria-hidden="true">
+       <span class="weather-sun"></span>
+       <span class="weather-cloud"></span><span class="weather-cloud cloud-secondary"></span>
+       <i class="weather-rain-drop" style="--drop-x:16%;--drop-delay:-.1s"></i><i class="weather-rain-drop" style="--drop-x:30%;--drop-delay:-.7s"></i><i class="weather-rain-drop" style="--drop-x:46%;--drop-delay:-.35s"></i><i class="weather-rain-drop" style="--drop-x:59%;--drop-delay:-.9s"></i><i class="weather-rain-drop" style="--drop-x:77%;--drop-delay:-.55s"></i><i class="weather-rain-drop" style="--drop-x:88%;--drop-delay:-.2s"></i>
+       <i class="weather-ripple" style="--ripple-x:18%;--ripple-delay:-.4s"></i><i class="weather-ripple" style="--ripple-x:44%;--ripple-delay:-.1s"></i><i class="weather-ripple" style="--ripple-x:70%;--ripple-delay:-.7s"></i><i class="weather-ripple" style="--ripple-x:87%;--ripple-delay:-.3s"></i>
+       <i class="weather-flake" style="--flake-x:12%;--flake-delay:-1s;--flake-speed:5s">✳</i><i class="weather-flake" style="--flake-x:32%;--flake-delay:-3s;--flake-speed:6s">✳</i><i class="weather-flake" style="--flake-x:56%;--flake-delay:-2s;--flake-speed:4.5s">✳</i><i class="weather-flake" style="--flake-x:78%;--flake-delay:-4s;--flake-speed:5.5s">✳</i>
+       <span class="weather-mist"></span>
+      </div>
+      <svg class="weather-meadow" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M0 39Q55 17 111 37T223 31T320 33V120H0Z" fill="#86c66a"/>
+       <path d="M0 61Q60 39 130 58T254 52T320 55V120H0Z" fill="#4d9b59"/>
+       <path d="M0 82Q70 64 145 79T320 72V120H0Z" fill="#34784b"/>
+       <path d="M30 120q5-23 10 0m18 0q4-18 8 0m194 0q5-24 10 0m18 0q4-18 8 0" fill="none" stroke="#b7e58a" stroke-linecap="round" stroke-width="3"/>
+       <circle cx="73" cy="82" r="3" fill="#fef08a"/><circle cx="77" cy="79" r="2" fill="#fff"/><circle cx="252" cy="96" r="3" fill="#fda4af"/><circle cx="256" cy="93" r="2" fill="#fff"/>
+      </svg>
+      <div class="weather-caption"><span id="zest-weather-label">Bewolkt</span><span id="zest-weather-temperature"></span></div>
+      <button class="weather-expand" id="zest-weather-expand" type="button" onclick="toggleWeatherScene()" aria-label="Agrandir la scène météo" aria-expanded="false" title="Agrandir la scène météo">
+       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M3 13v4h4m10-4v4h-4"/></svg>
+      </button>
+     </div>
+     <button class="weather-action" id="zest-weather-action" type="button" onclick="fetchBrusselsWeather()">
+      <span class="zest-weather-icon" id="zest-weather-icon" aria-hidden="true">🌤️</span><span id="zest-weather-action-label">Activer la météo locale</span>
+     </button>
+    </div>
    </div>
    <div class="home-hero-intro">
     <h2>Le néerlandais, à ton rythme</h2>
@@ -2551,7 +2614,7 @@ var WEATHER_CACHE_MAX_AGE=60*60*1000;
 var localWeatherEnabled=false;
 var weatherRequestPending=false;
 var weatherRequestVersion=0;
-var brusselsWeather={word:'',emoji:'🌤️'};
+var brusselsWeather={word:'',emoji:'🌤️',temperature:null};
 function readWeatherStorage(key){
  try{return localStorage.getItem(key);}
  catch(error){console.warn('Impossible de lire les préférences météo locales.',error);return null;}
@@ -2573,19 +2636,43 @@ function readLocalWeatherCache(){
  if(!entry||!Number.isFinite(age)||age<0||age>=WEATHER_CACHE_MAX_AGE||!entry.weather||typeof entry.weather.word!=='string'||typeof entry.weather.emoji!=='string'){
   removeWeatherStorage(WEATHER_CACHE_KEY);return null;
  }
- return {word:entry.weather.word,emoji:entry.weather.emoji};
+ return {word:entry.weather.word,emoji:entry.weather.emoji,temperature:typeof entry.weather.temperature==='number'&&Number.isFinite(entry.weather.temperature)?entry.weather.temperature:null};
 }
 function renderZestWeather(){
- var icon=$('zest-weather-icon'),label=$('zest-weather-label'),button=$('zest-weather-widget');
+ var icon=$('zest-weather-icon'),label=$('zest-weather-label'),temperature=$('zest-weather-temperature'),scene=$('zest-weather-scene'),action=$('zest-weather-action'),actionLabel=$('zest-weather-action-label');
  var hasWeather=localWeatherEnabled&&!!brusselsWeather.word;
  if(icon)icon.textContent=hasWeather?brusselsWeather.emoji:'🌤️';
- if(label)label.textContent=hasWeather?brusselsWeather.word:(localWeatherEnabled?'Météo locale à actualiser':'Météo locale désactivée');
- if(button){button.setAttribute('aria-label',hasWeather?'Météo locale : '+brusselsWeather.word+'. Actualiser.':'Activer ou actualiser la météo locale de Yaya');button.title=hasWeather?'Cliquer pour actualiser la météo locale':'Cliquer pour régler la météo locale de Yaya';}
+ if(label)label.textContent=hasWeather?brusselsWeather.word:(localWeatherEnabled?'Météo à actualiser':'Météo désactivée');
+ if(temperature)temperature.textContent=hasWeather&&typeof brusselsWeather.temperature==='number'?Math.round(brusselsWeather.temperature)+' °C':'';
+ if(actionLabel)actionLabel.textContent=localWeatherEnabled?'Actualiser la météo locale':'Activer la météo locale';
+ if(action){action.setAttribute('aria-label',hasWeather?'Actualiser la météo locale : '+brusselsWeather.word+(typeof brusselsWeather.temperature==='number'?' à '+Math.round(brusselsWeather.temperature)+' degrés':'')+'.':localWeatherEnabled?'Actualiser la météo locale.':'Activer la météo locale de Yaya.');action.title=hasWeather?'Actualiser la météo locale':localWeatherEnabled?'Actualiser la météo locale':'Régler la météo locale de Yaya';}
+ if(scene){
+  var sceneType='cloudy';
+  if(hasWeather){
+   if(brusselsWeather.emoji.indexOf('⛈')>=0)sceneType='stormy';
+   else if(brusselsWeather.emoji.indexOf('🌧')>=0)sceneType='rainy';
+   else if(brusselsWeather.emoji.indexOf('❄')>=0)sceneType='snowy';
+   else if(brusselsWeather.emoji.indexOf('☀')>=0)sceneType='sunny';
+   else if(brusselsWeather.emoji.indexOf('🌫')>=0)sceneType='foggy';
+  }
+  scene.setAttribute('data-weather',sceneType);
+  scene.setAttribute('aria-label',hasWeather?'Scène météo : '+brusselsWeather.word+(typeof brusselsWeather.temperature==='number'?', '+Math.round(brusselsWeather.temperature)+' degrés':''):localWeatherEnabled?'Scène météo locale à actualiser':'Scène météo locale désactivée');
+ }
  document.body.classList.toggle('weather-sunny',hasWeather&&brusselsWeather.emoji.indexOf('☀')>=0);
  document.body.classList.toggle('weather-rainy',hasWeather&&(brusselsWeather.emoji.indexOf('🌧')>=0||brusselsWeather.emoji.indexOf('⛈')>=0));
  document.body.classList.toggle('weather-snowy',hasWeather&&brusselsWeather.emoji.indexOf('❄')>=0);
  document.body.classList.toggle('weather-cloudy',hasWeather&&brusselsWeather.emoji.indexOf('☁')>=0);
  document.body.classList.toggle('weather-observed',hasWeather);
+}
+function toggleWeatherScene(){
+ var scene=$('zest-weather-scene'),widget=$('zest-weather-widget'),button=$('zest-weather-expand');
+ if(!scene||!widget||!button)return;
+ var expanded=!scene.classList.contains('is-expanded');
+ scene.classList.toggle('is-expanded',expanded);
+ widget.classList.toggle('is-expanded',expanded);
+ button.setAttribute('aria-expanded',String(expanded));
+ button.setAttribute('aria-label',expanded?'Réduire la scène météo':'Agrandir la scène météo');
+ button.title=expanded?'Réduire la scène météo':'Agrandir la scène météo';
 }
 function describeWeatherCode(code){
  if(code===0||code===1)return {word:'zonnig',emoji:'☀️'};
@@ -2606,7 +2693,7 @@ function updateWeatherToggle(){
 function initializeLocalWeather(){
  document.body.classList.toggle('seasonal-winter',new Date().getMonth()===11);
  localWeatherEnabled=readWeatherStorage(WEATHER_CONSENT_KEY)==='granted'&&readWeatherStorage(WEATHER_ENABLED_KEY)==='1';
- brusselsWeather=localWeatherEnabled?(readLocalWeatherCache()||{word:'',emoji:'🌤️'}):{word:'',emoji:'🌤️'};
+ brusselsWeather=localWeatherEnabled?(readLocalWeatherCache()||{word:'',emoji:'🌤️',temperature:null}):{word:'',emoji:'🌤️',temperature:null};
  updateWeatherToggle();
  renderZestWeather();
 }
@@ -2625,7 +2712,7 @@ function setLocalWeatherEnabled(enabled){
  weatherRequestVersion++;
  weatherRequestPending=false;
  localWeatherEnabled=false;
- brusselsWeather={word:'',emoji:'🌤️'};
+ brusselsWeather={word:'',emoji:'🌤️',temperature:null};
  updateWeatherToggle();
  var saved=writeWeatherStorage(WEATHER_ENABLED_KEY,'0');
  removeWeatherStorage(WEATHER_CACHE_KEY);
@@ -2636,7 +2723,7 @@ function declineLocalWeather(){
  var consentSaved=writeWeatherStorage(WEATHER_CONSENT_KEY,'denied');
  var settingSaved=writeWeatherStorage(WEATHER_ENABLED_KEY,'0');
  localWeatherEnabled=false;
- brusselsWeather={word:'',emoji:'🌤️'};
+ brusselsWeather={word:'',emoji:'🌤️',temperature:null};
  removeWeatherStorage(WEATHER_CACHE_KEY);
  closeWeatherConsent();
  renderZestWeather();
@@ -2654,7 +2741,7 @@ function authorizeLocalWeather(){
   return;
  }
  localWeatherEnabled=true;
- brusselsWeather={word:'',emoji:'🌤️'};
+ brusselsWeather={word:'',emoji:'🌤️',temperature:null};
  updateWeatherToggle();
  renderZestWeather();
  closeWeatherConsent();
@@ -2697,7 +2784,7 @@ function onWeatherPositionError(error,requestVersion){
   var consentSaved=writeWeatherStorage(WEATHER_CONSENT_KEY,'denied');
   writeWeatherStorage(WEATHER_ENABLED_KEY,'0');
   localWeatherEnabled=false;
-  brusselsWeather={word:'',emoji:'🌤️'};
+  brusselsWeather={word:'',emoji:'🌤️',temperature:null};
   removeWeatherStorage(WEATHER_CACHE_KEY);
   updateWeatherToggle();
   renderZestWeather();
@@ -2716,10 +2803,11 @@ async function loadLocalWeather(latitude,longitude,requestVersion){
   var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(latitude.toFixed(4))+'&longitude='+encodeURIComponent(longitude.toFixed(4))+'&current_weather=true';
   var response=await fetch(url);
   if(!response.ok)throw new Error('Open-Meteo a répondu avec le statut '+response.status+'.');
-  var data=await response.json(),code=data&&data.current_weather&&Number(data.current_weather.weathercode);
+  var data=await response.json(),current=data&&data.current_weather,code=current&&Number(current.weathercode),temperature=current&&Number(current.temperature);
   if(!Number.isFinite(code))throw new Error('Impossible de lire les informations météo reçues.');
   if(requestVersion!==weatherRequestVersion||!localWeatherEnabled)return;
   var weather=describeWeatherCode(code);
+  weather.temperature=Number.isFinite(temperature)?temperature:null;
   brusselsWeather=weather;
   var cached=writeWeatherStorage(WEATHER_CACHE_KEY,JSON.stringify({savedAt:Date.now(),weather:weather}));
   weatherRequestPending=false;
@@ -2731,7 +2819,7 @@ async function loadLocalWeather(latitude,longitude,requestVersion){
   if(requestVersion!==weatherRequestVersion)return;
   weatherRequestPending=false;
   console.error('Impossible de récupérer la météo locale de Yaya :',error);
-  brusselsWeather={word:'',emoji:'🌤️'};
+  brusselsWeather={word:'',emoji:'🌤️',temperature:null};
   renderZestWeather();
   renderHeaderProfile();
   setWeatherSettingStatus('La météo locale est momentanément indisponible. Yaya continue de t’encourager en néerlandais.');
