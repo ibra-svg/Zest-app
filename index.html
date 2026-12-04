@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://ibra-svg.github.io; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.workers.dev https://api.open-meteo.com https://ibra-svg.github.io; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://ibra-svg.github.io; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.workers.dev https://api.open-meteo.com https://ibra-svg.github.io; upgrade-insecure-requests">
 <title id="page-title">Zest - Apprends le néerlandais sans stress</title>
-<meta name="theme-color" content="#4f46e5">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='36'%3EZ%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='36'%3EZ%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f9f9a">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Zest">
@@ -22,6 +23,7 @@ body.theme-light{--bg:#fffaf0;--card:#fff;--box:#fff7e8;--txt:#172033;--sub:#4b5
 body.weather-sunny{--glass-tint:rgba(251,191,36,.09)}
 body.weather-rainy{--glass-tint:rgba(56,189,248,.1)}
 body.weather-cloudy{--glass-tint:rgba(148,163,184,.08)}
+body.weather-snowy{--glass-tint:rgba(125,211,252,.14)}
 :root{--glass-tint:transparent}
 *,*::before,*::after{box-sizing:border-box}
 html,body{width:100%;max-width:100%;overflow-x:hidden}
@@ -34,9 +36,43 @@ body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;min-height:
 header{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;padding:78px 16px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;transition:padding .22s ease,background .22s ease}
 body.header-compact header{padding-bottom:8px;padding-top:72px}
 .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
-.logo b{background:var(--accent-grad);color:#fff;font-size:22px;padding:4px 14px;border-radius:14px}
+.logo b{position:relative;overflow:visible;background:var(--accent-grad);color:#fff;font-size:22px;padding:4px 14px;border-radius:14px}
 .logo h1{margin:0;font-size:20px;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{display:block;color:var(--sub);font-size:11px}
+.seasonal-santa-hat,.seasonal-santa-beard{display:none}
+.seasonal-winter .logo b{background:linear-gradient(135deg,#0f9f9a,#22c5b7)}
+.seasonal-winter .logo h1{background-image:linear-gradient(90deg,#0f766e,#22b8ad)}
+.seasonal-winter .logo small::after{content:"";display:block;width:min(140px,100%);height:8px;margin:2px 0 0;border-top:1px solid #0f766e55;background:radial-gradient(circle at 8% 65%,#ef4444 0 2px,transparent 2.5px),radial-gradient(circle at 25% 35%,#fbbf24 0 2px,transparent 2.5px),radial-gradient(circle at 42% 65%,#16a34a 0 2px,transparent 2.5px),radial-gradient(circle at 59% 35%,#3b82f6 0 2px,transparent 2.5px),radial-gradient(circle at 76% 65%,#ef4444 0 2px,transparent 2.5px),radial-gradient(circle at 93% 35%,#fbbf24 0 2px,transparent 2.5px)}
+.seasonal-winter .seasonal-santa-hat{position:absolute;top:-13px;left:-4px;display:block;width:24px;height:18px;border-radius:13px 13px 3px 3px;background:linear-gradient(145deg,#f87171 0%,#dc2626 65%);transform:rotate(-25deg);box-shadow:0 4px 0 -1px #fff}
+.seasonal-winter .seasonal-santa-hat::before{content:"";position:absolute;top:-3px;right:-5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0f172a44}
+.seasonal-winter .seasonal-santa-beard{position:absolute;bottom:-10px;left:50%;display:block;width:24px;height:12px;transform:translateX(-50%);border:1px solid #dbeafe;border-radius:4px 4px 10px 10px;background:#fff;clip-path:polygon(0 0,100% 0,94% 52%,78% 45%,68% 100%,50% 73%,32% 100%,22% 45%,6% 52%)}
+.seasonal-effects{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none}
+body.yaya-home.seasonal-winter .seasonal-effects,body.yaya-home.weather-rainy .seasonal-effects,body.yaya-home.weather-snowy .seasonal-effects,body.yaya-home.weather-sunny .seasonal-effects{display:block}
+.seasonal-snow-layer,.seasonal-rain-layer{position:absolute;inset:0;display:none;pointer-events:none}
+.seasonal-snow-layer{background-repeat:repeat;animation:zestSnowfall 16s linear infinite}
+.seasonal-snow-far{background-image:radial-gradient(1.5px 1.5px at 22px 35px,#fff 98%,transparent),radial-gradient(1px 1px at 83px 96px,#fff 98%,transparent);background-size:140px 150px,190px 210px;opacity:.34;animation-duration:26s}
+.seasonal-snow-near{background-image:radial-gradient(2px 2px at 35px 48px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 106px 120px,#fff 98%,transparent);background-size:170px 185px,230px 250px;opacity:.48;animation-duration:17s}
+body.yaya-home.seasonal-winter:not(.weather-observed) .seasonal-snow-layer,body.yaya-home.weather-snowy .seasonal-snow-layer{display:block}
+body.yaya-home.weather-rainy .seasonal-effects{background:linear-gradient(180deg,rgba(15,23,42,.08),transparent 72%)}
+body.yaya-home.weather-snowy .seasonal-effects{background:linear-gradient(180deg,rgba(186,230,253,.12),transparent 72%)}
+.seasonal-rain-layer{background-image:repeating-linear-gradient(105deg,transparent 0 28px,#7dd3fc66 29px,#7dd3fc66 30px,transparent 31px 58px);background-size:110px 180px;opacity:.3;animation:zestRainfall .9s linear infinite}
+body.yaya-home.weather-rainy .seasonal-rain-layer{display:block}
+.seasonal-sun{position:absolute;top:17vh;right:12vw;display:none;width:64px;height:64px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#fbbf2455 0 7deg,transparent 7deg 20deg);animation:zestSunTurn 32s linear infinite}
+.seasonal-sun::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#fbbf2477}
+body.yaya-home.weather-sunny .seasonal-sun{display:block}
+.seasonal-cloud{position:absolute;top:18vh;left:10vw;display:none;width:90px;height:22px;border-radius:99px;background:#94a3b833;filter:drop-shadow(0 8px 8px #0f172a12)}
+.seasonal-cloud::before,.seasonal-cloud::after{content:"";position:absolute;bottom:5px;border-radius:50%;background:inherit}
+.seasonal-cloud::before{left:18px;width:36px;height:34px}
+.seasonal-cloud::after{left:43px;width:27px;height:27px}
+body.yaya-home.weather-rainy .seasonal-cloud,body.yaya-home.weather-cloudy .seasonal-cloud{display:block}
+.seasonal-tree{position:absolute;bottom:12px;left:12px;display:none;width:38px;height:52px;opacity:.42}
+.seasonal-tree svg{display:block;width:100%;height:100%}
+body.yaya-home.seasonal-winter:not(.weather-observed) .seasonal-tree,body.yaya-home.weather-snowy .seasonal-tree{display:block}
+.seasonal-tree-right{left:auto;right:12px;transform:scale(.78)}
+@keyframes zestSnowfall{to{background-position:0 300px,70px 420px}}
+@keyframes zestRainfall{to{background-position:28px 180px}}
+@keyframes zestSunTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.seasonal-snow-layer,.seasonal-rain-layer,.seasonal-sun{animation:none!important}}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 .mobile-menu-toggle{display:none}
 .sidebar-edge-trigger{display:none}
@@ -44,8 +80,8 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .nav{padding:8px 12px;border-radius:12px;background:transparent;color:var(--txt);font-size:14px;font-weight:600}
 .nav:hover{background:var(--bd)}
 .nav.on{background:var(--accent);color:#fff}
-main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,24px) 16px}
-footer{text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top:1px solid var(--bd);background:var(--card)}
+main{position:relative;z-index:1;flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,24px) 16px}
+footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top:1px solid var(--bd);background:var(--card)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:clamp(12px,3.5vw,20px);box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:20px}
 .tab:not(.hide){animation:tabFadeIn .3s ease both}
 @keyframes tabFadeIn{from{opacity:0}to{opacity:1}}
@@ -205,6 +241,18 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 .header-profile{position:fixed;top:15px;right:15px;z-index:9999;display:flex;align-items:center;gap:10px;min-width:0;max-width:calc(100vw - 30px);padding:8px 15px;border:1px solid var(--bd);border-radius:50px;background:var(--card);box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .yaya-motion-toggle{min-height:36px;flex:0 0 auto;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer}
 .header-avatar{width:46px;height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;padding:4px;border:4px solid #64748b;border-radius:50%;background:linear-gradient(145deg,#fef3c7,#f9a8d4);color:#0f172a;font-size:27px;box-shadow:0 4px 14px rgba(236,72,153,.25);user-select:none;transition:border-color .3s ease,box-shadow .3s ease}
+.yaya-elf-costume{position:relative;display:flex;width:46px;height:46px;flex:0 0 46px;align-items:center;justify-content:center}
+.header-avatar{position:relative;z-index:1}
+.yaya-elf-ear,.yaya-elf-hat,.yaya-elf-collar{position:absolute;display:none;pointer-events:none}
+.seasonal-winter .yaya-elf-ear,.seasonal-winter .yaya-elf-hat,.seasonal-winter .yaya-elf-collar{display:block}
+.yaya-elf-ear{top:15px;z-index:0;width:13px;height:17px;background:linear-gradient(140deg,#f3c7a6 0 65%,#dc2626 66%);clip-path:polygon(0 10%,100% 28%,20% 100%)}
+.yaya-elf-ear-left{left:-3px;transform:rotate(-8deg)}
+.yaya-elf-ear-right{right:-3px;transform:scaleX(-1) rotate(-8deg)}
+.yaya-elf-hat{top:-6px;left:5px;z-index:3;width:34px;height:24px;transform:rotate(-12deg);clip-path:polygon(3% 88%,18% 36%,58% 5%,88% 28%,100% 86%);background:linear-gradient(140deg,#16a34a 0 73%,#b91c1c 74%)}
+.yaya-elf-hat::before{position:absolute;right:2px;bottom:2px;left:2px;height:5px;border-radius:5px 5px 2px 2px;background:#dc2626;border-bottom:1px solid #fff;content:""}
+.yaya-elf-hat::after{position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:#facc15;box-shadow:0 0 0 1px #fff,0 1px 3px #0f172a55;content:""}
+.yaya-elf-collar{bottom:-4px;left:2px;z-index:2;width:42px;height:13px;border:1px solid #bbf7d0;background:#15803d;clip-path:polygon(0 4%,15% 0,25% 35%,39% 2%,51% 37%,65% 0,78% 35%,100% 3%,90% 100%,10% 100%)}
+.yaya-elf-collar::after{position:absolute;top:6px;left:19px;width:5px;height:5px;border-radius:50%;background:#facc15;content:""}
 .header-avatar.is-online{border-color:#4caf50;box-shadow:0 0 0 2px #4caf5033,0 4px 14px rgba(236,72,153,.25)}
 .header-avatar.is-offline{border-color:#64748b;box-shadow:0 0 0 2px #64748b33,0 4px 14px rgba(236,72,153,.25)}
 .zest-weather-widget{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--txt);font-size:12px;font-weight:700;cursor:pointer}
@@ -344,6 +392,10 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .nav{min-height:46px;width:100%;text-align:left}
  .header-profile{gap:6px;max-width:calc(100vw - 20px);padding:6px 10px}
  .header-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
+ .yaya-elf-costume{width:42px;height:42px;flex-basis:42px}
+ .yaya-elf-hat{left:4px;width:32px;height:23px}
+ .yaya-elf-collar{left:2px;width:38px}
+ .yaya-elf-collar::after{left:17px}
  .yaya-energy-widget{gap:4px;padding:4px 6px}
  .yaya-energy-widget progress{width:44px}
  .yaya-energy-value{min-width:42px;font-size:11px}
@@ -799,8 +851,27 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 </head>
 <body class="dark yaya-home">
 
+<div class="seasonal-effects" aria-hidden="true">
+ <span class="seasonal-snow-layer seasonal-snow-far"></span>
+ <span class="seasonal-snow-layer seasonal-snow-near"></span>
+ <span class="seasonal-rain-layer"></span>
+ <span class="seasonal-sun"></span>
+ <span class="seasonal-cloud"></span>
+ <span class="seasonal-tree">
+  <svg viewBox="0 0 48 64" focusable="false"><path d="M24 3 10 23h8L7 41h12l-4 16h18l-4-16h12L30 23h8z" fill="#0f766e"/><path d="m24 3 5 8h-7l5 8h-7l5 8h-7l5 7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M19 58h10v4H19z" fill="#92400e"/></svg>
+ </span>
+ <span class="seasonal-tree seasonal-tree-right">
+  <svg viewBox="0 0 48 64" focusable="false"><path d="M24 3 10 23h8L7 41h12l-4 16h18l-4-16h12L30 23h8z" fill="#0f766e"/><path d="m24 3 5 8h-7l5 8h-7l5 8h-7l5 7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M19 58h10v4H19z" fill="#92400e"/></svg>
+ </span>
+</div>
 <div class="header-profile">
- <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Yaya">😃</span>
+ <span class="yaya-elf-costume">
+  <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Yaya">😃</span>
+  <span class="yaya-elf-ear yaya-elf-ear-left" aria-hidden="true"></span>
+  <span class="yaya-elf-ear yaya-elf-ear-right" aria-hidden="true"></span>
+  <span class="yaya-elf-hat" aria-hidden="true"></span>
+  <span class="yaya-elf-collar" aria-hidden="true"></span>
+ </span>
  <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
  <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Yaya">
  <progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Yaya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
@@ -809,7 +880,7 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Yaya" aria-pressed="true" title="Désactiver les animations de Yaya">Animations</button>
 </div>
 <header>
- <div class="logo" onclick="switchTab('accueil')"><b>Z</b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
+ <div class="logo" onclick="switchTab('accueil')"><b>Z<span class="seasonal-santa-hat" aria-hidden="true"></span><span class="seasonal-santa-beard" aria-hidden="true"></span></b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
  <nav id="site-nav" class="mobile-collapsed">
   <button class="nav on" id="nav-accueil" onclick="switchTab('accueil')">🏠 Accueil</button>
@@ -2511,8 +2582,10 @@ function renderZestWeather(){
  if(label)label.textContent=hasWeather?brusselsWeather.word:(localWeatherEnabled?'Météo locale à actualiser':'Météo locale désactivée');
  if(button){button.setAttribute('aria-label',hasWeather?'Météo locale : '+brusselsWeather.word+'. Actualiser.':'Activer ou actualiser la météo locale de Yaya');button.title=hasWeather?'Cliquer pour actualiser la météo locale':'Cliquer pour régler la météo locale de Yaya';}
  document.body.classList.toggle('weather-sunny',hasWeather&&brusselsWeather.emoji.indexOf('☀')>=0);
- document.body.classList.toggle('weather-rainy',hasWeather&&(brusselsWeather.emoji.indexOf('🌧')>=0||brusselsWeather.emoji.indexOf('⛈')>=0||brusselsWeather.emoji.indexOf('❄')>=0));
+ document.body.classList.toggle('weather-rainy',hasWeather&&(brusselsWeather.emoji.indexOf('🌧')>=0||brusselsWeather.emoji.indexOf('⛈')>=0));
+ document.body.classList.toggle('weather-snowy',hasWeather&&brusselsWeather.emoji.indexOf('❄')>=0);
  document.body.classList.toggle('weather-cloudy',hasWeather&&brusselsWeather.emoji.indexOf('☁')>=0);
+ document.body.classList.toggle('weather-observed',hasWeather);
 }
 function describeWeatherCode(code){
  if(code===0||code===1)return {word:'zonnig',emoji:'☀️'};
@@ -2531,6 +2604,7 @@ function updateWeatherToggle(){
  if(toggle)toggle.checked=localWeatherEnabled;
 }
 function initializeLocalWeather(){
+ document.body.classList.toggle('seasonal-winter',new Date().getMonth()===11);
  localWeatherEnabled=readWeatherStorage(WEATHER_CONSENT_KEY)==='granted'&&readWeatherStorage(WEATHER_ENABLED_KEY)==='1';
  brusselsWeather=localWeatherEnabled?(readLocalWeatherCache()||{word:'',emoji:'🌤️'}):{word:'',emoji:'🌤️'};
  updateWeatherToggle();
