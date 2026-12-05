@@ -1160,6 +1160,9 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 }
 </style>
 <script>
+if(window.location.hostname==='ibra-svg.github.io'){
+ window.location.replace('https://zesttaal.com'+window.location.pathname.replace(/^\/Zest-app/,'')+window.location.search+window.location.hash);
+}
 (function(){
  try{
   var theme=localStorage.getItem('zest_theme'),legacy=localStorage.getItem('zest-theme');
