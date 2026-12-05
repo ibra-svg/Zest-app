@@ -1,7 +1,11 @@
 'use strict';
 
 var CACHE_NAME = 'zest-offline-v1';
-var APP_SHELL = [new URL('./index.html', self.registration.scope).href];
+var APP_SHELL = [
+  new URL('./index.html', self.registration.scope).href,
+  new URL('./manifest.webmanifest', self.registration.scope).href,
+  new URL('./favicon.svg', self.registration.scope).href
+];
 var INDEX_URL = new URL('./index.html', self.registration.scope).href;
 
 self.addEventListener('install', function(event) {
