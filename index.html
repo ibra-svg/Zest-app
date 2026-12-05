@@ -1980,6 +1980,11 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
     <label class="auth-label" for="signup-code" id="signup-code-label">Code de ta classe (facultatif)</label>
     <input class="inp auth-field" id="signup-code" type="text" placeholder="Donné par ton professeur" autocomplete="off" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false">
 
+    <div id="signup-teacher-invite-code-group" class="hide">
+     <label class="auth-label" for="signup-teacher-invite-code">Code d’accès professeur</label>
+     <input class="inp auth-field" id="signup-teacher-invite-code" type="text" autocomplete="off" maxlength="120" autocorrect="off" spellcheck="false" aria-required="false">
+    </div>
+
     <p class="msg" id="signup-msg" role="alert" aria-live="assertive"></p>
     <button class="btn grad full auth-submit tw-w-full" id="signup-btn" type="submit">Créer mon compte</button>
    </form>
@@ -8719,6 +8724,9 @@ if(trainingTab){
   var lab = $('signup-code-label'); if(lab) lab.textContent = cfg.codeLabel;
   var inp = $('signup-code');
   if(inp){ inp.placeholder = cfg.codePlaceholder; inp.maxLength = cfg.codeMax; inp.setAttribute('autocapitalize', cfg.codeCaps); }
+  var teacherInviteGroup=$('signup-teacher-invite-code-group'),teacherInviteInput=$('signup-teacher-invite-code');
+  if(teacherInviteGroup)show('signup-teacher-invite-code-group',role==='teacher');
+  if(teacherInviteInput){teacherInviteInput.required=role==='teacher';teacherInviteInput.setAttribute('aria-required',String(role==='teacher'));}
   say('signup-msg', '');
  };
  window.setAuthMode = function(mode){
@@ -8828,12 +8836,14 @@ if(trainingTab){
   var role = signupRole;
   var name = val('signup-name'), email = val('signup-email').toLowerCase();
   var p1 = raw('signup-pass'), p2 = raw('signup-pass2'), extra = val('signup-code');
+   var teacherInviteCode=role==='teacher'?raw('signup-teacher-invite-code').trim():'';
   var err = validateName(name);
   if(err) return {error: err};
   if(!email) return {error: 'Renseigne ton adresse e-mail.'};
   if(!EMAIL_RE.test(email)) return {error: 'Cette adresse e-mail n’est pas valide.'};
   if(p1.length < MIN_PASSWORD) return {error: 'Le mot de passe doit contenir au moins ' + MIN_PASSWORD + ' caractères.'};
   if(p1 !== p2) return {error: 'Les deux mots de passe ne correspondent pas.'};
+   if(role==='teacher'&&!teacherInviteCode)return {error:'Renseigne le code d’accès professeur.'};
   var classCode = '', inviteCode = '', classInfo = null;
   if(role === 'student'){
    if(extra){
@@ -8858,7 +8868,7 @@ if(trainingTab){
    var se = validateSchoolName(classCode);
    if(se) return {error: se};
   }
-  return {role: role, name: name, email: email, password: p1, classCode: classCode, inviteCode: inviteCode, classInfo: classInfo};
+  return {role: role, name: name, email: email, password: p1, classCode: classCode, inviteCode: inviteCode, classInfo: classInfo, teacherInviteCode:teacherInviteCode};
  }
  function initialProgress(role, email, classCode, classInfo, inviteCode){
   if(role !== 'student') return {};
@@ -8872,7 +8882,7 @@ if(trainingTab){
  function dropPending(uid){ var p = ld(PENDING_KEY, {}); if(has(p, uid)){ delete p[uid]; rawSv(PENDING_KEY, p); } }
  function defaultProfileFor(user, pending){
   if(pending && has(ROLES, pending.r)){
-   return {role: pending.r, name: clean(pending.n) || ROLES[pending.r].fallbackName, classCode: String(pending.c || ''), inviteCode: String(pending.i || ''), classInfo: pending.m || null};
+   return {role: pending.r, name: clean(pending.n) || ROLES[pending.r].fallbackName, classCode: String(pending.c || ''), inviteCode: String(pending.i || ''), classInfo: pending.m || null, teacherInviteCode:String(pending.teacherInviteCode||'').trim()};
   }
   var base = clean((user && user.displayName) || String((user && user.email) || '').split('@')[0]).slice(0, 20);
   if(validatePseudo(base)) base = ROLES.student.fallbackName;
@@ -10732,11 +10742,14 @@ setInterval(updateFriendRoundCountdown,60000);
     });
   };
 
-  function buildProfileDoc(user, role, displayName, classCode, membership, inviteCode) {
+  function buildProfileDoc(user, role, displayName, classCode, membership, inviteCode, teacherInviteCode) {
     const progress = window.zestLocal.initialProgress(role, user.email || "", classCode, membership, inviteCode);
     const classInfo = role === "student" && membership ? membership : {};
     const anonymousFriendFields = role === "student"
       ? { friendCode: makeFriendCode(), pseudo: makeFriendPseudo(), friends: [], lastClaimedWeek: "" }
+      : {};
+    const teacherInviteFields = role === "teacher"
+      ? { teacherInviteCode: String(teacherInviteCode || "").trim() }
       : {};
     return Object.assign({
       uid: user.uid,
@@ -10769,13 +10782,13 @@ setInterval(updateFriendRoundCountdown,60000);
       mistakesHistory: Array.isArray(progress.mistakesHistory) ? progress.mistakesHistory : [],
       dataJson: "{}",
       progressTs: 0
-    }, anonymousFriendFields);
+    }, anonymousFriendFields, teacherInviteFields);
   }
 
   // Le document users/{uid} n’existe pas (écriture refusée à l’inscription, compte ancien…) : on le crée.
   async function createMissingProfile(user) {
     const base = window.zestLocal.defaultProfileFor(user, window.zestLocal.readPending(user.uid));
-    const data = buildProfileDoc(user, base.role, base.name, base.classCode, base.classInfo, base.inviteCode);
+    const data = buildProfileDoc(user, base.role, base.name, base.classCode, base.classInfo, base.inviteCode, base.teacherInviteCode);
     try {
       await setDoc(profileRef(user.uid), data);
     } catch (error) {
@@ -11168,7 +11181,7 @@ setInterval(updateFriendRoundCountdown,60000);
         if (!membership) inviteCode = "";
       }
       window.zestLocal.savePending(created.uid, {
-        r: data.role, n: data.name, c: classCode, i: inviteCode, m: membership
+        r: data.role, n: data.name, c: classCode, i: inviteCode, m: membership, teacherInviteCode: data.teacherInviteCode
       });
       try {
         await updateProfile(created, { displayName: data.name });
@@ -11176,7 +11189,7 @@ setInterval(updateFriendRoundCountdown,60000);
         logFirebaseError("updateProfile", profileError);
       }
       try {
-        await setDoc(profileRef(created.uid), buildProfileDoc(created, data.role, data.name, classCode, membership, inviteCode));
+        await setDoc(profileRef(created.uid), buildProfileDoc(created, data.role, data.name, classCode, membership, inviteCode, data.teacherInviteCode));
         window.zestLocal.dropPending(created.uid);
       } catch (firestoreError) {
         // Non bloquant : le profil sera recréé à la première connexion à partir des données gardées sur l’appareil.
