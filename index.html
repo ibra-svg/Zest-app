@@ -588,6 +588,8 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .ce1d-vocab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
 .ce1d-vocab-row strong{overflow-wrap:anywhere}
 .ce1d-vocab-row span{color:var(--sub);overflow-wrap:anywhere}
+.ce1d-audio-button{margin:4px 0 4px 8px;white-space:nowrap}
+#ce1d-audio-status{min-height:1.2em;margin:4px 0;color:var(--sub);font-size:12px}
 .ce1d-quiz-choice{display:block;width:100%;min-height:46px;margin:7px 0;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--txt);text-align:left;cursor:pointer}
 .ce1d-quiz-choice:hover:not(:disabled),.ce1d-quiz-choice:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent)}
 .ce1d-quiz-choice.is-correct{border-color:#10b981;background:#10b98122}
@@ -13894,6 +13896,62 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  function ce1dNormalize(value){
   return String(value||'').toLocaleLowerCase('nl-BE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?;:()[\]{}"']/g,'').replace(/\s+/g,' ').trim();
  }
+ function ce1dWordCount(value){
+  var words=String(value||'').replace(/[.,!?;:()[\]{}"]/g,' ').replace(/\//g,' ').replace(/\s+/g,' ').trim();
+  return words?words.split(' ').length:0;
+ }
+ function ce1dOptionScore(expected,candidate,sameTheme){
+  var expectedText=String(expected||''),candidateText=String(candidate||'');
+  var lengthDifference=Math.abs(candidateText.length-expectedText.length)/Math.max(1,expectedText.length);
+  var wordDifference=Math.abs(ce1dWordCount(candidateText)-ce1dWordCount(expectedText));
+  return lengthDifference*6+wordDifference*5+(sameTheme?0:2.5);
+ }
+ function ce1dBuildOptions(word,level,theme,allAnswers){
+  var answerSide=level==='beginner'?'fr':'nl';
+  var expected=word[answerSide],expectedKey=ce1dNormalize(expected),themeWords=ce1dWords(theme,level);
+  var seen=Object.create(null),candidates=[];
+  ce1dShuffle(themeWords.concat(allAnswers)).forEach(function(candidate){
+   var value=String(candidate&&candidate[answerSide]||''),key=ce1dNormalize(value);
+   if(!key||key===expectedKey||seen[key])return;
+   seen[key]=true;
+   var sameTheme=themeWords.indexOf(candidate)>=0;
+   candidates.push({item:candidate,value:value,score:ce1dOptionScore(expected,value,sameTheme),
+    lengthDifference:Math.abs(value.length-String(expected||'').length)/Math.max(1,String(expected||'').length),
+    wordDifference:Math.abs(ce1dWordCount(value)-ce1dWordCount(expected))});
+  });
+  var balanced=candidates.filter(function(candidate){return candidate.lengthDifference<=.2&&candidate.wordDifference<=1;});
+  var lengthClose=candidates.filter(function(candidate){return candidate.lengthDifference<=.2;});
+  var wordClose=candidates.filter(function(candidate){return candidate.wordDifference<=1;});
+  var preferred=balanced.length>=3?balanced:lengthClose.length>=3?lengthClose:wordClose.length>=3?wordClose:candidates;
+  var ranked=preferred.sort(function(a,b){return a.score-b.score;});
+  return ce1dShuffle([word].concat(ranked.slice(0,3).map(function(candidate){return candidate.item;})));
+ }
+ function ce1dAudioMarkup(text,lang){
+  return '<button class="btn sm ce1d-audio-button" type="button" data-ce1d-action="audio" data-audio-nl="'+ce1dEscape(encodeURIComponent(String(text||'')))+'" data-audio-lang="'+ce1dEscape(lang||'nl-NL')+'" aria-label="Écouter la prononciation en néerlandais">🔊 Écouter</button>';
+ }
+ function ce1dPlayAudio(button){
+  var status=document.getElementById('ce1d-audio-status'),text='',lang=button.getAttribute('data-audio-lang')||'nl-NL';
+  try{text=decodeURIComponent(button.getAttribute('data-audio-nl')||'');}
+  catch(error){console.error('[CE1D] Texte audio invalide :',error);if(status)status.textContent='La prononciation n’a pas pu être chargée.';return;}
+  if(!text){if(status)status.textContent='Aucun texte à prononcer.';return;}
+  if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
+   if(status)status.textContent='La lecture audio n’est pas prise en charge par ce navigateur.';
+   return;
+  }
+  try{
+   window.speechSynthesis.cancel();
+   var utterance=new SpeechSynthesisUtterance(text);
+   utterance.lang=lang;
+   utterance.rate=.85;
+   utterance.onerror=function(){if(status)status.textContent='La prononciation n’a pas pu être lancée.';};
+   utterance.onend=function(){if(status)status.textContent='Lecture terminée.';};
+   if(status)status.textContent='Lecture en cours…';
+   window.speechSynthesis.speak(utterance);
+  }catch(error){
+   console.error('[CE1D] Lecture audio impossible :',error);
+   if(status)status.textContent='La prononciation n’a pas pu être lancée.';
+  }
+ }
  function ce1dReadProgress(){
   try{
    var raw=localStorage.getItem(STORAGE_KEY);
@@ -13986,7 +14044,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var words=ce1dWords(theme,level),label=LEVELS.filter(function(item){return item.id===level;})[0].label;
   return '<div class="ce1d-page"><button class="btn sm" type="button" data-ce1d-action="theme">← Retour au thème</button>'+
    '<header class="ce1d-header"><h2>Révision libre · '+ce1dEscape(label)+'</h2><p class="sub">'+ce1dEscape(theme.title)+' — '+words.length+' expressions</p></header>'+
-   '<ul class="ce1d-vocab-list">'+words.map(function(item){return '<li class="ce1d-vocab-row"><strong>'+ce1dEscape(item.fr)+'</strong><span>'+ce1dEscape(item.nl)+'</span></li>';}).join('')+'</ul>'+
+   '<p id="ce1d-audio-status" role="status" aria-live="polite"></p>'+
+   '<ul class="ce1d-vocab-list">'+words.map(function(item){return '<li class="ce1d-vocab-row"><strong>'+ce1dEscape(item.fr)+'</strong><span>'+ce1dEscape(item.nl)+ce1dAudioMarkup(item.nl,'nl-NL')+'</span></li>';}).join('')+'</ul>'+
    '<button class="btn grad" type="button" data-ce1d-action="start" data-level="'+level+'">Passer l’épreuve</button></div>';
  }
  function ce1dRenderQuiz(theme){
@@ -14002,7 +14061,9 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var question=state.questions[state.questionIndex],isBeginner=state.level==='beginner',html='<div class="ce1d-page"><button class="btn sm" type="button" data-ce1d-action="theme">← Quitter l’épreuve</button>'+
    '<header class="ce1d-header"><p class="sub">'+ce1dEscape(theme.title)+' · '+ce1dEscape(level.label)+'</p><h2>Question '+(state.questionIndex+1)+' / '+total+'</h2><div class="ce1d-progress-track" role="progressbar" aria-label="Progression de l’épreuve" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+state.questionIndex+'"><div class="ce1d-progress-fill" style="width:'+(state.questionIndex/total*100)+'%"></div></div></header>'+
    '<section class="box"><p class="sub">'+(state.level==='expert'?'Traduis en néerlandais :':state.level==='intermediate'?'Associe l’expression française à sa traduction :':'Choisis la traduction française :')+'</p>'+
-   '<h3>'+ce1dEscape(isBeginner?question.nl:question.fr)+'</h3>';
+   '<h3>'+ce1dEscape(isBeginner?question.nl:question.fr)+'</h3>'+
+   (isBeginner||state.answered?ce1dAudioMarkup(question.audioNl,question.lang):'')+
+   '<p id="ce1d-audio-status" role="status" aria-live="polite"></p>';
   if(state.level==='expert'){
    html+='<label for="ce1d-answer">Ta traduction</label><input id="ce1d-answer" class="input ce1d-answer-input" type="text" autocomplete="off" placeholder="Écris ta réponse en néerlandais"'+(state.answered?' disabled':'')+'>'+
     '<button class="btn grad" type="button" data-ce1d-action="submit-answer"'+(state.answered?' disabled':'')+'>Vérifier</button>';
@@ -14037,16 +14098,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   if(!theme||levelIndex<0||!ce1dUnlocked(theme,levelIndex,progress))return;
   var words=ce1dShuffle(ce1dWords(theme,level)).slice(0,10),allAnswers=ce1dAllWords(level);
   state.questions=words.map(function(word){
-   var question={fr:word.fr,nl:word.nl,options:[]};
-   if(level!=='expert'){
-    var answerKey=ce1dNormalize(level==='beginner'?word.fr:word.nl),seen=Object.create(null),distractors=[];
-    seen[answerKey]=true;
-    allAnswers.forEach(function(item){
-     var key=ce1dNormalize(level==='beginner'?item.fr:item.nl);
-     if(key&&!seen[key]){seen[key]=true;distractors.push(item);}
-    });
-    question.options=ce1dShuffle([word].concat(ce1dShuffle(distractors).slice(0,3)));
-   }
+   var question={fr:word.fr,nl:word.nl,audioNl:word.nl,lang:'nl-NL',options:[]};
+   if(level!=='expert')question.options=ce1dBuildOptions(word,level,theme,allAnswers);
    return question;
   });
   state.level=level;state.mode='quiz';state.questionIndex=0;state.score=0;state.answered=false;state.lastCorrect=false;ce1dRender();
@@ -14099,7 +14152,10 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  var section=document.createElement('section');section.id='tab-ce1d';section.className='tab hide';section.innerHTML='<div id="ce1d-body"></div>';main.appendChild(section);
  section.addEventListener('click',function(event){
   var button=event.target.closest?event.target.closest('[data-ce1d-action]'):null;
-  if(button&&!button.disabled){ce1dAct(button.getAttribute('data-ce1d-action'),button);return;}
+  if(button&&!button.disabled){
+   if(button.getAttribute('data-ce1d-action')==='audio'){ce1dPlayAudio(button);return;}
+   ce1dAct(button.getAttribute('data-ce1d-action'),button);return;
+  }
   var foundationButton=event.target.closest?event.target.closest('[data-m]'):null;
   if(state.mode==='legacy-map'&&foundationButton&&!foundationButton.disabled&&typeof window.actCE1DFoundation==='function'){
    window.actCE1DFoundation(foundationButton.getAttribute('data-m'),foundationButton);
