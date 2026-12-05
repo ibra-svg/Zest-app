@@ -598,6 +598,28 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .ce1d-quiz-feedback.is-correct{color:#059669}
 .ce1d-quiz-feedback.is-wrong{color:#dc2626}
 .ce1d-answer-input{margin:10px 0 4px!important}
+.ce1d-theme-reward{margin-top:2px;font-weight:700}
+.zest-path-progress{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--box)}
+.zest-path-progress .ce1d-progress-track{margin:8px 0}
+.zest-reward-summary{margin:14px 0;padding:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--bd));border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,var(--card));text-align:left}
+.zest-reward-summary h3{margin:0 0 6px}
+.zest-reward-summary p{margin:5px 0}
+.zest-reward-badge-unlock{display:inline-flex;align-items:center;gap:8px;margin:6px 6px 0 0;padding:8px 10px;border:1px solid #f59e0b66;border-radius:12px;background:#f59e0b18;animation:zestBadgeUnlock .55s ease both}
+.zest-badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0}
+.zest-badge-card{display:flex;min-width:0;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.zest-badge-card.is-unlocked{border-color:#f59e0b99;background:linear-gradient(135deg,#f59e0b16,var(--card) 65%)}
+.zest-badge-card.is-locked{filter:grayscale(1);opacity:.58}
+.zest-badge-icon{display:grid;width:44px;height:44px;flex:0 0 44px;place-items:center;border-radius:13px;background:var(--box);font-size:24px}
+.zest-badge-card h3{margin:0 0 4px;font-size:15px}
+.zest-badge-card p{margin:0;color:var(--sub);font-size:12px;line-height:1.45}
+.zest-badge-unlocked-label{display:block;margin-top:6px;color:#b45309;font-size:11px;font-weight:800}
+.zest-badges-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:#0f172a99}
+.zest-badges-dialog{width:min(780px,100%);max-height:min(85vh,850px);overflow:auto;padding:clamp(16px,4vw,28px);border:1px solid var(--bd);border-radius:20px;background:var(--card);color:var(--text);box-shadow:0 24px 80px #0005}
+.zest-badges-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.zest-badges-dialog-header h2{margin:0}
+.zest-badges-close{flex:0 0 auto}
+@keyframes zestBadgeUnlock{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.zest-reward-badge-unlock{animation:none}}
 @media(max-width:620px){.ce1d-level-grid{grid-template-columns:1fr}.ce1d-vocab-row{grid-template-columns:1fr;gap:3px}.ce1d-global-progress{grid-template-columns:1fr}.ce1d-foundation{align-items:stretch;flex-direction:column}}
 .home-action-card .btn{margin-top:auto}
 .home-clan-progress{margin:12px 0 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--box);text-align:left}
@@ -1534,6 +1556,11 @@ if(window.location.hostname==='ibra-svg.github.io'){
     <button class="btn grad" type="button" onclick="switchTab('grammar-ce1d')">Commencer le parcours</button>
    </article>
    <article class="card home-action-card">
+    <h2>Mes Badges / Trophées 🏅</h2>
+    <p class="sub">Retrouve tes réussites, tes paliers et les défis qu’il te reste à débloquer.</p>
+    <button class="btn" type="button" onclick="openZestBadges()">Voir mes badges</button>
+   </article>
+   <article class="card home-action-card">
     <h2>Mon programme secondaire</h2>
     <p class="sub">Retrouve les chapitres activés pour ta classe.</p>
     <button class="btn" type="button" onclick="switchTab('secondaire')">Ouvrir mon programme</button>
@@ -2115,6 +2142,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
     <span class="tag a" id="st-coins-badge">🪙 0 Pièces</span>
    </div>
    <p class="sub" style="margin:4px 0 10px">Dépense tes Pièces gagnées aux quiz pour débloquer de superbes avatars !</p>
+    <button class="btn sm" type="button" onclick="openZestBadges()">🏅 Mes Badges / Trophées</button>
    <div class="grid3 avatar-shop-grid" id="portal-shop-grid" style="margin-top:10px"></div>
    <p class="msg" id="portal-shop-status" role="status" aria-live="polite"></p>
   </div>
@@ -10038,6 +10066,9 @@ setInterval(updateFriendRoundCountdown,60000);
       });
       return { reward: reward, rank: ranked.rank, coins: oldCoins + reward };
     });
+    if (window.zestPathRewards && typeof window.zestPathRewards.syncPending === "function") {
+      window.zestPathRewards.syncPending();
+    }
     return result;
   };
 
@@ -10134,6 +10165,118 @@ setInterval(updateFriendRoundCountdown,60000);
     });
     if (sessionXp > 150) await window.zestFirebaseRecordExerciseXp(sessionXp - 150);
     return result;
+  };
+  window.zestFirebaseAwardLearningReward = async function (result) {
+    const user = await requireVerifiedFirebaseUser();
+    const validTrack = result && ["vocabulary", "grammar"].includes(result.track);
+    const themeId = result && result.themeId;
+    const vocabularyThemeIds = [1, 2, 3, 5, 6, 8, 9, 10, 11, 19, 21, 24, 27, 30, 31, 32, 33, 34, 37, 39, 41, 42, 43, 45, 47, 48, 51, 53, 54, 60, 62, 66, 69, 75, 76, 77, 79, 80];
+    const validThemeId = result && (result.track === "vocabulary"
+      ? vocabularyThemeIds.includes(themeId)
+      : Number.isSafeInteger(themeId) && themeId >= 1 && themeId <= 22);
+    const score = result && result.score;
+    const total = result && result.total;
+    const claimId = result && result.claimId;
+    if (!validTrack || !validThemeId
+        || !Number.isSafeInteger(score) || !Number.isSafeInteger(total)
+        || total < 13 || total > 15 || score < 0 || score > total
+        || typeof claimId !== "string" || !/^[A-Za-z0-9_-]{8,100}$/.test(claimId)) {
+      throw yayaOperationError("invalid-argument", "Les informations du résultat sont invalides.");
+    }
+
+    const userRef = profileRef(user.uid);
+    const claimRef = doc(db, "users", user.uid, "learningRewardClaims", claimId);
+    return runTransaction(db, async function (transaction) {
+      const claimSnapshot = await transaction.get(claimRef);
+      const userSnapshot = await transaction.get(userRef);
+      const data = requireStudentProfile(userSnapshot);
+      if (claimSnapshot.exists()) {
+        const priorClaim = claimSnapshot.data();
+        if (priorClaim.uid !== user.uid || priorClaim.claimId !== claimId) {
+          throw yayaOperationError("failed-precondition", "Ce reçu de récompense ne correspond pas à ton compte.");
+        }
+        return Object.assign(readYayaBalances(data), {
+          xpEarned: priorClaim.xpEarned,
+          coinsEarned: priorClaim.coinsEarned,
+          tier: priorClaim.tier,
+          claimId: claimId,
+          alreadyProcessed: true
+        });
+      }
+
+      const currentXp = data.xpBalance === undefined ? 0 : data.xpBalance;
+      const currentCoins = data.coins === undefined ? currentXp : data.coins;
+      if (!Number.isSafeInteger(currentXp) || currentXp < 0
+          || !Number.isSafeInteger(currentCoins) || currentCoins < 0) {
+        throw yayaOperationError("failed-precondition", "Le solde de ton profil est invalide.");
+      }
+      const states = data.learningRewardState && typeof data.learningRewardState === "object"
+        && !Array.isArray(data.learningRewardState) ? data.learningRewardState : {};
+      const stateKey = result.track + "_" + themeId;
+      const prior = states[stateKey] && typeof states[stateKey] === "object" ? states[stateKey] : { tier: 0, score: 0, total: 0 };
+      const oldTier = Number.isSafeInteger(prior.tier) && prior.tier >= 0 && prior.tier <= 3 ? prior.tier : 0;
+      const tier = score === total ? 3 : score * 14 >= total * 12 ? 2 : score * 14 >= total * 10 ? 1 : 0;
+      const xpByTier = [0, 50, 80, 120];
+      const coinsByTier = [0, 20, 35, 60];
+      const improved = Number(prior.total) === 0 || tier > oldTier
+        || score * Number(prior.total) > Number(prior.score || 0) * total;
+      const xpEarned = tier === 0 ? 10 : tier > oldTier ? xpByTier[tier] - xpByTier[oldTier] : 15;
+      const coinsEarned = tier === 0 ? 0 : tier > oldTier ? coinsByTier[tier] - coinsByTier[oldTier] : 5;
+      const updatedXp = currentXp + xpEarned;
+      const updatedCoins = currentCoins + coinsEarned;
+      if (!Number.isSafeInteger(updatedXp) || !Number.isSafeInteger(updatedCoins)) {
+        throw yayaOperationError("failed-precondition", "Le solde de ton profil a atteint sa limite.");
+      }
+      const newStates = Object.assign({}, states);
+      if (improved) newStates[stateKey] = { tier: Math.max(oldTier, tier), score: score, total: total };
+      const friendRef = publicProfileRef(data.friendCode);
+      const friendSnapshot = xpEarned > 0 ? await transaction.get(friendRef) : null;
+      let weekly = null;
+      if (xpEarned > 0) {
+        if (!friendSnapshot || !friendSnapshot.exists() || friendSnapshot.data().uid !== user.uid) {
+          throw yayaOperationError("failed-precondition", "Ton classement n’est pas encore prêt. Réessaie dans un instant.");
+        }
+        weekly = publicWeeklyState(friendSnapshot.data(), data, Math.min(150, xpEarned));
+      }
+
+      const claim = {
+        uid: user.uid,
+        claimId: claimId,
+        track: result.track,
+        themeId: themeId,
+        themeKey: stateKey,
+        score: score,
+        total: total,
+        tier: tier,
+        xpEarned: xpEarned,
+        coinsEarned: coinsEarned,
+        createdAt: serverTimestamp()
+      };
+      transaction.update(userRef, {
+        xpBalance: updatedXp,
+        coins: updatedCoins,
+        learningRewardState: newStates,
+        lastLearningRewardClaim: claimId,
+        updatedAt: serverTimestamp()
+      });
+      transaction.set(claimRef, claim);
+      if (weekly) {
+        transaction.update(friendRef, {
+          weeklyXp: weekly.weeklyXp,
+          weekId: weekly.weekId,
+          updatedAt: serverTimestamp()
+        });
+      }
+      return Object.assign(readYayaBalances(data), {
+        xpBalance: updatedXp,
+        coins: updatedCoins,
+        xpEarned: xpEarned,
+        coinsEarned: coinsEarned,
+        tier: tier,
+        claimId: claimId,
+        alreadyProcessed: false
+      });
+    });
   };
   window.zestFirebasePurchaseYayaFood = async function (itemId, purchaseId) {
     const item = typeof itemId === "string" && Object.prototype.hasOwnProperty.call(YAYA_FOOD_ITEMS, itemId)
@@ -11157,6 +11300,13 @@ setInterval(updateFriendRoundCountdown,60000);
     cloud.start(user.uid);
     if (result.keepLocal) cloud.schedule();
     else cloud.lastSnapshot = cloud.snapshot();
+    if (data && window.zestPathRewards && typeof window.zestPathRewards.applyRemoteState === "function") {
+      window.zestPathRewards.applyRemoteState(data.learningRewardState);
+    }
+    if (window.zestPathRewards && typeof window.zestPathRewards.syncPending === "function") {
+      window.zestPathRewards.syncPending();
+    }
+    window.dispatchEvent(new CustomEvent("zest-firebase-session-ready"));
     if (typeof window.refreshClassroom === "function") window.refreshClassroom(true);
     return true;
   }
@@ -14021,7 +14171,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   {id:'intermediate',label:'Intermédiaire',description:'Associe les expressions françaises et néerlandaises.'},
   {id:'expert',label:'Expert',description:'Traduis activement en néerlandais.'}
  ];
- var STORAGE_KEY='zest_ce1d_progress_v1',progressError='',state={themeId:null,level:null,mode:'overview',questions:[],questionIndex:0,score:0,answered:false,lastCorrect:false};
+ var STORAGE_KEY='zest_ce1d_progress_v1',progressError='',state={themeId:null,level:null,mode:'overview',questions:[],questionIndex:0,score:0,answered:false,lastCorrect:false,reward:null};
  function ce1dEscape(value){
   return String(value==null?'':value).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];});
  }
@@ -14104,7 +14254,16 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   try{
    var progress=ce1dReadProgress(),record=progress[theme.id]&&progress[theme.id][level]||{best:0,attempts:0};
    if(!progress[theme.id])progress[theme.id]={};
-   progress[theme.id][level]={best:Math.max(Number(record.best)||0,Math.round(score/total*100)),attempts:(Number(record.attempts)||0)+1};
+   var hasExactBest=Number(record.bestTotal)>0;
+   var isBetter=hasExactBest
+    ? score*Number(record.bestTotal)>Number(record.bestScore||0)*total
+    : Math.round(score/total*100)>Number(record.best||0);
+   progress[theme.id][level]={
+    best:Math.max(Number(record.best)||0,Math.round(score/total*100)),
+    bestScore:isBetter?score:hasExactBest?Number(record.bestScore)||0:0,
+    bestTotal:isBetter?total:hasExactBest?Number(record.bestTotal)||0:0,
+    attempts:(Number(record.attempts)||0)+1
+   };
    localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
    progressError='';
   }catch(error){
@@ -14117,7 +14276,9 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  }
  function ce1dPassed(themeId,level,progress){
   var record=ce1dRecord(themeId,level,progress);
-  return !!record&&Number(record.best)>=80;
+  if(!record)return false;
+  if(Number(record.bestTotal)>0)return Number(record.bestScore)*14>=Number(record.bestTotal)*10;
+  return Number(record.best)>=71;
  }
  function ce1dUnlocked(theme,levelIndex,progress){
   return levelIndex===0||ce1dPassed(theme.id,LEVELS[levelIndex-1].id,progress);
@@ -14144,14 +14305,19 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   themes.forEach(function(theme){LEVELS.forEach(function(level){if(ce1dPassed(theme.id,level.id,progress))passed++;});});
   var cards=themes.map(function(theme){
    var themePassed=LEVELS.filter(function(level){return ce1dPassed(theme.id,level.id,progress);}).length;
+   var reward=window.zestPathRewards?window.zestPathRewards.theme('vocabulary',theme.id):null;
+   var rewardLabel=reward&&reward.bestTotal?reward.bestScore+'/'+reward.bestTotal+' · '+reward.icon+' '+reward.label:'🔒 À faire';
    return '<button class="ce1d-theme-card" type="button" data-ce1d-action="theme" data-theme="'+theme.id+'">'+
     '<span class="ce1d-theme-card-top"><span class="sub">'+ce1dEscape(theme.code)+'</span><span class="ce1d-theme-badge">'+themePassed+'/3 validés</span></span>'+
-    '<strong>'+ce1dEscape(theme.title)+'</strong><span class="sub">'+ce1dEscape(theme.subtitle)+'</span></button>';
+    '<strong>'+ce1dEscape(theme.title)+'</strong><span class="sub">'+ce1dEscape(theme.subtitle)+'</span><span class="sub ce1d-theme-reward">'+ce1dEscape(rewardLabel)+'</span></button>';
   }).join('');
+  var rewardSummary=window.zestPathRewards?window.zestPathRewards.summary('vocabulary'):{mastered:0,total:themes.length};
+  var themeProgress='<div class="zest-path-progress"><strong>'+rewardSummary.mastered+' / '+rewardSummary.total+' thèmes maîtrisés</strong>'+
+   '<div class="ce1d-progress-track" role="progressbar" aria-label="Thèmes de vocabulaire maîtrisés" aria-valuemin="0" aria-valuemax="'+rewardSummary.total+'" aria-valuenow="'+rewardSummary.mastered+'"><div class="ce1d-progress-fill" style="width:'+(rewardSummary.total?rewardSummary.mastered/rewardSummary.total*100:0)+'%"></div></div></div>';
   return '<div class="ce1d-page"><header class="ce1d-header">'+
    '<p class="sub">Parcours de préparation</p><h2>Cap sur le vocabulaire — CE1D</h2>'+
-   '<p class="sub">Prépare le CE1D de 2e secondaire avec 38 thèmes et trois niveaux. Révise librement, puis valide chaque niveau avec au moins 80 %.</p>'+
-   '<div class="ce1d-global-progress"><div class="ce1d-progress-track" role="progressbar" aria-label="Thèmes validés" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+passed+'"><div class="ce1d-progress-fill" style="width:'+(passed/total*100)+'%"></div></div><strong>'+passed+' / '+total+' niveaux validés</strong></div>'+
+   '<p class="sub">Prépare le CE1D de 2e secondaire avec 38 thèmes et trois niveaux. Révise librement, puis valide chaque niveau avec au moins 10/14 bonnes réponses (seuil ajusté à la longueur du quiz).</p>'+
+   themeProgress+'<div class="ce1d-global-progress"><div class="ce1d-progress-track" role="progressbar" aria-label="Niveaux de vocabulaire validés" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+passed+'"><div class="ce1d-progress-fill" style="width:'+(passed/total*100)+'%"></div></div><strong>'+passed+' / '+total+' niveaux validés</strong></div>'+
    '<section class="ce1d-foundation box"><div><h3>Révision des bases du néerlandais</h3><p>Les entraînements fondamentaux sont réunis ici avec les 38 thèmes CE1D.</p></div><button class="btn sm" type="button" data-ce1d-action="legacy">Ouvrir les entraînements</button></section>'+
    (progressError?'<p class="msg" role="status">'+ce1dEscape(progressError)+'</p>':'')+
    '</header><div class="ce1d-theme-grid">'+cards+'</div></div>';
@@ -14161,10 +14327,10 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    var words=ce1dWords(theme,level.id),record=ce1dRecord(theme.id,level.id,progress),unlocked=ce1dUnlocked(theme,index,progress);
    return '<article class="ce1d-level-card'+(ce1dPassed(theme.id,level.id,progress)?' is-complete':'')+'">'+
     '<h3>'+ce1dEscape(level.label)+'</h3><p>'+ce1dEscape(level.description)+'</p>'+
-    '<p>'+words.length+' expressions'+(record?' · Meilleur score : '+Number(record.best)+' %':'')+'</p>'+
+    '<p>'+words.length+' expressions'+(record?' · Meilleur score : '+(Number(record.bestTotal)>0?Number(record.bestScore)+'/'+Number(record.bestTotal):Number(record.best)+' %'):'')+'</p>'+
     '<button class="btn sm" type="button" data-ce1d-action="study" data-level="'+level.id+'">Réviser librement</button>'+
     '<button class="btn sm '+(unlocked?'grad':'')+'" type="button" data-ce1d-action="start" data-level="'+level.id+'"'+(unlocked?'':' disabled aria-describedby="ce1d-lock-'+level.id+'"')+'>'+(unlocked?'Passer l’épreuve':'Épreuve verrouillée')+'</button>'+
-    (!unlocked?'<small id="ce1d-lock-'+level.id+'" class="sub">Valide le niveau précédent avec 80 % pour le débloquer.</small>':'')+
+    (!unlocked?'<small id="ce1d-lock-'+level.id+'" class="sub">Valide le niveau précédent avec au moins 10/14 pour le débloquer.</small>':'')+
     '</article>';
   }).join('');
   return '<div class="ce1d-page"><button class="btn sm" type="button" data-ce1d-action="overview">← Tous les thèmes</button>'+
@@ -14181,12 +14347,13 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    '<button class="btn grad" type="button" data-ce1d-action="start" data-level="'+level+'">Passer l’épreuve</button></div>';
  }
  function ce1dRenderQuiz(theme){
-  var level=LEVELS.filter(function(item){return item.id===state.level;})[0],total=state.questions.length,required=Math.ceil(total*.8);
+  var level=LEVELS.filter(function(item){return item.id===state.level;})[0],total=state.questions.length,required=Math.ceil(total*10/14);
   if(state.mode==='result'){
-   var percent=Math.round(state.score/total*100),passed=percent>=80;
+   var percent=Math.round(state.score/total*100),passed=state.score>=required;
    return '<div class="ce1d-page"><section class="box center"><p class="sub">'+ce1dEscape(theme.code)+' · '+ce1dEscape(level.label)+'</p>'+
     '<h2>'+(passed?'Niveau validé !':'Continue tes révisions')+'</h2><p><strong>'+state.score+' / '+total+'</strong> bonnes réponses · '+percent+' %</p>'+
     '<p class="sub">'+(passed?'Bravo, le niveau suivant est maintenant débloqué.':'Il faut au moins '+required+' bonnes réponses pour valider ce niveau.')+'</p>'+
+    (window.zestPathRewards?window.zestPathRewards.renderResult(state.reward):'')+
     (progressError?'<p class="msg" role="status">'+ce1dEscape(progressError)+'</p>':'')+
     '<button class="btn grad" type="button" data-ce1d-action="theme">Retour au thème</button> <button class="btn" type="button" data-ce1d-action="start" data-level="'+state.level+'">Recommencer</button></section></div>';
   }
@@ -14250,7 +14417,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    }
    return question;
   });
-  state.level=level;state.mode='quiz';state.questionIndex=0;state.score=0;state.answered=false;state.lastCorrect=false;ce1dRender();
+  state.level=level;state.mode='quiz';state.questionIndex=0;state.score=0;state.answered=false;state.lastCorrect=false;state.reward=null;ce1dRender();
  }
  function ce1dAnswer(isCorrect){
   if(state.answered)return;
@@ -14261,6 +14428,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var theme=ce1dFindTheme();
   if(!theme)return;
   ce1dRecordResult(theme,state.level,state.score,state.questions.length);
+  state.reward=window.zestPathRewards?window.zestPathRewards.recordResult('vocabulary',theme.id,state.score,state.questions.length):null;
   state.mode='result';ce1dRender();
  }
  function ce1dAct(action,button){
@@ -14321,6 +14489,18 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    event.preventDefault();window.actCE1DFoundation('cap-submit',event.target);
   }
  });
+ window.addEventListener('zest-path-reward-synced',function(event){
+  if(state.reward&&event.detail&&state.reward.claimId===event.detail.claimId){
+   state.reward.pending=false;state.reward.xp=event.detail.xpEarned;state.reward.coins=event.detail.coinsEarned;state.reward.syncMessage='Récompenses synchronisées.';
+   if(window.zestCE1DRoute&&typeof window.zestCE1DRoute.refresh==='function')window.zestCE1DRoute.refresh();
+  }
+ });
+ window.addEventListener('zest-path-reward-sync-error',function(event){
+  if(state.reward&&event.detail&&state.reward.claimId===event.detail.claimId){
+   state.reward.pending=true;state.reward.syncMessage=event.detail.message||'La synchronisation est en attente.';
+   if(window.zestCE1DRoute&&typeof window.zestCE1DRoute.refresh==='function')window.zestCE1DRoute.refresh();
+  }
+ });
  var navButton=document.createElement('button');navButton.type='button';navButton.className='nav';navButton.id='nav-ce1d';navButton.textContent='🚀 Cap sur le vocabulaire';navButton.addEventListener('click',function(){window.switchTab('ce1d');});
  var anchor=document.getElementById('nav-secondaire')||document.getElementById('nav-mondes')||document.getElementById('nav-quiz');
  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(navButton,anchor.nextSibling);else nav.appendChild(navButton);
@@ -14350,6 +14530,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  };
  window.zestCE1DRoute={
   getState:function(){return {themeId:state.themeId,level:state.level,subTab:state.mode};},
+  refresh:ce1dRender,
   restore:function(route){
    var mode=route.subTab||'overview';
    if(mode==='overview'||mode==='legacy-map'){
@@ -15559,7 +15740,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  ];
  var ruleSummary='À connaître : les instruments, métiers, langues, métaux, sports, points cardinaux, emprunts français/anglais, mots d’origine latine, fleuves et montagnes, fruits et légumes, moyens de transport. Exceptions à retenir : de datum, het witloof, het vliegtuig et het feest. Les suffixes -heid, -ing, -is, -de, -te, -iek, -gie, -ica, -nis, -ie, -tie, -sie et -st prennent de ; les suffixes -tuig, -sel, -gram, -isme, -aal, -je et -ment prennent het. Les préfixes be-, ont-, ver- et ge- donnent aussi un indice. Au pluriel, l’article est toujours de.';
  var themeTwoSummary='Présent de zijn : ik ben, jij bent, hij/zij/het is, wij/jullie/zij zijn. Présent de hebben : ik heb, jij hebt, hij/zij/het heeft, wij/jullie/zij hebben. À l’imparfait : zijn devient was au singulier et waren au pluriel ; hebben devient had au singulier et hadden au pluriel.';
- var state={mode:'overview',themeId:null,questions:[],questionIndex:0,score:0,answered:false,lastCorrect:false};
+ var state={mode:'overview',themeId:null,questions:[],questionIndex:0,score:0,answered:false,lastCorrect:false,reward:null};
  var progressKey='zest_grammar_ce1d_progress_v1';
  function escape(value){
   return String(value==null?'':value).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];});
@@ -15605,13 +15786,16 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var progress=readProgress();
   var cards=themes.map(function(theme){
    var available=theme.id<=2,best=progress[theme.id]&&Number(progress[theme.id].best);
+   var reward=window.zestPathRewards?window.zestPathRewards.theme('grammar',theme.id):null;
+   var rewardLabel=reward&&reward.bestTotal?reward.bestScore+'/'+reward.bestTotal+' · '+reward.icon+' '+reward.label:'🔒 À faire';
    return '<button class="ce1d-theme-card" type="button" data-grammar-action="open" data-theme="'+theme.id+'"'+(available?'':' disabled aria-label="'+escape(theme.title)+' — bientôt disponible"')+'>'+
     '<span class="ce1d-theme-card-top"><span class="sub">THÈME '+theme.id+'</span><span class="ce1d-theme-badge">'+(available?(best?'Meilleur score : '+best+' %':'14 questions'):'Bientôt')+'</span></span>'+
-    '<strong>'+escape(theme.title)+'</strong><span class="sub">'+escape(theme.subtitle)+'</span></button>';
+    '<strong>'+escape(theme.title)+'</strong><span class="sub">'+escape(theme.subtitle)+'</span><span class="sub ce1d-theme-reward">'+escape(rewardLabel)+'</span></button>';
   }).join('');
+  var rewardSummary=window.zestPathRewards?window.zestPathRewards.summary('grammar'):{mastered:0,total:22};
   return '<div class="ce1d-page"><header class="ce1d-header"><p class="sub">Parcours de préparation</p><h2>Cap vers la grammaire 🚀</h2>'+
    '<p class="sub">22 thèmes progressifs pour maîtriser les règles de grammaire néerlandaise du CE1D. Les thèmes 1 et 2 sont prêts ; les autres seront ajoutés progressivement.</p>'+
-   '<div class="ce1d-global-progress"><div class="ce1d-progress-track" role="progressbar" aria-label="Thèmes de grammaire disponibles" aria-valuemin="0" aria-valuemax="22" aria-valuenow="2"><div class="ce1d-progress-fill" style="width:9.09%"></div></div><strong>2 / 22 thèmes disponibles</strong></div></header>'+
+   '<div class="zest-path-progress"><strong>'+rewardSummary.mastered+' / '+rewardSummary.total+' thèmes maîtrisés</strong><div class="ce1d-progress-track" role="progressbar" aria-label="Thèmes de grammaire maîtrisés" aria-valuemin="0" aria-valuemax="'+rewardSummary.total+'" aria-valuenow="'+rewardSummary.mastered+'"><div class="ce1d-progress-fill" style="width:'+(rewardSummary.total?rewardSummary.mastered/rewardSummary.total*100:0)+'%"></div></div><span class="sub">2 / 22 quiz disponibles</span></div></header>'+
    '<div class="ce1d-theme-grid">'+cards+'</div></div>';
  }
  function themeMarkup(){
@@ -15645,6 +15829,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var theme=themes.filter(function(item){return item.id===state.themeId;})[0]||themes[0];
   return '<div class="ce1d-page"><section class="box center"><p class="sub">THÈME '+theme.id+' · '+escape(theme.title)+'</p><h2>Quiz terminé !</h2>'+
    '<p><strong>'+state.score+' / '+state.questions.length+'</strong> bonnes réponses · '+percent+' %</p>'+
+   (window.zestPathRewards?window.zestPathRewards.renderResult(state.reward):'')+
    '<button class="btn grad" type="button" data-grammar-action="overview">Retour aux thèmes</button> '+
    '<button class="btn" type="button" data-grammar-action="start">Recommencer</button></section></div>';
  }
@@ -15662,7 +15847,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    var copy={question:question.question,options:shuffle(question.options),answer:question.answer,audioNl:question.audioNl,lang:question.lang,explanation:question.explanation};
    return copy;
   });
-  state.questionIndex=0;state.score=0;state.answered=false;state.lastCorrect=false;state.mode='quiz';
+  state.questionIndex=0;state.score=0;state.answered=false;state.lastCorrect=false;state.reward=null;state.mode='quiz';
   render();saveRoute();
  }
  function act(action,button){
@@ -15679,6 +15864,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   }else if(action==='next'&&state.answered){
    if(state.questionIndex+1<state.questions.length){state.questionIndex++;state.answered=false;state.lastCorrect=false;}
    else{
+    state.reward=window.zestPathRewards?window.zestPathRewards.recordResult('grammar',state.themeId,state.score,state.questions.length):null;
     state.mode='result';
     try{
      var progress=readProgress(),record=progress[state.themeId]||{best:0,attempts:0};
@@ -15696,6 +15882,18 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  section.addEventListener('click',function(event){
   var button=event.target.closest?event.target.closest('[data-grammar-action]'):null;
   if(button&&!button.disabled)act(button.getAttribute('data-grammar-action'),button);
+ });
+ window.addEventListener('zest-path-reward-synced',function(event){
+  if(state.reward&&event.detail&&state.reward.claimId===event.detail.claimId){
+   state.reward.pending=false;state.reward.xp=event.detail.xpEarned;state.reward.coins=event.detail.coinsEarned;state.reward.syncMessage='Récompenses synchronisées.';
+   if(state.mode==='result')render();
+  }
+ });
+ window.addEventListener('zest-path-reward-sync-error',function(event){
+  if(state.reward&&event.detail&&state.reward.claimId===event.detail.claimId){
+   state.reward.pending=true;state.reward.syncMessage=event.detail.message||'La synchronisation est en attente.';
+   if(state.mode==='result')render();
+  }
  });
  var navButton=document.createElement('button');
  navButton.type='button';navButton.className='nav';navButton.id='nav-grammar-ce1d';navButton.textContent='🚀 Cap vers la grammaire';
@@ -15722,6 +15920,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  };
  window.zestGrammarRoute={
   getState:function(){return {themeId:state.themeId,mode:state.mode};},
+  refresh:render,
   restore:function(route){
    var mode=route.subTab||'overview',themeId=Number(route.themeId);
    if(mode==='overview'||!route.themeId){state.mode='overview';state.themeId=null;render();return true;}
@@ -15733,6 +15932,289 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   }
  };
  render();
+})();
+</script>
+<script>
+(function(){
+ var guestKey='zest_learning_rewards_guest_v1',syncing=false;
+ var tracks={vocabulary:38,grammar:22};
+ var themeIds={
+  vocabulary:[1,2,3,5,6,8,9,10,11,19,21,24,27,30,31,32,33,34,37,39,41,42,43,45,47,48,51,53,54,60,62,66,69,75,76,77,79,80],
+  grammar:Array.from({length:22},function(value,index){return index+1;})
+ };
+ var tiers=[
+  {level:0,label:'À faire',icon:'🔒'},
+  {level:1,label:'Bronze',icon:'🥉'},
+  {level:2,label:'Argent',icon:'🥈'},
+  {level:3,label:'Or',icon:'🥇'}
+ ];
+ var badges=[
+  {id:'first-step',icon:'👣',title:'Premier Pas',description:'Réussis ton premier thème de vocabulaire ou de grammaire.'},
+  {id:'perfect-score',icon:'🌟',title:'Sans Faute',description:'Obtiens 14/14 sur un quiz.'},
+  {id:'lexicon-explorer',icon:'📚',title:'Explorateur du Lexique',description:'Valide 5 thèmes dans Cap sur le vocabulaire.'},
+  {id:'vocabulary-master',icon:'🏆',title:'Maître du Vocabulaire',description:'Valide les 38 thèmes de Cap sur le vocabulaire.'},
+  {id:'grammar-apprentice',icon:'✍️',title:'Apprenti Grammairien',description:'Valide 5 thèmes dans Cap vers la grammaire.'},
+  {id:'ce1d-ace',icon:'🚀',title:'As du CE1D',description:'Valide les 22 thèmes de Cap vers la grammaire.'},
+  {id:'perfectionist',icon:'💎',title:'Perfectionniste',description:'Obtiens le palier Or sur 5 thèmes différents.'},
+  {id:'complete-spirit',icon:'🌈',title:'Esprit Complet',description:'Valide un thème de chaque parcours le même jour.'}
+ ];
+ function escapeHTML(value){
+  return String(value==null?'':value).replace(/[&<>"']/g,function(char){
+   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+  });
+ }
+ function blankState(){return {themes:{vocabulary:{},grammar:{}},badges:{},validationDays:{},pendingClaims:[]};}
+ function copyState(source){
+  var base=blankState();
+  if(!source||typeof source!=='object'||Array.isArray(source))return base;
+  if(source.themes&&typeof source.themes==='object'){
+   ['vocabulary','grammar'].forEach(function(track){
+    if(source.themes[track]&&typeof source.themes[track]==='object'&&!Array.isArray(source.themes[track]))base.themes[track]=source.themes[track];
+   });
+  }
+  if(source.badges&&typeof source.badges==='object'&&!Array.isArray(source.badges))base.badges=source.badges;
+  if(source.validationDays&&typeof source.validationDays==='object'&&!Array.isArray(source.validationDays))base.validationDays=source.validationDays;
+  if(Array.isArray(source.pendingClaims))base.pendingClaims=source.pendingClaims.filter(function(claim){return claim&&typeof claim.id==='string';});
+  return base;
+ }
+ function activeProfile(){return typeof me==='function'?me():null;}
+ function readState(){
+  var profile=activeProfile();
+  if(profile)return copyState(profile.learningRewards);
+  try{return copyState(JSON.parse(localStorage.getItem(guestKey)||'{}'));}
+  catch(error){console.error('[Récompenses CE1D] Lecture locale impossible :',error);return blankState();}
+ }
+ function persist(state){
+  var profile=activeProfile();
+  if(profile&&typeof saveMe==='function'){
+   saveMe(function(user){user.learningRewards=state;});
+   return;
+  }
+  try{localStorage.setItem(guestKey,JSON.stringify(state));}
+  catch(error){console.error('[Récompenses CE1D] Enregistrement local impossible :',error);}
+ }
+ function tierFor(score,total){
+  if(score===total)return 3;
+  if(score*14>=total*12)return 2;
+  if(score*14>=total*10)return 1;
+  return 0;
+ }
+ function tierInfo(level){return tiers[Math.max(0,Math.min(3,Number(level)||0))];}
+ function ratio(record){return record&&Number(record.total)>0?Number(record.score)/Number(record.total):0;}
+ function dayKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');}
+ function masteredCount(state,track){
+  return Object.keys(state.themes[track]||{}).filter(function(id){return Number(state.themes[track][id].tier)>=1;}).length;
+ }
+ function unlockBadges(state,now){
+  var unlocked=[];
+  var vocabularyCount=masteredCount(state,'vocabulary'),grammarCount=masteredCount(state,'grammar');
+  var themeRecords=Object.keys(state.themes.vocabulary).map(function(id){return state.themes.vocabulary[id];})
+   .concat(Object.keys(state.themes.grammar).map(function(id){return state.themes.grammar[id];}));
+  var goldCount=themeRecords.filter(function(record){return Number(record.tier)===3;}).length;
+  var anySuccess=vocabularyCount+grammarCount>0,anyPerfect=goldCount>0;
+  var completeDay=Object.keys(state.validationDays).some(function(date){
+   var day=state.validationDays[date];
+   return day&&day.vocabulary&&day.grammar;
+  });
+  var conditions={
+   'first-step':anySuccess,
+   'perfect-score':anyPerfect,
+   'lexicon-explorer':vocabularyCount>=5,
+   'vocabulary-master':vocabularyCount>=tracks.vocabulary,
+   'grammar-apprentice':grammarCount>=5,
+   'ce1d-ace':grammarCount>=tracks.grammar,
+   'perfectionist':goldCount>=5,
+   'complete-spirit':completeDay
+  };
+  badges.forEach(function(badge){
+   if(conditions[badge.id]&&!state.badges[badge.id]){
+    state.badges[badge.id]=now.toISOString();
+    unlocked.push(badge.id);
+   }
+  });
+  return unlocked;
+ }
+ function dailyValidation(state,track,day){
+  var previous=state.validationDays[day]||{};
+  previous[track]=true;
+  state.validationDays[day]=previous;
+ }
+ function awardAmounts(tier,oldTier){
+  var xp=[0,50,80,120],coins=[0,20,35,60];
+  if(tier===0)return {xp:10,coins:0};
+  if(tier>oldTier)return {xp:xp[tier]-xp[oldTier],coins:coins[tier]-coins[oldTier]};
+  return {xp:15,coins:5};
+ }
+ function newClaimId(){
+  if(window.crypto&&typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID().replace(/-/g,'');
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,14);
+ }
+ function saveRewardProfile(update){
+  if(typeof saveMe!=='function')return;
+  var wasSuppressed=suppressAutoXpSync;
+  suppressAutoXpSync=true;
+  try{saveMe(update);}finally{suppressAutoXpSync=wasSuppressed;}
+ }
+ function applyLocalWallet(xpDelta,coinDelta,includeTotalScore){
+  var profile=activeProfile();
+  if(!profile)return;
+  var xp=Math.max(0,Number(profile.xpBalance)||0)+xpDelta;
+  var coins=Math.max(0,Number(yayaCoinsBalance)||Number(profile.coins)||0)+coinDelta;
+  saveRewardProfile(function(user){
+   user.xpBalance=xp;user.coins=coins;
+   if(includeTotalScore)user.totalScore=Math.max(0,Number(user.totalScore)||0)+xpDelta;
+  });
+  if(typeof applyYayaProfileState==='function')applyYayaProfileState({xpBalance:xp,coins:coins,yayaEnergy:yayaEnergy});
+ }
+ function tierLabel(tier){return tierInfo(tier).label;}
+ function recordResult(track,themeId,score,total){
+  if(!Object.prototype.hasOwnProperty.call(tracks,track)||!Number.isSafeInteger(themeId)||themeIds[track].indexOf(themeId)<0
+    ||!Number.isSafeInteger(total)||total<1||!Number.isSafeInteger(score)||score<0||score>total){
+   throw new RangeError('Le résultat du quiz ne respecte pas les limites du parcours.');
+  }
+  var state=readState(),now=new Date(),date=dayKey(now),id=String(themeId);
+  var prior=state.themes[track][id]||{score:0,total:0,tier:0},tier=tierFor(score,total);
+  var earned=awardAmounts(tier,Number(prior.tier)||0),improved=ratio({score:score,total:total})>ratio(prior);
+  if(improved||tier>Number(prior.tier||0)){
+   state.themes[track][id]={score:score,total:total,tier:Math.max(tier,Number(prior.tier)||0),percent:Math.round(score/total*100)};
+  }
+  if(tier>0){
+   dailyValidation(state,track,date);
+  }
+  var newBadges=unlockBadges(state,now);
+  var claimId=newClaimId(),profile=activeProfile();
+  var needsSync=!!(window.zestFirebaseUser||(profile&&profile.fbUid));
+  if(needsSync){
+   state.pendingClaims.push({id:claimId,track:track,themeId:themeId,score:score,total:total,tier:tier});
+  }
+  persist(state);
+  applyLocalWallet(earned.xp,earned.coins,!needsSync);
+  if(needsSync)syncPending();
+  refreshRoutes();
+  var currentBest=state.themes[track][id]||{score:score,total:total,tier:tier};
+  return {
+   claimId:claimId,track:track,themeId:themeId,score:score,total:total,tier:tier,
+   bestScore:currentBest.score,bestTotal:currentBest.total,label:tierLabel(tier),
+   icon:tierInfo(tier).icon,xp:earned.xp,coins:earned.coins,
+   pending:needsSync,newBadges:newBadges,syncMessage:needsSync?'Synchronisation des récompenses en attente.':'Progression enregistrée sur cet appareil.'
+  };
+ }
+ function theme(track,themeId){
+  var state=readState(),record=state.themes[track]&&state.themes[track][String(themeId)];
+  if(!record)return null;
+  var info=tierInfo(record.tier);
+  return {bestScore:Number(record.score)||0,bestTotal:Number(record.total)||0,tier:record.tier,label:info.label,icon:info.icon};
+ }
+ function summary(track){
+  var state=readState();
+  return {mastered:masteredCount(state,track),total:tracks[track]};
+ }
+ function renderResult(result){
+  if(!result)return '<div class="zest-reward-summary" role="status"><h3>Récompenses</h3><p>Ce résultat n’a pas encore été enregistré.</p></div>';
+  var tierText=Number(result.tier)>0?result.icon+' Palier '+escapeHTML(result.label):'🔒 Non validé';
+  var badgesMarkup=(result.newBadges||[]).map(function(id){
+   var badge=badges.filter(function(item){return item.id===id;})[0];
+   return badge?'<span class="zest-reward-badge-unlock">'+escapeHTML(badge.icon)+' Badge débloqué : '+escapeHTML(badge.title)+'</span>':'';
+  }).join('');
+  return '<div class="zest-reward-summary" role="status" aria-live="polite"><h3>'+tierText+'</h3>'+
+   '<p>'+escapeHTML(Number(result.xp)||0)+' XP et '+escapeHTML(Number(result.coins)||0)+' Pièces gagnés'+(result.pending?' · en attente de confirmation':'')+'</p>'+
+   '<p>'+escapeHTML(result.syncMessage||'')+'</p>'+badgesMarkup+'</div>';
+ }
+ function refreshRoutes(){
+  if(window.zestCE1DRoute&&typeof window.zestCE1DRoute.refresh==='function')window.zestCE1DRoute.refresh();
+  if(window.zestGrammarRoute&&typeof window.zestGrammarRoute.refresh==='function')window.zestGrammarRoute.refresh();
+ }
+ function updateWalletFromCloud(result){
+  var profile=activeProfile();
+  if(profile&&typeof saveMe==='function'){
+   saveRewardProfile(function(user){
+    user.xpBalance=result.xpBalance;user.coins=result.coins;
+    user.totalScore=Math.max(0,Number(user.totalScore)||0)+Math.max(0,Number(result.xpEarned)||0);
+   });
+  }
+  if(typeof applyYayaProfileState==='function'){
+   applyYayaProfileState({xpBalance:result.xpBalance,coins:result.coins,yayaEnergy:result.yayaEnergy});
+  }
+ }
+ function dispatch(name,detail){window.dispatchEvent(new CustomEvent(name,{detail:detail}));}
+ async function syncPending(){
+  if(syncing||!window.zestFirebaseUser||typeof window.zestFirebaseAwardLearningReward!=='function')return;
+  syncing=true;
+  try{
+   while(true){
+    var state=readState(),claim=state.pendingClaims[0];
+    if(!claim)break;
+    try{
+     var result=await window.zestFirebaseAwardLearningReward({
+      claimId:claim.id,track:claim.track,themeId:claim.themeId,score:claim.score,total:claim.total
+     });
+     state=readState();
+     state.pendingClaims=state.pendingClaims.filter(function(item){return item.id!==claim.id;});
+     persist(state);
+     updateWalletFromCloud(result);
+     var detail={claimId:claim.id,xpEarned:result.xpEarned,coinsEarned:result.coinsEarned,xpBalance:result.xpBalance,coins:result.coins};
+     dispatch('zest-path-reward-synced',detail);
+     refreshRoutes();
+    }catch(error){
+     console.error('[Récompenses CE1D] Synchronisation en attente :',error);
+     dispatch('zest-path-reward-sync-error',{claimId:claim.id,message:'La récompense reste enregistrée sur cet appareil et sera renvoyée dès que possible.'});
+     break;
+    }
+   }
+  }finally{syncing=false;}
+ }
+ function applyRemoteState(remote){
+  if(!remote||typeof remote!=='object'||Array.isArray(remote))return;
+  var state=readState();
+  Object.keys(remote).forEach(function(key){
+   var match=/^(vocabulary|grammar)_(\d+)$/.exec(key),record=remote[key];
+   if(!match||!record||typeof record!=='object')return;
+   var track=match[1],themeId=Number(match[2]);
+   if(themeIds[track].indexOf(themeId)<0||!Number.isSafeInteger(record.score)||!Number.isSafeInteger(record.total))return;
+   var prior=state.themes[track][String(themeId)];
+   if(!prior||ratio(record)>ratio(prior)||Number(record.tier)>Number(prior.tier)){
+    state.themes[track][String(themeId)]={score:record.score,total:record.total,tier:Math.max(Number(record.tier)||0,Number(prior&&prior.tier)||0),percent:Math.round(record.score/record.total*100)};
+   }
+  });
+  unlockBadges(state,new Date());persist(state);refreshRoutes();
+ }
+ function renderBadgeList(){
+  var state=readState(),unlocked=state.badges;
+  return '<div class="zest-badge-grid">'+badges.map(function(badge){
+   var date=unlocked[badge.id],label=date?'Débloqué le '+new Date(date).toLocaleDateString('fr-BE'):'Indice : '+badge.description;
+   return '<article class="zest-badge-card '+(date?'is-unlocked':'is-locked')+'"><span class="zest-badge-icon" aria-hidden="true">'+escapeHTML(badge.icon)+'</span>'+
+    '<div><h3>'+escapeHTML(badge.title)+'</h3><p>'+escapeHTML(badge.description)+'</p>'+
+    (date?'<span class="zest-badge-unlocked-label">'+escapeHTML(label)+'</span>':'<p class="sub">'+escapeHTML(label)+'</p>')+'</div></article>';
+  }).join('')+'</div>';
+ }
+ function closeBadges(){
+  var overlay=document.getElementById('zest-badges-overlay');
+  if(overlay)overlay.remove();
+  document.removeEventListener('keydown',handleBadgeKey);
+ }
+ function handleBadgeKey(event){if(event.key==='Escape')closeBadges();}
+ window.openZestBadges=function(){
+  closeBadges();
+  var overlay=document.createElement('div');
+  overlay.id='zest-badges-overlay';overlay.className='zest-badges-overlay';
+  overlay.innerHTML='<section class="zest-badges-dialog" role="dialog" aria-modal="true" aria-labelledby="zest-badges-title">'+
+   '<header class="zest-badges-dialog-header"><div><p class="sub">Collection de réussites</p><h2 id="zest-badges-title">Mes Badges / Trophées 🏅</h2></div>'+
+   '<button class="btn sm zest-badges-close" type="button" aria-label="Fermer la vitrine">Fermer</button></header>'+
+   '<p class="sub">Les trophées en couleur sont débloqués ; les autres affichent leur condition.</p>'+renderBadgeList()+'</section>';
+  overlay.addEventListener('click',function(event){
+   if(event.target===overlay||event.target.closest('.zest-badges-close'))closeBadges();
+  });
+  document.body.appendChild(overlay);overlay.querySelector('.zest-badges-close').focus();
+  document.addEventListener('keydown',handleBadgeKey);
+ };
+ window.zestPathRewards={
+  recordResult:recordResult,theme:theme,summary:summary,renderResult:renderResult,
+  syncPending:syncPending,applyRemoteState:applyRemoteState
+ };
+ window.addEventListener('online',syncPending);
+ window.addEventListener('zest-firebase-session-ready',syncPending);
+ if(window.zestFirebaseUser)syncPending();
+ refreshRoutes();
 })();
 </script>
 </body>
