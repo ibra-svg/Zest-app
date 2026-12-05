@@ -1371,6 +1371,9 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <button class="mobile-more-card" type="button" data-mobile-more-target="ce1d">
     <span class="mobile-more-icon" aria-hidden="true">🚀</span><span class="mobile-more-copy"><strong>Cap sur le vocabulaire</strong><small>Prépare ton CE1D en néerlandais</small></span>
    </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="grammar-ce1d">
+    <span class="mobile-more-icon" aria-hidden="true">🚀</span><span class="mobile-more-copy"><strong>Cap vers la grammaire</strong><small>Les règles de néerlandais du CE1D</small></span>
+   </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="secondaire">
     <span class="mobile-more-icon" aria-hidden="true">📚</span><span class="mobile-more-copy"><strong>Mon secondaire</strong><small>Ouvre les chapitres de ta classe</small></span>
    </button>
@@ -1524,6 +1527,11 @@ if(window.location.hostname==='ibra-svg.github.io'){
     <h2>Cap sur le vocabulaire</h2>
     <p class="sub">Prépare ton CE1D (2e secondaire) et maîtrise les bases du néerlandais : vocabulaire, structures et 3 niveaux progressifs par thème.</p>
     <button class="btn grad" type="button" onclick="switchTab('ce1d')">Commencer le parcours</button>
+   </article>
+   <article class="card home-action-card">
+    <h2>Cap vers la grammaire 🚀</h2>
+    <p class="sub">Comprends et pratique les règles essentielles de grammaire néerlandaise pour le CE1D, en 22 thèmes progressifs.</p>
+    <button class="btn grad" type="button" onclick="switchTab('grammar-ce1d')">Commencer le parcours</button>
    </article>
    <article class="card home-action-card">
     <h2>Mon programme secondaire</h2>
@@ -4165,7 +4173,7 @@ function closeMoreNav(){
   document.body.classList.remove('mobile-more-open');
   if(desktop)desktop.setAttribute('aria-expanded','false');
   if(mobile)mobile.setAttribute('aria-expanded','false');
-  var moreSectionActive=['nav-culture','nav-coach','nav-quiz','nav-ai-cours','nav-cours-gram','nav-labo','nav-mondes','nav-secondaire','nav-ce1d'].some(function(id){
+  var moreSectionActive=['nav-culture','nav-coach','nav-quiz','nav-ai-cours','nav-cours-gram','nav-labo','nav-mondes','nav-secondaire','nav-ce1d','nav-grammar-ce1d'].some(function(id){
     var button=$(id);return button&&button.classList.contains('on');
   });
   if(desktop)desktop.classList.toggle('on',moreSectionActive);
@@ -14381,6 +14389,9 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   if(view==='ce1d'&&window.zestCE1DRoute){
    var ce1dState=window.zestCE1DRoute.getState();
    route.themeId=ce1dState.themeId;route.level=ce1dState.level;route.subTab=ce1dState.subTab;
+  }else if(view==='grammar-ce1d'&&window.zestGrammarRoute){
+   var grammarState=window.zestGrammarRoute.getState();
+   route.themeId=grammarState.themeId;route.subTab=grammarState.mode;
   }else if(view==='vocabulaire'){
    route.themeId=typeof cat==='string'?cat:'all';
    route.subTab=typeof selectedCE1DTheme==='undefined'?'all':selectedCE1DTheme;
@@ -14507,6 +14518,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   }else if(route.view==='cours-gram'&&route.subTab==='immersive'){
    var grammarSection=document.getElementById('tab-cours-gram');
    if(grammarSection)grammarSection.classList.add('grammar-immersive');
+  }else if(route.view==='grammar-ce1d'&&window.zestGrammarRoute){
+   return window.zestGrammarRoute.restore(route);
   }else if(route.view==='culture'&&typeof window.setCV==='function'){
    window.setCV(route.subTab==='calendar'?'cal':'tl');
   }else if(route.view==='portail'&&route.subTab==='friends'){
@@ -15484,6 +15497,242 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  }
  document.addEventListener('DOMContentLoaded',initLiveClassHandlers);
  if(document.readyState!=='loading')initLiveClassHandlers();
+})();
+</script>
+<script>
+(function(){
+ var themes=[
+  {id:1,title:'De ou het ?',subtitle:'Choisir le bon article défini et repérer les exceptions.'},
+  {id:2,title:'Hebben et zijn',subtitle:'Le présent et l’imparfait des deux auxiliaires essentiels.'},
+  {id:3,title:'Le présent (OTT) & formation du radical',subtitle:'Former le radical, conjuguer au présent et inverser sujet-verbe.'},
+  {id:4,title:'Ordre des mots & inversion',subtitle:'Placer le verbe, le sujet et les compléments dans la phrase.'},
+  {id:5,title:'Le rejet du verbe & conjonctions',subtitle:'Distinguer coordination et subordination.'},
+  {id:6,title:'Les connecteurs',subtitle:'Relier les idées et pratiquer l’inversion après certains connecteurs.'},
+  {id:7,title:'Les pronoms & déterminants',subtitle:'Pronoms personnels, possessifs, démonstratifs et relatifs.'},
+  {id:8,title:'Le pluriel des noms',subtitle:'Former et orthographier les pluriels en néerlandais.'},
+  {id:9,title:'L’accord de l’adjectif',subtitle:'Reconnaître l’adjectif attribut et l’adjectif épithète.'},
+  {id:10,title:'Le diminutif',subtitle:'Former les diminutifs et retenir leur article.'},
+  {id:11,title:'Les prépositions & verbes à prépositions fixes',subtitle:'Employer les prépositions et reprendre les choses avec er.'},
+  {id:12,title:'Les verbes de position',subtitle:'Choisir zitten, staan, liggen ou hangen selon la situation.'},
+  {id:13,title:'Les auxiliaires de mode & doubles verbes',subtitle:'Conjuguer le modal et placer l’infinitif en fin de phrase.'},
+  {id:14,title:'La négation',subtitle:'Choisir entre geen et niet selon le groupe nié.'},
+  {id:15,title:'La phrase interrogative',subtitle:'Former les questions avec ou sans mot interrogatif.'},
+  {id:16,title:'Les verbes séparables',subtitle:'Reconnaître la séparation, l’infinitif et le participe passé.'},
+  {id:17,title:'Le passé composé (VTT) & choix de l’auxiliaire',subtitle:'Choisir hebben ou zijn et former le participe passé.'},
+  {id:18,title:'L’imparfait (OVT) & temps primitifs',subtitle:'Conjuguer les verbes réguliers et les principaux verbes irréguliers.'},
+  {id:19,title:'L’impératif',subtitle:'Donner une consigne à une personne, à vous ou à un groupe.'},
+  {id:20,title:'L’heure',subtitle:'Dire l’heure avec over, voor et half.'},
+  {id:21,title:'Exprimer ses goûts',subtitle:'Parler de ce qu’on aime avec un nom ou un verbe.'},
+  {id:22,title:'Les usages de « er »',subtitle:'Comprendre er impersonnel, locatif, quantitatif et prépositionnel.'}
+ ];
+ var questions=[
+  {"question":"Pour le nom « orgel » (un instrument), quel est l’article défini correct ?","options":["het orgel","de orgel","een orgel","geen orgel"],"answer":"het orgel","audioNl":"het orgel","lang":"nl-NL","explanation":"« Het orgel » est un instrument neutre ; beaucoup d’autres noms d’instruments prennent de."},
+  {"question":"Pour le métier « leraar » (professeur), quel est l’article défini correct ?","options":["de leraar","het leraar","een leraar","geen leraar"],"answer":"de leraar","audioNl":"de leraar","lang":"nl-NL","explanation":"Les noms de métiers prennent généralement de : « de leraar »."},
+  {"question":"Quel groupe emploie le bon article défini pour la langue « Nederlands » ?","options":["het Nederlands","de Nederlands","een Nederlands","geen Nederlands"],"answer":"het Nederlands","audioNl":"het Nederlands","lang":"nl-NL","explanation":"Les noms de langues s’emploient avec het : « het Nederlands », « het Engels »."},
+  {"question":"Pour le métal « goud » (or), quel est l’article défini correct ?","options":["het goud","de goud","een goud","geen goud"],"answer":"het goud","audioNl":"het goud","lang":"nl-NL","explanation":"Les noms de métaux s’emploient avec het : « het goud »."},
+  {"question":"Pour le sport « voetbal » (le football), quel groupe est correct ?","options":["het voetbal","de voetbal","een voetbal","geen voetbal"],"answer":"het voetbal","audioNl":"het voetbal","lang":"nl-NL","explanation":"Pour désigner le sport, on dit « het voetbal ». « De voetbal » désigne le ballon."},
+  {"question":"Quel article défini accompagne le point cardinal « noorden » ?","options":["het noorden","de noorden","een noorden","geen noorden"],"answer":"het noorden","audioNl":"het noorden","lang":"nl-NL","explanation":"Les points cardinaux prennent het : « het noorden »."},
+  {"question":"Quel groupe est correct pour « restaurant », un mot emprunté au français ?","options":["het restaurant","de restaurant","een restaurant","geen restaurant"],"answer":"het restaurant","audioNl":"het restaurant","lang":"nl-NL","explanation":"On dit « het restaurant ». Les emprunts doivent souvent être appris avec leur article."},
+  {"question":"Quel est l’article défini de « datum » ? C’est une exception à retenir.","options":["de datum","het datum","een datum","geen datum"],"answer":"de datum","audioNl":"de datum","lang":"nl-NL","explanation":"L’exception est « de datum »."},
+  {"question":"Quel article défini précède le nom du fleuve « Schelde » ?","options":["de Schelde","het Schelde","een Schelde","geen Schelde"],"answer":"de Schelde","audioNl":"de Schelde","lang":"nl-NL","explanation":"Les noms de fleuves prennent de : « de Schelde »."},
+  {"question":"Quel article faut-il devant « bergen » (montagnes), qui est au pluriel ?","options":["de bergen","het bergen","een bergen","geen bergen"],"answer":"de bergen","audioNl":"de bergen","lang":"nl-NL","explanation":"Tous les noms au pluriel prennent de, quel que soit leur article au singulier."},
+  {"question":"Quel groupe est correct pour le fruit « appel » ?","options":["de appel","het appel","een appel","geen appel"],"answer":"de appel","audioNl":"de appel","lang":"nl-NL","explanation":"On dit « de appel »."},
+  {"question":"Quel article accompagne « witloof » (chicon), une exception parmi les légumes ?","options":["het witloof","de witloof","een witloof","geen witloof"],"answer":"het witloof","audioNl":"het witloof","lang":"nl-NL","explanation":"L’exception à retenir est « het witloof »."},
+  {"question":"Quel article accompagne « vliegtuig » (avion), une exception parmi les moyens de transport ?","options":["het vliegtuig","de vliegtuig","een vliegtuig","geen vliegtuig"],"answer":"het vliegtuig","audioNl":"het vliegtuig","lang":"nl-NL","explanation":"L’exception à retenir est « het vliegtuig »."},
+  {"question":"Quel article accompagne « vrijheid » (liberté), un nom terminé par le suffixe -heid ?","options":["de vrijheid","het vrijheid","een vrijheid","geen vrijheid"],"answer":"de vrijheid","audioNl":"de vrijheid","lang":"nl-NL","explanation":"Les noms terminés par -heid prennent de : « de vrijheid »."}
+ ];
+ var themeTwoQuestions=[
+  {"question":"Complète au présent (OTT) : « Ik ___ klaar. » (être, ik)","options":["ben","bent","is","zijn"],"answer":"ben","audioNl":"Ik ben klaar.","lang":"nl-NL","explanation":"Avec ik, le présent de zijn est ben."},
+  {"question":"Complète au présent (OTT) : « Jij ___ thuis. » (être, jij)","options":["bent","ben","is","zijn"],"answer":"bent","audioNl":"Jij bent thuis.","lang":"nl-NL","explanation":"Avec jij placé avant le verbe, on emploie bent."},
+  {"question":"Complète au présent (OTT) : « Hij ___ moe. » (être, hij)","options":["is","ben","bent","zijn"],"answer":"is","audioNl":"Hij is moe.","lang":"nl-NL","explanation":"Avec hij, zij ou het, le présent de zijn est is."},
+  {"question":"Complète au présent (OTT) : « Wij ___ in de klas. » (être, wij)","options":["zijn","ben","is","bent"],"answer":"zijn","audioNl":"Wij zijn in de klas.","lang":"nl-NL","explanation":"Avec wij, le présent de zijn est zijn."},
+  {"question":"Complète au présent (OTT) : « Ik ___ een boek. » (avoir, ik)","options":["heb","hebt","heeft","hebben"],"answer":"heb","audioNl":"Ik heb een boek.","lang":"nl-NL","explanation":"Avec ik, le présent de hebben est heb."},
+  {"question":"Complète au présent (OTT) : « Jij ___ een fiets. » (avoir, jij)","options":["hebt","heb","heeft","hebben"],"answer":"hebt","audioNl":"Jij hebt een fiets.","lang":"nl-NL","explanation":"Avec jij placé avant le verbe, on emploie hebt."},
+  {"question":"Complète au présent (OTT) : « Mijn ouders ___ een hond. » (avoir, ils)","options":["hebben","heb","hebt","heeft"],"answer":"hebben","audioNl":"Mijn ouders hebben een hond.","lang":"nl-NL","explanation":"Avec un sujet pluriel comme mijn ouders, on emploie hebben."},
+  {"question":"Complète au présent (OTT) : « De leerling ___ een vraag. » (avoir, il/elle)","options":["heeft","heb","hebt","hebben"],"answer":"heeft","audioNl":"De leerling heeft een vraag.","lang":"nl-NL","explanation":"Avec un sujet singulier à la troisième personne, on emploie heeft."},
+  {"question":"Complète à l’imparfait (OVT) : « Gisteren ___ ik ziek. » (être, ik)","options":["was","waren","had","hadden"],"answer":"was","audioNl":"Gisteren was ik ziek.","lang":"nl-NL","explanation":"À l’imparfait, ik was signifie « j’étais »."},
+  {"question":"Complète à l’imparfait (OVT) : « Gisteren ___ wij thuis. » (être, wij)","options":["waren","was","hadden","had"],"answer":"waren","audioNl":"Gisteren waren wij thuis.","lang":"nl-NL","explanation":"À l’imparfait, le pluriel de zijn est waren."},
+  {"question":"Complète à l’imparfait (OVT) : « Vroeger ___ ik een rode fiets. » (avoir, ik)","options":["had","hadden","was","waren"],"answer":"had","audioNl":"Vroeger had ik een rode fiets.","lang":"nl-NL","explanation":"À l’imparfait, ik had signifie « j’avais »."},
+  {"question":"Complète à l’imparfait (OVT) : « Mijn vrienden ___ weinig tijd. » (avoir, ils)","options":["hadden","had","waren","was"],"answer":"hadden","audioNl":"Mijn vrienden hadden weinig tijd.","lang":"nl-NL","explanation":"À l’imparfait, le pluriel de hebben est hadden."},
+  {"question":"Complète les deux verbes à l’imparfait : « De leerlingen ___ op school en ___ een toets. »","options":["waren / hadden","was / had","hadden / waren","waren / had"],"answer":"waren / hadden","audioNl":"De leerlingen waren op school en hadden een toets.","lang":"nl-NL","explanation":"De leerlingen est pluriel : zijn devient waren et hebben devient hadden."},
+  {"question":"Complète les deux verbes à l’imparfait : « Mijn zus ___ thuis en ___ een boek. »","options":["was / had","waren / hadden","had / was","is / heeft"],"answer":"was / had","audioNl":"Mijn zus was thuis en had een boek.","lang":"nl-NL","explanation":"Mijn zus est singulier : on emploie was et had à l’imparfait."}
+ ];
+ var ruleSummary='À connaître : les instruments, métiers, langues, métaux, sports, points cardinaux, emprunts français/anglais, mots d’origine latine, fleuves et montagnes, fruits et légumes, moyens de transport. Exceptions à retenir : de datum, het witloof, het vliegtuig et het feest. Les suffixes -heid, -ing, -is, -de, -te, -iek, -gie, -ica, -nis, -ie, -tie, -sie et -st prennent de ; les suffixes -tuig, -sel, -gram, -isme, -aal, -je et -ment prennent het. Les préfixes be-, ont-, ver- et ge- donnent aussi un indice. Au pluriel, l’article est toujours de.';
+ var themeTwoSummary='Présent de zijn : ik ben, jij bent, hij/zij/het is, wij/jullie/zij zijn. Présent de hebben : ik heb, jij hebt, hij/zij/het heeft, wij/jullie/zij hebben. À l’imparfait : zijn devient was au singulier et waren au pluriel ; hebben devient had au singulier et hadden au pluriel.';
+ var state={mode:'overview',themeId:null,questions:[],questionIndex:0,score:0,answered:false,lastCorrect:false};
+ var progressKey='zest_grammar_ce1d_progress_v1';
+ function escape(value){
+  return String(value==null?'':value).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];});
+ }
+ function normalize(value){
+  return String(value||'').toLocaleLowerCase('nl-NL').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+ }
+ function shuffle(list){
+  var copy=list.slice();
+  for(var i=copy.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),temp=copy[i];copy[i]=copy[j];copy[j]=temp;}
+  return copy;
+ }
+ function readProgress(){
+  try{
+   var value=JSON.parse(localStorage.getItem(progressKey)||'{}');
+   return value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+  }catch(error){console.error('[Grammaire CE1D] Lecture de la progression impossible :',error);return {};}
+ }
+ function audioMarkup(question){
+  return '<button class="btn sm ce1d-audio-button" type="button" data-grammar-action="audio" data-audio-text="'+escape(encodeURIComponent(question.audioNl))+'" data-audio-lang="'+escape(question.lang)+'" aria-label="Écouter la prononciation en néerlandais">🔊 Écouter</button>';
+ }
+ function playAudio(button){
+  var status=document.getElementById('grammar-audio-status'),text='';
+  try{text=decodeURIComponent(button.getAttribute('data-audio-text')||'');}
+  catch(error){console.error('[Grammaire CE1D] Texte audio invalide :',error);if(status)status.textContent='La prononciation n’a pas pu être chargée.';return;}
+  if(!text){if(status)status.textContent='Aucun texte à prononcer.';return;}
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+   if(status)status.textContent='La lecture audio n’est pas prise en charge par ce navigateur.';
+   return;
+  }
+  try{
+   window.speechSynthesis.cancel();
+   var utterance=new SpeechSynthesisUtterance(text);
+   utterance.lang=button.getAttribute('data-audio-lang')||'nl-NL';
+   utterance.rate=.85;
+   utterance.onerror=function(){if(status)status.textContent='La prononciation n’a pas pu être lancée.';};
+   utterance.onend=function(){if(status)status.textContent='Lecture terminée.';};
+   if(status)status.textContent='Lecture en cours…';
+   window.speechSynthesis.speak(utterance);
+  }catch(error){console.error('[Grammaire CE1D] Lecture audio impossible :',error);if(status)status.textContent='La prononciation n’a pas pu être lancée.';}
+ }
+ function overviewMarkup(){
+  var progress=readProgress();
+  var cards=themes.map(function(theme){
+   var available=theme.id<=2,best=progress[theme.id]&&Number(progress[theme.id].best);
+   return '<button class="ce1d-theme-card" type="button" data-grammar-action="open" data-theme="'+theme.id+'"'+(available?'':' disabled aria-label="'+escape(theme.title)+' — bientôt disponible"')+'>'+
+    '<span class="ce1d-theme-card-top"><span class="sub">THÈME '+theme.id+'</span><span class="ce1d-theme-badge">'+(available?(best?'Meilleur score : '+best+' %':'14 questions'):'Bientôt')+'</span></span>'+
+    '<strong>'+escape(theme.title)+'</strong><span class="sub">'+escape(theme.subtitle)+'</span></button>';
+  }).join('');
+  return '<div class="ce1d-page"><header class="ce1d-header"><p class="sub">Parcours de préparation</p><h2>Cap vers la grammaire 🚀</h2>'+
+   '<p class="sub">22 thèmes progressifs pour maîtriser les règles de grammaire néerlandaise du CE1D. Les thèmes 1 et 2 sont prêts ; les autres seront ajoutés progressivement.</p>'+
+   '<div class="ce1d-global-progress"><div class="ce1d-progress-track" role="progressbar" aria-label="Thèmes de grammaire disponibles" aria-valuemin="0" aria-valuemax="22" aria-valuenow="2"><div class="ce1d-progress-fill" style="width:9.09%"></div></div><strong>2 / 22 thèmes disponibles</strong></div></header>'+
+   '<div class="ce1d-theme-grid">'+cards+'</div></div>';
+ }
+ function themeMarkup(){
+  var theme=themes.filter(function(item){return item.id===state.themeId;})[0]||themes[0],bank=theme.id===2?themeTwoQuestions:questions;
+  var summary=theme.id===2?themeTwoSummary:ruleSummary;
+  return '<div class="ce1d-page"><button class="btn sm" type="button" data-grammar-action="overview">← Tous les thèmes</button>'+
+   '<header class="ce1d-header"><p class="sub">THÈME '+theme.id+' · '+bank.length+' questions</p><h2>'+escape(theme.title)+'</h2><p class="sub">'+escape(theme.subtitle)+'</p></header>'+
+   '<div class="ce1d-tip"><strong>Astuce CE1D</strong><br>'+(theme.id===2?'Mémorise les formes par personne : ben/bent/is/zijn et heb/hebt/heeft/hebben. À l’imparfait, retiens les formes singulier et pluriel.':'Apprends chaque nom avec son article. Les exceptions et les terminaisons peuvent t’aider à choisir entre de et het.')+'</div>'+
+   '<details class="box"><summary><strong>Voir les règles de ce thème</strong></summary><p>'+escape(summary)+'</p></details>'+
+   '<section class="ce1d-level-card"><h3>Quiz · Débutant</h3><p>14 questions à choix multiples, avec une explication après chaque réponse.</p><button class="btn grad" type="button" data-grammar-action="start">Commencer le quiz</button></section></div>';
+ }
+ function quizMarkup(){
+  var total=state.questions.length,question=state.questions[state.questionIndex],theme=themes.filter(function(item){return item.id===state.themeId;})[0]||themes[0],html='<div class="ce1d-page"><button class="btn sm" type="button" data-grammar-action="theme">← Retour au thème</button>'+
+   '<header class="ce1d-header"><p class="sub">'+escape(theme.title)+' · Débutant</p><h2>Question '+(state.questionIndex+1)+' / '+total+'</h2>'+
+   '<div class="ce1d-progress-track" role="progressbar" aria-label="Progression du quiz" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+state.questionIndex+'"><div class="ce1d-progress-fill" style="width:'+(state.questionIndex/total*100)+'%"></div></div></header>'+
+   '<section class="box"><p class="sub">Choisis la réponse correcte :</p><h3>'+escape(question.question)+'</h3><p id="grammar-audio-status" role="status" aria-live="polite"></p><div>';
+  question.options.forEach(function(option,index){
+   var status=state.answered?(normalize(option)===normalize(question.answer)?' is-correct':index===question.selected?' is-wrong':''):'';
+   html+='<button class="ce1d-quiz-choice'+status+'" type="button" data-grammar-action="choose" data-choice="'+index+'"'+(state.answered?' disabled':'')+'>'+escape(option)+'</button>';
+  });
+  html+='</div>';
+  if(state.answered){
+   html+='<p class="ce1d-quiz-feedback '+(state.lastCorrect?'is-correct':'is-wrong')+'" role="status">'+(state.lastCorrect?'Bonne réponse !':'Réponse : '+escape(question.answer))+'</p>'+
+    '<p class="sub">'+escape(question.explanation)+'</p>'+audioMarkup(question)+
+    '<button class="btn grad" type="button" data-grammar-action="next">'+(state.questionIndex+1===total?'Voir mon résultat':'Question suivante →')+'</button>';
+  }
+  return html+'</section></div>';
+ }
+ function resultMarkup(){
+  var percent=Math.round(state.score/state.questions.length*100);
+  var theme=themes.filter(function(item){return item.id===state.themeId;})[0]||themes[0];
+  return '<div class="ce1d-page"><section class="box center"><p class="sub">THÈME '+theme.id+' · '+escape(theme.title)+'</p><h2>Quiz terminé !</h2>'+
+   '<p><strong>'+state.score+' / '+state.questions.length+'</strong> bonnes réponses · '+percent+' %</p>'+
+   '<button class="btn grad" type="button" data-grammar-action="overview">Retour aux thèmes</button> '+
+   '<button class="btn" type="button" data-grammar-action="start">Recommencer</button></section></div>';
+ }
+ function render(){
+  var host=document.getElementById('grammar-ce1d-body');
+  if(!host)return;
+  host.innerHTML=state.mode==='theme'?themeMarkup():state.mode==='quiz'?quizMarkup():state.mode==='result'?resultMarkup():overviewMarkup();
+ }
+ function saveRoute(){
+  if(typeof window.saveZestLastRoute==='function')window.saveZestLastRoute();
+ }
+ function startQuiz(){
+  var bank=state.themeId===2?themeTwoQuestions:questions;
+  state.questions=shuffle(bank).map(function(question){
+   var copy={question:question.question,options:shuffle(question.options),answer:question.answer,audioNl:question.audioNl,lang:question.lang,explanation:question.explanation};
+   return copy;
+  });
+  state.questionIndex=0;state.score=0;state.answered=false;state.lastCorrect=false;state.mode='quiz';
+  render();saveRoute();
+ }
+ function act(action,button){
+  if(action==='audio'){playAudio(button);return;}
+  if(action==='overview'){state.mode='overview';state.themeId=null;}
+  else if(action==='open'){state.mode='theme';state.themeId=Number(button.getAttribute('data-theme'));}
+  else if(action==='theme'){state.mode='theme';if(!state.themeId)state.themeId=1;}
+  else if(action==='start'){startQuiz();return;}
+  else if(action==='choose'&&!state.answered){
+   var choice=Number(button.getAttribute('data-choice')),question=state.questions[state.questionIndex];
+   if(!question||!question.options[choice])return;
+   question.selected=choice;state.answered=true;state.lastCorrect=normalize(question.options[choice])===normalize(question.answer);
+   if(state.lastCorrect)state.score++;
+  }else if(action==='next'&&state.answered){
+   if(state.questionIndex+1<state.questions.length){state.questionIndex++;state.answered=false;state.lastCorrect=false;}
+   else{
+    state.mode='result';
+    try{
+     var progress=readProgress(),record=progress[state.themeId]||{best:0,attempts:0};
+     progress[state.themeId]={best:Math.max(Number(record.best)||0,Math.round(state.score/state.questions.length*100)),attempts:(Number(record.attempts)||0)+1};
+     localStorage.setItem(progressKey,JSON.stringify(progress));
+    }catch(error){console.error('[Grammaire CE1D] Enregistrement de la progression impossible :',error);}
+   }
+  }else return;
+  render();saveRoute();
+ }
+ var main=document.querySelector('main'),nav=document.querySelector('header nav');
+ if(!main||!nav){console.error('[Grammaire CE1D] Impossible de créer le parcours : la navigation est introuvable.');return;}
+ var section=document.createElement('section');
+ section.id='tab-grammar-ce1d';section.className='tab hide';section.innerHTML='<div id="grammar-ce1d-body"></div>';main.appendChild(section);
+ section.addEventListener('click',function(event){
+  var button=event.target.closest?event.target.closest('[data-grammar-action]'):null;
+  if(button&&!button.disabled)act(button.getAttribute('data-grammar-action'),button);
+ });
+ var navButton=document.createElement('button');
+ navButton.type='button';navButton.className='nav';navButton.id='nav-grammar-ce1d';navButton.textContent='🚀 Cap vers la grammaire';
+ navButton.addEventListener('click',function(){window.switchTab('grammar-ce1d');});
+ var anchor=document.getElementById('nav-ce1d')||document.getElementById('nav-cours-gram');
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(navButton,anchor.nextSibling);else nav.appendChild(navButton);
+ var previousSwitch=window.switchTab;
+ window.switchTab=function(tabName){
+  if(tabName!=='grammar-ce1d'){
+   section.classList.add('hide');navButton.classList.remove('on');
+   return previousSwitch.apply(this,arguments);
+  }
+  document.body.classList.remove('yaya-home');
+  if(typeof setMobileNavOpen==='function')setMobileNavOpen(false);
+  if(typeof closeMoreNav==='function')closeMoreNav();
+  document.querySelectorAll('.tab').forEach(function(tab){tab.classList.add('hide');});
+  document.querySelectorAll('.nav').forEach(function(item){item.classList.remove('on');});
+  section.classList.remove('hide');navButton.classList.add('on');
+  var plus=document.getElementById('nav-plus'),mobilePlus=document.getElementById('mobile-nav-plus');
+  if(plus)plus.classList.add('on');if(mobilePlus)mobilePlus.classList.add('on');
+  document.querySelectorAll('.mobile-bottom-nav button').forEach(function(button){if(button.id!=='mobile-nav-plus')button.classList.remove('on');});
+  var breadcrumb=document.getElementById('breadcrumb-current');if(breadcrumb)breadcrumb.textContent='Cap vers la grammaire';
+  window.scrollTo(0,0);render();saveRoute();
+ };
+ window.zestGrammarRoute={
+  getState:function(){return {themeId:state.themeId,mode:state.mode};},
+  restore:function(route){
+   var mode=route.subTab||'overview',themeId=Number(route.themeId);
+   if(mode==='overview'||!route.themeId){state.mode='overview';state.themeId=null;render();return true;}
+   if([1,2].indexOf(themeId)<0||['theme','quiz','result'].indexOf(mode)<0)return false;
+   state.themeId=themeId;
+   if(mode==='quiz')startQuiz();
+   else state.mode='theme';
+   render();return true;
+  }
+ };
+ render();
 })();
 </script>
 </body>
