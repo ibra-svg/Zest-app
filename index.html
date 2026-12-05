@@ -2337,6 +2337,8 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
 // Remplace A_REMPLIR par le sous-domaine de ton Worker une fois celui-ci déployé.
 const GEMINI_PROXY_URL = "https://zest-gemini-proxy.zest-app-official.workers.dev";
 var $ = function(i){ return document.getElementById(i); };
+function escapeHTML(str){return String(str==null?'':str).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];});}
+window.escapeHTML=escapeHTML;
 var customSelectCounter=0,customSelectMutationObserver=null;
 function syncCustomSelect(select){
  var component=select&&select._customSelect,trigger=component&&component.querySelector('.custom-select-trigger'),list=component&&component.querySelector('.custom-select-options');
@@ -2444,7 +2446,7 @@ document.addEventListener('click',function(event){
  var label=event.target.closest('label[for]'),nativeSelect=label&&$(label.htmlFor);
  if(nativeSelect&&nativeSelect.tagName==='SELECT'&&nativeSelect._customSelect){event.preventDefault();nativeSelect._customSelect.querySelector('.custom-select-trigger').focus();}
 });
-function esc(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function esc(s){ return escapeHTML(s); }
 function ld(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; } catch(e){ return d; } }
 function sv(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 function rm(k){ try { localStorage.removeItem(k); } catch(e){} }
@@ -2970,11 +2972,11 @@ async function generateMistakeAnalysis(){
  try{
   var summary=active.slice().sort(function(a,b){return Number(b.lastSeenAt||0)-Number(a.lastSeenAt||0);}).slice(0,40).map(function(entry){return {subject:entry.subject,topic:entry.topic,question:entry.question,userAnswer:entry.userAnswer,correctAnswer:entry.correctAnswer,ruleExplanation:entry.ruleExplanation,occurrences:entry.occurrences};});
   var requestBody=JSON.stringify({systemInstruction:{parts:[{text:'Tu es un assistant pédagogique spécialisé en néerlandais pour des élèves du secondaire belge. À partir des erreurs réelles fournies, formule un diagnostic concis, explique les règles, puis propose un plan en 2 ou 3 étapes avec 3 exercices courts et leurs corrigés. N’invente pas de faits sur l’élève et réponds en français.'}]},contents:[{role:'user',parts:[{text:'Analyse ces erreurs de l’élève et propose une remédiation personnalisée :\n'+JSON.stringify(summary)}]}],generationConfig:{temperature:0.35}});
-  var response;
-  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});}
+  var headers=await geminiProxyHeaders(),response;
+  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});}
   catch(networkError){console.error('Le proxy d’analyse des erreurs est injoignable :',networkError);throw new Error('Impossible d’analyser tes erreurs. Vérifie ta connexion et réessaie.');}
-  var result=null;try{result=await response.json();}catch(parseError){result=null;}
-  if(!response.ok)throw new Error(describeGeminiProxyError(response.status));
+  var result=await readGeminiProxyResponse(response);
+  if(!response.ok)throw createGeminiProxyError(response,result);
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
   if(!text)throw new Error('Miya n’a pas pu analyser tes erreurs. Réessaie dans quelques instants.');
   if(feedback){feedback.textContent=text;feedback.className='msg ok';feedback.dataset.pending='';}
@@ -4493,16 +4495,36 @@ function isGeminiProxyConfigured(){
 
 async function geminiProxyHeaders(extraHeaders){
  var headers=Object.assign({'Content-Type':'application/json'},extraHeaders||{});
- try{
-  var token=typeof window.zestFirebaseGetIdToken==='function'?await window.zestFirebaseGetIdToken():null;
-  if(typeof token==='string'&&token)headers.Authorization='Bearer '+token;
- }catch(error){
-  console.warn('Impossible d’ajouter l’identification à la demande IA.',error);
- }
+ if(typeof window.zestFirebaseHasCurrentUser!=='function'||!window.zestFirebaseHasCurrentUser())throw new Error('Connecte-toi pour utiliser le service IA.');
+ if(typeof window.zestFirebaseGetIdToken!=='function')throw new Error('Connecte-toi pour utiliser le service IA.');
+ const idToken=await window.zestFirebaseGetIdToken();
+ if(typeof idToken!=='string'||!idToken)throw new Error('Connecte-toi pour utiliser le service IA.');
+ headers.Authorization='Bearer '+idToken;
  return headers;
 }
 
-function describeGeminiProxyError(status){
+async function readGeminiProxyResponse(response){
+ var body=await response.text();
+ if(!body)return null;
+ try{return JSON.parse(body);}catch(error){return {message:body};}
+}
+
+function geminiProxyWorkerMessage(payload){
+ if(typeof payload==='string')return payload.trim().slice(0,500);
+ if(!payload||typeof payload!=='object')return '';
+ var error=payload.error;
+ var message=typeof error==='string'?error:error&&typeof error.message==='string'?error.message:
+  typeof payload.message==='string'?payload.message:typeof payload.detail==='string'?payload.detail:
+  typeof payload.error_description==='string'?payload.error_description:'';
+ return message.trim().slice(0,500);
+}
+
+function describeGeminiProxyError(status,payload){
+ if(status===401||status===403||status===429){
+  var workerMessage=geminiProxyWorkerMessage(payload);
+  if(workerMessage)return workerMessage;
+ }
+ if(status===401)return 'Connecte-toi pour utiliser le service IA.';
  if(status===400)return 'Impossible d’analyser ce document. Essaie une autre photo ou un texte différent.';
  if(status===403)return 'L’analyse n’est pas disponible depuis cette page.';
  if(status===413)return 'Le document est trop volumineux. Utilise une photo plus légère ou un texte plus court.';
@@ -4510,6 +4532,12 @@ function describeGeminiProxyError(status){
  if(status===404||status===500)return 'L’analyse n’est pas disponible pour le moment. Réessaie plus tard.';
  if(status>=500)return 'L’analyse est momentanément indisponible. Réessaie dans quelques instants.';
  return 'L’analyse a rencontré un problème. Réessaie dans quelques instants.';
+}
+
+function createGeminiProxyError(response,payload){
+ var error=new Error(describeGeminiProxyError(response.status,payload));
+ error.status=response.status;
+ return error;
 }
 
 function loadImageForCanvas(file){
@@ -4567,18 +4595,17 @@ async function analyserFeuilleCours(imageFile){
    generationConfig:{responseMimeType:'application/json'}
   });
   if(new Blob([requestBody]).size>GEMINI_MAX_BODY_BYTES)throw new Error('Le document est trop volumineux. Utilise une photo plus légère ou un texte plus court.');
-  var response;
+  var headers=await geminiProxyHeaders(),response;
   try{
-   response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});
+   response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});
   }catch(networkError){
    console.error('Le proxy d’analyse est injoignable :',networkError);
    throw new Error('Impossible de lancer l’analyse. Vérifie ta connexion et réessaie.');
   }
-  var result=null;
-  try{result=await response.json();}catch(parseError){result=null;}
+  var result=await readGeminiProxyResponse(response);
   if(!response.ok){
    console.error('Réponse d’erreur du proxy d’analyse (HTTP '+response.status+') :',result);
-   throw new Error(describeGeminiProxyError(response.status));
+   throw createGeminiProxyError(response,result);
   }
   if(!result)throw new Error('Miya n’a pas pu lire ton cours. Réessaie dans quelques instants.');
   var generatedText=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('');
@@ -6871,7 +6898,8 @@ function pad(n){ return (n < 10 ? '0' : '') + n; }
 
 function illus(ev, h){
  if (ev.img) return '<img src="' + esc(ev.img) + '" alt="' + esc(ev.t) + '" style="width:100%;height:' + h + 'px;object-fit:cover;display:block">';
- return '<svg viewBox="0 0 400 200" width="100%" height="' + h + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(ev.t) + '" style="display:block"><defs><linearGradient id="g-' + ev.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + ev.c1 + '"/><stop offset="1" stop-color="' + ev.c2 + '"/></linearGradient></defs><rect width="400" height="200" fill="url(#g-' + ev.id + ')"/><circle cx="60" cy="40" r="50" fill="#fff" opacity=".08"/><circle cx="350" cy="170" r="70" fill="#fff" opacity=".08"/><text x="200" y="135" font-size="96" text-anchor="middle">' + ev.e + '</text></svg>';
+ var safeId=esc(ev.id);
+ return '<svg viewBox="0 0 400 200" width="100%" height="' + h + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(ev.t) + '" style="display:block"><defs><linearGradient id="g-' + safeId + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + ev.c1 + '"/><stop offset="1" stop-color="' + ev.c2 + '"/></linearGradient></defs><rect width="400" height="200" fill="url(#g-' + safeId + ')"/><circle cx="60" cy="40" r="50" fill="#fff" opacity=".08"/><circle cx="350" cy="170" r="70" fill="#fff" opacity=".08"/><text x="200" y="135" font-size="96" text-anchor="middle">' + esc(ev.e) + '</text></svg>';
 }
 
 function setCM(m){ cM = m; renderCulture(); }
@@ -6919,9 +6947,9 @@ function renderCulture(){
     if (cV === 'tl'){
       if (!list.length) h = '<div class="card center sub">Aucun événement ou anniversaire pour ce mois de ' + MONTHS[cM] + '.</div>';
       list.forEach(function(ev){
-        var s = span(ev), c = CC[ev.cat] || ['Autre', '#6366f1'];
+        var s = span(ev), c = CC[ev.cat] || ['Autre', '#6366f1'], eventId=encodeURIComponent(ev.id).replace(/'/g,'%27');
         h += '<div class="tl"><div class="tl-d"><b>' + (+s[0].slice(8)) + '</b><small>' + MONTHS[cM].slice(0, 3) + '.</small></div>' +
-          `<div class="ev" onclick="openEv('${esc(encodeURIComponent(ev.id))}')">${illus(ev, 110)}` +
+          `<div class="ev" onclick="openEv('${esc(eventId)}')">${illus(ev, 110)}` +
           '<div class="ev-b"><span class="tag" style="background:' + c[1] + '33;color:' + c[1] + '">' + c[0] + '</span>' +
           '<h3>' + esc(ev.t) + ' <small class="sub">· ' + esc(ev.nl) + '</small></h3>' +
           '<p class="sub" style="margin:0">📅 ' + dateTxt(ev) + '</p></div></div></div>';
@@ -6935,7 +6963,8 @@ function renderCulture(){
         var iso = YEAR + '-' + pad(cM) + '-' + pad(d);
         var evs = allEvs.filter(function(e){ var s = span(e); return s && s[0] === iso && (cC === 'all' || e.cat === cC); });
         h += '<div class="cal-c' + (evs.length ? ' has' : '') + '"><b>' + d + '</b>' + evs.map(function(e){
-          return `<button class="cal-e" style="background:${CC[e.cat] ? CC[e.cat][1] : '#6366f1'}" onclick="openEv('${esc(encodeURIComponent(e.id))}')" title="${esc(e.t)}">${esc(e.e)} <small>${esc(e.t)}</small></button>`;
+          var eventId=encodeURIComponent(e.id).replace(/'/g,'%27');
+          return `<button class="cal-e" style="background:${CC[e.cat] ? CC[e.cat][1] : '#6366f1'}" onclick="openEv('${esc(eventId)}')" title="${esc(e.t)}">${esc(e.e)} <small>${esc(e.t)}</small></button>`;
         }).join('') + '</div>';
       }
       h += '</div><p class="sub center">Clique sur un événement ou un anniversaire pour voir les détails.</p></div>';
@@ -6956,7 +6985,7 @@ function openEv(id){
       '<h2>' + esc(ev.t) + '</h2><p class="sub"><b>🇳🇱 ' + esc(ev.nl) + '</b></p>' +
       '<div class="box">📅 <b>' + dateTxt(ev) + '</b>' + (ev.note ? '<br><span class="sub">' + esc(ev.note) + '</span>' : '') + '</div>' +
       '<p>' + esc(ev.fr) + '</p><p class="sub"><i>🇳🇱 ' + esc(ev.txt) + '</i></p><div>' +
-      (ev.vocab ? '<button class="btn sm" onclick="openVocab(\'' + esc(encodeURIComponent(ev.vocab)) + '\')">📚 Vocabulaire</button>' : '') +
+      (ev.vocab ? '<button class="btn sm" onclick="openVocab(\'' + esc(encodeURIComponent(ev.vocab).replace(/\'/g,'%27')) + '\')">📚 Vocabulaire</button>' : '') +
       '<button class="btn sm" style="background:#64748b" onclick="closeEv()">Fermer</button></div>';
   }
  show('modal', true);
@@ -6968,7 +6997,7 @@ function openVocab(term){ try{term=decodeURIComponent(String(term||''));}catch(e
 (function(){
 'use strict';
 function g(i){return document.getElementById(i);}
-function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function esc2(s){return window.escapeHTML(s);}
 function p2(n){return (n<10?'0':'')+n;}
 function today(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
 function norm(s){return String(s||'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
@@ -7487,7 +7516,7 @@ if(isF(window.renderAll))window.renderAll();
 (function(){
 'use strict';
 function g(i){return document.getElementById(i);}
-function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function E(s){return window.escapeHTML(s);}
 function N(s){return String(s||'').toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
 function strip(s){return N(s).replace(/^(de|het|een) /,'');}
 function sh(a){return a.slice().sort(function(){return Math.random()-0.5;});}
@@ -8349,7 +8378,7 @@ if(STAMTIJDEN_VERBS.length!==90||STAM_LEVELS.some(function(level){return STAMTIJ
  throw new Error('Stamtijden : les 90 verbes et leurs champs requis doivent être complets.');
 }
 var PROGRESS_KEY='zest-stamtijden-progress',stamView='study',stamQuiz=null,stamHideMode=false,stamMasks={ovt:true,vd:true,aux:true},stamRevealed={};
-function stamEscape(value){return String(value==null?'':value).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];});}
+function stamEscape(value){return window.escapeHTML(value);}
 function cloneStam(value){return JSON.parse(JSON.stringify(value||{}));}
 function stamProfile(){return window.stu&&typeof window.me==='function'?window.me():null;}
 function stamStorageKey(){return PROGRESS_KEY+'-'+(window.stu||'guest');}
@@ -10029,7 +10058,11 @@ setInterval(updateFriendRoundCountdown,60000);
   window.zestFirebaseGetIdToken = async function () {
     const user = auth.currentUser;
     if (!user) throw new Error("Une connexion est requise.");
-    return user.getIdToken();
+    const idToken = await user.getIdToken();
+    return idToken;
+  };
+  window.zestFirebaseHasCurrentUser = function () {
+    return !!auth.currentUser;
   };
   window.zestFirebaseAwardQuizCoins = async function (sessionXp, sessionNetCoins) {
     const user = await requireVerifiedFirebaseUser();
@@ -12216,11 +12249,11 @@ window.lookupDictionaryWithAI=async function(){
    contents:[{role:'user',parts:[{text:'Traduis ou explique le terme suivant, qui peut être en français ou en néerlandais : '+query}]}],
    generationConfig:{temperature:0.2,responseMimeType:'application/json'}
   });
-  var response;
-  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});}
+  var headers=await geminiProxyHeaders(),response;
+  try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});}
   catch(networkError){console.error('Le service de dictionnaire IA est injoignable :',networkError);throw new Error('Impossible de lancer la recherche. Vérifie ta connexion et réessaie.');}
-  var result=null;try{result=await response.json();}catch(parseError){result=null;}
-  if(!response.ok)throw new Error(typeof describeGeminiProxyError==='function'?describeGeminiProxyError(response.status):'La recherche ne fonctionne pas pour le moment. Réessaie bientôt.');
+  var result=await readGeminiProxyResponse(response);
+  if(!response.ok)throw createGeminiProxyError(response,result);
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
   if(!text)throw new Error('La recherche n’a pas abouti. Réessaie dans quelques instants.');
   text=text.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
@@ -15123,7 +15156,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    if(generation!==liveReportGeneration)return;
    liveTeacherRoster=students;
    var data=liveBuildReportData(students),fallback='Analyse locale : '+data.participants+' participant(s), '+data.accuracy+' % de réussite moyenne sur le dernier quiz disponible. Les erreurs fréquentes et les conseils ciblés ci-dessous sont calculés à partir des réponses enregistrées.';
-   var summary=fallback,source='Analyse analytique locale (service IA non sollicité).';
+   var summary=fallback,source='Analyse analytique locale (service IA non sollicité).',aiErrorMessage='';
    if(typeof isGeminiProxyConfigured==='function'&&isGeminiProxyConfigured()){
     try{
      var anonymousPayload=liveBuildAnonymousAnalysisPayload(data);
@@ -15132,21 +15165,23 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
       contents:[{role:'user',parts:[{text:'Rédige une analyse entièrement en français de ces statistiques anonymisées : '+JSON.stringify(anonymousPayload)}]}],
       generationConfig:{temperature:0.25}
      });
-     var response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:await geminiProxyHeaders(),body:requestBody});
-     var result=null;try{result=await response.json();}catch(parseError){result=null;}
-     if(!response.ok)throw new Error(describeGeminiProxyError(response.status));
+     var headers=await geminiProxyHeaders();
+     var response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});
+     var result=await readGeminiProxyResponse(response);
+     if(!response.ok)throw createGeminiProxyError(response,result);
      var generated=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts?
       result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim():'';
      if(!generated)throw new Error('Le service IA n’a pas retourné d’analyse.');
      summary=generated;source='Analyse IA fondée uniquement sur des statistiques de classe anonymisées.';
     }catch(error){
      console.warn('Analyse IA professeur indisponible; utilisation du générateur local.',error);
+     aiErrorMessage=error.message||'Le service IA est indisponible.';
      source='Service IA indisponible — analyse locale en français utilisée.';
     }
    }else source='Service IA non configuré — générateur analytique local utilisé.';
    if(generation!==liveReportGeneration)return;
    liveRenderTeacherReport(data,summary,source);
-   liveSetStatus('class-live-report-status','Le rapport est prêt.',true);
+   liveSetStatus('class-live-report-status',aiErrorMessage?'Rapport local prêt. Service IA : '+aiErrorMessage:'Le rapport est prêt.',!aiErrorMessage);
   }catch(error){
    console.error('Impossible de générer le rapport professeur :',error);
    liveSetStatus('class-live-report-status',error.message||'Le rapport n’a pas pu être généré.',false);
