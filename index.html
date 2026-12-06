@@ -11539,7 +11539,15 @@ setInterval(updateFriendRoundCountdown,60000);
     const done = "Si un compte existe pour cette adresse, un e-mail de réinitialisation vient d’être envoyé. Pense à vérifier tes courriers indésirables.";
     let emailSent = false;
     try {
-      await sendPasswordResetEmail(auth, email);
+     const resetRes = await fetch("https://zest-gemini-proxy.zest-app-official.workers.dev/reset-password", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ email }),
+});
+if (!resetRes.ok) {
+  const errData = await resetRes.json().catch(() => ({}));
+  throw new Error(errData.error?.message || "Impossible d'envoyer l'e-mail.");
+}
       emailSent = true;
       setMsg("login-msg", done, true);
     } catch (error) {
