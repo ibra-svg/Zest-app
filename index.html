@@ -9614,9 +9614,13 @@ setInterval(updateFriendRoundCountdown,60000);
       const now = Date.now();
       if (sent) {
         state.sentAt.push(now);
-        state.cooldownUntil = now + (state.sentAt.length === 1
+        const sendCount = state.sentAt.length;
+        const cooldownMs = sendCount === 1
           ? EMAIL_SEND_FIRST_COOLDOWN_MS
-          : EMAIL_SEND_REPEAT_COOLDOWN_MS);
+          : sendCount === 2
+            ? EMAIL_SEND_REPEAT_COOLDOWN_MS
+            : 5 * 60 * 1000;
+        state.cooldownUntil = now + cooldownMs;
       }
       if (state.lockToken === token) {
         state.lockToken = "";
