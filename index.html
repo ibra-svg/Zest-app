@@ -4540,15 +4540,40 @@ function isGeminiProxyConfigured(){
  return typeof GEMINI_PROXY_URL==='string'&&GEMINI_PROXY_URL.indexOf('A_REMPLIR')===-1&&/^https:\/\/[^\s]+$/.test(GEMINI_PROXY_URL);
 }
 
+function getZestDeviceId(){
+ var deviceId;
+ try{deviceId=window.localStorage.getItem('zest_device_id');}
+ catch(error){throw new Error('Autorise le stockage local dans ton navigateur pour utiliser le service IA.');}
+ if(typeof deviceId==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(deviceId))return deviceId;
+ var cryptoApi=window.crypto;
+ if(cryptoApi&&typeof cryptoApi.randomUUID==='function')deviceId=cryptoApi.randomUUID();
+ else if(cryptoApi&&typeof cryptoApi.getRandomValues==='function'){
+  var bytes=new Uint8Array(16);
+  cryptoApi.getRandomValues(bytes);
+  bytes[6]=(bytes[6]&15)|64;
+  bytes[8]=(bytes[8]&63)|128;
+  var hex=Array.prototype.map.call(bytes,function(byte){return byte.toString(16).padStart(2,'0');}).join('');
+  deviceId=hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+ }else throw new Error('Ce navigateur ne permet pas de créer un identifiant sécurisé pour le service IA.');
+ try{window.localStorage.setItem('zest_device_id',deviceId);}
+ catch(error){throw new Error('Impossible de mémoriser ton identifiant sur cet appareil. Autorise le stockage local puis réessaie.');}
+ return deviceId;
+}
+
 async function geminiProxyHeaders(extraHeaders){
  var headers=Object.assign({'Content-Type':'application/json'},extraHeaders||{});
- if(typeof window.zestFirebaseHasCurrentUser!=='function'||!window.zestFirebaseHasCurrentUser())throw new Error('Connecte-toi pour utiliser le service IA.');
- if(typeof window.zestFirebaseGetIdToken!=='function')throw new Error('Connecte-toi pour utiliser le service IA.');
- const idToken=await window.zestFirebaseGetIdToken();
- if(typeof idToken!=='string'||!idToken)throw new Error('Connecte-toi pour utiliser le service IA.');
- headers.Authorization='Bearer '+idToken;
+ delete headers.Authorization;
+ delete headers['X-Device-Id'];
+ var hasUser=typeof window.zestFirebaseHasCurrentUser==='function'&&window.zestFirebaseHasCurrentUser();
+ if(hasUser){
+  if(typeof window.zestFirebaseGetIdToken!=='function')throw new Error('Ta session a expiré. Reconnecte-toi puis réessaie.');
+  var idToken=await window.zestFirebaseGetIdToken();
+  if(typeof idToken!=='string'||!idToken)throw new Error('Ta session a expiré. Reconnecte-toi puis réessaie.');
+  headers.Authorization='Bearer '+idToken;
+ }else headers['X-Device-Id']=getZestDeviceId();
  return headers;
 }
+window.zestGeminiProxyHeaders=geminiProxyHeaders;
 
 async function readGeminiProxyResponse(response){
  var body=await response.text();
@@ -11566,7 +11591,7 @@ setInterval(updateFriendRoundCountdown,60000);
     try {
      const resetRes = await fetch("https://zest-gemini-proxy.zest-app-official.workers.dev/reset-password", {
   method: "POST",
-  headers: { "Content-Type": "application/json" },
+  headers: await window.zestGeminiProxyHeaders(),
   body: JSON.stringify({ email }),
 });
 if (!resetRes.ok) {
