@@ -7567,10 +7567,83 @@ function viewDictee(){
 
 function viewAiWriter(){
  return '<div class="card"><h3>✍️ Correcteur de rédaction IA</h3>' +
-   '<p class="sub">Tape une phrase en néerlandais ci-dessous. L\'IA vérifie la majuscule, la ponctuation finale et tes accords !</p>' +
-   '<textarea class="inp" id="ai-text-input" rows="3" placeholder="Ex: Ik ben naar de winkel gegaan."></textarea>' +
-   '<p id="ai-feedback-box" class="msg" style="margin-top:10px"></p>' +
-   '<button class="btn grad" data-a="aianalyse">Analyser ma phrase ✨</button></div>';
+   '<p class="sub">Tape une phrase en néerlandais. Miya vérifiera l’orthographe, la grammaire, l’ordre des mots et la ponctuation.</p>' +
+   '<textarea class="inp" id="ai-text-input" rows="3" maxlength="300" placeholder="Ex. Ik ben naar de winkel gegaan." aria-label="Phrase néerlandaise à corriger"></textarea>' +
+   '<div id="ai-feedback-box" class="msg" style="margin-top:10px" role="status" aria-live="polite"></div>' +
+   '<button class="btn grad" id="ai-analyze-btn" data-a="aianalyse" type="button">Analyser ma phrase ✨</button></div>';
+}
+
+function renderAiWriterFeedback(status,message,correctedSentence){
+ var feedback=g('ai-feedback-box');if(!feedback)return;
+ feedback.textContent='';
+ feedback.removeAttribute('aria-busy');
+ feedback.className='box';
+ feedback.style.marginTop='10px';
+ feedback.style.border='1px solid '+(status==='correct'?'#86efac':status==='incorrect'?'#fdba74':'#fecaca');
+ feedback.style.background=status==='correct'?'#f0fdf4':status==='incorrect'?'#fff7ed':'#fef2f2';
+ feedback.style.color=status==='correct'?'#166534':status==='incorrect'?'#9a3412':'#991b1b';
+ var heading=document.createElement('strong');
+ heading.textContent=status==='correct'?'✅ Phrase correcte !':status==='incorrect'?'✍️ Quelques corrections à apporter':'⚠️ Analyse impossible';
+ feedback.appendChild(heading);
+ var explanation=document.createElement('p');
+ explanation.style.margin='8px 0 0';
+ explanation.textContent=message;
+ feedback.appendChild(explanation);
+ if(status==='incorrect'&&correctedSentence){
+  var corrected=document.createElement('p');
+  corrected.style.margin='8px 0 0';
+  var label=document.createElement('strong');
+  label.textContent='Phrase corrigée : ';
+  corrected.appendChild(label);
+  corrected.appendChild(document.createTextNode(correctedSentence));
+  feedback.appendChild(corrected);
+ }
+}
+
+async function analyzeDutchSentence(){
+ var input=g('ai-text-input'),button=g('ai-analyze-btn'),feedback=g('ai-feedback-box');
+ if(!input||!button||!feedback)return;
+ var sentence=input.value.trim();
+ if(!sentence){renderAiWriterFeedback('error','Écris une phrase en néerlandais avant de lancer l’analyse.');return;}
+ if(Array.from(sentence).length>300){renderAiWriterFeedback('error','La phrase ne peut pas dépasser 300 caractères.');return;}
+ if(!isGeminiProxyConfigured()){renderAiWriterFeedback('error','Le service de correction IA n’est pas configuré. Réessaie plus tard.');return;}
+
+ button.disabled=true;
+ button.setAttribute('aria-busy','true');
+ feedback.className='msg ok';
+ feedback.style.cssText='margin-top:10px';
+ feedback.setAttribute('aria-busy','true');
+ feedback.textContent='Analyse en cours...';
+ try{
+  var response=await fetch(GEMINI_PROXY_URL+'/correct-dutch-sentence',{
+   method:'POST',
+   headers:await geminiProxyHeaders(),
+   body:JSON.stringify({sentence:sentence})
+  });
+  var result=await readGeminiProxyResponse(response);
+  if(!response.ok)throw createGeminiProxyError(response,result);
+  if(!result||typeof result.isCorrect!=='boolean'||typeof result.correctedSentence!=='string'||typeof result.feedback!=='string'){
+   throw new Error('Le correcteur a renvoyé une réponse invalide. Réessaie.');
+  }
+  renderAiWriterFeedback(result.isCorrect?'correct':'incorrect',result.feedback,result.correctedSentence);
+  var question='Vérifie cette phrase néerlandaise : '+sentence;
+  if(result.isCorrect)resolveUserMistake('Labo — Correcteur IA','Rédaction',question);
+  else recordUserMistake({
+   subject:'Labo — Correcteur IA',
+   topic:'Rédaction',
+   question:question,
+   userAnswer:sentence,
+   correctAnswer:result.correctedSentence,
+   ruleExplanation:result.feedback
+  });
+  up(function(user){user.aiPhraseAnalyses=(user.aiPhraseAnalyses||0)+1;});
+ }catch(error){
+  console.error('Échec de la correction IA de la phrase :',error);
+  renderAiWriterFeedback('error',error&&error.message?error.message:'Impossible de joindre le correcteur IA. Vérifie ta connexion puis réessaie.');
+ }finally{
+  button.disabled=false;
+  button.removeAttribute('aria-busy');
+ }
 }
 
 function viewCustomizer(){
@@ -7659,46 +7732,7 @@ function act(a,v){
     var dictationQuestion='Écris le mot dicté : '+dk.w[1];
     if(norm(inp.value)===norm(dk.w[0])){resolveUserMistake('Labo — Dictée','Dictée vocale',dictationQuestion);fb.style.color='#10b981';fb.textContent='✅ Correct ! '+dk.w[0]+' = '+dk.w[1];up(function(u){u.dicteeOK=(u.dicteeOK||0)+1;u.totalScore=(u.totalScore||0)+5;qinc(u,'dictee',1,'dictee:'+norm(dk.w[0]));});}
     else{recordUserMistake({subject:'Labo — Dictée',topic:'Dictée vocale',question:dictationQuestion,userAnswer:inp.value,correctAnswer:dk.w[0],ruleExplanation:'Écoute les sons du mot et vérifie son orthographe néerlandaise.'});fb.style.color='#ef4444';fb.textContent='❌ Réponse : '+dk.w[0];}}
- else if(a==='aianalyse'){
-    var txt = g('ai-text-input').value.trim();
-    var fb = g('ai-feedback-box');
-    if(!txt) return say('ai-feedback-box','Écris une phrase à analyser.');
-    
-    var errors = [];
-    var hasCapital = /^[A-ZÀ-ÖØ-ß]/.test(txt);
-    var hasEndPunctuation = /[.?!]$/.test(txt);
-    
-    if(!hasCapital){
-      errors.push("❌ Il manque une <b>majuscule</b> au début de ta phrase.");
-    }
-    if(!hasEndPunctuation){
-      errors.push("❌ Il manque un <b>signe de ponctuation final</b> (. ? ou !).");
-    }
-    
-    var hasZijn = /\b(ben|bent|is|zijn)\b/i.test(txt);
-    var hasHebben = /\b(heb|hebt|heeft|hebben)\b/i.test(txt);
-    var correctedText=txt.charAt(0).toLocaleUpperCase()+txt.slice(1);
-    if(!hasEndPunctuation)correctedText+='.';
-    var capitalizationQuestion='La phrase commence par une majuscule.';
-    var punctuationQuestion='La phrase se termine par une ponctuation.';
-    if(hasCapital)resolveUserMistake('Labo — Correcteur IA','Majuscule',capitalizationQuestion);
-    else recordUserMistake({subject:'Labo — Correcteur IA',topic:'Majuscule',question:capitalizationQuestion,userAnswer:txt,correctAnswer:correctedText,ruleExplanation:'En néerlandais, une phrase commence par une majuscule.'});
-    if(hasEndPunctuation)resolveUserMistake('Labo — Correcteur IA','Ponctuation',punctuationQuestion);
-    else recordUserMistake({subject:'Labo — Correcteur IA',topic:'Ponctuation',question:punctuationQuestion,userAnswer:txt,correctAnswer:correctedText,ruleExplanation:'Termine la phrase par un point, un point d’interrogation ou un point d’exclamation.'});
-    
-    if(errors.length > 0){
-      fb.style.color = '#ef4444';
-      fb.innerHTML = '<b>⚠️ Erreurs de ponctuation / format :</b><br>' + errors.join('<br>');
-    } else {
-      var res = "✨ <b>Analyse IA :</b> Ponctuation et majuscule correctes ! ";
-      if(hasZijn) res += "Utilisation correcte de 'zijn'. ";
-      if(hasHebben) res += "Bonne utilisation de 'hebben'. ";
-      res += "Ta phrase est bien construite. Continue comme ça ! 🚀";
-      fb.style.color = '#10b981';
-      fb.innerHTML = res;
-    }
-    up(function(u){u.aiPhraseAnalyses=(u.aiPhraseAnalyses||0)+1;});
-  }
+ else if(a==='aianalyse')analyzeDutchSentence();
  else if(a==='buy'){
     purchaseStudentSkin(v);}
  else if(a==='eq'){
