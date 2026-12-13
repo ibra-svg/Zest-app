@@ -9370,8 +9370,7 @@ setInterval(updateFriendRoundCountdown,60000);
     getAuth,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
-    sendEmailVerification,
-    sendPasswordResetEmail,
+    applyActionCode,
     EmailAuthProvider,
     reauthenticateWithCredential,
     deleteUser,
@@ -9499,7 +9498,7 @@ setInterval(updateFriendRoundCountdown,60000);
   const headerUserLabel = byId("firebase-header-user");
   const accountLock = byId("account-lock");
 
-  const MSG_UNVERIFIED = "Ton adresse e-mail n’est pas encore confirmée. Vérifie ta boîte mail et clique sur le lien de validation avant de te connecter.";
+  const MSG_UNVERIFIED = "Ton adresse e-mail n’est pas encore confirmée. Le lien a déjà été envoyé : clique dessus dans ta boîte mail ou utilise le bouton « Renvoyer l’e-mail ».";
   const MSG_NO_PROFILE = "Impossible de charger ton profil. Vérifie ta connexion Internet et réessaie.";
   const MSG_TECHNICAL = "Impossible de terminer cette action. Réessaie dans quelques instants.";
   const DELETION_DELAY_MS = 7 * 24 * 60 * 60 * 1000;
@@ -9508,11 +9507,6 @@ setInterval(updateFriendRoundCountdown,60000);
   const EMAIL_SEND_FIRST_COOLDOWN_MS = 60 * 1000;
   const EMAIL_SEND_REPEAT_COOLDOWN_MS = 2 * 60 * 1000;
   const EMAIL_SEND_LOCK_MS = 5 * 60 * 1000;
-  const EMAIL_VERIFICATION_ACTION_SETTINGS = {
-    url: "https://ibra-svg.github.io/Zest-app/",
-    handleCodeInApp: false
-  };
-
   // Évite les opérations d’authentification concurrentes.
   let authBusy = false;
   let isSendingEmail = false;
@@ -9688,7 +9682,31 @@ setInterval(updateFriendRoundCountdown,60000);
   }
 
   async function sendVerificationEmail(user) {
-    await sendEmailVerification(user, EMAIL_VERIFICATION_ACTION_SETTINGS);
+    const email = String(user && user.email || "").trim().toLowerCase();
+    if (!email) throw new Error("L’adresse e-mail du compte est introuvable.");
+    let response;
+    try {
+      response = await fetch("https://zest-gemini-proxy.zest-app-official.workers.dev/verify-email", {
+        method: "POST",
+        headers: await window.zestGeminiProxyHeaders(),
+        body: JSON.stringify({ email: email })
+      });
+    } catch (networkError) {
+      console.error("[Zest · diagnostic] Le Worker de validation est injoignable :", networkError);
+      const error = new Error("Impossible de joindre le service d’e-mail. Vérifie ta connexion puis réessaie.");
+      error.workerMessage = true;
+      throw error;
+    }
+    const data = await response.json().catch(function () { return null; });
+    if (!response.ok) {
+      const workerMessage = data && data.error && typeof data.error.message === "string"
+        ? data.error.message.trim()
+        : "";
+      const error = new Error(workerMessage || "Impossible de renvoyer l’e-mail. Réessaie dans quelques minutes.");
+      error.workerMessage = true;
+      error.status = response.status;
+      throw error;
+    }
   }
 
   window.addEventListener("storage", function (event) {
@@ -9725,6 +9743,45 @@ setInterval(updateFriendRoundCountdown,60000);
     if (code.indexOf("requests-from-referer") !== -1) return MSG_TECHNICAL;
     return fallback;
   }
+
+  function showEmailVerificationResult(message, isSuccess) {
+    const display = function () {
+      if (typeof window.switchTab === "function") window.switchTab("connexion");
+      if (typeof window.setAuthMode === "function") window.setAuthMode("login");
+      const currentUser = auth.currentUser;
+      const loginEmail = byId("login-email");
+      if (loginEmail && currentUser && currentUser.email) loginEmail.value = currentUser.email;
+      setMsg("login-msg", message, isSuccess);
+    };
+    if (document.readyState === "complete") display();
+    else window.addEventListener("load", display, { once: true });
+  }
+
+  async function applyEmailVerificationFromUrl() {
+    const url = new URL(window.location.href);
+    const actionCode = url.searchParams.get("verifyCode");
+    if (!actionCode) return;
+
+    url.searchParams.delete("verifyCode");
+    try {
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    } catch (error) {
+      console.error("[Zest · diagnostic] Impossible de nettoyer le lien de validation :", error);
+    }
+
+    try {
+      await applyActionCode(auth, actionCode);
+      showEmailVerificationResult("Adresse e-mail validée ! Tu peux maintenant te connecter.", true);
+    } catch (error) {
+      logFirebaseError("applyActionCode (validation de l’adresse e-mail)", error);
+      showEmailVerificationResult(
+        "Ce lien de validation est expiré ou a déjà été utilisé. Demande un nouvel e-mail puis réessaie.",
+        false
+      );
+    }
+  }
+
+  applyEmailVerificationFromUrl();
 
   // Aide au diagnostic pour le développeur : uniquement dans la console du navigateur (F12), jamais à l’écran.
   function developerHint(error) {
@@ -11456,9 +11513,11 @@ setInterval(updateFriendRoundCountdown,60000);
       }
     } catch (error) {
       if (created) {
-        logFirebaseError("sendEmailVerification", error, { email: data.email });
+        logFirebaseError("sendEmailVerification via Worker", error, { email: data.email });
         pendingVerification = { email: data.email, password: data.password };
-        setMsg("signup-msg", "Ton compte Zest a été créé, mais l’e-mail de confirmation n’a pas pu être envoyé. Va dans « Se connecter » pour en demander un nouveau.", false);
+        setMsg("signup-msg", error && error.workerMessage
+          ? error.message
+          : "Ton compte Zest a été créé, mais l’e-mail de confirmation n’a pas pu être envoyé. Va dans « Se connecter » pour en demander un nouveau.", false);
       } else {
         logFirebaseError("createUserWithEmailAndPassword", error, { email: data.email });
         setMsg("signup-msg", userMessage(error, "La création du compte a échoué. Réessaie."), false);
@@ -11560,8 +11619,10 @@ setInterval(updateFriendRoundCountdown,60000);
       emailSent = true;
       setMsg(messageId, "E-mail renvoyé à " + credentials.email + ". Pense à vérifier tes courriers indésirables.", true);
     } catch (error) {
-      logFirebaseError("sendEmailVerification (renvoi)", error, { email: credentials.email });
-      setMsg(messageId, userMessage(error, "Impossible de renvoyer l’e-mail. Réessaie dans quelques minutes."), false);
+      logFirebaseError("sendEmailVerification via Worker (renvoi)", error, { email: credentials.email });
+      setMsg(messageId, error && error.workerMessage
+        ? error.message
+        : userMessage(error, "Impossible de renvoyer l’e-mail. Réessaie dans quelques minutes."), false);
     } finally {
       if (signedIn) {
         try { await signOut(auth); } catch (signOutError) { console.error("[Zest · diagnostic] signOut après renvoi :", signOutError); }
@@ -11589,23 +11650,31 @@ setInterval(updateFriendRoundCountdown,60000);
     const done = "Si un compte existe pour cette adresse, un e-mail de réinitialisation vient d’être envoyé. Pense à vérifier tes courriers indésirables.";
     let emailSent = false;
     try {
-     const resetRes = await fetch("https://zest-gemini-proxy.zest-app-official.workers.dev/reset-password", {
-  method: "POST",
-  headers: await window.zestGeminiProxyHeaders(),
-  body: JSON.stringify({ email }),
-});
-if (!resetRes.ok) {
-  const errData = await resetRes.json().catch(() => ({}));
-  throw new Error(errData.error?.message || "Impossible d'envoyer l'e-mail.");
-}
+      const resetRes = await fetch("https://zest-gemini-proxy.zest-app-official.workers.dev/reset-password", {
+        method: "POST",
+        headers: await window.zestGeminiProxyHeaders(),
+        body: JSON.stringify({ email })
+      });
+      if (!resetRes.ok) {
+        const data = await resetRes.json().catch(() => null);
+        const workerMessage = data && data.error && typeof data.error.message === "string"
+          ? data.error.message.trim()
+          : "";
+        const error = new Error(workerMessage || "Impossible d’envoyer l’e-mail.");
+        error.workerMessage = true;
+        error.status = resetRes.status;
+        throw error;
+      }
       emailSent = true;
       setMsg("login-msg", done, true);
     } catch (error) {
       if (error && error.code === "auth/user-not-found") {
         setMsg("login-msg", done, true);   // on ne révèle pas si l’adresse a un compte
       } else {
-        logFirebaseError("sendPasswordResetEmail", error, { email: email });
-        setMsg("login-msg", userMessage(error, "Impossible d’envoyer l’e-mail de réinitialisation. Réessaie."), false);
+        logFirebaseError("sendPasswordReset via Worker", error, { email: email });
+        setMsg("login-msg", error && error.workerMessage
+          ? error.message
+          : userMessage(error, "Impossible d’envoyer l’e-mail de réinitialisation. Réessaie."), false);
       }
     } finally {
       authBusy = false;
