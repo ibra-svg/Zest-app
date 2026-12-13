@@ -1182,6 +1182,24 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  .zest-guide-footer .btn{width:100%}
  .zest-level-actions .btn{flex:1}
 }
+.profile-identity-card{display:grid;gap:18px;margin:0 0 18px;padding:clamp(18px,4vw,28px);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--bd));border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,#3b82f6 9%,var(--card)),color-mix(in srgb,#ec4899 8%,var(--card)));box-shadow:0 12px 32px #0f172a0d}
+.profile-identity-main{display:flex;align-items:center;gap:16px;min-width:0}
+.profile-avatar,.teacher-student-avatar{display:grid;flex:0 0 auto;place-items:center;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#ec4899);color:#fff;font-weight:850;box-shadow:0 6px 18px #3b82f644}
+.profile-avatar{width:76px;height:76px;font-size:25px;letter-spacing:.03em}
+.profile-identity-copy{min-width:0}
+.profile-identity-copy h2{margin:4px 0;font-size:clamp(22px,5vw,30px);overflow-wrap:anywhere}
+.profile-identity-copy .sub{margin:3px 0;overflow-wrap:anywhere}
+.profile-role-badge{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #6366f144;border-radius:999px;background:#6366f11a;color:var(--accent);font-size:12px;font-weight:800}
+.profile-code-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.profile-code-card small,.teacher-invite-card small{display:block;color:var(--sub);font-size:11px;font-weight:850;letter-spacing:.08em}
+.profile-code-card code{display:block;margin-top:5px;color:var(--accent);font-size:clamp(19px,4vw,26px);font-weight:850;letter-spacing:.12em}
+.profile-edit-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 12px}
+.profile-edit-grid label{grid-column:1/-1;font-weight:750}
+.profile-edit-grid .inp{margin:0}
+.profile-actions{display:flex;flex-wrap:wrap;gap:9px}
+.profile-actions .btn{margin:0}
+.profile-copy-done{animation:profileCopyPulse .38s ease}
+@keyframes profileCopyPulse{50%{transform:scale(1.05);box-shadow:0 0 0 4px #22c55e2b}}
 .teacher-site-nav,.teacher-bottom-nav,.teacher-preview-toolbar{display:none}
 body.teacher-experience #site-nav,body.teacher-experience .mobile-bottom-nav{display:none!important}
 body.teacher-experience .teacher-site-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1195,14 +1213,25 @@ body.teacher-experience #nav-plus,body.teacher-experience #class-live-header-bad
 .teacher-workspace-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
 .teacher-workspace-tabs .btn{margin:0;min-height:44px}
 .teacher-workspace-tabs .btn[aria-current="page"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent)}
-.teacher-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.teacher-dashboard-stat{min-width:0;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.teacher-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.teacher-dashboard-stat{min-width:0;padding:16px;border:1px solid var(--bd);border-radius:18px;background:var(--card);box-shadow:0 5px 18px #0f172a0a}
 .teacher-dashboard-stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.04em}
 .teacher-dashboard-stat strong{display:block;margin-top:6px;font-size:clamp(20px,4vw,30px);overflow-wrap:anywhere}
 .teacher-class-code{font-size:clamp(24px,6vw,42px)!important;letter-spacing:.1em;color:var(--accent)}
+.teacher-invite-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:clamp(18px,4vw,26px);border:1px solid color-mix(in srgb,var(--accent) 36%,var(--bd));border-radius:22px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,var(--card)),color-mix(in srgb,#ec4899 8%,var(--card)));box-shadow:0 10px 26px #4f46e51a}
+.teacher-invite-card strong{display:block;margin:7px 0;font-size:clamp(28px,6vw,42px)}
+.teacher-invite-card span{display:block;color:var(--sub);font-size:13px}
+.teacher-stat-detail{display:block;margin-top:5px;color:var(--sub);font-size:12px}
 .teacher-recent-list,.teacher-student-list{display:grid;gap:9px}
-.teacher-student-card{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
-.teacher-student-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.teacher-student-card{padding:14px;border:1px solid var(--bd);border-radius:18px;background:var(--card);box-shadow:0 5px 18px #0f172a0a}
+.teacher-student-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+.teacher-student-card summary::-webkit-details-marker{display:none}
+.teacher-student-heading{display:flex;align-items:center;gap:11px;min-width:0}
+.teacher-student-avatar{width:44px;height:44px;font-size:14px}
+.teacher-student-name{display:grid;gap:4px;min-width:0}
+.teacher-student-name strong{overflow-wrap:anywhere}
+.student-code-badge{display:inline-flex;width:max-content;max-width:100%;padding:2px 7px;border:1px solid var(--bd);border-radius:999px;background:var(--box);color:var(--sub);font-size:10px;font-weight:750;letter-spacing:.05em}
+.teacher-student-xp{flex:0 0 auto;color:var(--accent);font-weight:850}
 .teacher-student-card summary strong{overflow-wrap:anywhere}
 .teacher-student-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .teacher-student-detail{padding-top:8px;border-top:1px solid var(--bd)}
@@ -1211,7 +1240,10 @@ body.teacher-experience #nav-plus,body.teacher-experience #class-live-header-bad
 .teacher-workspace-actions{display:flex;gap:8px;flex-wrap:wrap}
 .teacher-workspace-actions .btn{margin:0}
 body.teacher-experience .teacher-bottom-nav{display:none}
-body.teacher-preview .teacher-preview-toolbar{display:flex;position:fixed;z-index:120;top:10px;right:10px;align-items:center;gap:8px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--card);box-shadow:0 6px 24px #0002}
+body.teacher-preview .teacher-preview-toolbar{position:fixed;z-index:120;top:0;right:0;left:0;display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:8px 14px calc(8px + env(safe-area-inset-top));border:0;border-bottom:1px solid #ffffff50;background:linear-gradient(100deg,#2563eb,#db2777);box-shadow:0 6px 24px #0f172a33;color:#fff;font-weight:850}
+body.teacher-preview .teacher-preview-toolbar .btn{margin:0;border:1px solid #ffffff75;background:#ffffff20;color:#fff}
+body.teacher-preview header{top:54px}
+@media(max-width:640px){.teacher-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-invite-card{align-items:flex-start;flex-direction:column}.profile-edit-grid{grid-template-columns:minmax(0,1fr)}.profile-edit-grid label{grid-column:auto}.profile-edit-grid .btn{width:100%}.profile-actions .btn{flex:1 1 100%}}
 @media(max-width:768px){
  body.teacher-experience .teacher-site-nav{display:none}
  body.teacher-experience .teacher-bottom-nav{position:fixed;z-index:110;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--card);box-shadow:0 -6px 20px #0001}
@@ -1395,10 +1427,10 @@ if(window.location.hostname==='ibra-svg.github.io'){
   <button class="nav" id="nav-portail" onclick="switchTab('portail')">👤 Profil & Paramètres <span id="badge"></span></button>
  </nav>
  <nav id="teacher-site-nav" class="teacher-site-nav hide" aria-label="Espace professeur">
-  <button class="nav on" type="button" data-teacher-workspace-tab="dashboard" onclick="setTeacherWorkspaceTab('dashboard')">📊 Tableau de bord</button>
-  <button class="nav" type="button" data-teacher-workspace-tab="students" onclick="setTeacherWorkspaceTab('students')">👥 Mes Élèves</button>
-  <button class="nav" type="button" data-teacher-workspace-tab="assignments" onclick="setTeacherWorkspaceTab('assignments')">📝 Devoirs &amp; Quiz</button>
-  <button class="nav" type="button" data-teacher-workspace-tab="profile" onclick="setTeacherWorkspaceTab('profile')">⚙️ Profil / Réglages</button>
+  <button class="nav on" type="button" data-teacher-workspace-tab="dashboard" onclick="setTeacherWorkspaceTab('dashboard')">📊 Vue d’ensemble</button>
+  <button class="nav" type="button" data-teacher-workspace-tab="students" onclick="setTeacherWorkspaceTab('students')">👥 Élèves</button>
+  <button class="nav" type="button" data-teacher-workspace-tab="assignments" onclick="setTeacherWorkspaceTab('assignments')">📝 Quiz &amp; Devoirs</button>
+  <button class="nav" type="button" data-teacher-workspace-tab="profile" onclick="setTeacherWorkspaceTab('profile')">👤 Mon Profil</button>
  </nav>
 </header>
  <div class="sidebar-edge-trigger" id="sidebar-edge-trigger" aria-hidden="true"></div>
@@ -1409,14 +1441,14 @@ if(window.location.hostname==='ibra-svg.github.io'){
   <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Menu</span></button>
  </nav>
  <nav id="teacher-bottom-nav" class="teacher-bottom-nav" aria-label="Navigation professeur">
-  <button type="button" data-teacher-workspace-tab="dashboard" aria-current="page" onclick="setTeacherWorkspaceTab('dashboard')"><span>📊</span><span>Tableau</span></button>
+  <button type="button" data-teacher-workspace-tab="dashboard" aria-current="page" onclick="setTeacherWorkspaceTab('dashboard')"><span>📊</span><span>Vue</span></button>
   <button type="button" data-teacher-workspace-tab="students" onclick="setTeacherWorkspaceTab('students')"><span>👥</span><span>Élèves</span></button>
-  <button type="button" data-teacher-workspace-tab="assignments" onclick="setTeacherWorkspaceTab('assignments')"><span>📝</span><span>Devoirs</span></button>
+  <button type="button" data-teacher-workspace-tab="assignments" onclick="setTeacherWorkspaceTab('assignments')"><span>📝</span><span>Quiz</span></button>
   <button type="button" data-teacher-workspace-tab="profile" onclick="setTeacherWorkspaceTab('profile')"><span>⚙️</span><span>Profil</span></button>
  </nav>
  <div id="teacher-preview-toolbar" class="teacher-preview-toolbar hide" role="status">
-  <span>Aperçu élève actif</span>
-  <button class="btn sm grad" type="button" onclick="leaveTeacherStudentPreview()">Retour à l’espace professeur</button>
+  <span>👁️ Mode aperçu élève</span>
+  <button class="btn sm grad" type="button" onclick="leaveTeacherStudentPreview()">Revenir à l’espace prof</button>
  </div>
  <section id="mobile-more-page" class="mobile-more-page hide" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
   <div class="mobile-more-header">
@@ -1661,7 +1693,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
     <h2>Pourquoi Zest est différent</h2>
     <div class="home-difference-grid">
      <div class="home-difference-item"><h3>Sans publicité</h3><p class="sub">Une interface épurée, sans bannières publicitaires ni distractions, pour rester concentré sur tes révisions.</p></div>
-     <div class="home-difference-item"><h3>Anonymat garanti</h3><p class="sub">Ton vrai nom et ton adresse e-mail ne sont jamais affichés dans les classements entre amis.</p></div>
+     <div class="home-difference-item"><h3>Compte protégé</h3><p class="sub">Ton adresse e-mail reste privée. Les classements affichent ton nom choisi et ton code personnel.</p></div>
      <div class="home-difference-item"><h3>À ton rythme</h3><p class="sub">Des séances courtes de 3 à 5 minutes pour réviser entre deux cours ou dans les transports.</p></div>
     </div>
    </article>
@@ -1732,23 +1764,28 @@ if(window.location.hostname==='ibra-svg.github.io'){
 <section id="tab-professeur" class="tab hide teacher-workspace">
  <div class="card">
   <div class="teacher-workspace-head">
-   <div><span class="tag g">Espace Professeur</span><h2>Bonjour, <span id="teacher-workspace-name">Professeur</span></h2><p class="sub">Gère ta classe, suis les résultats et publie tes activités.</p></div>
+   <div><span class="tag g">Espace Professeur</span><h2>Bonjour, <span id="teacher-workspace-name">Professeur</span></h2><p class="sub"><span id="teacher-workspace-active-class">Choisis une classe pour commencer.</span> · Suis les résultats et publie tes activités.</p></div>
    <label class="teacher-workspace-class-select">Classe active
     <select id="teacher-workspace-class" class="inp" onchange="selectTeacherWorkspaceClass(this.value)"></select>
    </label>
+   <button class="btn grad teacher-preview-button" type="button" onclick="enterTeacherStudentPreview('accueil')">👁️ Aperçu espace élève</button>
   </div>
   <div class="teacher-workspace-tabs" role="tablist" aria-label="Sections de l’espace professeur">
-   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="dashboard" aria-current="page" aria-selected="true" onclick="setTeacherWorkspaceTab('dashboard')">📊 Tableau de bord</button>
-   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="students" aria-selected="false" onclick="setTeacherWorkspaceTab('students')">👥 Mes Élèves</button>
-   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="assignments" aria-selected="false" onclick="setTeacherWorkspaceTab('assignments')">📝 Devoirs &amp; Quiz</button>
-   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="profile" aria-selected="false" onclick="setTeacherWorkspaceTab('profile')">⚙️ Profil / Réglages</button>
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="dashboard" aria-current="page" aria-selected="true" onclick="setTeacherWorkspaceTab('dashboard')">📊 Vue d’ensemble</button>
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="students" aria-selected="false" onclick="setTeacherWorkspaceTab('students')">👥 Élèves</button>
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="assignments" aria-selected="false" onclick="setTeacherWorkspaceTab('assignments')">📝 Quiz &amp; Devoirs</button>
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="profile" aria-selected="false" onclick="setTeacherWorkspaceTab('profile')">👤 Mon Profil</button>
   </div>
   <section id="teacher-workspace-dashboard" class="teacher-workspace-panel" role="tabpanel">
+   <div class="teacher-invite-card">
+    <div><small>CODE D’INVITATION DE LA CLASSE</small><strong class="teacher-class-code" id="teacher-workspace-code">—</strong><span id="teacher-workspace-class-copy">Partage ce code avec tes élèves pour qu’ils rejoignent la classe.</span></div>
+    <button class="btn sm grad" type="button" onclick="copyTeacherWorkspaceCode(this)">Copier le code</button>
+   </div>
    <div class="teacher-dashboard-grid">
-    <div class="teacher-dashboard-stat"><small>CODE DE CLASSE</small><strong class="teacher-class-code" id="teacher-workspace-code">—</strong><button class="btn sm" type="button" onclick="copyTeacherWorkspaceCode()">Copier le code</button></div>
     <div class="teacher-dashboard-stat"><small>ÉLÈVES INSCRITS</small><strong id="teacher-workspace-student-count">0</strong></div>
+    <div class="teacher-dashboard-stat"><small>XP MOYEN PAR ÉLÈVE</small><strong id="teacher-workspace-average-xp">0 XP</strong></div>
+    <div class="teacher-dashboard-stat"><small>DEVOIRS / QUIZ ACTIFS</small><strong id="teacher-workspace-active-count">0</strong><span class="teacher-stat-detail">Quiz terminés : <span id="teacher-workspace-quiz-count">0</span></span></div>
     <div class="teacher-dashboard-stat"><small>RÉUSSITE MOYENNE</small><strong id="teacher-workspace-average">—</strong></div>
-    <div class="teacher-dashboard-stat"><small>QUIZ TERMINÉS</small><strong id="teacher-workspace-quiz-count">0</strong></div>
    </div>
    <div class="box"><div class="row"><h3>Activité récente</h3><button class="btn sm" type="button" onclick="refreshTeacherWorkspace(true)">Actualiser</button></div><div id="teacher-workspace-recent" class="teacher-recent-list"><p class="sub">Sélectionne une classe pour charger son activité.</p></div></div>
    <p class="msg" id="teacher-workspace-dashboard-msg" role="status" aria-live="polite"></p>
@@ -1764,7 +1801,17 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <div class="box"><h4>Quiz personnalisé</h4><p class="sub">Colle un tableau JSON de 3 à 30 questions. Tu peux le saisir manuellement ou reprendre les questions générées par l’analyse IA d’un cours.</p><label for="teacher-workspace-custom-quiz">Questions et réponses attendues</label><textarea class="inp" id="teacher-workspace-custom-quiz" rows="8" placeholder='[{"question":"...","options":["...","...","...","..."],"answer":"..."}]'></textarea><div class="teacher-workspace-actions"><button class="btn grad" type="button" onclick="publishTeacherCustomQuiz()">Publier le quiz pour cette classe</button><button class="btn" type="button" onclick="startTeacherCourseAnalysis()">Générer avec l’IA à partir d’un cours</button></div><p class="msg" id="teacher-workspace-custom-quiz-msg" role="status" aria-live="polite"></p></div>
   </section>
   <section id="teacher-workspace-profile" class="teacher-workspace-panel" role="tabpanel" hidden>
-   <h3>Profil / Réglages</h3><div class="box"><p id="teacher-workspace-account" class="sub">Compte professeur</p><div class="teacher-workspace-actions"><button class="btn" type="button" onclick="renameTeacherWorkspaceClass()">Renommer la classe</button><button class="btn" type="button" onclick="enterTeacherStudentPreview('accueil')">Aperçu mode élève</button><button class="btn red" type="button" onclick="zestLogout()">Se déconnecter</button><button class="btn btn-danger-outline" type="button" onclick="openDeleteAccount()">Supprimer le compte</button></div><p class="msg" id="teacher-workspace-profile-msg" role="status" aria-live="polite"></p></div>
+   <section class="profile-identity-card" aria-labelledby="teacher-profile-name">
+    <div class="profile-identity-main">
+     <div class="profile-avatar" id="teacher-profile-avatar" aria-hidden="true">PR</div>
+     <div class="profile-identity-copy"><span class="profile-role-badge">Professeur</span><h2 id="teacher-profile-name">Mon profil</h2><p class="sub" id="teacher-workspace-account">Compte professeur</p></div>
+    </div>
+    <div class="profile-code-card"><div><small>CODE DE CLASSE</small><code id="teacher-profile-code">—</code></div><button class="btn sm" type="button" onclick="copyTeacherWorkspaceCode(this)">Copier</button></div>
+    <div class="profile-edit-grid"><label for="teacher-profile-name-input">Prénom et Nom</label><input class="inp" id="teacher-profile-name-input" type="text" maxlength="40" placeholder="Ex. Thomas Augier" autocomplete="name"><button class="btn grad" type="button" onclick="saveProfileDisplayName('teacher')">Enregistrer le nom</button></div>
+    <p class="msg" id="teacher-profile-name-msg" role="status" aria-live="polite"></p>
+    <div class="profile-actions"><button class="btn grad" type="button" onclick="enterTeacherStudentPreview('accueil')">👁️ Aperçu espace élève</button><button class="btn" type="button" onclick="changePasswordFromProfile()">🔐 Changer de mot de passe</button><button class="btn red" type="button" onclick="zestLogout()">Se déconnecter</button><button class="btn btn-danger-outline" type="button" onclick="openDeleteAccount()">Supprimer le compte</button></div>
+    <p class="msg" id="teacher-workspace-profile-msg" role="status" aria-live="polite"></p>
+   </section>
    <div class="box"><h4>Gestion des classes</h4><p class="sub">Le code d’invitation est généré automatiquement et sauvegardé en ligne dès que ton compte est confirmé.</p><div class="row"><input class="inp" id="teacher-workspace-new-class-name" maxlength="20" placeholder="Nom de la classe (ex. : 4TQ Com)" style="margin:0;flex:1"><select class="inp" id="teacher-workspace-new-class-year" aria-label="Année de la classe" style="margin:0;max-width:180px"><option value="">Année</option><option value="1">1ère année</option><option value="2">2e année</option><option value="3">3e année</option><option value="4">4e année</option><option value="5">5e année</option><option value="6">6e année</option></select><button class="btn sm grad" type="button" onclick="createTeacherWorkspaceClass()">Créer une classe</button></div></div>
   </section>
  </div>
@@ -1929,7 +1976,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    </div>
 
    <div id="live-guest-box" style="margin:16px 0">
-    <input class="inp center" style="max-width:320px;font-weight:700" id="player" placeholder="Ton pseudo" maxlength="20"><br>
+    <input class="inp center" style="max-width:320px;font-weight:700" id="player" placeholder="Ton prénom et nom" maxlength="20"><br>
     <button class="btn grad" style="min-width:240px" onclick="joinLiveGuest()">Commencer en invité 🚀</button>
    </div>
   </div>
@@ -2100,8 +2147,8 @@ if(window.location.hostname==='ibra-svg.github.io'){
 
    <!-- Créer un compte -->
    <form id="auth-signup-form" class="auth-form hide" role="tabpanel" aria-labelledby="auth-tab-signup" method="post" action="#" novalidate>
-    <label class="auth-label" for="signup-name">Prénom ou pseudo</label>
-    <input class="inp auth-field" id="signup-name" type="text" placeholder="2 à 20 caractères" autocomplete="nickname" maxlength="20" autocorrect="off" spellcheck="false">
+    <label class="auth-label" for="signup-name">Prénom et Nom</label>
+    <input class="inp auth-field" id="signup-name" type="text" placeholder="Ex. Thomas Augier" autocomplete="name" maxlength="40" autocorrect="off" spellcheck="false">
 
     <p class="auth-label" id="signup-role-label">Rôle</p>
     <div class="auth-role-switch" id="auth-role-switch" role="radiogroup" aria-labelledby="signup-role-label">
@@ -2153,6 +2200,30 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <div><span class="tag">Espace élève</span>   <h2 id="e-title" style="font-size:26px">Mon profil & paramètres</h2><span class="tag v" id="student-title-display"></span></div>
    <span class="tag" id="e-code"></span>
   </div>
+  <section class="profile-identity-card" aria-labelledby="student-profile-name">
+   <div class="profile-identity-main">
+    <div class="profile-avatar" id="student-profile-avatar" aria-hidden="true">É</div>
+    <div class="profile-identity-copy">
+     <span class="profile-role-badge">Élève</span>
+     <h2 id="student-profile-name">Mon profil</h2>
+     <p class="sub" id="student-profile-email">Compte Zest</p>
+    </div>
+   </div>
+   <div class="profile-code-card">
+    <div><small>CODE PERSONNEL</small><code id="profile-personal-code">—</code></div>
+    <button class="btn sm" type="button" onclick="copyProfileCode('profile-personal-code',this)">Copier</button>
+   </div>
+   <div class="profile-edit-grid">
+    <label for="student-profile-name-input">Prénom et Nom</label>
+    <input class="inp" id="student-profile-name-input" type="text" maxlength="40" placeholder="Ex. Thomas Augier" autocomplete="name">
+    <button class="btn grad" type="button" onclick="saveProfileDisplayName('student')">Enregistrer le nom</button>
+   </div>
+   <p class="msg" id="student-profile-name-msg" role="status" aria-live="polite"></p>
+   <div class="profile-actions">
+    <button class="btn" type="button" onclick="changePasswordFromProfile()">🔐 Changer de mot de passe</button>
+    <button class="btn red" type="button" onclick="zestLogout()">Se déconnecter</button>
+   </div>
+  </section>
   <div class="box"><b style="font-size:14px">🎨 Ton avatar</b><div id="skins" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"></div></div>
   <div class="box"><b>⚙️ Préférences</b><div class="row" style="margin-top:8px">
    <button class="btn sm" id="theme-toggle-settings" type="button" onclick="toggleTheme()" aria-label="Changer le thème"></button>
@@ -2170,27 +2241,10 @@ if(window.location.hostname==='ibra-svg.github.io'){
   </div>
   <div class="box" id="title-profile-box"><b>🏅 Ton titre</b><p class="sub" style="margin:4px 0 8px">Débloque de nouveaux titres en progressant.</p><select class="inp" id="student-title-select" onchange="selectStudentTitle(this.value)" style="margin:0"></select><p class="sub" id="student-title-progress" style="margin:8px 0 0"></p></div>
   
-  <!-- Modification du pseudo -->
-  <div class="box" style="margin-top:14px">
-   <b>✏️ Modifier mon pseudo</b>
-   <p class="sub" style="margin:4px 0 8px">Tu peux modifier ton pseudo gratuitement.</p>
-   <div style="display:flex;gap:8px">
-    <input class="inp" id="new-pseudo-input" placeholder="Nouveau pseudo" maxlength="20" style="margin:0;flex:1">
-    <button class="btn sm grad" onclick="changeStudentPseudo()">Modifier</button>
-   </div>
-   <p id="pseudo-change-msg" class="msg" style="margin-top:6px"></p>
-  </div>
-
   <section class="box" id="friend-competition" aria-labelledby="friend-competition-title">
    <div class="row"><div><h3 id="friend-competition-title">Top Amis &amp; Compétition</h3><p class="sub" style="margin:4px 0">Compare tes XP de la semaine avec tes amis.</p></div><span class="tag" id="friend-round-countdown">Fin du round dans…</span></div>
    <div class="row" style="margin:10px 0">
-    <div><b id="friend-self-pseudo">Chargement…</b><div class="sub">Ton pseudo de compétition</div></div>
-    <button class="btn sm" type="button" id="friend-change-pseudo">Nouveau pseudo</button>
-   </div>
-   <div class="row hide" id="friend-pseudo-editor" style="gap:8px;margin-bottom:10px">
-    <input class="inp" id="friend-pseudo-input" type="text" maxlength="24" placeholder="Choisis un pseudo" autocomplete="off" style="margin:0;flex:1">
-    <button class="btn sm grad" type="button" id="friend-save-pseudo">Enregistrer</button>
-    <button class="btn sm" type="button" id="friend-cancel-pseudo">Annuler</button>
+    <div><b id="friend-self-name">Chargement…</b><div class="sub">Ton nom affiché dans le classement</div></div>
    </div>
    <div class="row" style="margin:8px 0 14px">
     <code id="friend-self-code">ZST-----</code>
@@ -2200,7 +2254,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
     <input class="inp" id="friend-code-input" type="text" maxlength="8" placeholder="Code d’un ami : ZST-1234" autocomplete="off" autocapitalize="characters" style="margin:0;flex:1">
     <button class="btn sm grad" type="button" id="friend-add-button">Ajouter</button>
    </div>
-   <p class="sub" style="margin:6px 0">Utilise un pseudo qui ne révèle pas ton nom ni ton adresse e-mail.</p>
+   <p class="sub" style="margin:6px 0">Ton e-mail reste privé. Partage uniquement ton code personnel avec tes amis.</p>
    <p class="msg" id="friend-action-message" role="status" aria-live="polite"></p>
    <h4 style="margin:14px 0 8px">Classement de la semaine</h4>
    <div id="friend-leaderboard" aria-live="polite"><p class="sub">Chargement du classement…</p></div>
@@ -5308,7 +5362,7 @@ function renderAll(){
       renderStudentTitle(s);
       if($('st-games')) $('st-games').textContent = s.gamesPlayed || 0;
       if($('st-score')) $('st-score').textContent = (s.totalScore || 0) + ' XP';
-      if($('e-title')) $('e-title').textContent = 'Bilan de ' + stu;
+      if($('e-title')) $('e-title').textContent = 'Mon profil & paramètres';
     if($('e-code')) $('e-code').textContent = s.classId ? ('Classe : ' + (s.className || '')) : 'Aucune classe';
     renderStudentClassAssignment(s);
       renderYayaNotebook(s);
@@ -5633,7 +5687,7 @@ function renderTeacherStudents(classId){
     return !!(student.chapterProgress&&student.chapterProgress[chapter.id]&&student.chapterProgress[chapter.id].completed);
    }).length;
    var card=document.createElement('div');card.className='box';
-   card.innerHTML='<div class="row"><b>'+esc(student.displayName||student.name||'Élève')+'</b><span>🎮 '+(Number(student.gamesPlayed)||0)+' · ⭐ '+(Number(student.totalScore)||0)+' XP</span></div><small class="sub">✉ '+esc(student.email||'')+' · 📚 '+done+' / '+active.length+' chapitres actifs · ❌ '+errCount+' erreur(s)</small>';
+   card.innerHTML='<div class="row"><b>'+esc(student.displayName||student.name||'Élève')+'</b><span>🎮 '+(Number(student.gamesPlayed)||0)+' · ⭐ '+(Number(student.totalScore)||0)+' XP</span></div><small class="student-code-badge">'+esc(student.friendCode||'Code personnel indisponible')+'</small><small class="sub">✉ '+esc(student.email||'')+' · 📚 '+done+' / '+active.length+' chapitres actifs · ❌ '+errCount+' erreur(s)</small>';
    box.appendChild(card);
   });
  }
@@ -5746,13 +5800,13 @@ function renderTeacherClassroomData(classId,students,assignments){
   studentsBox.textContent='';
   if(!students.length){var emptyStudents=document.createElement('p');emptyStudents.className='sub';emptyStudents.textContent='Aucun élève inscrit pour le moment.';studentsBox.appendChild(emptyStudents);}
   students.forEach(function(student){
-   var row=document.createElement('article'),title=document.createElement('b'),summary=document.createElement('p'),topics=document.createElement('p');
+   var row=document.createElement('article'),title=document.createElement('b'),code=document.createElement('small'),summary=document.createElement('p'),topics=document.createElement('p');
    var reviewed=Array.isArray(student.reviewedThemes)?student.reviewedThemes:[];
    var seconds=Math.max(0,Number(student.studyTimeSeconds)||0),minutes=Math.floor(seconds/60),exercises=Math.max(0,Number(student.exercisesCompleted)||0);
-   row.className='class-assignment-card';title.textContent=student.displayName||student.name||'Élève';
+   row.className='class-assignment-card';title.textContent=student.displayName||student.name||'Élève';code.className='student-code-badge';code.textContent=student.friendCode||'Code personnel indisponible';
    summary.className='sub';summary.textContent=minutes+' min · '+exercises+' exos · '+reviewed.length+' thèmes revus';
    topics.className='sub';topics.textContent=reviewed.slice(0,8).join(' · ')||'Aucun thème enregistré pour le moment.';
-   row.appendChild(title);row.appendChild(summary);row.appendChild(topics);studentsBox.appendChild(row);
+   row.appendChild(title);row.appendChild(code);row.appendChild(summary);row.appendChild(topics);studentsBox.appendChild(row);
   });
  }
  if(count)count.textContent=students.length+' élève'+(students.length===1?'':'s')+' inscrit'+(students.length===1?'':'s');
@@ -6112,8 +6166,8 @@ function joinLiveLogged(){
 function joinLiveGuest(){
  var playerInput = $('player');
  var v = playerInput ? playerInput.value.trim() : '';
- if (!v) return alert('Entre ton pseudo !');
- if (isProfanePseudo(v)) return alert('🚫 Pseudo refusé par le filtre de modération.');
+ if (!v) return alert('Entre ton prénom et ton nom !');
+ if (isProfanePseudo(v)) return alert('🚫 Ce nom est refusé par le filtre de modération.');
  player = v;
  startQuizSession(null);
 }
@@ -7675,7 +7729,7 @@ function generate(){
 }
 function cell(v){var s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function exportCsv(){
- var users=ld(K.users,{}),rows=[['Pseudo','Email','Anniversaire','Parties','XP total','Erreurs','Questions les plus ratées']];
+ var users=ld(K.users,{}),rows=[['Prénom et Nom','Email','Anniversaire','Parties','XP total','Erreurs','Questions les plus ratées']];
  Object.keys(users).forEach(function(p){var u=users[p];if(u.teacherCode!==window.tch)return;var m=u.mistakes||{},tot=0;
     Object.keys(m).forEach(function(k){
       var val = m[k];
@@ -8892,7 +8946,7 @@ if(trainingTab){
   });
   return found;
  }
- function moveProfileData(oldKey, newKey){          /* données rattachées au pseudo : flashcards et scans de cours */
+ function moveProfileData(oldKey, newKey){          /* données rattachées au nom affiché : flashcards et scans de cours */
   ['zest-srs-cards-', 'zest-scan-history-'].forEach(function(prefix){
    try{
     var v = localStorage.getItem(prefix + oldKey);
@@ -8903,14 +8957,14 @@ if(trainingTab){
 
  /* ===== Validation ===== */
  function validateName(v, label){
-  label = label || 'prénom ou pseudo';
-  if(v.length < 2 || v.length > 20) return 'Le ' + label + ' doit contenir entre 2 et 20 caractères.';
-  if(!/^[\p{L}\p{N}_.\- ]+$/u.test(v)) return 'Le ' + label + ' ne peut contenir que des lettres, chiffres, espaces, « . », « - » et « _ ».';
-  if(isReserved(v)) return 'Ce ' + label + ' n’est pas disponible.';
-  if(isProfanePseudo(v)) return '🚫 Ce ' + label + ' est refusé par le filtre de modération.';
+  label = label || 'prénom et nom';
+  if(v.length < 2 || v.length > 40) return 'Le prénom et le nom doivent contenir entre 2 et 40 caractères.';
+  if(!/^[\p{L}\p{N}_.\- ]+$/u.test(v)) return 'Le prénom et le nom ne peuvent contenir que des lettres, chiffres, espaces, « . », « - » et « _ ».';
+  if(isReserved(v)) return 'Ce nom n’est pas disponible.';
+  if(isProfanePseudo(v)) return '🚫 Ce nom est refusé par le filtre de modération.';
   return '';
  }
- function validatePseudo(v){ return validateName(v, 'pseudo'); }
+ function validatePseudo(v){ return validateName(v, 'prénom et nom'); }
  function validateClassCode(v){
   if(v.length < 2 || v.length > 20) return 'Le code de classe doit contenir entre 2 et 20 caractères.';
   if(!/^[\p{L}\p{N}_.\- ]+$/u.test(v)) return 'Le code de classe ne peut contenir que des lettres, chiffres, espaces, « . », « - » et « _ ».';
@@ -9149,7 +9203,7 @@ if(trainingTab){
   if(pending && has(ROLES, pending.r)){
    return {role: pending.r, name: clean(pending.n) || ROLES[pending.r].fallbackName, classCode: String(pending.c || ''), inviteCode: String(pending.i || ''), classInfo: pending.m || null};
   }
-  var base = clean((user && user.displayName) || String((user && user.email) || '').split('@')[0]).slice(0, 20);
+  var base = clean((user && user.displayName) || String((user && user.email) || '').split('@')[0]).slice(0, 40);
   if(validatePseudo(base)) base = ROLES.student.fallbackName;
   return {role: 'student', name: base, classCode: '', inviteCode: '', classInfo: null};
  }
@@ -9306,47 +9360,55 @@ if(trainingTab){
   switchTab('connexion');
  };
 
- /* ===== Changement de pseudo ===== */
- window.changeStudentPseudo = function(){
-  var msg = 'pseudo-change-msg', input = $('new-pseudo-input');
-  if(!stu) return say(msg, 'Connecte-toi avec un profil élève.');
-  var np = clean(input ? input.value : '');
-  var err = validatePseudo(np);
-  if(err) return say(msg, err);
-  var users = ld(K.users, {}), old = stu, u = users[old];
-  if(!u) return say(msg, 'Profil introuvable.');
-  if(np === old) return say(msg, 'C’est déjà ton pseudo.');
-  var clash = Object.keys(users).some(function(k){ return k !== old && k.toLowerCase() === np.toLowerCase(); });
-  if(clash) return say(msg, 'Ce pseudo est déjà pris.');
-  delete users[old]; users[np] = u;
-  moveProfileData(old, np);
-  stu = np;
-  sv(ROLES.student.session, np);
-  sv(K.users, users);                                  /* déclenche aussi l’envoi de la progression vers Firestore */
-  if(typeof window.zestFirebaseSyncProfile === 'function') window.zestFirebaseSyncProfile('student', np, u.teacherCode || '');
-  if(input) input.value = '';
+ window.saveProfileDisplayName = async function(role){
+  role=role|| (stu?'student':tch?'teacher':dir?'direction':'');
+  if(!has(ROLES,role)||!(role==='student'?stu:role==='teacher'?tch:dir))return;
+  var input=$(role==='student'?'student-profile-name-input':role==='teacher'?'teacher-profile-name-input':'student-profile-name-input');
+  var messageId=role==='student'?'student-profile-name-msg':'teacher-profile-name-msg';
+  var name=clean(input&&input.value||'').replace(/\s+/g,' '),error=validateName(name,'prénom et nom');
+  if(error)return say(messageId,error);
+  var store=ld(ROLES[role].store,{}),oldKey=role==='student'?stu:role==='teacher'?tch:dir,profile=store[oldKey];
+  if(!profile)return say(messageId,'Profil introuvable.');
+  if(role==='student'&&Object.keys(store).some(function(key){return key!==oldKey&&key.toLowerCase()===name.toLowerCase();}))
+   return say(messageId,'Un profil portant déjà ce nom existe sur cet appareil.');
+  var nextPseudo=name.trim().slice(0,24),cloudError=null,cloudSynced=false;
+  if(window.zestFirebaseUser&&typeof window.zestFirebaseSyncProfile==='function'){
+   try{cloudSynced=await window.zestFirebaseSyncProfile(role,name,nextPseudo)===true;}
+   catch(syncError){cloudError=syncError;console.error('[Zest] Synchronisation du nom affiché :',syncError);}
+  }
+  profile.displayName=name;
+  if(role==='student')profile.pseudo=nextPseudo;
+  if(role==='student'&&oldKey!==name){
+   delete store[oldKey];store[name]=profile;moveProfileData(oldKey,name);stu=name;
+   sv(ROLES.student.session,name);
+  }
+  sv(ROLES[role].store,store);
+  if(input)input.value=name;
   renderAll();
-  say(msg, 'Pseudo modifié : ' + np, true);
+  say(messageId,cloudError?'Nom enregistré sur cet appareil. La mise à jour en ligne a échoué ; réessaie.':cloudSynced?'Nom enregistré et synchronisé.':'Nom enregistré sur cet appareil.',!cloudError);
  };
 
 window.renderFriendCompetition = function(data){
-  var pseudo=$('friend-self-pseudo'),code=$('friend-self-code'),list=$('friend-leaderboard');
-  if(!pseudo||!code||!list)return;
-  pseudo.textContent=data&&data.profile&&data.profile.pseudo||'Chargement…';
+  var displayName=$('friend-self-name'),code=$('friend-self-code'),list=$('friend-leaderboard');
+  if(!displayName||!code||!list)return;
+  displayName.textContent=data&&data.profile&&data.profile.displayName||'Chargement…';
   code.textContent=data&&data.profile&&data.profile.friendCode||'ZST-----';
+  if(typeof window.renderAccountIdentity==='function')window.renderAccountIdentity(data&&data.profile);
   while(list.firstChild)list.removeChild(list.firstChild);
   var entries=data&&Array.isArray(data.leaderboard)?data.leaderboard:[];
   if(!entries.length){
    var empty=document.createElement('p');empty.className='sub';empty.textContent='Ajoute des amis pour voir le classement.';list.appendChild(empty);
   }else{
    entries.forEach(function(entry,index){
-    var row=document.createElement('div'),label=document.createElement('strong'),score=document.createElement('span');
+    var row=document.createElement('div'),identity=document.createElement('span'),label=document.createElement('strong'),badge=document.createElement('small'),score=document.createElement('span');
     row.className='friend-leaderboard-row';
-    row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0';
+    row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--bd);border-radius:14px;margin:7px 0;background:var(--card)';
     if(entry.isMe){row.style.borderColor='var(--accent)';row.style.background='color-mix(in srgb,var(--accent) 10%,var(--card))';}
-    label.textContent=(index+1)+'. '+(entry.isMe?'Toi':entry.pseudo||'Ami');
+    identity.style.cssText='display:grid;gap:4px;min-width:0';
+    label.textContent=(index+1)+'. '+(entry.displayName||'Élève');
+    badge.className='student-code-badge';badge.textContent=entry.friendCode||'Code personnel indisponible';
     score.textContent=(Number(entry.weeklyXp)||0)+' XP';
-    row.appendChild(label);row.appendChild(score);list.appendChild(row);
+    identity.appendChild(label);identity.appendChild(badge);row.appendChild(identity);row.appendChild(score);list.appendChild(row);
    });
   }
   var pending=data&&data.pending;
@@ -9378,28 +9440,6 @@ function friendActionError(error){
   if(/is not a function|undefined|permission-denied|firestore|firebase|token|database|server/i.test(message))return 'Cette action n’a pas pu être terminée. Vérifie ta connexion et réessaie.';
   return message||'Cette action n’a pas pu être terminée. Réessaie.';
 }
-var friendChangeButton=$('friend-change-pseudo'),friendPseudoEditor=$('friend-pseudo-editor');
-if(friendChangeButton)friendChangeButton.addEventListener('click',function(){
-  if(!friendPseudoEditor)return;
-  friendPseudoEditor.classList.remove('hide');
-  var input=$('friend-pseudo-input');
-  if(input){input.value=$('friend-self-pseudo')?$('friend-self-pseudo').textContent:'';input.focus();}
-});
-var friendCancelPseudo=$('friend-cancel-pseudo');
-if(friendCancelPseudo)friendCancelPseudo.addEventListener('click',function(){if(friendPseudoEditor)friendPseudoEditor.classList.add('hide');});
-var friendSavePseudo=$('friend-save-pseudo');
-if(friendSavePseudo)friendSavePseudo.addEventListener('click',async function(){
-  var input=$('friend-pseudo-input'),pseudo=String(input&&input.value||'').trim();
-  if(!pseudo||pseudo.length>24){say('friend-action-message','Choisis un pseudo de 1 à 24 caractères.');return;}
-  friendSavePseudo.disabled=true;
-  try{
-   await window.zestFirebaseChangeFriendPseudo(pseudo);
-   if(friendPseudoEditor)friendPseudoEditor.classList.add('hide');
-   say('friend-action-message','Ton pseudo de compétition a été modifié.',true);
-   await window.refreshFriendCompetition();
-  }catch(error){say('friend-action-message',friendActionError(error));console.error('[Zest] Changement du pseudo de compétition :',error);}
-  finally{friendSavePseudo.disabled=false;}
-});
 var friendAddButton=$('friend-add-button'),friendCodeInput=$('friend-code-input');
 if(friendAddButton)friendAddButton.addEventListener('click',async function(){
   var code=String(friendCodeInput&&friendCodeInput.value||'').trim().toUpperCase();
@@ -9554,6 +9594,7 @@ setInterval(updateFriendRoundCountdown,60000);
     measurementId: "G-PSXH0CQE5X"
   };
 
+  try {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   auth.languageCode = "fr";
@@ -10071,7 +10112,8 @@ setInterval(updateFriendRoundCountdown,60000);
         const data = userSnapshot.data();
         if ((data.friendCode || "") !== originalCode) return "retry";
         if (publicSnapshot.exists() && publicSnapshot.data().uid !== user.uid) return "collision";
-        const pseudo = anonymousPseudoIsValid(data.pseudo) ? data.pseudo.trim() : makeFriendPseudo();
+        const displayName = String(data.displayName || "").trim();
+        const pseudo = displayName.slice(0, 24) || (anonymousPseudoIsValid(data.pseudo) ? data.pseudo.trim() : makeFriendPseudo());
         const friends = Array.isArray(data.friends)
           ? Array.from(new Set(data.friends.filter(function (code) { return isFriendCode(code) && code !== candidateCode; }))).slice(0, 25)
           : [];
@@ -10188,9 +10230,10 @@ setInterval(updateFriendRoundCountdown,60000);
     const friends = await readFriendProfiles(codes);
     const currentWeek = currentIsoWeekId(new Date());
     const previousWeek = previousIsoWeekId();
-    const leaderboard = [{ uid: user.uid, pseudo: own.pseudo, weeklyXp: own.weekId === currentWeek ? own.weeklyXp : 0, isMe: true }]
+    const ownDisplayName = String(userData.displayName || own.pseudo || "Élève").trim();
+    const leaderboard = [{ uid: user.uid, pseudo: own.pseudo, displayName: ownDisplayName, friendCode: userData.friendCode, weeklyXp: own.weekId === currentWeek ? own.weeklyXp : 0, isMe: true }]
       .concat(friends.map(function (friend) {
-        return { uid: friend.uid, pseudo: String(friend.pseudo || "Ami"), weeklyXp: friend.weekId === currentWeek ? Number(friend.weeklyXp) || 0 : 0, isMe: false };
+        return { uid: friend.uid, pseudo: String(friend.pseudo || "Élève"), displayName: String(friend.pseudo || "Élève"), friendCode: friend.friendCode, weeklyXp: friend.weekId === currentWeek ? Number(friend.weeklyXp) || 0 : 0, isMe: false };
       }));
     leaderboard.sort(function (left, right) {
       return right.weeklyXp - left.weeklyXp || (left.isMe ? -1 : right.isMe ? 1 : left.pseudo.localeCompare(right.pseudo, "fr"));
@@ -10210,8 +10253,8 @@ setInterval(updateFriendRoundCountdown,60000);
       };
     }
     return {
-      profile: { pseudo: own.pseudo, friendCode: userData.friendCode },
-      leaderboard: leaderboard.map(function (entry) { return { pseudo: entry.pseudo, weeklyXp: entry.weeklyXp, isMe: entry.isMe }; }),
+      profile: { displayName: ownDisplayName, friendCode: userData.friendCode },
+      leaderboard: leaderboard.map(function (entry) { return { displayName: entry.displayName, friendCode: entry.friendCode, weeklyXp: entry.weeklyXp, isMe: entry.isMe }; }),
       pending: pending
     };
   };
@@ -10239,7 +10282,7 @@ setInterval(updateFriendRoundCountdown,60000);
   window.zestFirebaseChangeFriendPseudo = async function (value) {
     const user = await requireVerifiedFirebaseUser();
     const pseudo = String(value || "").trim().replace(/\s+/g, " ");
-    if (!anonymousPseudoIsValid(pseudo)) throw new Error("Choisis un pseudo de 1 à 24 caractères, sans adresse e-mail.");
+    if (!anonymousPseudoIsValid(pseudo)) throw new Error("Le nom affiché doit contenir 1 à 24 caractères et ne pas inclure d’adresse e-mail.");
     await ensureAnonymousFriendProfile(user);
     const userRef = profileRef(user.uid);
     const snapshot = await getDoc(userRef);
@@ -10838,6 +10881,7 @@ setInterval(updateFriendRoundCountdown,60000);
         fbUid: snapshot.id,
         email: String(data.email || ""),
         displayName: String(data.displayName || ""),
+        friendCode: String(data.friendCode || ""),
         classId: String(data.classId || ""),
         className: String(data.className || ""),
         totalScore: Number(data.totalScore || progress.totalScore) || 0,
@@ -10866,9 +10910,11 @@ setInterval(updateFriendRoundCountdown,60000);
       throw new Error("Cette classe ne t’appartient pas.");
     }
     const quizSnapshots = await getDocs(query(collection(db, "class_live_quizzes"), where("classId", "==", id)));
-    const quizzes = quizSnapshots.docs.map(function (snapshot) {
+    const allQuizzes = quizSnapshots.docs.map(function (snapshot) {
       return Object.assign({ quizId: snapshot.id }, snapshot.data());
-    }).filter(function (quiz) { return quiz.status === "completed"; })
+    });
+    const activeQuizzes = allQuizzes.filter(function (quiz) { return quiz.status === "active"; }).length;
+    const quizzes = allQuizzes.filter(function (quiz) { return quiz.status === "completed"; })
       .sort(function (left, right) {
         const leftTime = left.closedAt && typeof left.closedAt.toMillis === "function" ? left.closedAt.toMillis() : 0;
         const rightTime = right.closedAt && typeof right.closedAt.toMillis === "function" ? right.closedAt.toMillis() : 0;
@@ -10916,6 +10962,7 @@ setInterval(updateFriendRoundCountdown,60000);
     activity.sort(function (left, right) { return right.submittedAt - left.submittedAt; });
     return {
       averageSuccess: questionTotal ? Math.round(correctTotal / questionTotal * 100) : null,
+      activeQuizzes: activeQuizzes,
       completedQuizzes: completedQuizCount,
       students: students,
       recentActivity: activity.slice(0, 8)
@@ -11300,7 +11347,7 @@ setInterval(updateFriendRoundCountdown,60000);
     const progress = window.zestLocal.initialProgress(role, user.email || "", classCode, membership, inviteCode);
     const classInfo = role === "student" && membership ? membership : {};
     const anonymousFriendFields = role === "student"
-      ? { friendCode: makeFriendCode(), pseudo: makeFriendPseudo(), friends: [], lastClaimedWeek: "" }
+      ? { friendCode: makeFriendCode(), pseudo: String(displayName || "").trim().slice(0, 24) || makeFriendPseudo(), friends: [], lastClaimedWeek: "" }
       : {};
     return Object.assign({
       uid: user.uid,
@@ -12025,20 +12072,50 @@ setInterval(updateFriendRoundCountdown,60000);
     }
   };
 
-  // Appelée après un changement de pseudo : met à jour le nom enregistré dans Firestore (et dans le compte).
-  window.zestFirebaseSyncProfile = async function (role, name) {
+  // Synchronise le nom affiché dans Firestore et dans le compte Firebase.
+  window.zestFirebaseSyncProfile = async function (role, name, pseudo) {
     const user = auth.currentUser;
-    if (!user) return;
-    try {
-      await setDoc(profileRef(user.uid), { displayName: name, updatedAt: serverTimestamp() }, { merge: true });
-    } catch (error) {
-      logFirebaseError("mise à jour du nom (users/" + user.uid + ")", error);
+    if (!user) return false;
+    const displayName = String(name || "").trim().replace(/\s+/g, " ");
+    const student = role === "student" || role === "eleve";
+    const nextPseudo = String(pseudo || displayName).trim().slice(0, 24);
+    if (student) {
+      await ensureAnonymousFriendProfile(user);
+      const userRef = profileRef(user.uid);
+      try {
+        await runTransaction(db, async function (transaction) {
+          const userSnapshot = await transaction.get(userRef);
+          if (!userSnapshot.exists() || !["student", "eleve"].includes(userSnapshot.data().role)) {
+            throw new Error("Un profil élève est requis.");
+          }
+          const friendCode = String(userSnapshot.data().friendCode || "");
+          const publicRef = publicProfileRef(friendCode);
+          const publicSnapshot = await transaction.get(publicRef);
+          if (!publicSnapshot.exists() || publicSnapshot.data().uid !== user.uid) {
+            throw new Error("Le code personnel n’est pas disponible.");
+          }
+          transaction.update(userRef, { displayName: displayName, pseudo: nextPseudo, updatedAt: serverTimestamp() });
+          transaction.update(publicRef, { pseudo: nextPseudo, updatedAt: serverTimestamp() });
+        });
+      } catch (error) {
+        logFirebaseError("mise à jour du nom et du code personnel (users/" + user.uid + ")", error);
+        throw error;
+      }
+    } else {
+      try {
+        await setDoc(profileRef(user.uid), { displayName: displayName, updatedAt: serverTimestamp() }, { merge: true });
+      } catch (error) {
+        logFirebaseError("mise à jour du nom (users/" + user.uid + ")", error);
+        throw error;
+      }
     }
     try {
-      await updateProfile(user, { displayName: name });
+      await updateProfile(user, { displayName: displayName });
     } catch (error) {
       console.warn("[Zest · diagnostic] Mise à jour du displayName impossible :", error);
+      throw error;
     }
+    return true;
   };
 
   if (signOutButton) {
@@ -12130,6 +12207,14 @@ setInterval(updateFriendRoundCountdown,60000);
   if (recoverButton) recoverButton.addEventListener("click", recoverAccount);
   refreshEmailSendButtons();
   window.zestAuthReady = true;
+  } catch (error) {
+    console.error("[Zest] L’initialisation de Firebase a échoué :", error);
+    const loginStatus = document.getElementById("login-msg");
+    if (loginStatus) {
+      loginStatus.textContent = "Le service de compte est momentanément indisponible. Réessaie plus tard.";
+      loginStatus.className = "msg";
+    }
+  }
 </script>
 <script>
 function dictionaryRows(category, rows) {
@@ -15499,7 +15584,11 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
     responses.slice().sort(function(a,b){return (Number(a.rank)||Number.MAX_SAFE_INTEGER)-(Number(b.rank)||Number.MAX_SAFE_INTEGER)||String(a.uid).localeCompare(String(b.uid));}).forEach(function(response){
      var student=liveTeacherRoster.filter(function(item){return item.fbUid===response.uid;})[0];
      var tr=document.createElement('tr');
-     [student&& (student.displayName||student.name)||'Élève',Number(response.correctCount)||0,Number(response.points)||0,Number(response.errorCount)||0,response.rank||'—'].forEach(function(value){
+     var identity=document.createElement('td'),studentName=document.createElement('strong'),studentCode=document.createElement('small');
+     studentName.textContent=student&& (student.displayName||student.name)||'Élève';
+     studentCode.className='student-code-badge';studentCode.textContent=student&&student.friendCode||'Code personnel indisponible';
+     identity.appendChild(studentName);identity.appendChild(document.createElement('br'));identity.appendChild(studentCode);tr.appendChild(identity);
+     [Number(response.correctCount)||0,Number(response.points)||0,Number(response.errorCount)||0,response.rank||'—'].forEach(function(value){
       var td=document.createElement('td');td.textContent=String(value);tr.appendChild(td);
      });
      tbody.appendChild(tr);
@@ -16667,6 +16756,53 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    panel.hidden=panel.id!=='teacher-workspace-'+tab;
   });
  }
+ function initialsForName(value){
+  return String(value||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(function(part){return part.charAt(0).toLocaleUpperCase('fr');}).join('')||'Z';
+ }
+ window.renderAccountIdentity=function(friendProfile){
+  var isStudent=!!window.stu,isTeacher=!!window.tch&&window.tch!=='ADMIN';
+  var profile=isStudent&&typeof window.me==='function'?window.me():null;
+  if(isTeacher&&window.K&&window.ld)profile=window.ld(window.K.teachers,{})[window.tch]||{};
+  if(!profile)return;
+  var displayName=String(profile.displayName|| (isStudent?window.stu:'Professeur')).trim();
+  var email=String(profile.email||window.zestFirebaseUser&&window.zestFirebaseUser.email||'');
+  var ids=isStudent
+   ?{name:'student-profile-name',avatar:'student-profile-avatar',email:'student-profile-email',input:'student-profile-name-input'}
+   :{name:'teacher-profile-name',avatar:'teacher-profile-avatar',email:'teacher-workspace-account',input:'teacher-profile-name-input'};
+  var nameNode=document.getElementById(ids.name),avatar=document.getElementById(ids.avatar),emailNode=document.getElementById(ids.email),nameInput=document.getElementById(ids.input);
+  if(nameNode)nameNode.textContent=displayName;
+  if(avatar)avatar.textContent=initialsForName(displayName);
+  if(emailNode)emailNode.textContent=email||'Adresse e-mail non renseignée';
+  if(nameInput&&document.activeElement!==nameInput)nameInput.value=displayName;
+  if(isStudent){
+   var code=String(friendProfile&&friendProfile.friendCode||profile.friendCode||'');
+   if(!code||code==='ZST-----')code=String(document.getElementById('friend-self-code')&&document.getElementById('friend-self-code').textContent||'');
+   var codeNode=document.getElementById('profile-personal-code');
+   if(codeNode)codeNode.textContent=code&&code!=='ZST-----'?code:'—';
+  }
+ };
+ window.copyProfileCode=async function(elementId,button){
+  var node=document.getElementById(elementId),code=String(node&&node.textContent||'').trim();
+  if(!code||code==='—')return;
+  try{
+   if(!navigator.clipboard||typeof navigator.clipboard.writeText!=='function')throw new Error('Clipboard non disponible.');
+   await navigator.clipboard.writeText(code);
+   if(button){button.classList.add('profile-copy-done');button.textContent='Copié ✓';window.setTimeout(function(){button.classList.remove('profile-copy-done');button.textContent='Copier';},1400);}
+  }catch(error){
+   console.warn('[Zest] Copie du code personnel :',error);
+   window.prompt('Copie ce code personnel :',code);
+  }
+ };
+ window.changePasswordFromProfile=function(){
+  var profile=typeof window.me==='function'?window.me():null;
+  var email=String(profile&&profile.email||window.zestFirebaseUser&&window.zestFirebaseUser.email||'');
+  window.switchTab('connexion');
+  window.setAuthMode('login');
+  var emailInput=document.getElementById('login-email');
+  if(emailInput)emailInput.value=email;
+  var resetButton=document.getElementById('auth-forgot-btn');
+  if(resetButton)resetButton.click();
+ };
  function updateTeacherMode(){
   var active=isTeacherAccount()&&!teacherStudentPreview;
   var preview=isTeacherAccount()&&teacherStudentPreview;
@@ -16700,19 +16836,27 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var record=activeClass();
   var teacherProfile=(window.ld&&window.K)?window.ld(window.K.teachers,{})[window.tch]:null;
   var name=document.getElementById('teacher-workspace-name');
-  var account=document.getElementById('teacher-workspace-account');
   if(name)name.textContent=teacherProfile&&teacherProfile.displayName||'Professeur';
-  if(account)account.textContent=(teacherProfile&&teacherProfile.displayName||'Professeur')+' · '+(teacherProfile&&teacherProfile.email||window.zestFirebaseUser&&window.zestFirebaseUser.email||'');
-  var code=document.getElementById('teacher-workspace-code');
+  if(typeof window.renderAccountIdentity==='function')window.renderAccountIdentity();
+  var code=document.getElementById('teacher-workspace-code'),profileCode=document.getElementById('teacher-profile-code');
   if(code)code.textContent=record?record.code:'—';
+  if(profileCode)profileCode.textContent=record?record.code:'—';
+  var activeClassName=document.getElementById('teacher-workspace-active-class');
+  if(activeClassName)activeClassName.textContent=record?'Classe active : '+record.name:'Choisis une classe pour commencer.';
+  var classCopy=document.getElementById('teacher-workspace-class-copy');
+  if(classCopy)classCopy.textContent=record?'Partage ce code avec tes élèves pour qu’ils rejoignent '+record.name+'.':'Crée une classe pour générer un code d’invitation.';
+  if(typeof window.renderAccountIdentity==='function')window.renderAccountIdentity();
   var announcement=document.getElementById('teacher-workspace-announcement');
   if(announcement)announcement.value=record&&record.announcement&&record.announcement.text||'';
   if(!record){
    var count=document.getElementById('teacher-workspace-student-count');
-   var average=document.getElementById('teacher-workspace-average');
+   var average=document.getElementById('teacher-workspace-average'),averageXp=document.getElementById('teacher-workspace-average-xp');
+   var activeCount=document.getElementById('teacher-workspace-active-count');
    var quizCount=document.getElementById('teacher-workspace-quiz-count');
    if(count)count.textContent='0';
    if(average)average.textContent='—';
+   if(averageXp)averageXp.textContent='0 XP';
+   if(activeCount)activeCount.textContent='0';
    if(quizCount)quizCount.textContent='0';
    var recent=document.getElementById('teacher-workspace-recent');
    if(recent)recent.textContent='Crée une classe depuis Profil / Réglages pour obtenir ton code et suivre tes élèves.';
@@ -16727,9 +16871,14 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var stats=metrics&&metrics.students||Object.create(null);
   var count=document.getElementById('teacher-workspace-student-count');
   var average=document.getElementById('teacher-workspace-average');
+  var averageXp=document.getElementById('teacher-workspace-average-xp');
+  var activeCount=document.getElementById('teacher-workspace-active-count');
   var quizCount=document.getElementById('teacher-workspace-quiz-count');
   if(count)count.textContent=String(students.length);
   if(average)average.textContent=metrics&&metrics.averageSuccess!==null?metrics.averageSuccess+'%':'—';
+  var xpTotal=students.reduce(function(total,student){return total+(Number(student.totalScore)||0);},0);
+  if(averageXp)averageXp.textContent=(students.length?Math.round(xpTotal/students.length):0)+' XP';
+  if(activeCount)activeCount.textContent=String((record.activeChapterIds||[]).length+(Number(metrics&&metrics.activeQuizzes)||0));
   if(quizCount)quizCount.textContent=String(metrics&&metrics.completedQuizzes||0);
   var byUid=Object.create(null);
   students.forEach(function(student){byUid[student.fbUid]=student;});
@@ -16759,14 +16908,22 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    return String(left.displayName||left.name||'').localeCompare(String(right.displayName||right.name||''),'fr');
   }).forEach(function(student){
    var result=stats[student.fbUid]||{},details=document.createElement('details'),summary=document.createElement('summary');
-   var name=document.createElement('strong'),xp=document.createElement('span'),metricsRow=document.createElement('div'),detail=document.createElement('div');
+   var heading=document.createElement('span'),avatar=document.createElement('span'),nameBlock=document.createElement('span'),name=document.createElement('strong'),code=document.createElement('small');
+   var xp=document.createElement('span'),metricsRow=document.createElement('div'),detail=document.createElement('div');
    details.className='teacher-student-card';
    name.textContent=student.displayName||student.name||'Élève';
+   var nameParts=name.textContent.trim().split(/\s+/);
+   avatar.className='teacher-student-avatar';avatar.textContent=nameParts.slice(0,2).map(function(part){return part.charAt(0).toLocaleUpperCase('fr');}).join('');
+   heading.className='teacher-student-heading';nameBlock.className='teacher-student-name';
+   code.className='student-code-badge';code.textContent=student.friendCode||'Code personnel indisponible';
+   nameBlock.appendChild(name);nameBlock.appendChild(code);heading.appendChild(avatar);heading.appendChild(nameBlock);
+   xp.className='teacher-student-xp';
    xp.textContent=(Number(student.totalScore)||0)+' XP';
-   summary.appendChild(name);summary.appendChild(xp);
+   summary.appendChild(heading);summary.appendChild(xp);
    metricsRow.className='teacher-student-metrics';
    [
     'Quiz terminés : '+(Number(result.quizzesCompleted)||0),
+    'Exercices réussis : '+(Number(student.exercisesCompleted)||0),
     'Réussite : '+(result.successRate===null||result.successRate===undefined?'—':result.successRate+'%'),
     'Dernière connexion : '+dateLabel(student.lastLoginAt||student.updatedAt)
    ].forEach(function(label){var tag=document.createElement('span');tag.className='tag';tag.textContent=label;metricsRow.appendChild(tag);});
@@ -16828,11 +16985,16 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(window.classroomTeacherSelection);
   window.refreshTeacherWorkspace(true);
  };
- window.copyTeacherWorkspaceCode=async function(){
+ window.copyTeacherWorkspaceCode=async function(button){
   var record=activeClass();
   if(!record)return setStatus('teacher-workspace-dashboard-msg','Crée d’abord une classe.',false);
   try{
    await navigator.clipboard.writeText(record.code);
+   if(button){
+    var originalLabel=button.textContent;
+    button.classList.add('profile-copy-done');button.textContent='Copié ✓';
+    window.setTimeout(function(){button.classList.remove('profile-copy-done');button.textContent=originalLabel;},1400);
+   }
    setStatus('teacher-workspace-dashboard-msg','Code '+record.code+' copié.',true);
   }catch(error){
    console.warn('[Zest] Copie du code professeur :',error);
@@ -17054,6 +17216,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   window.renderAll=function(){
    var result=previousRenderAll.apply(this,arguments);
    updateTeacherMode();
+   window.renderAccountIdentity();
    return result;
   };
  }
