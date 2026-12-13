@@ -9248,9 +9248,7 @@ if(trainingTab){
   if(pendingRole&&has(ROLES,pendingRole)){
    return {role: pendingRole, name: clean(pending&&pending.n||local&&local.profile&&local.profile.displayName||(user&&user.displayName)||String((user&&user.email)||'').split('@')[0]) || ROLES[pendingRole].fallbackName, classCode: String(pending&&pending.c || local&&local.role==='teacher'&&local.key || ''), inviteCode: String(pending&&pending.i || ''), classInfo: pending&&pending.m || null};
   }
-  var base = clean((user && user.displayName) || String((user && user.email) || '').split('@')[0]).slice(0, 40);
-  if(validatePseudo(base)) base = ROLES.student.fallbackName;
-  return {role: 'student', name: base, classCode: '', inviteCode: '', classInfo: null};
+  return null;
  }
 
  /* ===== Suivi de la synchronisation cloud (par compte, sur cet appareil) ===== */
@@ -10904,6 +10902,12 @@ setInterval(updateFriendRoundCountdown,60000);
     return snapshots.docs.map(function (snapshot) { return classFromData(snapshot.id, snapshot.data()); });
   };
 
+  window.zestFirebaseLoadOwnedClassesForSession = async function () {
+    const user = await requireVerifiedFirebaseUser();
+    const snapshots = await getDocs(query(collection(db, "classes"), where("teacherId", "==", user.uid)));
+    return snapshots.docs.map(function (snapshot) { return classFromData(snapshot.id, snapshot.data()); });
+  };
+
   window.zestFirebaseLoadStudentClass = async function (classId) {
     await requireVerifiedFirebaseUser();
     if (!classId) return null;
@@ -11434,8 +11438,15 @@ setInterval(updateFriendRoundCountdown,60000);
   }
 
   // Le document users/{uid} n’existe pas (écriture refusée à l’inscription, compte ancien…) : on le crée.
-  async function createMissingProfile(user) {
-    const base = window.zestLocal.defaultProfileFor(user, window.zestLocal.readPending(user.uid));
+  async function createMissingProfile(user, roleOverride) {
+    let base = window.zestLocal.defaultProfileFor(user, window.zestLocal.readPending(user.uid));
+    if (roleOverride === "teacher") {
+      base = Object.assign({}, base || {}, {
+        role: "teacher",
+        name: String(base && base.name || user.displayName || user.email || "Professeur").trim()
+      });
+    }
+    if (!base) throw new Error("Le rôle d’origine n’est pas disponible pour ce profil.");
     const data = buildProfileDoc(user, base.role, base.name, base.classCode, base.classInfo, base.inviteCode);
     try {
       await setDoc(profileRef(user.uid), data);
@@ -11716,8 +11727,42 @@ setInterval(updateFriendRoundCountdown,60000);
       return "deleted";
     }
 
-    if (!data && !readFailed) data = await createMissingProfile(user);
-    else if (data && !String(data.role || "").trim()) {
+    let ownedTeacherClasses = null;
+    const storedRole = String(data && data.role || "").trim().toLowerCase();
+    if (!readFailed && (!data || !storedRole || storedRole === "student" || storedRole === "eleve")) {
+      try {
+        ownedTeacherClasses = await window.zestFirebaseLoadOwnedClassesForSession();
+      } catch (ownershipError) {
+        logFirebaseError("vérification des classes du compte " + user.uid, ownershipError);
+        if (sessionMessage) sessionMessage.textContent = "Le rôle de ton compte n’a pas pu être vérifié. Vérifie ta connexion puis réessaie.";
+        return false;
+      }
+      const pendingRole = window.zestLocal.readPendingRole(user);
+      const localRole = window.zestLocal.localRoleForUid(user.uid);
+      const knownTeacher = pendingRole === "teacher" || Boolean(localRole && localRole.role === "teacher");
+      if (ownedTeacherClasses.length || knownTeacher) {
+        if (data) data = Object.assign({}, data, { role: "professeur" });
+        else {
+          try {
+            data = await createMissingProfile(user, "teacher");
+          } catch (createError) {
+            logFirebaseError("création du profil professeur manquant", createError);
+            if (sessionMessage) sessionMessage.textContent = "Le profil professeur n’a pas pu être initialisé. Réessaie dans quelques instants.";
+            return false;
+          }
+        }
+      }
+    }
+
+    if (!data && !readFailed) {
+      try {
+        data = await createMissingProfile(user);
+      } catch (createError) {
+        logFirebaseError("création du profil manquant", createError);
+        if (sessionMessage) sessionMessage.textContent = "Le rôle de ton compte n’est pas disponible. Contacte l’assistance avant de recréer ton profil.";
+        return false;
+      }
+    } else if (data && !String(data.role || "").trim()) {
       try {
         data = await repairRolelessProfile(user, data);
       } catch (repairError) {
@@ -11734,7 +11779,7 @@ setInterval(updateFriendRoundCountdown,60000);
 
     if (result.role === "teacher") {
       try {
-        const remoteClasses = await window.zestFirebaseLoadTeacherClasses();
+        const remoteClasses = ownedTeacherClasses || await window.zestFirebaseLoadTeacherClasses();
         const classes = remoteClasses.slice();
         const localClasses = window.zestLocal.getTeacherClasses(result.key);
         localClasses.filter(function (item) { return item && item._syncPending; }).forEach(function (item) {
