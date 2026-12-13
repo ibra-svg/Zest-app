@@ -1069,6 +1069,14 @@ body.dark .auth-notice .msg:not(.ok):not(:empty){border-color:#7f1d1d;background
 .btn-danger-outline:hover{background:#ef444418}
 .auth-notice.warn{border-color:#f59e0b;background:#fffbeb;color:#78350f}
 body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
+.account-deletion-banner{padding:14px;border:1px solid #fb7185;border-radius:16px;background:linear-gradient(120deg,#fff1f2,#fff7ed);color:#881337}
+.account-deletion-banner .auth-notice-actions{margin-top:10px}
+body.dark .account-deletion-banner{background:linear-gradient(120deg,#4c0519,#431407);color:#ffe4e6}
+.delete-account-options{display:grid;gap:12px}
+.delete-account-choice{padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--box)}
+.delete-account-choice h3{margin:0 0 6px}
+.delete-account-choice p{margin:0 0 12px}
+.delete-account-choice .btn{margin-bottom:0}
 .account-lock{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .account-lock .mbox{max-width:480px;width:100%}
 #delete-account-modal .auth-form{margin:0}
@@ -1808,6 +1816,14 @@ if(window.location.hostname==='ibra-svg.github.io'){
      <div class="profile-identity-copy"><span class="profile-role-badge" id="teacher-profile-role-badge">Professeur</span><h2 id="teacher-profile-name">Mon profil</h2><p class="sub" id="teacher-workspace-account">Compte professeur</p></div>
     </div>
     <div class="profile-code-card"><div><small>CODE DE CLASSE</small><code id="teacher-profile-code">—</code></div><button class="btn sm" type="button" onclick="copyTeacherWorkspaceCode(this)">Copier</button></div>
+    <section class="account-deletion-banner hide" data-account-deletion-banner role="status">
+     <strong>Suppression programmée</strong>
+     <p class="sub" data-deletion-banner-copy></p>
+     <div class="auth-notice-actions">
+      <button class="btn" type="button" data-cancel-scheduled-deletion>Annuler la suppression</button>
+      <button class="btn red" type="button" data-open-immediate-deletion>Supprimer maintenant par e-mail</button>
+     </div>
+    </section>
     <div class="profile-edit-grid"><label for="teacher-profile-name-input">Prénom et Nom</label><input class="inp" id="teacher-profile-name-input" type="text" maxlength="40" placeholder="Ex. Thomas Augier" autocomplete="name"><button class="btn grad" type="button" onclick="saveProfileDisplayName('teacher')">Enregistrer le nom</button></div>
     <p class="msg" id="teacher-profile-name-msg" role="status" aria-live="polite"></p>
     <div class="profile-actions"><button class="btn grad" type="button" onclick="enterTeacherStudentPreview('accueil')">👁️ Tester l’espace élève</button><button class="btn" type="button" onclick="changePasswordFromProfile()">🔐 Changer de mot de passe</button><button class="btn red" type="button" onclick="zestLogout()">Se déconnecter</button><button class="btn btn-danger-outline" type="button" onclick="openDeleteAccount()">Supprimer le compte</button></div>
@@ -2214,6 +2230,14 @@ if(window.location.hostname==='ibra-svg.github.io'){
     <div><small>CODE PERSONNEL</small><code id="profile-personal-code">—</code></div>
     <button class="btn sm" type="button" onclick="copyProfileCode('profile-personal-code',this)">Copier</button>
    </div>
+   <section class="account-deletion-banner hide" data-account-deletion-banner role="status">
+    <strong>Suppression programmée</strong>
+    <p class="sub" data-deletion-banner-copy></p>
+    <div class="auth-notice-actions">
+     <button class="btn" type="button" data-cancel-scheduled-deletion>Annuler la suppression</button>
+     <button class="btn red" type="button" data-open-immediate-deletion>Supprimer maintenant par e-mail</button>
+    </div>
+   </section>
    <div class="profile-edit-grid">
     <label for="student-profile-name-input">Prénom et Nom</label>
     <input class="inp" id="student-profile-name-input" type="text" maxlength="40" placeholder="Ex. Thomas Augier" autocomplete="name">
@@ -2222,6 +2246,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <p class="msg" id="student-profile-name-msg" role="status" aria-live="polite"></p>
    <div class="profile-actions">
     <button class="btn" type="button" onclick="changePasswordFromProfile()">🔐 Changer de mot de passe</button>
+    <button class="btn red" type="button" onclick="openDeleteAccount()">Supprimer mon compte</button>
     <button class="btn red" type="button" onclick="zestLogout()">Se déconnecter</button>
    </div>
   </section>
@@ -8863,21 +8888,35 @@ if(trainingTab){
 }
 })();
 </script>
-<!-- SUPPRESSION DE COMPTE : confirmation par double mot de passe -->
+<!-- SUPPRESSION DE COMPTE : délai de récupération ou confirmation par e-mail -->
 <div id="delete-account-modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="delete-account-title" aria-describedby="delete-account-copy">
- <div class="mbox" style="max-width:460px;width:100%">
+ <div class="mbox" style="max-width:560px;width:100%">
   <h2 id="delete-account-title">Supprimer mon compte</h2>
-  <p class="sub" id="delete-account-copy" style="margin:8px 0 16px;line-height:1.55">Ton compte Zest sera supprimé définitivement dans 7 jours. Tu pourras l’annuler en te reconnectant avant cette date. Pour confirmer, saisis ton mot de passe actuel deux fois.</p>
+  <p class="sub" id="delete-account-copy" style="margin:8px 0 16px;line-height:1.55">Choisis le délai qui te convient. La suppression immédiate exige un code envoyé à l’adresse e-mail de ton compte et ton mot de passe actuel.</p>
   <form id="delete-account-form" class="auth-form" method="post" action="#" onsubmit="return false" novalidate>
-    <label class="auth-label" for="delete-pass1">Mot de passe actuel</label>
-    <input class="inp auth-field" id="delete-pass1" type="password" placeholder="Ton mot de passe" autocomplete="current-password">
-    <label class="auth-label" for="delete-pass2">Confirme ton mot de passe actuel</label>
-    <input class="inp auth-field" id="delete-pass2" type="password" placeholder="Retape ton mot de passe" autocomplete="current-password">
-    <p class="msg" id="delete-account-msg" role="alert" aria-live="assertive"></p>
-    <div class="auth-notice-actions">
-     <button class="btn" type="button" id="delete-account-cancel">Annuler</button>
-     <button class="btn red" type="submit" id="delete-account-confirm">Supprimer mon compte</button>
-    </div>
+   <div class="delete-account-options">
+    <section class="delete-account-choice" aria-labelledby="delete-account-scheduled-title">
+     <h3 id="delete-account-scheduled-title">Choix 1 : Attendre 7 jours (annulable)</h3>
+     <p class="sub">Ton compte reste récupérable pendant 7 jours. Tu peux annuler depuis la bannière de ton profil.</p>
+     <label class="auth-label" for="delete-schedule-password">Mot de passe actuel</label>
+     <input class="inp auth-field" id="delete-schedule-password" type="password" placeholder="Ton mot de passe" autocomplete="current-password">
+     <button class="btn red" type="submit" id="delete-account-schedule-confirm">Programmer la suppression</button>
+    </section>
+    <section class="delete-account-choice" aria-labelledby="delete-account-now-title">
+     <h3 id="delete-account-now-title">Choix 2 : Supprimer définitivement maintenant</h3>
+     <p class="sub">Un code à 6 chiffres sera envoyé à l’adresse e-mail de ton compte. Le code ou son lien expire après 15 minutes.</p>
+     <button class="btn" type="button" id="delete-account-send-email">Envoyer l’e-mail de confirmation</button>
+     <label class="auth-label" for="delete-account-code" style="margin-top:12px">Code reçu par e-mail (facultatif si tu as ouvert le lien)</label>
+     <input class="inp auth-field" id="delete-account-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456">
+     <label class="auth-label" for="delete-account-now-password">Mot de passe actuel</label>
+     <input class="inp auth-field" id="delete-account-now-password" type="password" placeholder="Ton mot de passe" autocomplete="current-password">
+     <button class="btn red" type="button" id="delete-account-now-confirm">Confirmer la suppression définitive</button>
+    </section>
+   </div>
+   <p class="msg" id="delete-account-msg" role="alert" aria-live="assertive"></p>
+   <div class="auth-notice-actions">
+    <button class="btn" type="button" id="delete-account-cancel">Annuler</button>
+   </div>
   </form>
  </div>
 </div>
@@ -9545,11 +9584,11 @@ setInterval(updateFriendRoundCountdown,60000);
  }
 
  /* ===== Fenêtre « Supprimer mon compte » (la vérification du mot de passe est faite par le module de connexion) ===== */
- window.openDeleteAccount = function(){
+ window.openDeleteAccount = function(mode){
   var f = $('delete-account-form'); if(f) f.reset();
   say('delete-account-msg', '');
   show('delete-account-modal', true);
-  setTimeout(function(){ var i = $('delete-pass1'); if(i) i.focus(); }, 60);
+  setTimeout(function(){ var i = $(mode==='immediate'?'delete-account-now-password':'delete-schedule-password'); if(i) i.focus(); }, 60);
  };
  window.closeDeleteAccount = function(){
   var f = $('delete-account-form'); if(f) f.reset();
@@ -9724,7 +9763,9 @@ setInterval(updateFriendRoundCountdown,60000);
   const forgotButton = byId("auth-forgot-btn");
   const resendButton = byId("auth-resend-btn");
   const noticeResendButton = byId("auth-notice-resend-btn");
-  const deleteConfirmButton = byId("delete-account-confirm");
+  const deleteConfirmButton = byId("delete-account-schedule-confirm");
+  const deleteEmailButton = byId("delete-account-send-email");
+  const deleteNowButton = byId("delete-account-now-confirm");
   const recoverButton = byId("account-recover-btn");
   const lockSignOutButton = byId("account-lock-signout-btn");
   const signOutButton = byId("firebase-signout-button");
@@ -9744,12 +9785,17 @@ setInterval(updateFriendRoundCountdown,60000);
   const EMAIL_SEND_FIRST_COOLDOWN_MS = 60 * 1000;
   const EMAIL_SEND_REPEAT_COOLDOWN_MS = 2 * 60 * 1000;
   const EMAIL_SEND_LOCK_MS = 5 * 60 * 1000;
+  const DELETE_CHALLENGE_STORAGE_KEY = "zest-delete-account-challenge";
+  const DELETE_LINK_STORAGE_KEY = "zest-delete-account-link";
+  const DELETE_ACCOUNT_WORKER_URL = "https://zest-gemini-proxy.zest-app-official.workers.dev";
   // Évite les opérations d’authentification concurrentes.
   let authBusy = false;
   let isSendingEmail = false;
   let emailSendToken = null;
   let emailSendTimer = null;
-  const emailSendButtons = [signupButton, resendButton, noticeResendButton, forgotButton].filter(Boolean);
+  let deleteChallengeToken = "";
+  let deleteChallengeFromLink = false;
+  const emailSendButtons = [signupButton, resendButton, noticeResendButton, forgotButton, deleteEmailButton].filter(Boolean);
   const emailSendButtonLabels = new Map(emailSendButtons.map(function (button) {
     return [button, button.textContent.trim()];
   }));
@@ -9885,7 +9931,7 @@ setInterval(updateFriendRoundCountdown,60000);
     return token;
   }
 
-  function finishEmailSend(token, sent) {
+  function finishEmailSend(token, sent, cooldownOverride) {
     try {
       const state = readEmailSendState();
       const now = Date.now();
@@ -9897,8 +9943,8 @@ setInterval(updateFriendRoundCountdown,60000);
           : sendCount === 2
             ? EMAIL_SEND_REPEAT_COOLDOWN_MS
             : 5 * 60 * 1000;
-        state.cooldownUntil = now + cooldownMs;
-      }
+        state.cooldownUntil = now + (Number.isFinite(cooldownOverride) ? cooldownOverride : cooldownMs);
+      } else if (Number.isFinite(cooldownOverride)) state.cooldownUntil = now + cooldownOverride;
       if (state.lockToken === token) {
         state.lockToken = "";
         state.lockUntil = 0;
@@ -9944,6 +9990,55 @@ setInterval(updateFriendRoundCountdown,60000);
       error.status = response.status;
       throw error;
     }
+  }
+
+  function storeDeleteChallenge(token, fromLink) {
+    deleteChallengeToken = token;
+    deleteChallengeFromLink = Boolean(token && fromLink);
+    try {
+      if (token) sessionStorage.setItem(DELETE_CHALLENGE_STORAGE_KEY, token);
+      else sessionStorage.removeItem(DELETE_CHALLENGE_STORAGE_KEY);
+      if (token && fromLink) sessionStorage.setItem(DELETE_LINK_STORAGE_KEY, "true");
+      else sessionStorage.removeItem(DELETE_LINK_STORAGE_KEY);
+    } catch (error) {
+      console.warn("[Zest] Conservation temporaire du lien de suppression impossible :", error);
+    }
+  }
+
+  function readDeleteChallenge() {
+    if (deleteChallengeToken) return deleteChallengeToken;
+    try {
+      deleteChallengeToken = sessionStorage.getItem(DELETE_CHALLENGE_STORAGE_KEY) || "";
+      deleteChallengeFromLink = sessionStorage.getItem(DELETE_LINK_STORAGE_KEY) === "true";
+    } catch (error) {
+      console.warn("[Zest] Lecture du lien de suppression impossible :", error);
+    }
+    return deleteChallengeToken;
+  }
+
+  async function callDeleteAccountWorker(path, payload) {
+    let response;
+    try {
+      response = await fetch(DELETE_ACCOUNT_WORKER_URL + path, {
+        method: "POST",
+        headers: await window.zestGeminiProxyHeaders(),
+        body: JSON.stringify(payload)
+      });
+    } catch (networkError) {
+      console.error("[Zest] Le service de suppression est injoignable :", networkError);
+      throw new Error("Impossible de joindre le service de confirmation. Vérifie ta connexion puis réessaie.");
+    }
+    const data = await response.json().catch(function () { return null; });
+    if (!response.ok || !data || data.ok !== true) {
+      const message = data && data.error && typeof data.error.message === "string"
+        ? data.error.message
+        : "La confirmation n’a pas pu être vérifiée. Demande un nouvel e-mail puis réessaie.";
+      const error = new Error(message);
+      error.status = response.status;
+      error.workerMessage = true;
+      throw error;
+    }
+    return data;
   }
 
   window.addEventListener("storage", function (event) {
@@ -10018,7 +10113,22 @@ setInterval(updateFriendRoundCountdown,60000);
     }
   }
 
+  function captureDeleteConfirmationFromUrl() {
+    const url = new URL(window.location.href);
+    const token = url.searchParams.get("confirmDeleteCode");
+    if (!token) return;
+    if (/^[A-Za-z0-9._-]{50,4096}$/.test(token)) storeDeleteChallenge(token, true);
+    else setMsg("login-msg", "Le lien de confirmation est invalide. Demande un nouvel e-mail depuis ton compte.", false);
+    url.searchParams.delete("confirmDeleteCode");
+    try {
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    } catch (error) {
+      console.error("[Zest · diagnostic] Impossible de nettoyer le lien de suppression :", error);
+    }
+  }
+
   applyEmailVerificationFromUrl();
+  captureDeleteConfirmationFromUrl();
 
   // Aide au diagnostic pour le développeur : uniquement dans la console du navigateur (F12), jamais à l’écran.
   function developerHint(error) {
@@ -11585,6 +11695,51 @@ setInterval(updateFriendRoundCountdown,60000);
     setMsg("account-lock-msg", "", true);
   }
 
+  function updateDeletionBanners(data) {
+    const scheduled = Boolean(data && data.scheduledDeletion === true);
+    const requestedAt = data && data.deletionRequestedAt;
+    const requestedAtMs = requestedAt && typeof requestedAt.toMillis === "function"
+      ? requestedAt.toMillis()
+      : Number(requestedAt) || 0;
+    const deadline = Number(data && data.deletionTimestamp) || (requestedAtMs ? requestedAtMs + DELETION_DELAY_MS : 0);
+    const remaining = deadline ? Math.max(0, deadline - Date.now()) : 0;
+    document.querySelectorAll("[data-account-deletion-banner]").forEach(function (banner) {
+      banner.classList.toggle("hide", !scheduled);
+      const copy = banner.querySelector("[data-deletion-banner-copy]");
+      if (!copy || !scheduled) return;
+      copy.textContent = data.deletionEmailConfirmed === true
+        ? "La confirmation par e-mail a été reçue. La suppression définitive est en cours."
+        : deadline
+          ? "La suppression sera finalisée à ta prochaine connexion après le " + formatDate(deadline) + ". Il reste " + remainingText(remaining) + " pour annuler."
+          : "La suppression est programmée. Tu peux encore l’annuler depuis cette bannière.";
+    });
+  }
+
+  async function cancelScheduledDeletion() {
+    const user = auth.currentUser;
+    if (!user || authBusy) return;
+    authBusy = true;
+    document.querySelectorAll("[data-cancel-scheduled-deletion]").forEach(function (button) { button.disabled = true; });
+    try {
+      await setDoc(profileRef(user.uid), {
+        scheduledDeletion: false,
+        deletionTimestamp: null,
+        deletionRequestedAt: null,
+        deletionEmailConfirmed: false,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      updateDeletionBanners({ scheduledDeletion: false });
+      setMsg("firebase-session-message", "La suppression programmée a été annulée. Ton compte reste actif.", true);
+    } catch (error) {
+      logFirebaseError("annulation de la suppression programmée", error);
+      setMsg("firebase-session-message", "Impossible d’annuler la suppression pour le moment. Réessaie.", false);
+    } finally {
+      authBusy = false;
+      document.querySelectorAll("[data-cancel-scheduled-deletion]").forEach(function (button) { button.disabled = false; });
+      refreshEmailSendButtons();
+    }
+  }
+
   function refreshAccountLock() {
     const copy = byId("account-lock-copy");
     if (!copy || !lockedData) return;
@@ -11617,11 +11772,108 @@ setInterval(updateFriendRoundCountdown,60000);
     if (recoverButton) recoverButton.focus();
   }
 
+  async function deleteLinkedAccountData(user, profile) {
+    let remainingProfile = Object.assign({}, profile);
+    const role = String(profile.role || "").trim().toLowerCase();
+    const ownedClassSnapshots = await getDocs(query(collection(db, "classes"), where("teacherId", "==", user.uid)));
+    if (window.isTeacherRole(role) || !ownedClassSnapshots.empty) {
+      if (!window.isTeacherRole(role) && !ownedClassSnapshots.empty) {
+        remainingProfile = Object.assign({}, remainingProfile, {
+          role: "professeur",
+          classId: "",
+          className: "",
+          annee: 0,
+          degre: 0,
+          teacherId: "",
+          inviteCode: "",
+          classCode: ""
+        });
+      }
+      const ownedClasses = ownedClassSnapshots.docs.map(function (snapshot) {
+        return { id: snapshot.id, data: snapshot.data() };
+      });
+      for (const classroom of ownedClasses) {
+        const assignments = await getDocs(collection(db, "classes", classroom.id, "assignments"));
+        for (let offset = 0; offset < assignments.docs.length; offset += 450) {
+          const assignmentBatch = writeBatch(db);
+          assignments.docs.slice(offset, offset + 450).forEach(function (assignment) {
+            assignmentBatch.delete(assignment.ref);
+          });
+          await assignmentBatch.commit();
+        }
+        const batch = writeBatch(db);
+        const code = normalizedInviteCode(classroom.data.code || classroom.data.inviteCode);
+        if (code) {
+          const inviteSnapshot = await getDoc(inviteRef(code));
+          if (inviteSnapshot.exists() && inviteSnapshot.data().teacherId === user.uid &&
+              inviteSnapshot.data().classId === classroom.id) {
+            batch.delete(inviteRef(code));
+          }
+        }
+        batch.delete(classRef(classroom.id));
+        await batch.commit();
+      }
+    } else if (role === "student" || role === "eleve") {
+      const classId = String(profile.classId || "");
+      if (classId) {
+        const classroomRef = classRef(classId);
+        const classroom = await getDoc(classroomRef);
+        const studentIds = classroom.exists() && Array.isArray(classroom.data().studentIds)
+          ? classroom.data().studentIds
+          : [];
+        const membershipFields = {
+          classId: "",
+          className: "",
+          annee: 0,
+          degre: 0,
+          teacherId: "",
+          inviteCode: "",
+          classCode: "",
+          updatedAt: serverTimestamp()
+        };
+        if (classroom.exists() && studentIds.indexOf(user.uid) !== -1) {
+          const batch = writeBatch(db);
+          batch.update(profileRef(user.uid), membershipFields);
+          batch.update(classroomRef, {
+            studentIds: studentIds.filter(function (studentId) { return studentId !== user.uid; }),
+            updatedAt: serverTimestamp()
+          });
+          await batch.commit();
+        } else {
+          await setDoc(profileRef(user.uid), membershipFields, { merge: true });
+        }
+        remainingProfile = Object.assign({}, remainingProfile, membershipFields);
+      }
+    }
+
+    const friendCode = String(profile.friendCode || "").trim();
+    if (friendCode) {
+      const publicRef = publicProfileRef(friendCode);
+      const publicProfile = await getDoc(publicRef);
+      if (publicProfile.exists() && publicProfile.data().uid === user.uid) await deleteDoc(publicRef);
+    }
+    return remainingProfile;
+  }
+
   // Délai dépassé : suppression définitive du document, du compte et des données locales du compte.
   async function finalizeDeletion(user, data) {
     const uid = user.uid;
+    const lastSignInAt = Date.parse(user.metadata && user.metadata.lastSignInTime || "");
+    if (!Number.isFinite(lastSignInAt) || Date.now() - lastSignInAt > 4 * 60 * 1000) {
+      try {
+        await signOut(auth);
+      } catch (signOutError) {
+        console.error("[Zest · diagnostic] Déconnexion avant la suppression différée :", signOutError);
+      }
+      window.zestLocal.clearSession();
+      window.switchTab("connexion");
+      window.zestLocal.showInfoNotice("Connexion requise", "Le délai de 7 jours est écoulé. Reconnecte-toi pour finaliser la suppression de ton compte.");
+      return;
+    }
     let documentDeleted = false;
+    let restoreData = Object.assign({}, data);
     try {
+      restoreData = await deleteLinkedAccountData(user, data);
       await deleteDoc(profileRef(uid));
       documentDeleted = true;
       await deleteUser(user);
@@ -11638,12 +11890,7 @@ setInterval(updateFriendRoundCountdown,60000);
       if (documentDeleted) {
         // Le compte existe encore : on remet son enregistrement pour pouvoir réessayer la prochaine fois.
         try {
-          await setDoc(profileRef(uid), Object.assign({}, data, {
-            scheduledDeletion: false,
-            deletionTimestamp: null,
-            deletionRequestedAt: null,
-            updatedAt: serverTimestamp()
-          }));
+          await setDoc(profileRef(uid), Object.assign({}, restoreData, { updatedAt: serverTimestamp() }));
         } catch (restoreError) { logFirebaseError("restauration de users/" + uid, restoreError); }
       }
       try { await signOut(auth); } catch (signOutError) { console.error("[Zest · diagnostic] signOut :", signOutError); }
@@ -11664,6 +11911,7 @@ setInterval(updateFriendRoundCountdown,60000);
         scheduledDeletion: false,
         deletionTimestamp: null,
         deletionRequestedAt: null,
+        deletionEmailConfirmed: false,
         updatedAt: serverTimestamp()
       }, { merge: true });
       hideAccountLock();
@@ -11719,12 +11967,14 @@ setInterval(updateFriendRoundCountdown,60000);
         }
       }
       const deadline = requestedAtMs ? requestedAtMs + DELETION_DELAY_MS : Number(data.deletionTimestamp);
-      if (!Number.isFinite(deadline) || Date.now() < deadline) {
+      if (!Number.isFinite(deadline)) {
         showAccountLock(user, data);
         return "locked";
       }
-      await finalizeDeletion(user, data);
-      return "deleted";
+      if (Date.now() >= deadline) {
+        await finalizeDeletion(user, data);
+        return "deleted";
+      }
     }
 
     let ownedTeacherClasses = null;
@@ -11776,6 +12026,7 @@ setInterval(updateFriendRoundCountdown,60000);
     if (data) result = window.zestLocal.applyCloudProfile(user.uid, user.email || "", data);
     else result = window.zestLocal.attachLocalOnly(user.uid);   // secours hors ligne
     if (!result) return false;
+    updateDeletionBanners(data);
 
     if (result.role === "teacher") {
       try {
@@ -12136,26 +12387,24 @@ setInterval(updateFriendRoundCountdown,60000);
     }
   }
 
-  // ===== « Supprimer mon compte » : double mot de passe, puis suppression programmée dans 7 jours =====
+  // ===== « Supprimer mon compte » : délai annulable ou confirmation par e-mail =====
   async function handleDeleteAccount(event) {
     event.preventDefault();
     if (authBusy) return;
-    const first = byId("delete-pass1").value || "";
-    const second = byId("delete-pass2").value || "";
+    const password = byId("delete-schedule-password").value || "";
     const user = auth.currentUser;
     if (!user || user.emailVerified !== true || !user.email) {
       setMsg("delete-account-msg", "Connecte-toi pour supprimer ton compte.", false);
       return;
     }
-    if (!first || !second) { setMsg("delete-account-msg", "Saisis ton mot de passe actuel dans les deux champs.", false); return; }
-    if (first !== second) { setMsg("delete-account-msg", "Les deux mots de passe ne sont pas identiques.", false); return; }
+    if (!password) { setMsg("delete-account-msg", "Saisis ton mot de passe actuel pour programmer la suppression.", false); return; }
 
     authBusy = true;
     deleteConfirmButton.disabled = true;
     setMsg("delete-account-msg", "Vérification du mot de passe…", true);
     try {
       try {
-        await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, first));
+        await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
       } catch (error) {
         logFirebaseError("reauthenticateWithCredential", error);
         const wrong = error && (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password");
@@ -12164,31 +12413,178 @@ setInterval(updateFriendRoundCountdown,60000);
       }
 
       await cloud.flush();                                           // la dernière progression est enregistrée avant de programmer la suppression
-      const deletionTimestamp = Date.now() + DELETION_DELAY_MS;
-      await setDoc(profileRef(user.uid), {
+      const current = await getDoc(profileRef(user.uid));
+      if (!current.exists()) throw new Error("Le profil Firestore est introuvable.");
+      const currentData = current.data();
+      const deletionTimestamp = Number(currentData.deletionTimestamp) || Date.now() + DELETION_DELAY_MS;
+      if (currentData.scheduledDeletion !== true) {
+        await setDoc(profileRef(user.uid), {
+          scheduledDeletion: true,
+          deletionTimestamp: deletionTimestamp,
+          deletionRequestedAt: serverTimestamp(),
+          deletionEmailConfirmed: false,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
+      updateDeletionBanners(Object.assign({}, currentData, {
         scheduledDeletion: true,
         deletionTimestamp: deletionTimestamp,
-        deletionRequestedAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      cloud.stop();
-      activeUid = null;
+        deletionRequestedAt: currentData.deletionRequestedAt || Date.now(),
+        deletionEmailConfirmed: currentData.deletionEmailConfirmed === true
+      }));
       window.closeDeleteAccount();
-      await signOut(auth);
-      window.zestLocal.clearSession();
-      await new Promise(function (resolve) { setTimeout(resolve, 80); });   // laisse la fenêtre se fermer proprement
-      window.switchTab("connexion");
-      window.zestLocal.showInfoNotice(
-        "Suppression programmée",
-        "La suppression de ton compte Zest est programmée dans 7 jours (le " + formatDate(deletionTimestamp) + "). Tu as 1 semaine pour changer d’avis : il te suffit de te reconnecter avant cette date pour le récupérer."
-      );
+      setMsg("firebase-session-message", "La suppression est programmée pour le " + formatDate(deletionTimestamp) + " et sera finalisée à ta prochaine connexion après cette date. Tu peux l’annuler depuis la bannière de ton profil.", true);
     } catch (error) {
       logFirebaseError("programmation de la suppression (users/" + user.uid + ")", error);
       setMsg("delete-account-msg", "Impossible de programmer la suppression pour le moment. Réessaie dans quelques instants.", false);
     } finally {
       authBusy = false;
       deleteConfirmButton.disabled = false;
+    }
+  }
+
+  async function handleSendDeleteAccountEmail() {
+    if (authBusy) return;
+    const user = auth.currentUser;
+    if (!user || user.emailVerified !== true || !user.email) {
+      setMsg("delete-account-msg", "Connecte-toi au compte à supprimer avant de demander le code.", false);
+      return;
+    }
+    const sendToken = reserveEmailSend("delete-account-msg");
+    if (!sendToken) return;
+    authBusy = true;
+    let emailSent = false;
+    let cooldownAfterFailure = false;
+    setMsg("delete-account-msg", "Envoi de l’e-mail de confirmation…", true);
+    try {
+      const result = await callDeleteAccountWorker("/send-delete-account-email", {});
+      if (typeof result.challenge !== "string" || !result.challenge) {
+        throw new Error("Le service n’a pas fourni le code de confirmation. Réessaie.");
+      }
+      storeDeleteChallenge(result.challenge, false);
+      emailSent = true;
+      setMsg("delete-account-msg", "E-mail envoyé. Saisis le code à 6 chiffres reçu, puis ton mot de passe actuel.", true);
+    } catch (error) {
+      logFirebaseError("envoi du code de suppression", error);
+      cooldownAfterFailure = error && error.status === 429;
+      setMsg("delete-account-msg", error.workerMessage ? error.message : "Impossible d’envoyer l’e-mail de confirmation. Réessaie dans quelques instants.", false);
+    } finally {
+      authBusy = false;
+      finishEmailSend(sendToken, emailSent, emailSent || cooldownAfterFailure ? EMAIL_SEND_FIRST_COOLDOWN_MS : undefined);
+    }
+  }
+
+  async function finalizeImmediateDeletion(user) {
+    const snapshot = await getDoc(profileRef(user.uid));
+    if (!snapshot.exists()) throw new Error("Le profil Firestore est introuvable.");
+    let profile = snapshot.data();
+    if (profile.scheduledDeletion !== true) {
+      await setDoc(profileRef(user.uid), {
+        scheduledDeletion: true,
+        deletionTimestamp: Date.now() + DELETION_DELAY_MS,
+        deletionRequestedAt: serverTimestamp(),
+        deletionEmailConfirmed: false,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+    await setDoc(profileRef(user.uid), {
+      deletionEmailConfirmed: true,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    const confirmedSnapshot = await getDoc(profileRef(user.uid));
+    if (!confirmedSnapshot.exists() || confirmedSnapshot.data().deletionEmailConfirmed !== true) {
+      throw new Error("La confirmation de suppression n’a pas été enregistrée.");
+    }
+    profile = confirmedSnapshot.data();
+
+    let restoreData = Object.assign({}, profile);
+    let documentDeleted = false;
+    try {
+      restoreData = await deleteLinkedAccountData(user, profile);
+      await deleteDoc(profileRef(user.uid));
+      documentDeleted = true;
+      await deleteUser(user);
+    } catch (error) {
+      try {
+        const currentProfile = await getDoc(profileRef(user.uid));
+        if (documentDeleted || currentProfile.exists()) {
+          const profileToRestore = documentDeleted ? restoreData : currentProfile.data();
+          await setDoc(profileRef(user.uid), Object.assign({}, profileToRestore, {
+            scheduledDeletion: false,
+            deletionTimestamp: null,
+            deletionRequestedAt: null,
+            deletionEmailConfirmed: false,
+            updatedAt: serverTimestamp()
+          }), { merge: !documentDeleted });
+        }
+      } catch (restoreError) {
+        logFirebaseError("restauration du profil après échec de suppression", restoreError);
+      }
+      throw error;
+    }
+
+    cloud.stop();
+    activeUid = null;
+    window.zestFirebaseUser = null;
+    window.zestLocal.wipeAccount(user.uid);
+    window.zestLocal.clearSession();
+    storeDeleteChallenge("", false);
+    hideAccountLock();
+    window.closeDeleteAccount();
+    await new Promise(function (resolve) { setTimeout(resolve, 80); });
+    window.switchTab("connexion");
+    window.zestLocal.showInfoNotice("Compte supprimé", "Ton compte a été définitivement supprimé.");
+  }
+
+  async function handleImmediateDeleteAccount() {
+    if (authBusy) return;
+    const user = auth.currentUser;
+    if (!user || user.emailVerified !== true || !user.email) {
+      setMsg("delete-account-msg", "Connecte-toi au compte à supprimer avant de continuer.", false);
+      return;
+    }
+    const challenge = readDeleteChallenge();
+    const code = String(byId("delete-account-code").value || "").trim();
+    const password = byId("delete-account-now-password").value || "";
+    if (!challenge) {
+      setMsg("delete-account-msg", "Demande d’abord l’e-mail de confirmation ou ouvre le lien reçu.", false);
+      return;
+    }
+    if (!deleteChallengeFromLink && !/^\d{6}$/.test(code)) {
+      setMsg("delete-account-msg", "Saisis le code à 6 chiffres reçu par e-mail.", false);
+      return;
+    }
+    if (!password) {
+      setMsg("delete-account-msg", "Saisis ton mot de passe actuel.", false);
+      return;
+    }
+
+    authBusy = true;
+    if (deleteNowButton) deleteNowButton.disabled = true;
+    setMsg("delete-account-msg", "Vérification du code et du mot de passe…", true);
+    try {
+      await callDeleteAccountWorker("/verify-delete-account-code", deleteChallengeFromLink
+        ? { linkToken: challenge }
+        : { challenge: challenge, code: code });
+      try {
+        await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+      } catch (error) {
+        logFirebaseError("reauthenticateWithCredential (suppression immédiate)", error);
+        const wrong = error && (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password");
+        setMsg("delete-account-msg", wrong ? "Mot de passe incorrect." : userMessage(error, "Impossible de vérifier ton mot de passe. Réessaie."), false);
+        return;
+      }
+      await cloud.flush();
+      await finalizeImmediateDeletion(user);
+    } catch (error) {
+      logFirebaseError("suppression immédiate du compte", error);
+      setMsg("delete-account-msg", error.workerMessage
+        ? error.message
+        : "La suppression n’a pas pu être terminée. Ton compte n’a pas été supprimé ; réessaie.", false);
+    } finally {
+      authBusy = false;
+      if (deleteNowButton) deleteNowButton.disabled = false;
+      refreshEmailSendButtons();
     }
   }
 
@@ -12299,6 +12695,11 @@ setInterval(updateFriendRoundCountdown,60000);
       if (typeof window.renderAll === "function") window.renderAll();
       if (typeof window.refreshClassLiveQuizRealtime === "function") window.refreshClassLiveQuizRealtime();
       if (typeof window.restoreZestLastRoute === "function") window.restoreZestLastRoute();
+      if (readDeleteChallenge()) {
+        window.switchTab("connexion");
+        window.setAuthMode("login");
+        setMsg("login-msg", "Connecte-toi au compte concerné pour terminer la confirmation de suppression.", true);
+      }
       return;
     }
 
@@ -12318,6 +12719,12 @@ setInterval(updateFriendRoundCountdown,60000);
       window.maybeStartWelcomeOnboardingIfNeeded();
     }
     if (typeof window.restoreZestLastRoute === "function") window.restoreZestLastRoute();
+    if (readDeleteChallenge()) {
+      window.openDeleteAccount("immediate");
+      setMsg("delete-account-msg", deleteChallengeFromLink
+        ? "Lien reçu. Confirme la suppression avec ton mot de passe actuel."
+        : "Reprends la confirmation avec le code reçu par e-mail et ton mot de passe actuel.", true);
+    }
   }, function (error) {
     console.error("[Zest · diagnostic] La vérification de la session a échoué :", error);
     setMsg("login-msg", "Impossible de vérifier ta session. Recharge la page et réessaie.", false);
@@ -12334,9 +12741,19 @@ setInterval(updateFriendRoundCountdown,60000);
   if (signupForm) signupForm.addEventListener("submit", handleSignup);
   if (deleteForm) deleteForm.addEventListener("submit", handleDeleteAccount);
   if (forgotButton) forgotButton.addEventListener("click", handleForgot);
+  if (deleteEmailButton) deleteEmailButton.addEventListener("click", handleSendDeleteAccountEmail);
+  if (deleteNowButton) deleteNowButton.addEventListener("click", handleImmediateDeleteAccount);
   if (resendButton) resendButton.addEventListener("click", function () { handleResend("login"); });
   if (noticeResendButton) noticeResendButton.addEventListener("click", function () { handleResend("notice"); });
   if (recoverButton) recoverButton.addEventListener("click", recoverAccount);
+  document.addEventListener("click", function (event) {
+    const target = event.target && event.target.closest ? event.target : null;
+    if (!target) return;
+    const cancelButton = target.closest("[data-cancel-scheduled-deletion]");
+    if (cancelButton) { cancelScheduledDeletion(); return; }
+    const immediateButton = target.closest("[data-open-immediate-deletion]");
+    if (immediateButton) window.openDeleteAccount("immediate");
+  });
   refreshEmailSendButtons();
   window.zestAuthReady = true;
   } catch (error) {
