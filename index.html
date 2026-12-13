@@ -1182,6 +1182,48 @@ body.dark .auth-notice.warn{background:#2a1a04;color:#fde68a}
  .zest-guide-footer .btn{width:100%}
  .zest-level-actions .btn{flex:1}
 }
+.teacher-site-nav,.teacher-bottom-nav,.teacher-preview-toolbar{display:none}
+body.teacher-experience #site-nav,body.teacher-experience .mobile-bottom-nav{display:none!important}
+body.teacher-experience .teacher-site-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.teacher-experience .teacher-site-nav .nav{white-space:nowrap}
+body.teacher-experience #yaya-energy-widget,body.teacher-experience #yaya-streak-badge,
+body.teacher-experience #nav-plus,body.teacher-experience #class-live-header-badge{display:none!important}
+.teacher-workspace{max-width:1100px;margin:0 auto}
+.teacher-workspace-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.teacher-workspace-head h2{margin:0}
+.teacher-workspace-class-select{width:min(100%,360px);margin:0}
+.teacher-workspace-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.teacher-workspace-tabs .btn{margin:0;min-height:44px}
+.teacher-workspace-tabs .btn[aria-current="page"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent)}
+.teacher-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.teacher-dashboard-stat{min-width:0;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.teacher-dashboard-stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.04em}
+.teacher-dashboard-stat strong{display:block;margin-top:6px;font-size:clamp(20px,4vw,30px);overflow-wrap:anywhere}
+.teacher-class-code{font-size:clamp(24px,6vw,42px)!important;letter-spacing:.1em;color:var(--accent)}
+.teacher-recent-list,.teacher-student-list{display:grid;gap:9px}
+.teacher-student-card{padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.teacher-student-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.teacher-student-card summary strong{overflow-wrap:anywhere}
+.teacher-student-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.teacher-student-detail{padding-top:8px;border-top:1px solid var(--bd)}
+.teacher-workspace-panel[hidden]{display:none!important}
+.teacher-workspace-panel .box:first-child{margin-top:0}
+.teacher-workspace-actions{display:flex;gap:8px;flex-wrap:wrap}
+.teacher-workspace-actions .btn{margin:0}
+body.teacher-experience .teacher-bottom-nav{display:none}
+body.teacher-preview .teacher-preview-toolbar{display:flex;position:fixed;z-index:120;top:10px;right:10px;align-items:center;gap:8px;padding:8px;border:1px solid var(--bd);border-radius:14px;background:var(--card);box-shadow:0 6px 24px #0002}
+@media(max-width:768px){
+ body.teacher-experience .teacher-site-nav{display:none}
+ body.teacher-experience .teacher-bottom-nav{position:fixed;z-index:110;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--card);box-shadow:0 -6px 20px #0001}
+ .teacher-bottom-nav button{display:grid;justify-items:center;gap:2px;min-width:0;padding:6px 2px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:750}
+ .teacher-bottom-nav button[aria-current="page"]{background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent)}
+ .teacher-bottom-nav button span:first-child{font-size:18px}
+ body.teacher-experience main{padding-bottom:92px}
+ .teacher-workspace-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .teacher-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .teacher-workspace-class-select{width:100%}
+ body.teacher-preview .teacher-preview-toolbar{top:auto;right:8px;bottom:calc(78px + env(safe-area-inset-bottom));left:8px;justify-content:center}
+}
 </style>
 <script>
 if(window.location.hostname==='ibra-svg.github.io'){
@@ -1352,6 +1394,12 @@ if(window.location.hostname==='ibra-svg.github.io'){
   </div>
   <button class="nav" id="nav-portail" onclick="switchTab('portail')">👤 Profil & Paramètres <span id="badge"></span></button>
  </nav>
+ <nav id="teacher-site-nav" class="teacher-site-nav hide" aria-label="Espace professeur">
+  <button class="nav on" type="button" data-teacher-workspace-tab="dashboard" onclick="setTeacherWorkspaceTab('dashboard')">📊 Tableau de bord</button>
+  <button class="nav" type="button" data-teacher-workspace-tab="students" onclick="setTeacherWorkspaceTab('students')">👥 Mes Élèves</button>
+  <button class="nav" type="button" data-teacher-workspace-tab="assignments" onclick="setTeacherWorkspaceTab('assignments')">📝 Devoirs &amp; Quiz</button>
+  <button class="nav" type="button" data-teacher-workspace-tab="profile" onclick="setTeacherWorkspaceTab('profile')">⚙️ Profil / Réglages</button>
+ </nav>
 </header>
  <div class="sidebar-edge-trigger" id="sidebar-edge-trigger" aria-hidden="true"></div>
  <nav class="mobile-bottom-nav" aria-label="Navigation principale">
@@ -1360,6 +1408,16 @@ if(window.location.hostname==='ibra-svg.github.io'){
   <button type="button" id="mobile-nav-dictionary" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
   <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Menu</span></button>
  </nav>
+ <nav id="teacher-bottom-nav" class="teacher-bottom-nav" aria-label="Navigation professeur">
+  <button type="button" data-teacher-workspace-tab="dashboard" aria-current="page" onclick="setTeacherWorkspaceTab('dashboard')"><span>📊</span><span>Tableau</span></button>
+  <button type="button" data-teacher-workspace-tab="students" onclick="setTeacherWorkspaceTab('students')"><span>👥</span><span>Élèves</span></button>
+  <button type="button" data-teacher-workspace-tab="assignments" onclick="setTeacherWorkspaceTab('assignments')"><span>📝</span><span>Devoirs</span></button>
+  <button type="button" data-teacher-workspace-tab="profile" onclick="setTeacherWorkspaceTab('profile')"><span>⚙️</span><span>Profil</span></button>
+ </nav>
+ <div id="teacher-preview-toolbar" class="teacher-preview-toolbar hide" role="status">
+  <span>Aperçu élève actif</span>
+  <button class="btn sm grad" type="button" onclick="leaveTeacherStudentPreview()">Retour à l’espace professeur</button>
+ </div>
  <section id="mobile-more-page" class="mobile-more-page hide" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
   <div class="mobile-more-header">
    <h2 id="mobile-more-title">Plus d’options</h2>
@@ -1648,6 +1706,8 @@ if(window.location.hostname==='ibra-svg.github.io'){
    </div>
    <p class="msg" id="student-class-msg" role="status" aria-live="polite"></p>
   </div>
+  <section class="box hide" id="student-class-announcement" aria-live="polite"></section>
+  <section class="box" aria-labelledby="student-class-quizzes-title"><h3 id="student-class-quizzes-title">Quiz de ta classe</h3><div id="student-class-quizzes"><p class="sub">Les quiz publiés par ton professeur apparaîtront ici.</p></div></section>
   <section class="box"><h3>Révisions données par le professeur</h3><div id="student-class-assignments"><p class="sub">Les révisions apparaîtront ici.</p></div></section>
  </div>
  <div id="classroom-teacher" class="card hide">
@@ -1667,6 +1727,46 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <select class="inp" id="classroom-teacher-select" onchange="selectClassroomTeacherClass(this.value)"></select>
    <div id="classroom-teacher-detail"><p class="sub">Crée une classe pour commencer.</p></div>
   </div>
+ </div>
+</section>
+<section id="tab-professeur" class="tab hide teacher-workspace">
+ <div class="card">
+  <div class="teacher-workspace-head">
+   <div><span class="tag g">Espace Professeur</span><h2>Bonjour, <span id="teacher-workspace-name">Professeur</span></h2><p class="sub">Gère ta classe, suis les résultats et publie tes activités.</p></div>
+   <label class="teacher-workspace-class-select">Classe active
+    <select id="teacher-workspace-class" class="inp" onchange="selectTeacherWorkspaceClass(this.value)"></select>
+   </label>
+  </div>
+  <div class="teacher-workspace-tabs" role="tablist" aria-label="Sections de l’espace professeur">
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="dashboard" aria-current="page" aria-selected="true" onclick="setTeacherWorkspaceTab('dashboard')">📊 Tableau de bord</button>
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="students" aria-selected="false" onclick="setTeacherWorkspaceTab('students')">👥 Mes Élèves</button>
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="assignments" aria-selected="false" onclick="setTeacherWorkspaceTab('assignments')">📝 Devoirs &amp; Quiz</button>
+   <button class="btn" type="button" role="tab" data-teacher-workspace-tab="profile" aria-selected="false" onclick="setTeacherWorkspaceTab('profile')">⚙️ Profil / Réglages</button>
+  </div>
+  <section id="teacher-workspace-dashboard" class="teacher-workspace-panel" role="tabpanel">
+   <div class="teacher-dashboard-grid">
+    <div class="teacher-dashboard-stat"><small>CODE DE CLASSE</small><strong class="teacher-class-code" id="teacher-workspace-code">—</strong><button class="btn sm" type="button" onclick="copyTeacherWorkspaceCode()">Copier le code</button></div>
+    <div class="teacher-dashboard-stat"><small>ÉLÈVES INSCRITS</small><strong id="teacher-workspace-student-count">0</strong></div>
+    <div class="teacher-dashboard-stat"><small>RÉUSSITE MOYENNE</small><strong id="teacher-workspace-average">—</strong></div>
+    <div class="teacher-dashboard-stat"><small>QUIZ TERMINÉS</small><strong id="teacher-workspace-quiz-count">0</strong></div>
+   </div>
+   <div class="box"><div class="row"><h3>Activité récente</h3><button class="btn sm" type="button" onclick="refreshTeacherWorkspace(true)">Actualiser</button></div><div id="teacher-workspace-recent" class="teacher-recent-list"><p class="sub">Sélectionne une classe pour charger son activité.</p></div></div>
+   <p class="msg" id="teacher-workspace-dashboard-msg" role="status" aria-live="polite"></p>
+  </section>
+  <section id="teacher-workspace-students" class="teacher-workspace-panel" role="tabpanel" hidden>
+   <h3>Mes Élèves</h3><p class="sub">XP, quiz terminés, taux de réussite et dernière connexion.</p>
+   <div id="teacher-workspace-students-list" class="teacher-student-list"><p class="sub">Sélectionne une classe pour afficher les élèves.</p></div>
+  </section>
+  <section id="teacher-workspace-assignments" class="teacher-workspace-panel" role="tabpanel" hidden>
+   <h3>Devoirs &amp; Quiz</h3>
+   <div class="box"><h4>📌 Annonce épinglée</h4><textarea class="inp" id="teacher-workspace-announcement" rows="3" maxlength="240" placeholder="Une consigne visible uniquement par les élèves de cette classe"></textarea><div class="teacher-workspace-actions"><button class="btn amber" type="button" onclick="saveTeacherWorkspaceAnnouncement()">Épingler l’annonce</button><button class="btn" type="button" onclick="clearTeacherWorkspaceAnnouncement()">Retirer l’annonce</button></div><p class="msg" id="teacher-workspace-announcement-msg" role="status" aria-live="polite"></p></div>
+   <div class="box"><h4>Quiz CE1D en direct</h4><p class="sub">Crée un quiz pour cette classe et consulte les résultats après sa clôture.</p><section id="teacher-workspace-live-quiz"></section></div>
+   <div class="box"><h4>Quiz personnalisé</h4><p class="sub">Colle un tableau JSON de 3 à 30 questions. Tu peux le saisir manuellement ou reprendre les questions générées par l’analyse IA d’un cours.</p><label for="teacher-workspace-custom-quiz">Questions et réponses attendues</label><textarea class="inp" id="teacher-workspace-custom-quiz" rows="8" placeholder='[{"question":"...","options":["...","...","...","..."],"answer":"..."}]'></textarea><div class="teacher-workspace-actions"><button class="btn grad" type="button" onclick="publishTeacherCustomQuiz()">Publier le quiz pour cette classe</button><button class="btn" type="button" onclick="startTeacherCourseAnalysis()">Générer avec l’IA à partir d’un cours</button></div><p class="msg" id="teacher-workspace-custom-quiz-msg" role="status" aria-live="polite"></p></div>
+  </section>
+  <section id="teacher-workspace-profile" class="teacher-workspace-panel" role="tabpanel" hidden>
+   <h3>Profil / Réglages</h3><div class="box"><p id="teacher-workspace-account" class="sub">Compte professeur</p><div class="teacher-workspace-actions"><button class="btn" type="button" onclick="renameTeacherWorkspaceClass()">Renommer la classe</button><button class="btn" type="button" onclick="enterTeacherStudentPreview('accueil')">Aperçu mode élève</button><button class="btn red" type="button" onclick="zestLogout()">Se déconnecter</button><button class="btn btn-danger-outline" type="button" onclick="openDeleteAccount()">Supprimer le compte</button></div><p class="msg" id="teacher-workspace-profile-msg" role="status" aria-live="polite"></p></div>
+   <div class="box"><h4>Gestion des classes</h4><p class="sub">Le code d’invitation est généré automatiquement et sauvegardé en ligne dès que ton compte est confirmé.</p><div class="row"><input class="inp" id="teacher-workspace-new-class-name" maxlength="20" placeholder="Nom de la classe (ex. : 4TQ Com)" style="margin:0;flex:1"><select class="inp" id="teacher-workspace-new-class-year" aria-label="Année de la classe" style="margin:0;max-width:180px"><option value="">Année</option><option value="1">1ère année</option><option value="2">2e année</option><option value="3">3e année</option><option value="4">4e année</option><option value="5">5e année</option><option value="6">6e année</option></select><button class="btn sm grad" type="button" onclick="createTeacherWorkspaceClass()">Créer une classe</button></div></div>
+  </section>
  </div>
 </section>
 <!-- DICTIONNAIRE & GRAMMAIRE -->
@@ -1969,6 +2069,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <div id="auth-verify-notice" class="auth-notice hide" role="status" aria-live="polite">
     <p class="auth-notice-title">✅ Ton compte Zest a bien été créé !</p>
     <p class="auth-notice-text">Un e-mail de confirmation vient d’être envoyé à <strong id="auth-notice-email"></strong>. Clique sur le lien dans le mail pour activer ton compte avant de te connecter.</p>
+    <p class="sub hide" id="auth-notice-class-code">Ton code de classe : <strong id="auth-notice-class-code-value"></strong>. Il sera synchronisé dans Firestore après la confirmation de ton compte.</p>
     <p class="msg" id="auth-notice-msg" role="status" aria-live="polite"></p>
     <div class="auth-notice-actions">
      <button class="btn" id="auth-notice-resend-btn" type="button">Renvoyer l’e-mail</button>
@@ -2019,11 +2120,13 @@ if(window.location.hostname==='ibra-svg.github.io'){
 
     <label class="auth-label" for="signup-code" id="signup-code-label">Code de ta classe (facultatif)</label>
     <input class="inp auth-field" id="signup-code" type="text" placeholder="Donné par ton professeur" autocomplete="off" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false">
-
-    <div id="signup-teacher-invite-code-group" class="hide">
-     <label class="auth-label" for="signup-teacher-invite-code">Code d’accès professeur</label>
-     <input class="inp auth-field" id="signup-teacher-invite-code" type="text" autocomplete="off" maxlength="120" autocorrect="off" spellcheck="false" aria-required="false">
-    </div>
+    <p class="sub hide" id="signup-class-code-help">Choisis le nom de ta première classe. Un code unique ZEST-XXXXXX sera généré automatiquement et synchronisé après la confirmation de ton compte.</p>
+    <label class="auth-label hide" for="signup-class-year" id="signup-class-year-label">Année de ta première classe</label>
+    <select class="inp auth-field hide" id="signup-class-year" aria-label="Année de ta première classe">
+     <option value="">Choisir une année (facultatif)</option>
+     <option value="1">1ère année</option><option value="2">2e année</option><option value="3">3e année</option>
+     <option value="4">4e année</option><option value="5">5e année</option><option value="6">6e année</option>
+    </select>
 
     <p class="msg" id="signup-msg" role="alert" aria-live="assertive"></p>
     <button class="btn grad full auth-submit tw-w-full" id="signup-btn" type="submit">Créer mon compte</button>
@@ -4732,7 +4835,14 @@ function renderAICourseModes(modes){
   var button=document.createElement('button');button.type='button';button.className='btn grad';button.textContent=mode.label;button.setAttribute('data-ai-mode',mode.id);
   button.setAttribute('aria-label',mode.label+', '+modes[mode.id].length+' questions');row.appendChild(button);
  });
- card.appendChild(heading);card.appendChild(copy);card.appendChild(row);output.appendChild(card);
+ card.appendChild(heading);card.appendChild(copy);card.appendChild(row);
+ if(window.tch&&window.zestFirebaseUser){
+  var publish=document.createElement('button');
+  publish.type='button';publish.className='btn amber full';publish.textContent='Publier les 8 questions IA dans ma classe';
+  publish.addEventListener('click',function(){if(typeof window.publishTeacherAICourseQuiz==='function')window.publishTeacherAICourseQuiz();});
+  card.appendChild(publish);
+ }
+ output.appendChild(card);
 }
 
 function startAICourseMode(mode){
@@ -5272,6 +5382,7 @@ function makeInviteCode(name){
    else byte[0]=Math.floor(Math.random()*4294967296);
    code+=alphabet.charAt(byte[0]%alphabet.length);
   }
+  code='ZEST-'+code;
   if(!classes.some(function(item){return String(item.code||'').toUpperCase()===code;}))return code;
  }
  throw new Error('Impossible de générer un code de classe unique.');
@@ -5287,7 +5398,7 @@ function syncTeacherClass(classRecord){
  renderTeacherSchoolTree();
  if(typeof window.zestFirebaseSaveClass!=='function'){
   say('teacher-class-msg','Classe enregistrée sur cet appareil. Connecte-toi pour la sauvegarder en ligne.',false);
-  return;
+  return Promise.resolve(false);
  }
  function saveWithUniqueCode(record,retries){
   return window.zestFirebaseSaveClass(record).catch(function(error){
@@ -5299,15 +5410,19 @@ function syncTeacherClass(classRecord){
    throw error;
   });
  }
- saveWithUniqueCode(classRecord,3).then(function(saved){
+ return saveWithUniqueCode(classRecord,3).then(function(saved){
   saveLocalTeacherClass(Object.assign({},saved,{_syncPending:false}));
   say('teacher-class-msg','Classe sauvegardée en ligne.',true);
   renderTeacher();
   renderClassroom();
+  if(typeof window.refreshTeacherWorkspace==='function')window.refreshTeacherWorkspace(true);
+  return true;
  }).catch(function(error){
   console.error('[Zest] Synchronisation de la classe :',error);
   say('teacher-class-msg','Classe conservée sur cet appareil, mais la sauvegarde en ligne a échoué. Vérifie ta connexion puis réessaie.',false);
   renderTeacherSchoolTree();
+  if(typeof window.refreshTeacherWorkspace==='function')window.refreshTeacherWorkspace(true);
+  return false;
  });
 }
 function renderTeacherSchoolTree(){
@@ -5371,7 +5486,7 @@ function createTeacherClass(){
   return;
  }
  var chapters=window.zestLocal.defaultChaptersForYear(year),teacher=window.zestFirebaseUser;
- var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:degree,teacherId:teacher&&teacher.uid||'',teacherCode:tch,studentIds:[],chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),_isNew:true};
+ var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:degree,teacherId:teacher&&teacher.uid||'',teacherCode:tch,studentIds:[],chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),announcement:null,_isNew:true};
  saveLocalTeacherClass(Object.assign({},record,{_syncPending:true}));
  teacherSchoolNav.classId=record.id;
  say('teacher-class-msg','Classe créée sur cet appareil; sauvegarde en ligne en cours…',true);
@@ -5672,6 +5787,18 @@ function renderClassroom(){
   classroomOwnerUid=activeOwner;
   var name=$('student-class-name');
   if(name)name.textContent=profile&&profile.className||classData&&classData.name||'';
+  var announcementBox=$('student-class-announcement'),announcement=classData&&classData.announcement;
+  if(announcementBox){
+   announcementBox.textContent='';
+   if(announcement&&announcement.text){
+    var title=document.createElement('h3'),copy=document.createElement('p'),meta=document.createElement('small');
+    title.textContent='📌 Annonce de ta classe';
+    copy.textContent=announcement.text;
+    meta.className='sub';meta.textContent=announcement.by||'Professeur';
+    announcementBox.appendChild(title);announcementBox.appendChild(copy);announcementBox.appendChild(meta);
+    announcementBox.classList.remove('hide');
+   }else announcementBox.classList.add('hide');
+  }
   if(typeof renderStudentClassAssignment==='function'&&profile)renderStudentClassAssignment(profile);
   renderStudentAssignments(classroomAssignments);
  }else if(isTeacher){
@@ -5737,11 +5864,11 @@ window.createClassroomClass=function(){
  if(name.length<2||name.length>20)return say(message,'Le nom doit contenir entre 2 et 20 caractères.',false);
  if(!Number.isInteger(year)||year<1||year>6)return say(message,'Choisis l’année de la classe.',false);
  var chapters=window.zestLocal.defaultChaptersForYear(year),teacher=window.zestFirebaseUser;
- var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:classDegree(year),teacherId:teacher.uid,teacherCode:tch,studentIds:[],chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),_isNew:true};
+ var record={id:makeSchoolId('class'),name:name,code:makeInviteCode(name),annee:year,degre:classDegree(year),teacherId:teacher.uid,teacherCode:tch,studentIds:[],chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),createdAt:Date.now(),announcement:null,_isNew:true};
  saveLocalTeacherClass(Object.assign({},record,{_syncPending:true}));
  classroomTeacherSelection=record.id;
  if(nameInput)nameInput.value='';if(yearInput)yearInput.value='';
- say(message,'Classe créée. Ton code à six caractères est prêt à partager.',true);
+ say(message,'Classe créée. Ton code ZEST-XXXXXX est prêt à partager.',true);
  renderClassroom();
  syncTeacherClass(record);
 };
@@ -8809,8 +8936,8 @@ if(trainingTab){
   teacher: {
    store: K.teachers, session: ZEST_SESSION_KEYS.teacher, cloud: 'teacher', label: 'Professeur', fallbackName: 'CLASSE',
    validate: validateClassCode, normalize: function(v){ return v.toUpperCase(); },
-   hint: 'Professeur : suis tes élèves, publie des quiz et épingle des annonces pour ta classe.',
-   codeLabel: 'Code de ta classe (facultatif)', codePlaceholder: 'Généré automatiquement si vide', codeMax: 20, codeCaps: 'characters'
+   hint: 'Professeur : ton espace dédié sera activé après confirmation de ton e-mail.',
+   codeLabel: 'Nom de ta première classe (facultatif)', codePlaceholder: 'Ex. : 4TQ Com', codeMax: 20, codeCaps: 'sentences'
   },
   direction: {
    store: K.directors, session: ZEST_SESSION_KEYS.direction, cloud: 'direction', label: 'Direction', fallbackName: 'Établissement',
@@ -8822,7 +8949,7 @@ if(trainingTab){
  var signupRole = 'student';
  function roleFromCloud(v){
   if(v==='student'||v==='eleve')return 'student';
-  if(v==='teacher'||v==='professeur')return 'teacher';
+  if(v==='teacher'||v==='professeur'||v==='prof')return 'teacher';
   if(v==='direction')return 'direction';
   return null;
  }
@@ -8840,9 +8967,11 @@ if(trainingTab){
   var lab = $('signup-code-label'); if(lab) lab.textContent = cfg.codeLabel;
   var inp = $('signup-code');
   if(inp){ inp.placeholder = cfg.codePlaceholder; inp.maxLength = cfg.codeMax; inp.setAttribute('autocapitalize', cfg.codeCaps); }
-  var teacherInviteGroup=$('signup-teacher-invite-code-group'),teacherInviteInput=$('signup-teacher-invite-code');
-  if(teacherInviteGroup)show('signup-teacher-invite-code-group',role==='teacher');
-  if(teacherInviteInput){teacherInviteInput.required=role==='teacher';teacherInviteInput.setAttribute('aria-required',String(role==='teacher'));}
+  show('signup-class-code-help',role==='teacher');
+  show('signup-class-year-label',role==='teacher');
+  show('signup-class-year',role==='teacher');
+  var classYear=$('signup-class-year');
+  if(classYear&&role!=='teacher')classYear.value='';
   say('signup-msg', '');
  };
  window.setAuthMode = function(mode){
@@ -8858,8 +8987,11 @@ if(trainingTab){
   });
   say('login-msg', ''); say('signup-msg', ''); say('auth-notice-msg', '');
  };
- function showVerifyNotice(email){
+ function showVerifyNotice(email, classCode){
   var e = $('auth-notice-email'); if(e) e.textContent = email || '';
+  var codeNotice=$('auth-notice-class-code'),codeValue=$('auth-notice-class-code-value');
+  if(codeValue)codeValue.textContent=classCode||'';
+  if(codeNotice)codeNotice.classList.toggle('hide',!classCode);
   say('auth-notice-msg', '');
   show('auth-login-form', false);
   show('auth-signup-form', false);
@@ -8922,6 +9054,26 @@ if(trainingTab){
   profile.classes = Array.isArray(classes) ? classes : [];
   sv(K.teachers, teachers);
  }
+ function createSignupTeacherClass(teacherKey, teacherUid, teacherName, className, year){
+  var teachers=ld(K.teachers,{}),profile=teachers[teacherKey]&&typeof teachers[teacherKey]==='object'?teachers[teacherKey]:{};
+  var normalizedName=String(className||'').trim().replace(/\s+/g,' '),schoolYear=Number(year);
+  if(!teacherKey||!teacherUid||normalizedName.length<2||normalizedName.length>20||!Number.isInteger(schoolYear)||schoolYear<1||schoolYear>6){
+   throw new Error('Les informations de la première classe sont incomplètes.');
+  }
+  var chapters=defaultChaptersForYear(schoolYear);
+  var record={
+   id:makeSchoolId('class'),name:normalizedName,code:makeInviteCode(normalizedName),annee:schoolYear,
+   degre:classDegree(schoolYear),teacherId:teacherUid,teacherCode:teacherKey,studentIds:[],
+   chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),
+   createdAt:Date.now(),announcement:null,_isNew:true,_syncPending:true
+  };
+  profile.displayName=teacherName;
+  profile.fbUid=teacherUid;
+  profile.classes=(Array.isArray(profile.classes)?profile.classes:[]).concat([record]);
+  teachers[teacherKey]=profile;
+  rawSv(K.teachers,teachers);
+  return record;
+ }
  function applyStudentClass(membership){
   if(!stu || !membership || !membership.id) return false;
   var users = ld(K.users, {}), profile = users[stu];
@@ -8952,15 +9104,13 @@ if(trainingTab){
   var role = signupRole;
   var name = val('signup-name'), email = val('signup-email').toLowerCase();
   var p1 = raw('signup-pass'), p2 = raw('signup-pass2'), extra = val('signup-code');
-   var teacherInviteCode=role==='teacher'?raw('signup-teacher-invite-code').trim():'';
   var err = validateName(name);
   if(err) return {error: err};
   if(!email) return {error: 'Renseigne ton adresse e-mail.'};
   if(!EMAIL_RE.test(email)) return {error: 'Cette adresse e-mail n’est pas valide.'};
   if(p1.length < MIN_PASSWORD) return {error: 'Le mot de passe doit contenir au moins ' + MIN_PASSWORD + ' caractères.'};
   if(p1 !== p2) return {error: 'Les deux mots de passe ne correspondent pas.'};
-   if(role==='teacher'&&!teacherInviteCode)return {error:'Renseigne le code d’accès professeur.'};
-  var classCode = '', inviteCode = '', classInfo = null;
+  var classCode = '', inviteCode = '', classInfo = null, teacherClass = null;
   if(role === 'student'){
    if(extra){
     var ce = validateClassCode(extra.toUpperCase());
@@ -8971,20 +9121,19 @@ if(trainingTab){
     if(!classCode) inviteCode = extra.toUpperCase();
    }
   }else if(role === 'teacher'){
+   classCode = generateClassCode(name);
    if(extra){
-    var te = validateClassCode(extra.toUpperCase());
-    if(te) return {error: te};
-    classCode = extra.toUpperCase();
-    if(findKey(ld(K.teachers, {}), classCode)) return {error: 'Ce code de classe existe déjà.'};
-   }else{
-    classCode = generateClassCode(name);
+    if(extra.length<2||extra.length>20||! /^[\p{L}\p{N}_.\- ]+$/u.test(extra))return {error:'Le nom de la classe doit contenir 2 à 20 caractères (lettres, chiffres, espaces, « . », « - » ou « _ »).'};
+    var year=Number(raw('signup-class-year'));
+    if(!Number.isInteger(year)||year<1||year>6)return {error:'Choisis l’année de ta première classe.'};
+    teacherClass={name:extra,annee:year};
    }
   }else{
    classCode = extra || name;
    var se = validateSchoolName(classCode);
    if(se) return {error: se};
   }
-  return {role: role, name: name, email: email, password: p1, classCode: classCode, inviteCode: inviteCode, classInfo: classInfo, teacherInviteCode:teacherInviteCode};
+  return {role: role, name: name, email: email, password: p1, classCode: classCode, inviteCode: inviteCode, classInfo: classInfo, teacherClass: teacherClass};
  }
  function initialProgress(role, email, classCode, classInfo, inviteCode){
   if(role !== 'student') return {};
@@ -8998,7 +9147,7 @@ if(trainingTab){
  function dropPending(uid){ var p = ld(PENDING_KEY, {}); if(has(p, uid)){ delete p[uid]; rawSv(PENDING_KEY, p); } }
  function defaultProfileFor(user, pending){
   if(pending && has(ROLES, pending.r)){
-   return {role: pending.r, name: clean(pending.n) || ROLES[pending.r].fallbackName, classCode: String(pending.c || ''), inviteCode: String(pending.i || ''), classInfo: pending.m || null, teacherInviteCode:String(pending.teacherInviteCode||'').trim()};
+   return {role: pending.r, name: clean(pending.n) || ROLES[pending.r].fallbackName, classCode: String(pending.c || ''), inviteCode: String(pending.i || ''), classInfo: pending.m || null};
   }
   var base = clean((user && user.displayName) || String((user && user.email) || '').split('@')[0]).slice(0, 20);
   if(validatePseudo(base)) base = ROLES.student.fallbackName;
@@ -9334,7 +9483,7 @@ setInterval(updateFriendRoundCountdown,60000);
   applyCloudProfile: applyCloudProfile, attachLocalOnly: attachLocalOnly,
   collectProgress: collectProgress, markSynced: markSynced, readMeta: readMeta,
   defaultChaptersForYear: defaultChaptersForYear, localClassByCode: localClassByCode, localClassById: localClassById,
-  setTeacherClasses: saveTeacherClasses, getTeacherClasses: function(teacherKey){
+  setTeacherClasses: saveTeacherClasses, createSignupTeacherClass: createSignupTeacherClass, getTeacherClasses: function(teacherKey){
    var profile = ld(K.teachers, {})[teacherKey];
    return profile && Array.isArray(profile.classes) ? profile.classes : [];
   }, getStudentMembership: getStudentMembership, getStudentClass: getStudentClass, applyStudentClass: applyStudentClass,
@@ -9389,6 +9538,7 @@ setInterval(updateFriendRoundCountdown,60000);
     onSnapshot,
     runTransaction,
     setDoc,
+    updateDoc,
     deleteDoc,
     arrayUnion,
     serverTimestamp,
@@ -9854,10 +10004,19 @@ setInterval(updateFriendRoundCountdown,60000);
 
   function classFromData(id, data) {
     const storedCreatedAt = data.createdAt;
+    const storedAnnouncement = data.announcement && typeof data.announcement === "object" ? data.announcement : null;
+    const announcementAt = storedAnnouncement && storedAnnouncement.updatedAt;
     return {
       id: id,
       name: String(data.name || data.className || ""),
       code: String(data.code || data.inviteCode || ""),
+      announcement: storedAnnouncement ? {
+        text: String(storedAnnouncement.text || ""),
+        by: String(storedAnnouncement.by || ""),
+        updatedAt: announcementAt && typeof announcementAt.toMillis === "function"
+          ? announcementAt.toMillis()
+          : Number(announcementAt) || 0
+      } : null,
       annee: Number(data.annee) || 0,
       degre: Number(data.degre) || 0,
       teacherId: String(data.teacherId || ""),
@@ -10562,7 +10721,7 @@ setInterval(updateFriendRoundCountdown,60000);
   async function requireTeacherProfile() {
     const user = await requireVerifiedFirebaseUser();
     const snapshot = await getDoc(profileRef(user.uid));
-    if (!snapshot.exists() || !["teacher", "professeur"].includes(snapshot.data().role)) {
+    if (!snapshot.exists() || !["teacher", "professeur", "prof"].includes(snapshot.data().role)) {
       throw new Error("Seul le professeur propriétaire peut gérer ces classes.");
     }
     return { user: user, profile: snapshot.data() };
@@ -10627,6 +10786,9 @@ setInterval(updateFriendRoundCountdown,60000);
           : [],
         chapters: Array.isArray(input.chapters) ? input.chapters : [],
         activeChapterIds: Array.isArray(input.activeChapterIds) ? input.activeChapterIds : [],
+        announcement: classSnapshot.exists()
+          ? classSnapshot.data().announcement || null
+          : input.announcement || null,
         createdAt: classSnapshot.exists() ? classSnapshot.data().createdAt : createdAt,
         updatedAt: serverTimestamp()
       };
@@ -10678,6 +10840,14 @@ setInterval(updateFriendRoundCountdown,60000);
         displayName: String(data.displayName || ""),
         classId: String(data.classId || ""),
         className: String(data.className || ""),
+        totalScore: Number(data.totalScore || progress.totalScore) || 0,
+        gamesPlayed: Number(data.gamesPlayed || progress.gamesPlayed) || 0,
+        lastLoginAt: data.lastLoginAt && typeof data.lastLoginAt.toMillis === "function"
+          ? data.lastLoginAt.toMillis()
+          : Number(data.lastLoginAt) || 0,
+        updatedAt: data.updatedAt && typeof data.updatedAt.toMillis === "function"
+          ? data.updatedAt.toMillis()
+          : Number(data.updatedAt) || 0,
         annee: Number(data.annee) || 0,
         degre: Number(data.degre) || 0,
         reviewedThemes: Array.isArray(data.reviewedThemes) ? data.reviewedThemes : progress.reviewedThemes,
@@ -10686,6 +10856,94 @@ setInterval(updateFriendRoundCountdown,60000);
         lastQuizErrors: Array.isArray(data.lastQuizErrors) ? data.lastQuizErrors : progress.lastQuizErrors
       });
     });
+  };
+
+  window.zestFirebaseGetTeacherClassMetrics = async function (classId) {
+    const owner = await requireTeacherProfile();
+    const id = String(classId || "");
+    const classroom = await getDoc(classRef(id));
+    if (!id || !classroom.exists() || classroom.data().teacherId !== owner.user.uid) {
+      throw new Error("Cette classe ne t’appartient pas.");
+    }
+    const quizSnapshots = await getDocs(query(collection(db, "class_live_quizzes"), where("classId", "==", id)));
+    const quizzes = quizSnapshots.docs.map(function (snapshot) {
+      return Object.assign({ quizId: snapshot.id }, snapshot.data());
+    }).filter(function (quiz) { return quiz.status === "completed"; })
+      .sort(function (left, right) {
+        const leftTime = left.closedAt && typeof left.closedAt.toMillis === "function" ? left.closedAt.toMillis() : 0;
+        const rightTime = right.closedAt && typeof right.closedAt.toMillis === "function" ? right.closedAt.toMillis() : 0;
+        return rightTime - leftTime;
+      }).slice(0, 20);
+    const students = Object.create(null);
+    let correctTotal = 0;
+    let questionTotal = 0;
+    let completedQuizCount = 0;
+    const activity = [];
+    for (const quiz of quizzes) {
+      const responses = await getDocs(collection(db, "class_live_quizzes", quiz.quizId, "responses"));
+      let hasScoredResponse = false;
+      responses.docs.forEach(function (responseSnapshot) {
+        const response = responseSnapshot.data();
+        if (!Number.isSafeInteger(response.correctCount) || !Number.isSafeInteger(response.errorCount)) return;
+        hasScoredResponse = true;
+        const count = Math.max(0, Number(quiz.questionCount) || 0);
+        const correct = Math.max(0, Math.min(count, Number(response.correctCount) || 0));
+        const submittedAt = response.submittedAt && typeof response.submittedAt.toMillis === "function"
+          ? response.submittedAt.toMillis()
+          : 0;
+        const result = students[responseSnapshot.id] || { quizzesCompleted: 0, correct: 0, questions: 0, lastQuizAt: 0 };
+        result.quizzesCompleted += 1;
+        result.correct += correct;
+        result.questions += count;
+        result.lastQuizAt = Math.max(result.lastQuizAt, submittedAt);
+        students[responseSnapshot.id] = result;
+        correctTotal += correct;
+        questionTotal += count;
+        activity.push({
+          uid: responseSnapshot.id,
+          quizLabel: String(quiz.themeLabel || "Quiz de classe"),
+          correct: correct,
+          total: count,
+          submittedAt: submittedAt
+        });
+      });
+      if (hasScoredResponse) completedQuizCount += 1;
+    }
+    Object.keys(students).forEach(function (uid) {
+      const result = students[uid];
+      result.successRate = result.questions ? Math.round(result.correct / result.questions * 100) : null;
+    });
+    activity.sort(function (left, right) { return right.submittedAt - left.submittedAt; });
+    return {
+      averageSuccess: questionTotal ? Math.round(correctTotal / questionTotal * 100) : null,
+      completedQuizzes: completedQuizCount,
+      students: students,
+      recentActivity: activity.slice(0, 8)
+    };
+  };
+
+  window.zestFirebaseSetClassAnnouncement = async function (classId, text) {
+    const owner = await requireTeacherProfile();
+    const id = String(classId || "");
+    const content = String(text || "").trim().slice(0, 240);
+    const ref = classRef(id);
+    const snapshot = await getDoc(ref);
+    if (!id || !snapshot.exists() || snapshot.data().teacherId !== owner.user.uid) {
+      throw new Error("Cette classe ne t’appartient pas.");
+    }
+    await updateDoc(ref, {
+      announcement: content ? {
+        text: content,
+        by: String(owner.profile.displayName || "Professeur").slice(0, 80),
+        updatedAt: serverTimestamp()
+      } : null,
+      updatedAt: serverTimestamp()
+    });
+    return content ? {
+      text: content,
+      by: String(owner.profile.displayName || "Professeur").slice(0, 80),
+      updatedAt: Date.now()
+    } : null;
   };
 
   window.zestFirebaseSyncClassActivity = async function (activity) {
@@ -10871,7 +11129,7 @@ setInterval(updateFriendRoundCountdown,60000);
     });
     const quizRef=doc(collection(db,"class_live_quizzes")),batch=writeBatch(db),quizId=quizRef.id;
     batch.set(quizRef,{
-      quizId:quizId,classId:id,teacherId:owner.user.uid,themeId:themeId,themeLabel:themeLabel,
+      quizId:quizId,classId:id,classCode:String(classroom.data().code||""),teacherId:owner.user.uid,themeId:themeId,themeLabel:themeLabel,
       questionCount:questions.length,questions:questions,status:"active",createdAt:serverTimestamp()
     });
     batch.set(classLiveAnswerKeyRef(quizId),{
@@ -11038,14 +11296,11 @@ setInterval(updateFriendRoundCountdown,60000);
     });
   };
 
-  function buildProfileDoc(user, role, displayName, classCode, membership, inviteCode, teacherInviteCode) {
+  function buildProfileDoc(user, role, displayName, classCode, membership, inviteCode) {
     const progress = window.zestLocal.initialProgress(role, user.email || "", classCode, membership, inviteCode);
     const classInfo = role === "student" && membership ? membership : {};
     const anonymousFriendFields = role === "student"
       ? { friendCode: makeFriendCode(), pseudo: makeFriendPseudo(), friends: [], lastClaimedWeek: "" }
-      : {};
-    const teacherInviteFields = role === "teacher"
-      ? { teacherInviteCode: String(teacherInviteCode || "").trim() }
       : {};
     return Object.assign({
       uid: user.uid,
@@ -11078,13 +11333,13 @@ setInterval(updateFriendRoundCountdown,60000);
       mistakesHistory: Array.isArray(progress.mistakesHistory) ? progress.mistakesHistory : [],
       dataJson: "{}",
       progressTs: 0
-    }, anonymousFriendFields, teacherInviteFields);
+    }, anonymousFriendFields);
   }
 
   // Le document users/{uid} n’existe pas (écriture refusée à l’inscription, compte ancien…) : on le crée.
   async function createMissingProfile(user) {
     const base = window.zestLocal.defaultProfileFor(user, window.zestLocal.readPending(user.uid));
-    const data = buildProfileDoc(user, base.role, base.name, base.classCode, base.classInfo, base.inviteCode, base.teacherInviteCode);
+    const data = buildProfileDoc(user, base.role, base.name, base.classCode, base.classInfo, base.inviteCode);
     try {
       await setDoc(profileRef(user.uid), data);
     } catch (error) {
@@ -11299,7 +11554,9 @@ setInterval(updateFriendRoundCountdown,60000);
 
   // ===== Ouverture de la session : lecture de users/{uid}, puis ouverture directe de l’espace =====
   function goToSpace() {
-    if (typeof window.switchTab === "function") window.switchTab("portail");
+    if (window.tch && window.tch !== "ADMIN" && typeof window.setTeacherWorkspaceTab === "function") {
+      window.setTeacherWorkspaceTab("dashboard");
+    } else if (typeof window.switchTab === "function") window.switchTab("portail");
   }
 
   // Retourne true (espace ouvert), false (échec), "locked" (suppression programmée) ou "deleted" (délai dépassé).
@@ -11405,6 +11662,13 @@ setInterval(updateFriendRoundCountdown,60000);
 
     activeUid = user.uid;
     cloud.start(user.uid);
+    if (result.role === "student") {
+      try {
+        await setDoc(profileRef(user.uid), { lastLoginAt: serverTimestamp() }, { merge: true });
+      } catch (loginTimestampError) {
+        logFirebaseError("mise à jour de la dernière connexion", loginTimestampError);
+      }
+    }
     if (result.keepLocal) cloud.schedule();
     else cloud.lastSnapshot = cloud.snapshot();
     if (data && window.zestPathRewards && typeof window.zestPathRewards.applyRemoteState === "function") {
@@ -11466,11 +11730,21 @@ setInterval(updateFriendRoundCountdown,60000);
     let membership = data.classInfo || null;
     let inviteCode = data.inviteCode || "";
     let classCode = data.classCode || "";
+    let teacherClassRecord = null;
     let inviteWarning = false;
     allowUnverifiedVerificationFlow = true;
     try {
       const credential = await createUserWithEmailAndPassword(auth, data.email, data.password);
       created = credential.user;
+      if (data.role === "teacher" && data.teacherClass) {
+        teacherClassRecord = window.zestLocal.createSignupTeacherClass(
+          classCode,
+          created.uid,
+          data.name,
+          data.teacherClass.name,
+          data.teacherClass.annee
+        );
+      }
       if (data.role === "student" && inviteCode) {
         try {
           membership = await window.zestFirebaseResolveInvite(inviteCode);
@@ -11484,7 +11758,7 @@ setInterval(updateFriendRoundCountdown,60000);
         if (!membership) inviteCode = "";
       }
       window.zestLocal.savePending(created.uid, {
-        r: data.role, n: data.name, c: classCode, i: inviteCode, m: membership, teacherInviteCode: data.teacherInviteCode
+        r: data.role, n: data.name, c: classCode, i: inviteCode, m: membership
       });
       try {
         await updateProfile(created, { displayName: data.name });
@@ -11492,7 +11766,7 @@ setInterval(updateFriendRoundCountdown,60000);
         logFirebaseError("updateProfile", profileError);
       }
       try {
-        await setDoc(profileRef(created.uid), buildProfileDoc(created, data.role, data.name, classCode, membership, inviteCode, data.teacherInviteCode));
+        await setDoc(profileRef(created.uid), buildProfileDoc(created, data.role, data.name, classCode, membership, inviteCode));
         window.zestLocal.dropPending(created.uid);
       } catch (firestoreError) {
         // Non bloquant : le profil sera recréé à la première connexion à partir des données gardées sur l’appareil.
@@ -11507,7 +11781,7 @@ setInterval(updateFriendRoundCountdown,60000);
       signupForm.reset();
       window.setAuthRole("student");
       setMsg("signup-msg", "", true);
-      window.zestLocal.showVerifyNotice(data.email);
+      window.zestLocal.showVerifyNotice(data.email, teacherClassRecord && teacherClassRecord.code);
       if (inviteWarning) {
         setMsg("auth-notice-msg", "Le compte est créé, mais le code de classe n’a pas pu être vérifié. Tu pourras le saisir depuis ton profil après confirmation de ton e-mail.", false);
       }
@@ -11515,7 +11789,8 @@ setInterval(updateFriendRoundCountdown,60000);
       if (created) {
         logFirebaseError("sendEmailVerification via Worker", error, { email: data.email });
         pendingVerification = { email: data.email, password: data.password };
-        setMsg("signup-msg", error && error.workerMessage
+        window.zestLocal.showVerifyNotice(data.email, teacherClassRecord && teacherClassRecord.code);
+        setMsg("auth-notice-msg", error && error.workerMessage
           ? error.message
           : "Ton compte Zest a été créé, mais l’e-mail de confirmation n’a pas pu être envoyé. Va dans « Se connecter » pour en demander un nouveau.", false);
       } else {
@@ -15175,6 +15450,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    window.zestFirebaseListenClassLiveResponses(quizId,function(responses){
     liveTeacherResponses[quizId]=Array.isArray(responses)?responses:[];
     renderLiveTeacherHistory();
+    window.dispatchEvent(new CustomEvent('zest-class-live-results-updated',{detail:{classId:liveClassId}}));
    },function(error){
     console.error('Impossible de charger les réponses du quiz '+quizId+'.',error);
     liveTeacherResponses[quizId]=[];
@@ -15234,7 +15510,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   });
  }
  window.renderClassLiveQuizPanel=function(classId){
-  var panel=$('classroom-live-quiz-panel');
+  var panel=$('teacher-workspace-live-quiz')||$('classroom-live-quiz-panel');
   if(!panel)return;
   if(!classId){
    panel.textContent='';return;
@@ -15275,6 +15551,15 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   liveQuizzes=Array.isArray(quizzes)?quizzes:[];
   updateClassLiveHeaderBadge(liveQuizzes);
   liveQuizzes.forEach(function(quiz){liveQuizById[quiz.quizId]=quiz;});
+  window.dispatchEvent(new CustomEvent('zest-class-live-quizzes-updated',{detail:{
+   classId:liveClassId,
+   quizzes:liveQuizzes.map(function(quiz){return {
+    quizId:quiz.quizId,
+    themeLabel:String(quiz.themeLabel||'Quiz de classe'),
+    questionCount:Number(quiz.questionCount)||0,
+    status:String(quiz.status||'')
+   };})
+  }}));
   var active=liveQuizzes.filter(function(quiz){return quiz.status==='active';});
   if(livePlayer&&!livePlayer.demo){
    var currentQuiz=liveQuizzes.filter(function(quiz){return quiz.quizId===livePlayer.quizId;})[0];
@@ -15296,6 +15581,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   stopLiveTeacherSubscriptions();stopLiveStudentSubscriptions();
   liveTeacherGeneration++;liveStudentStartingClassId='';liveClassId='';liveQuizzes=[];liveDemoQuiz=null;livePlayer=null;
   updateClassLiveHeaderBadge([]);
+  window.dispatchEvent(new CustomEvent('zest-class-live-quizzes-updated',{detail:{classId:'',quizzes:[]}}));
   show('class-live-invitation',false);show('class-live-game-modal',false);
  }
  window.refreshClassLiveQuizRealtime=function(){
@@ -16342,6 +16628,437 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  window.addEventListener('zest-firebase-session-ready',syncPending);
  if(window.zestFirebaseUser)syncPending();
  refreshRoutes();
+})();
+</script>
+<script>
+(function(){
+ var teacherStudentPreview=false;
+ var teacherWorkspaceTab='dashboard';
+ var teacherWorkspaceLoadId=0;
+ var teacherWorkspaceCache=Object.create(null);
+
+ function isTeacherAccount(){
+  return !!(window.tch&&window.tch!=='ADMIN'&&!window.dir);
+ }
+ function setStatus(id,message,isSuccess){
+  var node=document.getElementById(id);
+  if(!node)return;
+  node.textContent=message||'';
+  node.className='msg'+(isSuccess?' ok':'');
+ }
+ function activeClass(){
+  if(!Array.isArray(window.teacherClassList?window.teacherClassList():[]))return null;
+  return window.teacherClassById?window.teacherClassById(window.classroomTeacherSelection):null;
+ }
+ function dateLabel(value){
+  var timestamp=Number(value)||0;
+  return timestamp?new Date(timestamp).toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'}):'Non renseignée';
+ }
+ function selectPanel(tab){
+  teacherWorkspaceTab=tab;
+  document.querySelectorAll('[data-teacher-workspace-tab]').forEach(function(button){
+   var selected=button.getAttribute('data-teacher-workspace-tab')===tab;
+   button.classList.toggle('on',selected);
+   button.setAttribute('aria-selected',String(selected));
+   if(button.closest('#teacher-bottom-nav'))button.setAttribute('aria-current',selected?'page':'false');
+   else if(button.closest('#teacher-site-nav'))button.classList.toggle('on',selected);
+  });
+  document.querySelectorAll('.teacher-workspace-panel').forEach(function(panel){
+   panel.hidden=panel.id!=='teacher-workspace-'+tab;
+  });
+ }
+ function updateTeacherMode(){
+  var active=isTeacherAccount()&&!teacherStudentPreview;
+  var preview=isTeacherAccount()&&teacherStudentPreview;
+  document.body.classList.toggle('teacher-experience',active);
+  document.body.classList.toggle('teacher-preview',preview);
+  var teacherNav=document.getElementById('teacher-site-nav');
+  var previewBar=document.getElementById('teacher-preview-toolbar');
+  if(teacherNav)teacherNav.classList.toggle('hide',!active);
+  if(previewBar)previewBar.classList.toggle('hide',!preview);
+  var teacherTab=document.getElementById('tab-professeur');
+  if(teacherTab)teacherTab.classList.toggle('hide',!active);
+ }
+ function renderWorkspaceHeader(){
+  var select=document.getElementById('teacher-workspace-class');
+  var classes=window.teacherClassList?window.teacherClassList():[];
+  if(select){
+   select.textContent='';
+   if(!classes.length){
+    var empty=document.createElement('option');empty.value='';empty.textContent='Aucune classe';select.appendChild(empty);
+    window.classroomTeacherSelection='';
+   }else{
+    if(!classes.some(function(item){return item.id===window.classroomTeacherSelection;}))window.classroomTeacherSelection=classes[0].id;
+    classes.forEach(function(item){
+     var option=document.createElement('option');
+     option.value=item.id;option.textContent=item.name+' · '+item.code;
+     select.appendChild(option);
+    });
+    select.value=window.classroomTeacherSelection;
+   }
+  }
+  var record=activeClass();
+  var teacherProfile=(window.ld&&window.K)?window.ld(window.K.teachers,{})[window.tch]:null;
+  var name=document.getElementById('teacher-workspace-name');
+  var account=document.getElementById('teacher-workspace-account');
+  if(name)name.textContent=teacherProfile&&teacherProfile.displayName||'Professeur';
+  if(account)account.textContent=(teacherProfile&&teacherProfile.displayName||'Professeur')+' · '+(teacherProfile&&teacherProfile.email||window.zestFirebaseUser&&window.zestFirebaseUser.email||'');
+  var code=document.getElementById('teacher-workspace-code');
+  if(code)code.textContent=record?record.code:'—';
+  var announcement=document.getElementById('teacher-workspace-announcement');
+  if(announcement)announcement.value=record&&record.announcement&&record.announcement.text||'';
+  if(!record){
+   var count=document.getElementById('teacher-workspace-student-count');
+   var average=document.getElementById('teacher-workspace-average');
+   var quizCount=document.getElementById('teacher-workspace-quiz-count');
+   if(count)count.textContent='0';
+   if(average)average.textContent='—';
+   if(quizCount)quizCount.textContent='0';
+   var recent=document.getElementById('teacher-workspace-recent');
+   if(recent)recent.textContent='Crée une classe depuis Profil / Réglages pour obtenir ton code et suivre tes élèves.';
+   var students=document.getElementById('teacher-workspace-students-list');
+   if(students)students.textContent='Aucune classe sélectionnée.';
+  }
+  return record;
+ }
+ function renderWorkspaceData(classId,students,metrics){
+  var record=activeClass();
+  if(!record||record.id!==classId)return;
+  var stats=metrics&&metrics.students||Object.create(null);
+  var count=document.getElementById('teacher-workspace-student-count');
+  var average=document.getElementById('teacher-workspace-average');
+  var quizCount=document.getElementById('teacher-workspace-quiz-count');
+  if(count)count.textContent=String(students.length);
+  if(average)average.textContent=metrics&&metrics.averageSuccess!==null?metrics.averageSuccess+'%':'—';
+  if(quizCount)quizCount.textContent=String(metrics&&metrics.completedQuizzes||0);
+  var byUid=Object.create(null);
+  students.forEach(function(student){byUid[student.fbUid]=student;});
+  var recent=document.getElementById('teacher-workspace-recent');
+  if(recent){
+   recent.textContent='';
+   var events=metrics&&Array.isArray(metrics.recentActivity)?metrics.recentActivity:[];
+   if(!events.length){
+    var empty=document.createElement('p');empty.className='sub';empty.textContent='Aucun résultat de quiz enregistré pour cette classe.';
+    recent.appendChild(empty);
+   }else events.forEach(function(item){
+    var row=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');
+    row.className='teacher-student-card';
+    title.textContent=(byUid[item.uid]&&byUid[item.uid].displayName||'Un élève')+' · '+item.quizLabel;
+    meta.className='sub';meta.textContent=item.correct+'/'+item.total+' bonnes réponses · '+dateLabel(item.submittedAt);
+    row.appendChild(title);row.appendChild(meta);recent.appendChild(row);
+   });
+  }
+  var holder=document.getElementById('teacher-workspace-students-list');
+  if(!holder)return;
+  holder.textContent='';
+  if(!students.length){
+   var noStudents=document.createElement('p');noStudents.className='sub';noStudents.textContent='Aucun élève inscrit dans cette classe pour le moment.';
+   holder.appendChild(noStudents);return;
+  }
+  students.slice().sort(function(left,right){
+   return String(left.displayName||left.name||'').localeCompare(String(right.displayName||right.name||''),'fr');
+  }).forEach(function(student){
+   var result=stats[student.fbUid]||{},details=document.createElement('details'),summary=document.createElement('summary');
+   var name=document.createElement('strong'),xp=document.createElement('span'),metricsRow=document.createElement('div'),detail=document.createElement('div');
+   details.className='teacher-student-card';
+   name.textContent=student.displayName||student.name||'Élève';
+   xp.textContent=(Number(student.totalScore)||0)+' XP';
+   summary.appendChild(name);summary.appendChild(xp);
+   metricsRow.className='teacher-student-metrics';
+   [
+    'Quiz terminés : '+(Number(result.quizzesCompleted)||0),
+    'Réussite : '+(result.successRate===null||result.successRate===undefined?'—':result.successRate+'%'),
+    'Dernière connexion : '+dateLabel(student.lastLoginAt||student.updatedAt)
+   ].forEach(function(label){var tag=document.createElement('span');tag.className='tag';tag.textContent=label;metricsRow.appendChild(tag);});
+   detail.className='teacher-student-detail';
+   var activity=document.createElement('p');activity.className='sub';
+   var themes=Array.isArray(student.reviewedThemes)?student.reviewedThemes:[];
+   activity.textContent=themes.length?'Thèmes revus : '+themes.slice(0,12).join(' · '):'Aucun thème de révision récent.';
+   detail.appendChild(activity);
+   if(Array.isArray(student.lastQuizErrors)&&student.lastQuizErrors.length){
+    var errors=document.createElement('p');errors.className='sub';
+    errors.textContent='Dernières erreurs : '+student.lastQuizErrors.slice(0,3).map(function(item){return String(item.question||'');}).join(' · ');
+    detail.appendChild(errors);
+   }
+   details.appendChild(summary);details.appendChild(metricsRow);details.appendChild(detail);holder.appendChild(details);
+  });
+ }
+ window.refreshTeacherWorkspace=async function(force){
+  if(!isTeacherAccount())return;
+  var record=renderWorkspaceHeader();
+  if(!record)return;
+  var cached=teacherWorkspaceCache[record.id];
+  if(cached&&!force&&Date.now()-cached.loadedAt<30000){
+   renderWorkspaceData(record.id,cached.students,cached.metrics);return;
+  }
+  var requestId=++teacherWorkspaceLoadId;
+  setStatus('teacher-workspace-dashboard-msg','Chargement des données de la classe…',true);
+  try{
+   var results=await Promise.all([
+    window.zestFirebaseListClassStudents(record.id),
+    window.zestFirebaseGetTeacherClassMetrics(record.id)
+   ]);
+   if(requestId!==teacherWorkspaceLoadId||!activeClass()||activeClass().id!==record.id)return;
+   teacherWorkspaceCache[record.id]={students:results[0],metrics:results[1],loadedAt:Date.now()};
+   if(typeof window.updateClassLiveTeacherRoster==='function')window.updateClassLiveTeacherRoster(results[0]);
+   renderWorkspaceData(record.id,results[0],results[1]);
+   setStatus('teacher-workspace-dashboard-msg','Données mises à jour.',true);
+  }catch(error){
+   console.error('[Zest] Chargement du tableau de bord professeur :',error);
+   setStatus('teacher-workspace-dashboard-msg','Les données Firestore n’ont pas pu être chargées. Vérifie ta connexion puis actualise.',false);
+  }
+ };
+ window.setTeacherWorkspaceTab=function(tab){
+  if(['dashboard','students','assignments','profile'].indexOf(tab)<0)tab='dashboard';
+  teacherStudentPreview=false;
+  selectPanel(tab);
+  window.switchTab('teacher-space');
+  renderWorkspaceHeader();
+  if(tab==='dashboard'||tab==='students')window.refreshTeacherWorkspace(false);
+  if(tab==='assignments'){
+   var record=activeClass();
+   if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(record&&record.id||'');
+  }
+ };
+ window.selectTeacherWorkspaceClass=function(classId){
+  if(!window.teacherClassById||!window.teacherClassById(String(classId||'')))return;
+  window.classroomTeacherSelection=String(classId);
+  renderWorkspaceHeader();
+  if(typeof window.selectClassroomTeacherClass==='function')window.selectClassroomTeacherClass(window.classroomTeacherSelection);
+  if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(window.classroomTeacherSelection);
+  window.refreshTeacherWorkspace(true);
+ };
+ window.copyTeacherWorkspaceCode=async function(){
+  var record=activeClass();
+  if(!record)return setStatus('teacher-workspace-dashboard-msg','Crée d’abord une classe.',false);
+  try{
+   await navigator.clipboard.writeText(record.code);
+   setStatus('teacher-workspace-dashboard-msg','Code '+record.code+' copié.',true);
+  }catch(error){
+   console.warn('[Zest] Copie du code professeur :',error);
+   window.prompt('Copie ce code à partager avec tes élèves :',record.code);
+  }
+ };
+ window.saveTeacherWorkspaceAnnouncement=async function(){
+  var record=activeClass(),input=document.getElementById('teacher-workspace-announcement');
+  if(!record)return setStatus('teacher-workspace-announcement-msg','Crée une classe avant de publier une annonce.',false);
+  try{
+   var announcement=await window.zestFirebaseSetClassAnnouncement(record.id,input&&input.value||'');
+   window.saveLocalTeacherClass(Object.assign({},record,{announcement:announcement}));
+   if(input)input.value=announcement&&announcement.text||'';
+   setStatus('teacher-workspace-announcement-msg','Annonce enregistrée et visible par les élèves de cette classe.',true);
+  }catch(error){
+   console.error('[Zest] Publication de l’annonce de classe :',error);
+   setStatus('teacher-workspace-announcement-msg',error.message||'L’annonce n’a pas pu être enregistrée.',false);
+  }
+ };
+ window.clearTeacherWorkspaceAnnouncement=function(){
+  var input=document.getElementById('teacher-workspace-announcement');
+  if(input)input.value='';
+  window.saveTeacherWorkspaceAnnouncement();
+ };
+ window.publishTeacherCustomQuiz=async function(){
+  var record=activeClass(),input=document.getElementById('teacher-workspace-custom-quiz'),status='teacher-workspace-custom-quiz-msg';
+  if(!record)return setStatus(status,'Crée une classe avant de publier un quiz.',false);
+  var items;
+  try{items=JSON.parse(input&&input.value||'');}catch(error){return setStatus(status,'Le contenu doit être un tableau JSON valide.',false);}
+  if(!Array.isArray(items)||items.length<3||items.length>30)return setStatus(status,'Le quiz doit contenir de 3 à 30 questions.',false);
+  var questions=[],answerKey=[];
+  for(var index=0;index<items.length;index++){
+   var item=items[index]||{},prompt=String(item.question||item.prompt||'').trim(),answer=String(item.answer||item.reponse||'').trim();
+   var options=Array.isArray(item.options)?item.options.map(function(option){return String(option).trim();}).filter(Boolean):[];
+   if(!prompt||prompt.length>500||!answer||answer.length>300)return setStatus(status,'Vérifie la question '+(index+1)+' : question et réponse attendue requises.',false);
+   var level=options.length>=2?'beginner':'expert',answerIndex=options.indexOf(answer);
+   if(options.length>6||options.length===1)return setStatus(status,'La question '+(index+1)+' doit avoir 2 à 6 choix, ou aucun pour une réponse libre.',false);
+   if(level!=='expert'&&answerIndex<0)return setStatus(status,'La réponse de la question '+(index+1)+' doit correspondre exactement à un choix.',false);
+   var id='custom-'+(index+1);
+   questions.push({id:id,prompt:prompt,level:level,options:level==='expert'?[]:options});
+   answerKey.push({questionId:id,answerIndex:level==='expert'?-1:answerIndex,acceptedAnswers:[answer]});
+  }
+  var button=document.querySelector('#teacher-workspace-assignments button[onclick="publishTeacherCustomQuiz()"]');
+  if(button)button.disabled=true;
+  setStatus(status,'Publication du quiz…',true);
+  try{
+   await window.zestFirebasePublishClassLiveQuiz(record.id,{
+    themeId:'custom-'+Date.now().toString(36),
+    themeLabel:'Quiz personnalisé · '+record.name,
+    questions:questions,
+    answerKey:answerKey
+   });
+   if(input)input.value='';
+   setStatus(status,'Quiz publié et associé à '+record.name+'.',true);
+   if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(record.id);
+   window.refreshTeacherWorkspace(true);
+  }catch(error){
+   console.error('[Zest] Publication du quiz personnalisé :',error);
+   setStatus(status,error.message||'Le quiz n’a pas pu être publié.',false);
+  }finally{if(button)button.disabled=false;}
+ };
+ window.startTeacherCourseAnalysis=function(){
+  if(!activeClass())return setStatus('teacher-workspace-custom-quiz-msg','Sélectionne ou crée une classe avant de générer un quiz.',false);
+  teacherStudentPreview=true;
+  window.switchTab('ai-cours');
+ };
+ window.publishTeacherAICourseQuiz=async function(){
+  var modes=window.aiCoursGeneratedModes,record=activeClass();
+  if(!record)return setStatus('ai-cours-feedback','Sélectionne une classe dans l’espace professeur avant de publier.',false);
+  if(!modes)return setStatus('ai-cours-feedback','Analyse un cours avant de publier son quiz.',false);
+  var questions=[],answerKey=[];
+  [['rapide','beginner'],['moyen','intermediate'],['difficile','expert']].forEach(function(entry){
+   (Array.isArray(modes[entry[0]])?modes[entry[0]]:[]).forEach(function(item,index){
+    var id='ai-'+entry[0]+'-'+(index+1),options=entry[1]==='expert'?[]:(item.options||[]).map(String);
+    var answer=String(item.answer||'').trim(),answerIndex=options.findIndex(function(option){return option.trim().toLowerCase()===answer.toLowerCase();});
+    questions.push({id:id,prompt:String(item.prompt||''),level:entry[1],options:options});
+    answerKey.push({questionId:id,answerIndex:entry[1]==='expert'?-1:answerIndex,acceptedAnswers:[answer]});
+   });
+  });
+  if(questions.length<3||questions.some(function(question,index){return !question.prompt||!answerKey[index].acceptedAnswers[0]||(question.level!=='expert'&&answerKey[index].answerIndex<0);})){
+   return setStatus('ai-cours-feedback','Le quiz IA est incomplet ou ses réponses ne correspondent pas aux choix.',false);
+  }
+  setStatus('ai-cours-feedback','Publication du quiz IA dans '+record.name+'…',true);
+  try{
+   await window.zestFirebasePublishClassLiveQuiz(record.id,{
+    themeId:'ai-course-'+Date.now().toString(36),
+    themeLabel:'Quiz IA · '+record.name,
+    questions:questions,
+    answerKey:answerKey
+   });
+   setStatus('ai-cours-feedback','Quiz IA publié pour les élèves de '+record.name+'. Reviens dans l’espace professeur pour suivre les résultats.',true);
+  }catch(error){
+   console.error('[Zest] Publication du quiz IA :',error);
+   setStatus('ai-cours-feedback',error.message||'Le quiz IA n’a pas pu être publié.',false);
+  }
+ };
+ window.createTeacherWorkspaceClass=function(){
+  var nameInput=document.getElementById('teacher-workspace-new-class-name');
+  var yearInput=document.getElementById('teacher-workspace-new-class-year');
+  var name=String(nameInput&&nameInput.value||'').trim().replace(/\s+/g,' ');
+  var year=Number(yearInput&&yearInput.value);
+  if(name.length<2||name.length>20||!/^[\p{L}\p{N}_.\- ]+$/u.test(name))
+   return setStatus('teacher-workspace-profile-msg','Le nom doit contenir 2 à 20 caractères valides.',false);
+  if(!Number.isInteger(year)||year<1||year>6)
+   return setStatus('teacher-workspace-profile-msg','Choisis une année scolaire valide.',false);
+  var chapters=window.zestLocal.defaultChaptersForYear(year);
+  var record={
+   id:window.makeSchoolId('class'),name:name,code:window.makeInviteCode(name),annee:year,degre:Math.ceil(year/2),
+   teacherId:window.zestFirebaseUser&&window.zestFirebaseUser.uid||'',teacherCode:window.tch,
+   studentIds:[],chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),
+   createdAt:Date.now(),announcement:null,_isNew:true
+  };
+  window.saveLocalTeacherClass(Object.assign({},record,{_syncPending:true}));
+  window.classroomTeacherSelection=record.id;
+  if(nameInput)nameInput.value='';
+  if(yearInput)yearInput.value='';
+  renderWorkspaceHeader();
+  if(typeof window.renderClassroom==='function')window.renderClassroom();
+  if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(record.id);
+  setStatus('teacher-workspace-profile-msg','Classe créée. Son code sera sauvegardé en ligne dès que possible.',true);
+  window.syncTeacherClass(record).then(function(saved){
+   setStatus('teacher-workspace-profile-msg',saved?'Classe créée et code sauvegardé en ligne.':'Classe conservée sur cet appareil ; la sauvegarde en ligne reste à réessayer.',saved);
+   renderWorkspaceHeader();
+  });
+  window.refreshTeacherWorkspace(true);
+ };
+ window.renameTeacherWorkspaceClass=async function(){
+  var record=activeClass();
+  if(!record)return setStatus('teacher-workspace-profile-msg','Sélectionne une classe à renommer.',false);
+  var name=String(window.prompt('Nouveau nom de la classe :',record.name)||'').trim().replace(/\s+/g,' ');
+  if(!name)return;
+  if(name.length<2||name.length>20||!/^[\p{L}\p{N}_.\- ]+$/u.test(name))return setStatus('teacher-workspace-profile-msg','Le nom doit contenir 2 à 20 caractères valides.',false);
+  try{
+   var saved=await window.zestFirebaseSaveClass(Object.assign({},record,{name:name,_isNew:!!record._isNew}));
+   window.saveLocalTeacherClass(Object.assign({},saved,{_syncPending:false}));
+   renderWorkspaceHeader();
+   setStatus('teacher-workspace-profile-msg','Classe renommée.',true);
+  }catch(error){
+   console.error('[Zest] Renommage de classe :',error);
+   setStatus('teacher-workspace-profile-msg',error.message||'Le nom de la classe n’a pas pu être modifié.',false);
+  }
+ };
+ window.enterTeacherStudentPreview=function(tab){
+  if(!isTeacherAccount())return;
+  teacherStudentPreview=true;
+  window.switchTab(tab||'accueil');
+ };
+ window.leaveTeacherStudentPreview=function(){
+  teacherStudentPreview=false;
+  window.setTeacherWorkspaceTab('dashboard');
+ };
+ window.addEventListener('zest-class-live-results-updated',function(event){
+  if(isTeacherAccount()&&event.detail&&event.detail.classId===window.classroomTeacherSelection){
+   window.refreshTeacherWorkspace(true);
+  }
+ });
+ window.addEventListener('zest-class-live-quizzes-updated',function(event){
+  var profile=typeof window.me==='function'?window.me():null;
+  var classId=String(profile&&profile.classId||''),detail=event.detail||{};
+  if(!window.stu||!classId||detail.classId!==classId)return;
+  var holder=document.getElementById('student-class-quizzes');
+  if(!holder)return;
+  holder.textContent='';
+  var quizzes=Array.isArray(detail.quizzes)?detail.quizzes:[];
+  if(!quizzes.length){
+   var empty=document.createElement('p');empty.className='sub';empty.textContent='Aucun quiz publié pour cette classe pour le moment.';
+   holder.appendChild(empty);return;
+  }
+  quizzes.forEach(function(quiz){
+   var card=document.createElement('article'),title=document.createElement('strong'),meta=document.createElement('p');
+   card.className='teacher-student-card';
+   title.textContent=quiz.themeLabel;
+   meta.className='sub';meta.textContent=quiz.questionCount+' questions · '+(quiz.status==='active'?'En direct':'Terminé');
+   card.appendChild(title);card.appendChild(meta);
+   if(quiz.status==='active'){
+    var button=document.createElement('button');button.type='button';button.className='btn sm grad';button.textContent='Rejoindre le quiz';
+    button.addEventListener('click',function(){window.startClassLiveQuiz(quiz.quizId);});
+    card.appendChild(button);
+   }
+   holder.appendChild(card);
+  });
+ });
+ window.addEventListener('zest-firebase-session-ready',function(){
+  if(isTeacherAccount()){
+   updateTeacherMode();
+   window.setTeacherWorkspaceTab('dashboard');
+  }else updateTeacherMode();
+ });
+
+ var previousSwitchTab=window.switchTab;
+ window.switchTab=function(tabName){
+  var teacher=isTeacherAccount();
+  if(teacher&&!teacherStudentPreview&&tabName!=='teacher-space'&&tabName!=='connexion')tabName='teacher-space';
+  var workspace=teacher&&tabName==='teacher-space';
+  if(workspace){
+   teacherStudentPreview=false;
+   updateTeacherMode();
+   previousSwitchTab.call(this,'accueil');
+   var home=document.getElementById('tab-accueil'),space=document.getElementById('tab-professeur');
+   if(home)home.classList.add('hide');
+   if(space)space.classList.remove('hide');
+   selectPanel(teacherWorkspaceTab);
+   renderWorkspaceHeader();
+   if(teacherWorkspaceTab==='dashboard'||teacherWorkspaceTab==='students')window.refreshTeacherWorkspace(false);
+   else if(teacherWorkspaceTab==='assignments'){
+    var record=activeClass();
+    if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(record&&record.id||'');
+   }
+   return;
+  }
+  var space=document.getElementById('tab-professeur');
+  if(space)space.classList.add('hide');
+  if(tabName==='connexion')teacherStudentPreview=false;
+  updateTeacherMode();
+  return previousSwitchTab.apply(this,arguments);
+ };
+ var previousRenderAll=window.renderAll;
+ if(typeof previousRenderAll==='function'){
+  window.renderAll=function(){
+   var result=previousRenderAll.apply(this,arguments);
+   updateTeacherMode();
+   return result;
+  };
+ }
+ updateTeacherMode();
+ if(isTeacherAccount())window.setTeacherWorkspaceTab('dashboard');
 })();
 </script>
 </body>
