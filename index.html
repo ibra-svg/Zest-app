@@ -1887,7 +1887,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
   <label for="ai-cours-text" class="sub" style="display:block;margin-bottom:6px"><b>Ton texte de cours</b></label>
   <textarea class="inp" id="ai-cours-text" rows="8" placeholder="Colle ici ton cours…" style="resize:vertical"></textarea>
   <p id="ai-cours-feedback" class="msg" role="status" aria-live="polite"></p>
-  <button class="btn grad full" onclick="analyserFeuilleCours(null)">Générer mon quiz magique avec Miya ✨</button>
+  <button class="btn grad full" id="ai-cours-analyze-text" onclick="analyserFeuilleCours(null)">Générer mon quiz magique avec Miya ✨</button>
  </div>
  <div id="ai-cours-quiz" aria-live="polite"></div>
 </section>
@@ -3545,7 +3545,8 @@ function updateYayaGreeting(){
  greeting.textContent='Bonjour'+(firstName?' '+firstName:'')+', comment vas-tu ?'+localWeather;
  greeting.classList.remove('hide');
 }
-renderZestWeather();
+try{renderZestWeather();}
+catch(error){console.error('Impossible d’afficher la scène météo initiale :',error);}
 function renderYayaShop(preserveStatus){
  var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),coinBadge=$('yaya-shop-coins'),user=me(),coins=user?yayaCoinsBalance:0,apples=user?Math.max(0,Number(user.applesCount)||0):0;
  updateYayaEnergyDisplay();
@@ -3761,9 +3762,12 @@ document.addEventListener('mouseleave',function(event){
  if(event.clientY<=0)showAvatarBubble('Tu nous quittes déjà ? Au revoir et à la prochaine !',4000);
 });
 window.addEventListener('load',function(){
- initializeLocalWeather();
- renderHeaderProfile();
- if(!showYayaIntroIfNeeded())showAvatarBubble(getAvatarGreeting(),4000);
+ try{initializeLocalWeather();}
+ catch(error){console.error('Impossible d’initialiser la météo de Bruxelles :',error);}
+ try{renderHeaderProfile();}
+ catch(error){console.error('Impossible d’initialiser le profil de Miya :',error);}
+ try{if(!showYayaIntroIfNeeded())showAvatarBubble(getAvatarGreeting(),4000);}
+ catch(error){console.error('Impossible d’initialiser le message de bienvenue :',error);}
 });
 var YAYA_INTRO_KEY='yaya_intro_seen';
 function showYayaIntroIfNeeded(){
@@ -4500,6 +4504,8 @@ async function analyzeAICoursePhoto(){
  return analyserFeuilleCours(aiCoursImageFile);
 }
 
+var aiCourseAnalysisPending=false;
+
 function fileToBase64(file){
  return new Promise(function(resolve,reject){
   var reader=new FileReader();
@@ -4610,6 +4616,7 @@ async function prepareImageForUpload(file){
 
 async function analyserFeuilleCours(imageFile){
  var input=$('ai-cours-text'),text=input?input.value.trim():'',feedback=$('ai-cours-feedback'),output=$('ai-cours-quiz'),parts=[];
+ if(aiCourseAnalysisPending)return;
  if(!imageFile&&!text){
   if(feedback){feedback.textContent='Ajoute une photo ou colle le texte de ton cours avant de lancer l’analyse.';feedback.className='msg';}
   if(output)output.textContent='';
@@ -4624,9 +4631,15 @@ async function analyserFeuilleCours(imageFile){
   if(feedback){feedback.textContent='Le fichier choisi n’est pas une image prise en charge.';feedback.className='msg';}
   return;
  }
+ aiCourseAnalysisPending=true;
+ var photoButton=$('ai-cours-photo-analyze'),textButton=$('ai-cours-analyze-text');
+ [photoButton,textButton].forEach(function(button){
+  if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
+ });
+ if(output)output.setAttribute('aria-busy','true');
  if(feedback){feedback.textContent='Miya prépare la lecture de ton cours…';feedback.className='msg ok';}
- renderAICourseLoading(output);
  try{
+  renderAICourseLoading(output);
   var systemPrompt='Tu es Miya, la professeure virtuelle de l’application Zest. Ton rôle est d’aider des élèves de l’enseignement secondaire belge (niveau 3e année technique/générale) à apprendre le néerlandais. RÈGLES STRICTES : 1. Analyse l’image ou le texte du cours fourni par l’élève. 2. Identifie les règles de grammaire (ex: rejet du verbe avec omdat, verbes irréguliers) et le vocabulaire clé du document. 3. Génère un quiz sur mesure structuré en 3 modes : RAPIDE (Échauffement) : exactement 3 questions QCM très simples sur le vocabulaire pur ; MOYEN (Entraînement) : exactement 3 phrases à trous pour tester la grammaire et le contexte ; DIFFICILE (Défi) : exactement 2 questions pièges ou de traduction (Français -> Néerlandais) nécessitant de la réflexion. 4. Réponds UNIQUEMENT en JSON valide, sans Markdown ni autre texte, selon exactement cette structure : {"rapide":[{"question":"...","options":["...","...","...","..."],"reponse":"..."}],"moyen":[{"question":"...","options":["...","...","...","..."],"reponse":"..."}],"difficile":[{"question":"...","options":[],"reponse":"..."}]}. Pour les QCM, la réponse doit être identique à l’une des options. Pour les questions difficiles à réponse libre, laisse options vide et fournis reponse comme réponse attendue.';
   if(text)parts.push({text:'Texte du cours fourni par l’élève :\n'+text});
   if(imageFile)parts.push({inlineData:await prepareImageForUpload(imageFile)});
@@ -4673,6 +4686,14 @@ async function analyserFeuilleCours(imageFile){
   console.error('Erreur pendant l’analyse Gemini du cours :',error);
   if(feedback){feedback.textContent='Miya n’a pas pu analyser le cours : '+error.message;feedback.className='msg';}
   if(output)output.textContent='';
+  }finally{
+   aiCourseAnalysisPending=false;
+   [photoButton,textButton].forEach(function(button){
+    if(!button)return;
+    button.removeAttribute('aria-busy');
+    button.disabled=button===photoButton?!(aiCoursImageFile):false;
+   });
+   if(output)output.removeAttribute('aria-busy');
  }
 }
 
