@@ -8956,8 +8956,9 @@ if(trainingTab){
 </div>
 
 <div id="weekly-results-modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="weekly-results-title" aria-describedby="weekly-results-copy">
- <div class="mbox" style="max-width:460px;width:100%">
-  <h2 id="weekly-results-title">Résultats de la semaine</h2>
+ <div class="mbox" style="max-width:460px;width:100%;position:relative">
+  <button class="btn sm" type="button" id="weekly-results-close" aria-label="Fermer les résultats de la semaine" style="position:absolute;top:10px;right:10px;width:40px;height:40px;padding:0;font-size:26px;line-height:1">×</button>
+  <h2 id="weekly-results-title" style="padding-right:44px">Résultats de la semaine</h2>
   <p class="sub" id="weekly-results-copy" style="margin:8px 0 16px;line-height:1.55"></p>
   <p class="msg" id="weekly-results-message" role="status" aria-live="polite"></p>
   <div class="auth-notice-actions">
@@ -9535,6 +9536,12 @@ window.renderFriendCompetition = function(data){
   }
   var pending=data&&data.pending;
   if(pending){
+   var user=window.zestFirebaseUser,uid=user&&user.uid;
+   if(uid){
+    try{
+     if(localStorage.getItem("zest_dismissed_week_"+uid)===pending.weekId){show('weekly-results-modal',false);return;}
+    }catch(error){console.error('[Zest] Lecture des résultats hebdomadaires ignorés :',error);}
+   }
    var copy=$('weekly-results-copy'),button=$('weekly-results-claim');
    if(copy)copy.textContent=pending.reward>0
     ?'Tu as terminé la semaine à la '+(pending.rank===1?'1re':pending.rank+'e')+' place et tu as gagné '+pending.reward+' Pièces.'
@@ -9589,7 +9596,29 @@ if(weeklyClaimButton)weeklyClaimButton.addEventListener('click',async function()
    var result=await window.zestFirebaseClaimWeeklyReward(weeklyClaimButton.dataset.weekId);
    say('weekly-results-message',result.reward>0?'Tes pièces ont été ajoutées à ton compte.':'Les résultats de la semaine ont été enregistrés.',true);
    await window.refreshFriendCompetition();
-  }catch(err){console.error("Erreur résultats semaine:", err);say('weekly-results-message',friendActionError(err));weeklyClaimButton.disabled=false;}
+  }catch(err){
+   console.error("Erreur résultats semaine:", err);
+   dismissWeeklyResultsModal(weeklyClaimButton.dataset.weekId);
+  }
+});
+function dismissWeeklyResultsModal(weekId){
+ var uid=window.zestFirebaseUser&&window.zestFirebaseUser.uid;
+ if(uid&&weekId){
+  try{localStorage.setItem("zest_dismissed_week_"+uid,weekId);}
+  catch(error){console.error('[Zest] Mémorisation de la fermeture des résultats hebdomadaires :',error);}
+ }
+ show('weekly-results-modal',false);
+}
+var weeklyResultsCloseButton=$('weekly-results-close');
+if(weeklyResultsCloseButton)weeklyResultsCloseButton.addEventListener('click',function(){
+ dismissWeeklyResultsModal(weeklyClaimButton&&weeklyClaimButton.dataset.weekId);
+});
+document.addEventListener('keydown',function(event){
+ var modal=$('weekly-results-modal');
+ if(event.key==='Escape'&&modal&&!modal.classList.contains('hide')){
+  event.preventDefault();
+  dismissWeeklyResultsModal(weeklyClaimButton&&weeklyClaimButton.dataset.weekId);
+ }
 });
 
 function updateFriendRoundCountdown(){
@@ -10543,12 +10572,19 @@ setInterval(updateFriendRoundCountdown,60000);
     requireStudentProfile(userSnapshot);
     const publicRef = publicProfileRef(userData.friendCode);
     const ownSnapshot = await getDoc(publicRef);
-    if (!ownSnapshot.exists() || ownSnapshot.data().uid !== user.uid || ownSnapshot.data().weekId !== weekId) {
-      throw new Error("Les résultats de cette semaine ne sont plus disponibles.");
-    }
-    const own = ownSnapshot.data();
     const currentWeek = currentIsoWeekId(new Date());
     if (typeof weekId !== "string" || !/^[0-9]{4}-W[0-9]{2}$/.test(weekId) || weekId === currentWeek) {
+      throw new Error("Les résultats de cette semaine ne sont plus disponibles.");
+    }
+    if (userData.lastClaimedWeek === weekId) throw new Error("Ces résultats ont déjà été récupérés ou ont changé.");
+    const batch = writeBatch(db);
+    if (!ownSnapshot.exists()) {
+      batch.update(userRef, { lastClaimedWeek: weekId });
+      await batch.commit();
+      return { reward: 0, rank: 0, coins: Number(userData.coins) || Number(userData.xpBalance) || 0 };
+    }
+    const own = ownSnapshot.data();
+    if (own.uid !== user.uid || own.weekId !== weekId) {
       throw new Error("Les résultats de cette semaine ne sont plus disponibles.");
     }
     const codes = Array.isArray(userData.friends) ? userData.friends.filter(function (code) { return isFriendCode(code) && code !== userData.friendCode; }).slice(0, 25) : [];
@@ -10559,7 +10595,6 @@ setInterval(updateFriendRoundCountdown,60000);
       }));
     const ranked = competitionRank(entries, user.uid);
     const reward = codes.length >= 2 && own.weeklyXp >= 100 ? weeklyRewardForRank(ranked.rank) : 0;
-    if (userData.lastClaimedWeek === weekId) throw new Error("Ces résultats ont déjà été récupérés ou ont changé.");
     const oldCoins = Number.isSafeInteger(userData.coins) ? userData.coins : Number(userData.xpBalance) || 0;
     if (!Number.isSafeInteger(oldCoins) || oldCoins < 0 || oldCoins + reward > Number.MAX_SAFE_INTEGER) {
       throw new Error("Le solde de Pièces n’est pas valide.");
@@ -10590,7 +10625,6 @@ setInterval(updateFriendRoundCountdown,60000);
       updatedAt: serverTimestamp()
     };
     if (reward > 0) userUpdate.coins = oldCoins + reward;
-    const batch = writeBatch(db);
     batch.update(userRef, userUpdate);
     batch.set(publicRef, {
       uid: user.uid,
