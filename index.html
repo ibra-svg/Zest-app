@@ -9507,6 +9507,10 @@ if(trainingTab){
  };
 
 window.renderFriendCompetition = function(data){
+  if(data&&data.profile&&window.isTeacherRole(data.profile.role)){
+   show('weekly-results-modal',false);
+   return;
+  }
   var displayName=$('friend-self-name'),code=$('friend-self-code'),list=$('friend-leaderboard');
   if(!displayName||!code||!list)return;
   displayName.textContent=data&&data.profile&&data.profile.displayName||'Chargement…';
@@ -9585,7 +9589,7 @@ if(weeklyClaimButton)weeklyClaimButton.addEventListener('click',async function()
    var result=await window.zestFirebaseClaimWeeklyReward(weeklyClaimButton.dataset.weekId);
    say('weekly-results-message',result.reward>0?'Tes pièces ont été ajoutées à ton compte.':'Les résultats de la semaine ont été enregistrés.',true);
    await window.refreshFriendCompetition();
-  }catch(error){say('weekly-results-message',friendActionError(error));console.error('[Zest] Récupération des résultats hebdomadaires :',error);weeklyClaimButton.disabled=false;}
+  }catch(err){console.error("Erreur résultats semaine:", err);say('weekly-results-message',friendActionError(err));weeklyClaimButton.disabled=false;}
 });
 
 function updateFriendRoundCountdown(){
@@ -10401,9 +10405,20 @@ setInterval(updateFriendRoundCountdown,60000);
 
   window.zestFirebaseGetFriendCompetition = async function () {
     const user = await requireVerifiedFirebaseUser();
-    await ensureAnonymousFriendProfile(user);
     let userSnapshot = await getDoc(profileRef(user.uid));
-    let userData = requireStudentProfile(userSnapshot);
+    if (!userSnapshot.exists()) throw new Error("Un profil élève est requis.");
+    let userData = userSnapshot.data();
+    if (window.isTeacherRole(userData.role)) {
+      return {
+        profile: { displayName: String(userData.displayName || ""), friendCode: "", role: userData.role },
+        leaderboard: [],
+        pending: null
+      };
+    }
+    requireStudentProfile(userSnapshot);
+    await ensureAnonymousFriendProfile(user);
+    userSnapshot = await getDoc(profileRef(user.uid));
+    userData = requireStudentProfile(userSnapshot);
     let ownSnapshot = await getDoc(publicProfileRef(userData.friendCode));
     if (!ownSnapshot.exists() || ownSnapshot.data().uid !== user.uid) {
       throw new Error("Ton classement n’est pas encore prêt. Réessaie dans un instant.");
@@ -10443,7 +10458,7 @@ setInterval(updateFriendRoundCountdown,60000);
       };
     }
     return {
-      profile: { displayName: ownDisplayName, friendCode: userData.friendCode },
+      profile: { displayName: ownDisplayName, friendCode: userData.friendCode, role: userData.role },
       leaderboard: leaderboard.map(function (entry) { return { displayName: entry.displayName, friendCode: entry.friendCode, weeklyXp: entry.weeklyXp, isMe: entry.isMe }; }),
       pending: pending
     };
@@ -10522,13 +10537,20 @@ setInterval(updateFriendRoundCountdown,60000);
     const user = await requireVerifiedFirebaseUser();
     const userRef = profileRef(user.uid);
     const userSnapshot = await getDoc(userRef);
-    const userData = requireStudentProfile(userSnapshot);
+    if (!userSnapshot.exists()) throw new Error("Un profil élève est requis.");
+    const userData = userSnapshot.data();
+    if (window.isTeacherRole(userData.role)) throw new Error("Le classement hebdomadaire est réservé aux élèves.");
+    requireStudentProfile(userSnapshot);
     const publicRef = publicProfileRef(userData.friendCode);
     const ownSnapshot = await getDoc(publicRef);
     if (!ownSnapshot.exists() || ownSnapshot.data().uid !== user.uid || ownSnapshot.data().weekId !== weekId) {
       throw new Error("Les résultats de cette semaine ne sont plus disponibles.");
     }
     const own = ownSnapshot.data();
+    const currentWeek = currentIsoWeekId(new Date());
+    if (typeof weekId !== "string" || !/^[0-9]{4}-W[0-9]{2}$/.test(weekId) || weekId === currentWeek) {
+      throw new Error("Les résultats de cette semaine ne sont plus disponibles.");
+    }
     const codes = Array.isArray(userData.friends) ? userData.friends.filter(function (code) { return isFriendCode(code) && code !== userData.friendCode; }).slice(0, 25) : [];
     const friends = await readFriendProfiles(codes);
     const entries = [{ uid: user.uid, pseudo: own.pseudo, weeklyXp: Number(own.weeklyXp) || 0 }]
@@ -10537,34 +10559,50 @@ setInterval(updateFriendRoundCountdown,60000);
       }));
     const ranked = competitionRank(entries, user.uid);
     const reward = codes.length >= 2 && own.weeklyXp >= 100 ? weeklyRewardForRank(ranked.rank) : 0;
-    const currentWeek = currentIsoWeekId(new Date());
-    const result = await runTransaction(db, async function (transaction) {
-      const currentUser = await transaction.get(userRef);
-      const currentPublic = await transaction.get(publicRef);
-      const data = requireStudentProfile(currentUser);
-      const publicData = currentPublic.exists() ? currentPublic.data() : null;
-      if (!publicData || publicData.uid !== user.uid || publicData.weekId !== weekId
-          || data.lastClaimedWeek === weekId || currentWeek === weekId
-          || JSON.stringify(data.friends || []) !== JSON.stringify(userData.friends || [])
-          || publicData.weeklyXp !== own.weeklyXp) {
-        throw new Error("Ces résultats ont déjà été récupérés ou ont changé.");
-      }
-      const oldCoins = Number.isSafeInteger(data.coins) ? data.coins : Number(data.xpBalance) || 0;
-      if (!Number.isSafeInteger(oldCoins) || oldCoins + reward > Number.MAX_SAFE_INTEGER) {
-        throw new Error("Le solde de Pièces n’est pas valide.");
-      }
-      transaction.update(userRef, {
-        coins: oldCoins + reward,
-        lastClaimedWeek: weekId,
-        updatedAt: serverTimestamp()
-      });
-      transaction.update(publicRef, {
-        weeklyXp: 0,
-        weekId: currentWeek,
-        updatedAt: serverTimestamp()
-      });
-      return { reward: reward, rank: ranked.rank, coins: oldCoins + reward };
-    });
+    if (userData.lastClaimedWeek === weekId) throw new Error("Ces résultats ont déjà été récupérés ou ont changé.");
+    const oldCoins = Number.isSafeInteger(userData.coins) ? userData.coins : Number(userData.xpBalance) || 0;
+    if (!Number.isSafeInteger(oldCoins) || oldCoins < 0 || oldCoins + reward > Number.MAX_SAFE_INTEGER) {
+      throw new Error("Le solde de Pièces n’est pas valide.");
+    }
+    const pseudoCandidate = typeof userData.pseudo === "string"
+      ? userData.pseudo.trim().replace(/\s+/g, " ")
+      : "";
+    const pseudo = anonymousPseudoIsValid(pseudoCandidate) ? pseudoCandidate : makeFriendPseudo();
+    const unlockedSkins = Array.isArray(userData.unlockedSkins) ? userData.unlockedSkins : [];
+    const equippedSkin = typeof userData.equippedSkin === "string"
+        && userData.equippedSkin.length <= 40
+        && unlockedSkins.includes(userData.equippedSkin)
+      ? userData.equippedSkin
+      : "";
+    let progress = {};
+    if (typeof userData.progressJson === "string") {
+      try { progress = JSON.parse(userData.progressJson) || {}; } catch (error) { progress = {}; }
+    }
+    const streak = Number.isSafeInteger(userData.loginStreak) && userData.loginStreak >= 0
+      ? userData.loginStreak
+      : Number.isSafeInteger(progress.loginStreak) && progress.loginStreak >= 0
+        ? progress.loginStreak
+        : Number.isSafeInteger(own.streak) && own.streak >= 0 ? own.streak : 0;
+    const userUpdate = {
+      lastClaimedWeek: weekId,
+      pseudo: pseudo,
+      equippedSkin: equippedSkin,
+      updatedAt: serverTimestamp()
+    };
+    if (reward > 0) userUpdate.coins = oldCoins + reward;
+    const batch = writeBatch(db);
+    batch.update(userRef, userUpdate);
+    batch.set(publicRef, {
+      uid: user.uid,
+      pseudo: pseudo,
+      avatar: String(equippedSkin || userData.avatar || "🦊").slice(0, 40),
+      weeklyXp: 0,
+      weekId: currentWeek,
+      streak: streak,
+      updatedAt: serverTimestamp()
+    }, { merge: false });
+    await batch.commit();
+    const result = { reward: reward, rank: ranked.rank, coins: oldCoins + reward };
     if (window.zestPathRewards && typeof window.zestPathRewards.syncPending === "function") {
       window.zestPathRewards.syncPending();
     }
