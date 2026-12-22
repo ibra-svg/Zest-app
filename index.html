@@ -137,6 +137,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .nav:hover{background:var(--bd)}
 .nav.on{background:var(--accent);color:#fff}
 main{position:relative;z-index:1;flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,24px) 16px}
+body.auth-tab-active main{z-index:2}
 footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top:1px solid var(--bd);background:var(--card)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:clamp(12px,3.5vw,20px);box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:20px}
 .tab:not(.hide){animation:tabFadeIn .3s ease both}
@@ -154,12 +155,15 @@ h2{margin:6px 0;font-size:clamp(1.25rem,5vw,1.75rem)}h3{margin:6px 0}
 .inp::placeholder,input::placeholder,textarea::placeholder{color:var(--sub);opacity:.85}
 .custom-select{position:relative;display:inline-block;width:min(100%,520px);min-width:180px;z-index:5}
 .custom-select.is-open{z-index:25}
+#tab-connexion .custom-select{display:block;width:100%;min-width:0}
 .custom-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;margin:0;padding:11px 16px;border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.06);color:var(--txt);font-size:14px;font-weight:700;text-align:left;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
 .custom-select-trigger:hover,.custom-select.is-open .custom-select-trigger{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent),0 6px 18px rgba(0,0,0,.1)}
 .custom-select-trigger:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
 .custom-select-chevron{flex:0 0 auto;color:var(--sub);transition:transform .2s ease}
-.custom-select.is-open .custom-select-chevron{transform:rotate(180deg)}
+.custom-select.is-open.opens-up .custom-select-chevron{transform:rotate(180deg)}
 .custom-select-options{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:30;display:none;max-height:min(320px,55vh);margin:0;padding:7px;overflow:auto;list-style:none;border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.custom-select.opens-up .custom-select-options{top:auto;bottom:calc(100% + 8px)}
+#tab-connexion .custom-select-options{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 .custom-select-options{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sub) 55%,transparent) transparent}
 .custom-select-options::-webkit-scrollbar{width:8px}
 .custom-select-options::-webkit-scrollbar-track{background:transparent}
@@ -226,12 +230,16 @@ td{padding:12px;border-top:1px solid var(--bd)}
 .vocab-term-fr{display:block;margin-top:4px;color:var(--sub);font-size:13px;font-style:italic}
 .vocab-example-nl{display:block;margin-top:8px;color:var(--txt);font-size:13px}
 .vocab-example-fr{display:block;margin-top:4px;color:var(--sub);font-size:12px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-h{text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
-.cal-c{min-height:72px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px;font-size:12px}
+.cal-c{min-width:0;min-height:72px;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px;font-size:12px}
+.cal-c.is-adjacent{background:color-mix(in srgb,var(--card) 68%,var(--box));color:var(--sub)}
 .cal-c.has{border-color:var(--accent)}
-.cal-e{display:block;width:100%;margin-top:3px;border:0;border-radius:8px;color:#fff;font-size:14px;cursor:pointer;padding:2px}
-.cal-e small{font-size:10px}
+.cal-e{display:block;width:100%;min-height:22px;margin-top:3px;overflow:hidden;border:0;border-radius:8px;color:#fff;font-size:14px;line-height:1.2;cursor:pointer;padding:2px}
+.cal-e small{display:none}
+.culture-filter-hint{margin:8px 2px 0;font-size:13px;line-height:1.45}
+.culture-event-tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.culture-context{margin:12px 0;padding:11px 13px;border-left:3px solid var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 8%,var(--card));line-height:1.5}
 .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(2,6,23,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .mbox{background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--txt);border-radius:16px;padding:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
 .success-confetti{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:none}
@@ -1350,7 +1358,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    splash.parentNode.removeChild(splash);return;
   }
   window.sessionStorage.setItem('zest_splash_seen','1');
- }catch(error){console.warn('Le splash screen ne peut pas mémoriser son affichage pour cet onglet.',error);}
+ }catch(error){console.warn("[Zest] " + 'Le splash screen ne peut pas mémoriser son affichage pour cet onglet.' + " : " + ((error && error.code) || "unknown"));}
  prepareSplash(splash);
 })();
 </script>
@@ -1912,6 +1920,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <div class="cats" id="cc" style="margin:0"></div>
    <div><button class="cat on" id="cv-tl" onclick="setCV('tl')">📜 Timeline</button> <button class="cat" id="cv-cal" onclick="setCV('cal')">📅 Calendrier</button></div>
   </div>
+  <p class="sub culture-filter-hint" id="culture-filter-hint" aria-live="polite"></p>
  </div>
  <div id="cul-body"></div>
 </section>
@@ -2587,11 +2596,23 @@ function closeCustomSelect(component,returnFocus){
  if(trigger)trigger.setAttribute('aria-expanded','false');
  if(returnFocus&&trigger)trigger.focus();
 }
+function positionSignupYearSelect(component){
+ if(!component||component.dataset.forSelect!=='signup-class-year')return;
+ var trigger=component.querySelector('.custom-select-trigger'),list=component.querySelector('.custom-select-options');
+ if(!trigger||!list)return;
+ var viewportHeight=window.visualViewport?window.visualViewport.height:window.innerHeight;
+ var bounds=trigger.getBoundingClientRect(),maxHeight=Math.min(320,viewportHeight*.55,list.scrollHeight||320);
+ var spaceAbove=Math.max(0,bounds.top-12),spaceBelow=Math.max(0,viewportHeight-bounds.bottom-12);
+ var opensUp=spaceBelow<maxHeight&&spaceAbove>spaceBelow;
+ component.classList.toggle('opens-up',opensUp);
+ list.style.maxHeight=Math.max(0,Math.min(maxHeight,(opensUp?spaceAbove:spaceBelow)-8))+'px';
+}
 function openCustomSelect(component,focusSelected){
  document.querySelectorAll('.custom-select.is-open').forEach(function(open){if(open!==component)closeCustomSelect(open,false);});
  component.classList.add('is-open');
  var trigger=component.querySelector('.custom-select-trigger'),list=component.querySelector('.custom-select-options');
  if(trigger)trigger.setAttribute('aria-expanded','true');
+ positionSignupYearSelect(component);
  if(focusSelected&&list){
   var selected=list.querySelector('[aria-selected=true]:not([aria-disabled=true])')||list.querySelector('[role=option]:not([aria-disabled=true])');
   if(selected)selected.focus();
@@ -2714,7 +2735,7 @@ function triggerSuccessAnimation(){
  clearTimeout(successAnimationTimer);
  successAnimationTimer=setTimeout(function(){if(run===successAnimationRun)overlay.textContent='';},3200);
  if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'){
-  try{navigator.vibrate([50]);}catch(error){console.warn('La vibration de réussite n’est pas disponible :',error);}
+  try{navigator.vibrate([50]);}catch(error){console.warn("[Zest] " + 'La vibration de réussite n’est pas disponible :' + " : " + ((error && error.code) || "unknown"));}
  }
 }
 window.triggerSuccessAnimation=triggerSuccessAnimation;
@@ -2778,7 +2799,7 @@ function openWelcomeOnboarding(){
 function maybeStartWelcomeOnboardingIfNeeded(){
  if(!window.stu||!window.zestFirebaseUser||welcomeOnboardingOpen||welcomeTourActive)return;
  try{if(localStorage.getItem('zest_onboarding_done')==='true')return;}
- catch(error){console.warn('Le parcours de bienvenue ne peut pas lire les préférences locales :',error);}
+ catch(error){console.warn("[Zest] " + 'Le parcours de bienvenue ne peut pas lire les préférences locales :' + " : " + ((error && error.code) || "unknown"));}
  window.setTimeout(function(){
   if(window.stu&&window.zestFirebaseUser&&!welcomeOnboardingOpen&&!welcomeTourActive)openWelcomeOnboarding();
  },250);
@@ -2789,7 +2810,7 @@ function restartWelcomeOnboarding(){
   return;
  }
  try{localStorage.setItem('zest_onboarding_done','false');}
- catch(error){console.error('Impossible de réinitialiser le guide de bienvenue :',error);say('welcome-guide-restart-status','Le guide n’a pas pu être relancé. Réessaie.',false);return;}
+ catch(error){console.error("[Zest] " + 'Impossible de réinitialiser le guide de bienvenue :' + " : " + ((error && error.code) || "unknown"));say('welcome-guide-restart-status','Le guide n’a pas pu être relancé. Réessaie.',false);return;}
  welcomeTourActive=false;
  var tour=$('welcome-tour-overlay');if(tour)tour.classList.add('hide');
  welcomeOnboardingOpen=false;
@@ -2810,7 +2831,7 @@ function continueWelcomeOnboarding(){
   localStorage.setItem('zest_onboarding_level',welcomeOnboardingLevel);
   localStorage.setItem('zest_onboarding_done','true');
  }catch(error){
-  console.error('Impossible d’enregistrer le parcours de bienvenue :',error);
+  console.error("[Zest] " + 'Impossible d’enregistrer le parcours de bienvenue :' + " : " + ((error && error.code) || "unknown"));
   say('welcome-onboarding-status','Tes choix n’ont pas pu être enregistrés. Réessaie.',false);
   return;
  }
@@ -2993,7 +3014,7 @@ function saveMe(fn){
  if(earnedXp>0&&!suppressAutoXpSync&&window.zestFirebaseUser){
   if(typeof window.zestFirebaseRecordExerciseXp==='function'){
    window.zestFirebaseRecordExerciseXp(earnedXp).catch(function(error){
-    console.error('[Zest] Synchronisation des XP hebdomadaires :',error);
+    console.error("[Zest] " + '[Zest] Synchronisation des XP hebdomadaires :' + " : " + ((error && error.code) || "unknown"));
     if(error&&error.code==='failed-precondition')say('friend-action-message','Prends le temps de bien terminer ton exercice avant de valider de nouveaux points.');
    });
   }else console.warn('[Zest] Le service de classement hebdomadaire n’est pas encore prêt.');
@@ -3198,14 +3219,14 @@ async function generateMistakeAnalysis(){
   var requestBody=JSON.stringify({systemInstruction:{parts:[{text:'Tu es un assistant pédagogique spécialisé en néerlandais pour des élèves du secondaire belge. À partir des erreurs réelles fournies, formule un diagnostic concis, explique les règles, puis propose un plan en 2 ou 3 étapes avec 3 exercices courts et leurs corrigés. N’invente pas de faits sur l’élève et réponds en français.'}]},contents:[{role:'user',parts:[{text:'Analyse ces erreurs de l’élève et propose une remédiation personnalisée :\n'+JSON.stringify(summary)}]}],generationConfig:{temperature:0.35}});
   var headers=await geminiProxyHeaders(),response;
   try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});}
-  catch(networkError){console.error('Le proxy d’analyse des erreurs est injoignable :',networkError);throw new Error('Impossible d’analyser tes erreurs. Vérifie ta connexion et réessaie.');}
+  catch(networkError){console.error("[Zest] " + 'Le proxy d’analyse des erreurs est injoignable :' + " : " + ((networkError && networkError.code) || "unknown"));throw new Error('Impossible d’analyser tes erreurs. Vérifie ta connexion et réessaie.');}
   var result=await readGeminiProxyResponse(response);
   if(!response.ok)throw createGeminiProxyError(response,result);
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
   if(!text)throw new Error('Miya n’a pas pu analyser tes erreurs. Réessaie dans quelques instants.');
   if(feedback){feedback.textContent=text;feedback.className='msg ok';feedback.dataset.pending='';}
  }catch(error){
-  console.error('Échec de l’analyse IA des erreurs :',error);
+  console.error("[Zest] " + 'Échec de l’analyse IA des erreurs :' + " : " + ((error && error.code) || "unknown"));
   var message='Miya n’a pas pu terminer l’analyse : '+error.message;
   if(feedback){feedback.textContent=message;feedback.className='msg';feedback.dataset.pending='';}
   alert(message);
@@ -3354,15 +3375,15 @@ var yayaWeatherMessagePool=[],yayaWeatherMessageIndex=-1,yayaWeatherMessageSigna
 var brusselsWeather={word:'',emoji:'🌤️',temperature:null,kind:'cloudy',timeOfDay:'day',windSpeed:0,windDirection:0,precipitation:0};
 function readWeatherStorage(key){
  try{return localStorage.getItem(key);}
- catch(error){console.warn('Impossible de lire les préférences météo locales.',error);return null;}
+ catch(error){console.warn("[Zest] " + 'Impossible de lire les préférences météo locales.' + " : " + ((error && error.code) || "unknown"));return null;}
 }
 function writeWeatherStorage(key,value){
  try{localStorage.setItem(key,value);return true;}
- catch(error){console.warn('Impossible d’enregistrer les préférences météo locales.',error);return false;}
+ catch(error){console.warn("[Zest] " + 'Impossible d’enregistrer les préférences météo locales.' + " : " + ((error && error.code) || "unknown"));return false;}
 }
 function removeWeatherStorage(key){
  try{localStorage.removeItem(key);return true;}
- catch(error){console.warn('Impossible de supprimer les données météo locales.',error);return false;}
+ catch(error){console.warn("[Zest] " + 'Impossible de supprimer les données météo locales.' + " : " + ((error && error.code) || "unknown"));return false;}
 }
 function weatherWordInFrench(kind){
  var labels={sunny:'Ensoleillé',cloudy:'Nuageux',rainy:'Pluvieux',stormy:'Orageux',snowy:'Neige',foggy:'Brumeux'};
@@ -3703,7 +3724,7 @@ async function loadLocalWeather(latitude,longitude,requestVersion){
  }catch(error){
   if(requestVersion!==weatherRequestVersion)return;
   weatherRequestPending=false;
-  console.error('Impossible de récupérer la météo de Bruxelles pour Miya :',error);
+  console.error("[Zest] " + 'Impossible de récupérer la météo de Bruxelles pour Miya :' + " : " + ((error && error.code) || "unknown"));
   brusselsWeather={word:'',emoji:'🌤️',temperature:null,kind:'cloudy',timeOfDay:'day',windSpeed:0,windDirection:0,precipitation:0};
   renderZestWeather();
   renderHeaderProfile();
@@ -3729,7 +3750,7 @@ function updateYayaGreeting(){
  greeting.classList.remove('hide');
 }
 try{renderZestWeather();}
-catch(error){console.error('Impossible d’afficher la scène météo initiale :',error);}
+catch(error){console.error("[Zest] " + 'Impossible d’afficher la scène météo initiale :' + " : " + ((error && error.code) || "unknown"));}
 function renderYayaShop(preserveStatus){
  var holder=$('yaya-shop-items'),balance=$('yaya-shop-balance'),status=$('yaya-shop-status'),coinBadge=$('yaya-shop-coins'),user=me(),coins=user?yayaCoinsBalance:0,apples=user?Math.max(0,Number(user.applesCount)||0):0;
  updateYayaEnergyDisplay();
@@ -3800,7 +3821,7 @@ function openYayaShop(){
  setYayaShopTab(yayaShopTab);
  if(window.zestFirebaseUser&&window.zestFirebaseGetYayaState){
   window.zestFirebaseGetYayaState().then(applyYayaProfileState).then(function(){renderYayaShop(true);}).catch(function(error){
-   console.error('Impossible de charger le solde de Pièces de Miya :',error);
+   console.error("[Zest] " + 'Impossible de charger le solde de Pièces de Miya :' + " : " + ((error && error.code) || "unknown"));
    var status=$('yaya-shop-status');if(status)status.textContent='Impossible d’actualiser ton solde. Vérifie ta connexion puis réessaie.';
   });
  }
@@ -3820,7 +3841,7 @@ async function buyYayaApple(){
   applyYayaProfileState(result);
   if(status)status.textContent='Une pomme a été ajoutée à ta réserve.';
  }catch(error){
-  console.error('Achat d’une pomme de réserve refusé :',error);
+  console.error("[Zest] " + 'Achat d’une pomme de réserve refusé :' + " : " + ((error && error.code) || "unknown"));
   if(status)status.textContent='La pomme n’a pas pu être achetée. Vérifie ton solde et réessaie.';
  }finally{yayaAppleActionPending=false;renderYayaShop(true);}
 }
@@ -3839,7 +3860,7 @@ async function giveYayaApple(){
   showYayaEnergyMessage('Miam, une pomme ! Merci beaucoup !',5000);
   if(status)status.textContent='Miya te remercie : +'+(result.energyGained||0)+' énergie et beaucoup de joie !';
  }catch(error){
-  console.error('Impossible de donner une pomme à Miya :',error);
+  console.error("[Zest] " + 'Impossible de donner une pomme à Miya :' + " : " + ((error && error.code) || "unknown"));
   if(status)status.textContent='La pomme n’a pas pu être donnée. Vérifie ta connexion puis réessaie.';
  }finally{yayaAppleActionPending=false;renderYayaShop(true);}
 }
@@ -3863,7 +3884,7 @@ async function buyYayaFood(itemId){
   animateYayaMeal(item);
   if(status)status.textContent='Miam ! Miya a repris '+result.energyGained+' énergie. Achat : '+item.name+' ('+item.cost+' Pièces).';
  }catch(error){
-  console.error('Achat de nourriture pour Miya refusé :',error);
+  console.error("[Zest] " + 'Achat de nourriture pour Miya refusé :' + " : " + ((error && error.code) || "unknown"));
   if(status)status.textContent=error&&error.code==='failed-precondition'?'Achat impossible : vérifie ton solde de Pièces et l’énergie de Miya.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis actualise le solde avant de réessayer.';
  }finally{
   yayaFoodPurchasePending=false;
@@ -3946,17 +3967,17 @@ document.addEventListener('mouseleave',function(event){
 });
 window.addEventListener('load',function(){
  try{initializeLocalWeather();}
- catch(error){console.error('Impossible d’initialiser la météo de Bruxelles :',error);}
+ catch(error){console.error("[Zest] " + 'Impossible d’initialiser la météo de Bruxelles :' + " : " + ((error && error.code) || "unknown"));}
  try{renderHeaderProfile();}
- catch(error){console.error('Impossible d’initialiser le profil de Miya :',error);}
+ catch(error){console.error("[Zest] " + 'Impossible d’initialiser le profil de Miya :' + " : " + ((error && error.code) || "unknown"));}
  try{if(!showYayaIntroIfNeeded())showAvatarBubble(getAvatarGreeting(),4000);}
- catch(error){console.error('Impossible d’initialiser le message de bienvenue :',error);}
+ catch(error){console.error("[Zest] " + 'Impossible d’initialiser le message de bienvenue :' + " : " + ((error && error.code) || "unknown"));}
 });
 var YAYA_INTRO_KEY='yaya_intro_seen';
 function showYayaIntroIfNeeded(){
  var modal=$('yaya-intro-modal');if(!modal)return false;
  try{if(localStorage.getItem(YAYA_INTRO_KEY)==='true')return false;}
- catch(error){console.error('Impossible de vérifier la première visite de Miya :',error);}
+ catch(error){console.error("[Zest] " + 'Impossible de vérifier la première visite de Miya :' + " : " + ((error && error.code) || "unknown"));}
  modal.classList.remove('hide');
  return true;
 }
@@ -4026,7 +4047,7 @@ function applyThemeMode(theme,persist){
  if(themeColor)themeColor.setAttribute('content',theme==='sombre'?'#020617':theme==='clair'?'#ffffff':'#fffaf0');
  if(persist!==false){
   try{localStorage.setItem('zest_theme',theme);}
-  catch(error){console.error('Impossible de sauvegarder le thème Zest :',error);alert('Le thème est appliqué, mais sa sauvegarde locale a échoué. Vérifie les réglages de stockage du navigateur.');}
+  catch(error){console.error("[Zest] " + 'Impossible de sauvegarder le thème Zest :' + " : " + ((error && error.code) || "unknown"));alert('Le thème est appliqué, mais sa sauvegarde locale a échoué. Vérifie les réglages de stockage du navigateur.');}
  }
  updateThemeButtons(theme);
 }
@@ -4052,7 +4073,7 @@ function playUISound(){
   gain.gain.setValueAtTime(.035,context.currentTime);gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+.065);
   oscillator.connect(gain);gain.connect(context.destination);oscillator.start();oscillator.stop(context.currentTime+.07);
   oscillator.onended=function(){context.close();};
- }catch(error){console.warn('Le son d’interface n’est pas disponible :',error);}
+ }catch(error){console.warn("[Zest] " + 'Le son d’interface n’est pas disponible :' + " : " + ((error && error.code) || "unknown"));}
 }
 document.addEventListener('click',function(event){
  var button=event.target.closest('button');
@@ -4309,7 +4330,7 @@ function finishZestLevelTest(){
    status.textContent='Niveau conseillé : '+label+'. Il sera indiqué dans tes choix de difficulté sur cet appareil.';
    status.className='msg ok';
   }catch(error){
-   console.error('Impossible d’enregistrer le niveau conseillé :',error);
+   console.error("[Zest] " + 'Impossible d’enregistrer le niveau conseillé :' + " : " + ((error && error.code) || "unknown"));
    status.textContent='Ton résultat est prêt, mais le niveau conseillé n’a pas pu être enregistré sur cet appareil.';
    status.className='msg';
   }
@@ -4322,7 +4343,7 @@ function getZestRecommendedDifficulty(){
   var difficulty=localStorage.getItem('zest_recommended_difficulty');
   return ['facile','moyen','difficile'].indexOf(difficulty)>=0?difficulty:'';
  }catch(error){
-  console.error('Impossible de lire le niveau conseillé :',error);
+  console.error("[Zest] " + 'Impossible de lire le niveau conseillé :' + " : " + ((error && error.code) || "unknown"));
   return '';
  }
 }
@@ -4350,6 +4371,7 @@ if(zestGuideModal){
 function switchTab(t){
  try {
     document.body.classList.toggle('yaya-home',t==='accueil');
+    document.body.classList.toggle('auth-tab-active',t==='connexion');
     if(t!=='cours-gram')$('tab-cours-gram').classList.remove('grammar-immersive');
     if(t!=='flash'&&typeof stopFlashcardAudio==='function')stopFlashcardAudio();
     setMobileNavOpen(false);
@@ -4378,7 +4400,7 @@ function switchTab(t){
     renderAll();
     if(t==='ma-classe'&&typeof window.refreshClassroom==='function')window.refreshClassroom(true);
   } catch(e) {
-    console.error("Erreur switchTab:", e);
+    console.error("[Zest] " + "Erreur switchTab:" + " : " + ((e && e.code) || "unknown"));
   }
 }
 function closeMoreNav(){
@@ -4585,7 +4607,7 @@ function startCustomGrammarQuiz(){
    hintButton.disabled=true;
    try{await spendYayaEnergy(hintCost,'grammarHint');}
    catch(error){
-    console.error('Dépense d’énergie pour un indice refusée :',error);
+    console.error("[Zest] " + 'Dépense d’énergie pour un indice refusée :' + " : " + ((error && error.code) || "unknown"));
     hintFeedback.textContent='Impossible de confirmer la dépense d’énergie. Réessaie après avoir actualisé Miya.';
     hintButton.disabled=false;return;
    }
@@ -4861,12 +4883,12 @@ async function analyserFeuilleCours(imageFile){
   try{
    response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});
   }catch(networkError){
-   console.error('Le proxy d’analyse est injoignable :',networkError);
+   console.error("[Zest] " + 'Le proxy d’analyse est injoignable :' + " : " + ((networkError && networkError.code) || "unknown"));
    throw new Error('Impossible de lancer l’analyse. Vérifie ta connexion et réessaie.');
   }
   var result=await readGeminiProxyResponse(response);
   if(!response.ok){
-   console.error('Réponse d’erreur du proxy d’analyse (HTTP '+response.status+') :',result);
+   console.error("[Zest] réponse du proxy d’analyse : " + ((result && result.code) || "unknown"));
    throw createGeminiProxyError(response,result);
   }
   if(!result)throw new Error('Miya n’a pas pu lire ton cours. Réessaie dans quelques instants.');
@@ -4891,7 +4913,7 @@ async function analyserFeuilleCours(imageFile){
   if(feedback){feedback.textContent='Miya a préparé tes trois niveaux de quiz. Choisis par quoi commencer !';feedback.className='msg ok';}
   renderAICourseModes(modes);
  }catch(error){
-  console.error('Erreur pendant l’analyse Gemini du cours :',error);
+  console.error("[Zest] " + 'Erreur pendant l’analyse Gemini du cours :' + " : " + ((error && error.code) || "unknown"));
   if(feedback){feedback.textContent='Miya n’a pas pu analyser le cours : '+error.message;feedback.className='msg';}
   if(output)output.textContent='';
   }finally{
@@ -5029,7 +5051,7 @@ function reportAICourseQuestion(){
 }
 function vibrateQuizResult(correct){
  if(!navigator||typeof navigator.vibrate!=='function')return;
- try{navigator.vibrate(correct?[35]:[45,55,45]);}catch(error){console.warn('La vibration n’est pas disponible :',error);}
+ try{navigator.vibrate(correct?[35]:[45,55,45]);}catch(error){console.warn("[Zest] " + 'La vibration n’est pas disponible :' + " : " + ((error && error.code) || "unknown"));}
 }
 
 function answerAICourseQuestion(answer){
@@ -5179,7 +5201,7 @@ async function purchaseStudentSkin(skinId){
   statusMessage='Avatar acheté avec '+item.p+' Pièces. Il est maintenant équipé !';
   statusSuccess=true;
  }catch(error){
-  console.error('Achat de l’avatar refusé :',error);
+  console.error("[Zest] " + 'Achat de l’avatar refusé :' + " : " + ((error && error.code) || "unknown"));
   statusMessage=error&&error.code==='failed-precondition'?'Achat impossible : vérifie ton solde de Pièces.':'L’achat n’a pas pu être confirmé. Vérifie ta connexion puis réessaie.';
  }finally{
   yayaSkinPurchasePending=false;
@@ -5245,13 +5267,13 @@ function publishAnnouncement(inputId){
  if(!text)return alert('Écris une annonce avant de l’épingler.');
  var announcement={text:text.slice(0,240),by:dir?'Direction':'Classe '+tch,updatedAt:Date.now()};
  try{localStorage.setItem('zest-class-announcement',JSON.stringify(announcement));if(localStorage.getItem('zest-class-announcement')!==JSON.stringify(announcement))throw new Error('La sauvegarde locale n’a pas été confirmée.');}
- catch(error){console.error('Impossible de sauvegarder l’annonce :',error);alert('L’annonce n’a pas pu être enregistrée sur cet appareil.');return;}
+ catch(error){console.error("[Zest] " + 'Impossible de sauvegarder l’annonce :' + " : " + ((error && error.code) || "unknown"));alert('L’annonce n’a pas pu être enregistrée sur cet appareil.');return;}
  renderAnnouncement();
 }
 function removeAnnouncement(){
  if(!(dir||(tch&&tch!=='ADMIN')))return;
  try{localStorage.removeItem('zest-class-announcement');if(localStorage.getItem('zest-class-announcement')!==null)throw new Error('La suppression locale n’a pas été confirmée.');}
- catch(error){console.error('Impossible de retirer l’annonce :',error);alert('L’annonce n’a pas pu être retirée de cet appareil.');return;}
+ catch(error){console.error("[Zest] " + 'Impossible de retirer l’annonce :' + " : " + ((error && error.code) || "unknown"));alert('L’annonce n’a pas pu être retirée de cet appareil.');return;}
  ['teacher-announcement-input','direction-announcement-input'].forEach(function(id){var input=$(id);if(input)input.value='';});
  renderAnnouncement();
 }
@@ -5432,7 +5454,7 @@ function renderAll(){
     if (dir) renderDirection();
     if(typeof renderClassroom==='function')renderClassroom();
   } catch(e) {
-    console.error("Erreur renderAll:", e);
+    console.error("[Zest] " + "Erreur renderAll:" + " : " + ((e && e.code) || "unknown"));
   }
 }
 
@@ -5498,7 +5520,7 @@ function syncTeacherClass(classRecord){
   if(typeof window.refreshTeacherWorkspace==='function')window.refreshTeacherWorkspace(true);
   return true;
  }).catch(function(error){
-  console.error('[Zest] Synchronisation de la classe :',error);
+  console.error("[Zest] " + '[Zest] Synchronisation de la classe :' + " : " + ((error && error.code) || "unknown"));
   say('teacher-class-msg','Classe conservée sur cet appareil, mais la sauvegarde en ligne a échoué. Vérifie ta connexion puis réessaie.',false);
   renderTeacherSchoolTree();
   if(typeof window.refreshTeacherWorkspace==='function')window.refreshTeacherWorkspace(true);
@@ -5597,7 +5619,7 @@ async function deleteTeacherClass(classId){
   say('teacher-class-msg','Classe supprimée.',true);
   renderTeacher();
  }catch(error){
-  console.error('[Zest] Suppression de classe :',error);
+  console.error("[Zest] " + '[Zest] Suppression de classe :' + " : " + ((error && error.code) || "unknown"));
   say('teacher-class-msg','La classe n’a pas été supprimée. Vérifie ta connexion puis réessaie.',false);
  }
 }
@@ -5637,7 +5659,7 @@ async function copyTeacherClassCode(classId){
   else{prompt('Copie ce code de classe :',record.code);return;}
   say('teacher-class-msg','Code '+record.code+' copié.',true);
  }catch(error){
-  console.warn('[Zest] Copie du code de classe :',error);
+  console.warn("[Zest] " + '[Zest] Copie du code de classe :' + " : " + ((error && error.code) || "unknown"));
   prompt('Copie ce code de classe :',record.code);
  }
 }
@@ -5726,7 +5748,7 @@ function loadTeacherStudents(classId){
   teacherRosterCache[classId]={students:students,loadedAt:Date.now()};
   if(teacherSchoolNav.classId===classId)renderTeacherStudents(classId);
  }).catch(function(error){
-  console.error('[Zest] Lecture du roster :',error);
+  console.error("[Zest] " + '[Zest] Lecture du roster :' + " : " + ((error && error.code) || "unknown"));
   say('teacher-class-msg','Impossible de charger la liste des élèves. Vérifie ta connexion puis réessaie.',false);
  });
 }
@@ -5747,7 +5769,7 @@ window.joinStudentClass=async function(){
   if(typeof window.refreshClassroom==='function')await window.refreshClassroom(true);
   if(typeof window.refreshClassLiveQuizRealtime==='function')window.refreshClassLiveQuizRealtime();
  }catch(error){
-  console.error('[Zest] Rattachement à une classe :',error);
+  console.error("[Zest] " + '[Zest] Rattachement à une classe :' + " : " + ((error && error.code) || "unknown"));
   say(message,'Impossible de rejoindre la classe. Vérifie le code et ta connexion puis réessaie.',false);
  }finally{
   if(button)button.disabled=false;
@@ -5921,7 +5943,7 @@ window.refreshClassroom=async function(force){
     classroomAssignments=[];updateClassNavBadges(0);
    }
   }catch(error){
-   console.error('[Zest] Chargement de Ma Classe :',error);
+   console.error("[Zest] " + '[Zest] Chargement de Ma Classe :' + " : " + ((error && error.code) || "unknown"));
    if(stu)say('student-class-msg','Les révisions de ta classe n’ont pas pu être chargées. Vérifie ta connexion puis réessaie.',false);
    if(tch)say('classroom-teacher-message','Les informations de cette classe n’ont pas pu être chargées. Vérifie ta connexion puis réessaie.',false);
   }finally{classroomRefreshPromise=null;}
@@ -5933,7 +5955,7 @@ window.selectClassroomTeacherClass=function(classId){
  renderTeacherClassroom();
  if(typeof window.refreshClassLiveQuizRealtime==='function')window.refreshClassLiveQuizRealtime();
  loadTeacherClassroomData(classroomTeacherSelection).catch(function(error){
-  console.error('[Zest] Chargement des devoirs de classe :',error);
+  console.error("[Zest] " + '[Zest] Chargement des devoirs de classe :' + " : " + ((error && error.code) || "unknown"));
   say('classroom-teacher-message','Cette classe n’a pas pu être chargée. Réessaie.',false);
  });
 };
@@ -5970,7 +5992,7 @@ function createClassAssignmentModal(type,targetId,label){
    await window.refreshClassroom(true);
    say('classroom-teacher-message','Révision publiée dans la classe.',true);
   }catch(error){
-   console.error('[Zest] Publication d’une révision :',error);
+   console.error("[Zest] " + '[Zest] Publication d’une révision :' + " : " + ((error && error.code) || "unknown"));
    say('class-assignment-msg','La révision n’a pas pu être publiée. Vérifie la classe et réessaie.',false);
    publish.disabled=false;
   }
@@ -5987,7 +6009,7 @@ async function deleteClassroomAssignment(classId,assignmentId){
   await window.zestFirebaseDeleteClassAssignment(classId,assignmentId);
   await window.selectClassroomTeacherClass(classId);
  }catch(error){
-  console.error('[Zest] Suppression d’une révision :',error);
+  console.error("[Zest] " + '[Zest] Suppression d’une révision :' + " : " + ((error && error.code) || "unknown"));
   say('classroom-teacher-message','La révision n’a pas pu être supprimée. Réessaie.',false);
  }
 }
@@ -6356,7 +6378,7 @@ async function endQuiz(){
    applyYayaProfileState(award);
    if(saveStatus)saveStatus.textContent='✅ Tes XP et tes Pièces ont été ajoutés à ton compte.';
   }catch(error){
-   console.error('Échec de l’ajout des Pièces de la session :',error);
+   console.error("[Zest] " + 'Échec de l’ajout des Pièces de la session :' + " : " + ((error && error.code) || "unknown"));
    if(saveStatus)saveStatus.textContent=(error&&error.code==='failed-precondition')
      ? 'Prends le temps de bien terminer ton exercice avant de valider de nouveaux points.'
      : 'Le gain de Pièces n’a pas pu être confirmé. Tu pourras réessayer après avoir laissé passer quelques instants.';
@@ -6394,7 +6416,7 @@ function shareQuizResult(){
   if(feedback)feedback.textContent='Image téléchargée ! Tu peux l’envoyer à tes camarades.';
  }).catch(function(error){
   if(error&&error.name==='AbortError')return;
-  console.error('Erreur de partage de la carte de réussite :',error);
+  console.error("[Zest] " + 'Erreur de partage de la carte de réussite :' + " : " + ((error && error.code) || "unknown"));
   if(feedback)feedback.textContent='Impossible de créer ou partager la carte de réussite sur cet appareil.';
  });
 }
@@ -6412,7 +6434,7 @@ function readFriendChallenge(){
   var info=$('live-info');if(info)info.textContent='Défi entre amis '+friendChallengeCode+' prêt ! Lance la partie pour tenter de battre le score de ton camarade.';
   return questions;
  }catch(error){
-  console.error('Le lien de défi reçu est invalide :',error);
+  console.error("[Zest] " + 'Le lien de défi reçu est invalide :' + " : " + ((error && error.code) || "unknown"));
   var info=$('live-info');if(info)info.textContent='Le lien de défi est invalide ou incomplet. Tu peux tout de même lancer un quiz classique.';
   return null;
  }
@@ -6432,7 +6454,7 @@ function createFriendChallengeLink(){
    navigator.clipboard.writeText(link).then(function(){if(feedback)feedback.textContent='Défi '+code+' copié ! Envoie le lien complet à ton ami pour qu’il puisse le rejoindre.';},function(){if(feedback)feedback.textContent='Défi '+code+' : copie ce lien complet pour le partager : '+link;});
   }else if(feedback)feedback.textContent='Défi '+code+' : copie ce lien complet pour le partager : '+link;
  }catch(error){
-  console.error('Erreur de création du défi entre amis :',error);
+  console.error("[Zest] " + 'Erreur de création du défi entre amis :' + " : " + ((error && error.code) || "unknown"));
   if(feedback)feedback.textContent='Impossible de créer le lien de défi.';
  }
 }
@@ -6478,7 +6500,7 @@ async function restoreQuizLife(heartCount){
   quizLives=Math.min(3,quizLives+hearts);lifeReviewCard=null;
   show('quiz-life-gate',false);updateQuizLives();nextQ();
  }catch(error){
-  console.error('Récupération de cœur refusée :',error);
+  console.error("[Zest] " + 'Récupération de cœur refusée :' + " : " + ((error && error.code) || "unknown"));
   var statusMessage=$('life-review-status');
   if(statusMessage)statusMessage.textContent='Impossible de confirmer la dépense. Vérifie la connexion et réessaie.';
  }finally{
@@ -7108,7 +7130,7 @@ function renderVocab(){
       };
     }
   } catch(e) {
-    console.error("Erreur renderVocab:", e);
+    console.error("[Zest] " + "Erreur renderVocab:" + " : " + ((e && e.code) || "unknown"));
   }
 }
 
@@ -7152,8 +7174,33 @@ var baseEV = [
  {id:'diwali', cat:'hindou', e:'🪔', c1:'#7c2d12', c2:'#ec4899', t:'Diwali (Fête des Lumières)', nl:'Diwali', y:{2026:['2026-11-08']}, fr:"Grande fête hindoue célébrant la victoire de la lumière sur les ténèbres.", txt:'Diwali wordt gevierd met lampjes en vuurwerk.', vocab:'Diwali'},
  {id:'armistice', cat:'civil', e:'🕊', c1:'#1e3a8a', c2:'#64748b', t:'Armistice', nl:'Wapenstilstand', md:'11-11', fr:"Fin de la Première Guerre mondiale.", txt:'Op 11 november herdenken we het einde van de oorlog.', vocab:'Wapenstilstand'},
  {id:'sinterklaas', cat:'belge', e:'🎁', c1:'#991b1b', c2:'#dc2626', t:'Saint-Nicolas', nl:'Sinterklaas', y:{2026:['2026-11-14']}, fr:"Arrivée de Saint-Nicolas en Belgique.", txt:'Sinterklaas komt aan in de stad.', vocab:'Sinterklaas'},
- {id:'chanoeka', cat:'judaisme', e:'🕎', c1:'#b45309', c2:'#f59e0b', t:'Chanoeka (Fête des Lumières)', nl:'Chanoeka', y:{2026:['2026-12-04']}, fr:"Fête juive commémorant la réinauguration du Temple de Jérusalem (allumage de la menorah pendant 8 jours).", txt:'Chanoeka duurt acht dagen en we steken lichtjes aan.'},
- {id:'noel', cat:'chretien', e:'🎄', c1:'#065f46', c2:'#059669', t:'Noël', nl:'Kerstmis', md:'12-25', fr:"Fête chrétienne de la Nativité et repas en famille.", txt:'Fijne kerstdagen en een gelukkig nieuwjaar!'}
+ {id:'chanoeka', cat:'judaisme', categories:['judaisme','lumiere'], e:'🕎', c1:'#b45309', c2:'#f59e0b', t:'Hanouka (Fête des Lumières)', nl:'Chanoeka', startDate:'2026-12-04', endDate:'2026-12-12', fr:"Fête juive de huit nuits et huit jours qui commémore la nouvelle consécration du Second Temple de Jérusalem au IIe siècle avant notre ère et le récit du flacon d’huile qui aurait brûlé huit jours. Chaque soir, une bougie supplémentaire est allumée sur la hanoukia, un chandelier à neuf branches. On partage aussi des aliments frits dans l’huile, comme les latkes et les soufganiot.", note:"Hanouka commence au coucher du soleil le 4 décembre et se termine après la nuit du 12 décembre 2026 (du 25 Kislev au 2 Tévet 5787).", txt:'Chanoeka duurt acht dagen en we steken lichtjes aan.'},
+ {id:'noel', cat:'chretien', categories:['belge','chretien','lumiere'], e:'🎄', c1:'#065f46', c2:'#059669', t:'Noël (Nativité)', nl:'Kerstmis', md:'12-25', belgiumStatus:'Jour férié légal', fr:"Fête chrétienne célébrant la naissance de Jésus-Christ. La date du 25 décembre est attestée depuis le IVe siècle. Noël est aussi vécu comme une fête familiale et culturelle par de nombreuses personnes non croyantes.", note:"Plusieurs Églises orthodoxes qui suivent le calendrier julien célèbrent Noël le 7 janvier.", txt:'Fijne kerstdagen en een gelukkig nieuwjaar!'},
+ {id:'journee_sida', categories:['monde'], e:'🎗️', c1:'#047857', c2:'#10b981', t:'Journée mondiale de lutte contre le sida', startDate:'2026-12-01', fr:"Créée en 1988 par l’Organisation mondiale de la Santé et les Nations unies, cette journée informe sur le VIH et le sida, encourage la prévention et le dépistage, lutte contre les discriminations et rend hommage aux personnes décédées.", txt:''},
+ {id:'abolition_esclavage', categories:['monde'], e:'🕊️', c1:'#047857', c2:'#10b981', t:'Journée internationale pour l’abolition de l’esclavage', startDate:'2026-12-02', fr:"Cette journée rappelle l’adoption, le 2 décembre 1949, de la convention des Nations unies contre la traite des êtres humains. Elle sensibilise aussi aux formes actuelles d’esclavage, comme le travail forcé, l’exploitation et les mariages forcés.", txt:''},
+ {id:'personnes_handicap', categories:['monde'], e:'♿', c1:'#047857', c2:'#10b981', t:'Journée internationale des personnes handicapées', startDate:'2026-12-03', fr:"Instaurée par les Nations unies en 1992, cette journée défend les droits, la dignité et l’inclusion des personnes en situation de handicap à l’école, au travail et dans la vie publique.", txt:''},
+ {id:'volontaires', categories:['monde'], e:'🤝', c1:'#047857', c2:'#10b981', t:'Journée internationale des volontaires', startDate:'2026-12-05', fr:"Cette journée met à l’honneur les bénévoles qui s’engagent dans les associations, les secours et les projets solidaires.", txt:''},
+ {id:'sols', categories:['monde'], e:'🌱', c1:'#047857', c2:'#10b981', t:'Journée mondiale des sols', startDate:'2026-12-05', fr:"Cette journée souligne l’importance de protéger les sols pour l’agriculture, l’eau, la biodiversité et l’équilibre du climat.", txt:''},
+ {id:'saint_nicolas', categories:['belge','chretien'], e:'🎁', c1:'#991b1b', c2:'#dc2626', t:'Saint-Nicolas (Sinterklaas)', startDate:'2026-12-06', belgiumStatus:'Non férié légalement', fr:"Cette tradition s’inspire de Nicolas de Myre, évêque du IVe siècle connu pour sa générosité envers les enfants et les personnes pauvres. En Belgique, la fête est très populaire et s’accompagne souvent de chocolat, de spéculoos, de mandarines et de cadeaux.", note:"En 2026, Saint-Nicolas tombe le deuxième dimanche de l’Avent, période de préparation avant Noël.", txt:''},
+ {id:'immaculee_conception', categories:['chretien'], e:'🕊️', c1:'#4f46e5', c2:'#818cf8', t:'Immaculée Conception', startDate:'2026-12-08', fr:"Fête catholique célébrant la conception de Marie sans péché originel. Cette croyance a été proclamée comme dogme en 1854.", note:"À ne pas confondre avec l’Annonciation, célébrée le 25 mars, qui évoque l’annonce faite à Marie de la naissance de Jésus.", txt:''},
+ {id:'corruption', categories:['monde'], e:'⚖️', c1:'#047857', c2:'#10b981', t:'Journée internationale de lutte contre la corruption', startDate:'2026-12-09', fr:"Cette journée rappelle la convention des Nations unies adoptée en 2003 et sensibilise aux effets de la corruption sur la justice, l’économie et la confiance dans les institutions.", txt:''},
+ {id:'droits_homme', categories:['monde'], e:'⚖️', c1:'#047857', c2:'#10b981', t:'Journée internationale des droits de l’homme', startDate:'2026-12-10', fr:"Cette journée marque l’adoption, à Paris en 1948, de la Déclaration universelle des droits de l’homme, qui affirme notamment la dignité, l’égalité, la liberté d’expression et le droit à l’éducation.", txt:''},
+ {id:'rajab', categories:['islam'], e:'🌙', c1:'#047857', c2:'#10b981', t:'Entrée dans le mois de Rajab 1448', startDate:'2026-12-10', endDate:'2026-12-11', fr:"Rajab est le septième mois du calendrier musulman. Il fait partie des quatre mois sacrés de l’islam et est traditionnellement associé à la paix et à la préparation spirituelle avant Chaabane et le Ramadan.", note:"Date indicative : le début du mois peut varier selon l’observation de la nouvelle lune.", txt:''},
+ {id:'montagne', categories:['monde'], e:'🏔️', c1:'#047857', c2:'#10b981', t:'Journée internationale de la montagne', startDate:'2026-12-11', fr:"Cette journée rappelle le rôle des montagnes pour l’eau douce, la biodiversité et les populations locales, notamment face aux changements climatiques.", txt:''},
+ {id:'sainte_lucie', categories:['chretien','lumiere'], e:'🕯️', c1:'#4f46e5', c2:'#818cf8', t:'Sainte-Lucie', startDate:'2026-12-13', fr:"Cette fête honore Lucie de Syracuse. Son nom vient du latin lux, qui signifie « lumière ». Elle est particulièrement célébrée en Suède, en Norvège et en Sicile avec des bougies et des chants au cœur de l’hiver.", note:"En 2026, elle tombe le troisième dimanche de l’Avent, appelé dimanche Gaudete.", txt:''},
+ {id:'migrants', categories:['monde'], e:'🧳', c1:'#047857', c2:'#10b981', t:'Journée internationale des migrants', startDate:'2026-12-18', fr:"Cette journée rappelle l’adoption, en 1990, de la convention des Nations unies sur les droits des travailleurs migrants. Elle évoque les droits, les défis et les apports culturels et économiques des personnes en migration.", txt:''},
+ {id:'solidarite', categories:['monde'], e:'🤝', c1:'#047857', c2:'#10b981', t:'Journée internationale de la solidarité humaine', startDate:'2026-12-20', fr:"Cette journée rappelle que l’entraide et la coopération entre les pays sont importantes pour réduire la pauvreté et répondre aux crises.", txt:''},
+ {id:'avent_4', categories:['chretien'], e:'🕯️', c1:'#4f46e5', c2:'#818cf8', t:'Quatrième dimanche de l’Avent', startDate:'2026-12-20', fr:"Dernier dimanche de préparation avant Noël dans la tradition chrétienne. Certaines familles allument la quatrième bougie de la couronne de l’Avent.", txt:''},
+ {id:'jeune_10_tevet', categories:['judaisme'], e:'✡️', c1:'#b45309', c2:'#d97706', t:'Jeûne du 10 Tévet (Asara Bé-Tévet)', startDate:'2026-12-20', fr:"Ce jour de jeûne mineur, observé de l’aube à la tombée de la nuit, rappelle le début du siège de Jérusalem par Nabuchodonosor II, lié à la destruction du Premier Temple. C’est un temps de mémoire et de recueillement.", txt:''},
+ {id:'solstice_hiver', categories:['civil','monde'], e:'❄️', c1:'#334155', c2:'#64748b', t:'Solstice d’hiver', startDate:'2026-12-21', fr:"Phénomène astronomique qui marque le jour le plus court et la nuit la plus longue de l’année dans l’hémisphère nord, ainsi que le début astronomique de l’hiver. À partir du lendemain, les journées rallongent.", note:"En Asie de l’Est, la fête traditionnelle Dōngzhì est célébrée autour du 21 ou du 22 décembre, selon le fuseau horaire.", txt:''},
+ {id:'vacances_hiver', categories:['belge','civil'], e:'🎒', c1:'#1d4ed8', c2:'#3b82f6', t:'Vacances d’hiver en Belgique', startDate:'2026-12-21', endDate:'2027-01-03', fr:"Congés scolaires de fin d’année en Belgique, du 21 décembre 2026 au 3 janvier 2027 inclus. La reprise des cours est prévue le lundi 4 janvier 2027.", txt:''},
+ {id:'yule', categories:['hindou','lumiere'], e:'🌲', c1:'#7c2d12', c2:'#ec4899', t:'Yule', startDate:'2026-12-21', fr:"Ancienne fête hivernale nordique et germanique liée au solstice d’hiver et au retour progressif de la lumière du soleil. Certaines traditions de fin d’année, comme les branches toujours vertes et la bûche, sont parfois rapprochées de cet héritage.", txt:''},
+ {id:'yalda', categories:['hindou','lumiere'], e:'🍉', c1:'#7c2d12', c2:'#ec4899', t:'Shab-e Yalda (Yalda)', startDate:'2026-12-21', fr:"Tradition culturelle perse, notamment iranienne, célébrée lors de la nuit la plus longue de l’année. Les familles se réunissent souvent autour de grenades, de pastèques, de noix et de poèmes, notamment ceux de Hafez.", txt:''},
+ {id:'reveillon_noel', categories:['belge','civil','chretien'], e:'🥂', c1:'#065f46', c2:'#059669', t:'Réveillon de Noël', startDate:'2026-12-24', belgiumStatus:'Non férié légalement', fr:"Soirée qui précède Noël, souvent passée en famille ou avec des proches autour d’un repas.", txt:''},
+ {id:'saint_etienne', categories:['chretien'], e:'🕊️', c1:'#4f46e5', c2:'#818cf8', t:'Saint-Étienne', startDate:'2026-12-26', belgiumStatus:'Non férié légalement', fr:"Cette fête chrétienne commémore Étienne, considéré comme le premier martyr chrétien.", note:"À la différence des Pays-Bas (Tweede Kerstdag), de l’Allemagne, du Luxembourg, de l’Alsace-Moselle et du Royaume-Uni (Boxing Day), le 26 décembre n’est pas un jour férié légal en Belgique.", txt:''},
+ {id:'kwanzaa', categories:['hindou','lumiere'], e:'🕯️', c1:'#7c2d12', c2:'#ec4899', t:'Kwanzaa', startDate:'2026-12-26', endDate:'2027-01-01', fr:"Fête culturelle, et non religieuse, créée en 1966 aux États-Unis par Maulana Karenga pour célébrer le patrimoine afro-américain et la solidarité. Chaque jour met à l’honneur l’un des sept principes et une bougie du kinara est allumée.", note:"Du 26 décembre 2026 au 1er janvier 2027 inclus : sept jours autour de l’unité, de l’autodétermination, de l’entraide, de la coopération, du but, de la créativité et de la foi.", txt:''},
+ {id:'sainte_famille', categories:['chretien'], e:'👨‍👩‍👦', c1:'#4f46e5', c2:'#818cf8', t:'Fête de la Sainte-Famille', startDate:'2026-12-27', fr:"Célébration catholique du dimanche suivant Noël, consacrée à la famille formée par Jésus, Marie et Joseph.", txt:''},
+ {id:'saint_sylvestre', categories:['belge','civil'], e:'🎆', c1:'#334155', c2:'#64748b', t:'Saint-Sylvestre (réveillon du Nouvel An)', startDate:'2026-12-31', belgiumStatus:'Non férié légalement', fr:"Dernier jour de l’année du calendrier grégorien, marqué par le passage vers 2027.", note:"En Belgique, le jour férié est le 1er janvier, et non le 31 décembre.", txt:''}
 ];
 
 function getAllEvents(){
@@ -7181,12 +7228,30 @@ function getAllEvents(){
 }
 
 function span(ev){
+ if (ev.startDate) return [ev.startDate, ev.endDate || null];
  if (ev.md) return [YEAR + '-' + ev.md, ev.emd ? YEAR + '-' + ev.emd : null];
  var v = ev.y && ev.y[YEAR]; return v ? [v[0], v[1] || null] : null;
 }
 function fmt(iso){ var d = new Date(iso + 'T12:00:00'); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth() + 1]; }
 function dateTxt(ev){ var s = span(ev); if (!s) return 'Date à confirmer'; return s[1] ? 'Du ' + fmt(s[0]) + ' au ' + fmt(s[1]) : fmt(s[0]); }
-function evMonth(ev){ var s = span(ev); return s ? +s[0].slice(5, 7) : 0; }
+function evMonth(ev, month){
+ var s=span(ev);if(!s)return false;
+ var monthStart=YEAR+'-'+pad(month)+'-01',monthEnd=YEAR+'-'+pad(month)+'-'+pad(new Date(YEAR,month,0).getDate());
+ return s[0]<=monthEnd&&(s[1]||s[0])>=monthStart;
+}
+function eventCategories(ev){return Array.isArray(ev.categories)&&ev.categories.length?ev.categories:(ev.cat?[ev.cat]:[]);}
+function eventMatchesCategory(ev,category){return category==='all'||eventCategories(ev).indexOf(category)>=0;}
+function eventOccursOn(ev,iso){var s=span(ev);return !!(s&&s[0]<=iso&&(s[1]||s[0])>=iso);}
+function calendarDayMarkup(year,month,day,isAdjacent,events,categoryFilter){
+ var iso=year+'-'+pad(month)+'-'+pad(day);
+ var dayEvents=events.filter(function(ev){return eventOccursOn(ev,iso)&&eventMatchesCategory(ev,categoryFilter);});
+ var markup='<div class="cal-c'+(dayEvents.length?' has':'')+(isAdjacent?' is-adjacent':'')+'"><b>'+day+(isAdjacent?'<small> jan.</small>':'')+'</b>';
+ dayEvents.forEach(function(ev){
+  var eventId=encodeURIComponent(ev.id).replace(/'/g,'%27'),category=CC[eventCategories(ev)[0]];
+  markup+=`<button class="cal-e" style="background:${category?category[1]:'#6366f1'}" onclick="openEv('${esc(eventId)}')" title="${esc(ev.t)}" aria-label="${esc(ev.t+' — '+dateTxt(ev))}">${esc(ev.e)}</button>`;
+ });
+ return markup+'</div>';
+}
 function evFind(id){ return getAllEvents().filter(function(e){ return e.id === id; })[0]; }
 function pad(n){ return (n < 10 ? '0' : '') + n; }
 
@@ -7230,55 +7295,66 @@ function renderCulture(){
         var btn = document.createElement('button');
         btn.className = 'cat' + (cC === k ? ' on' : '');
         btn.textContent = CC[k][0];
+        btn.title=k==='civil'?'Événements non religieux communs à tous.':k==='lumiere'?'Filtre thématique regroupant plusieurs fêtes de la lumière au cœur de l’hiver.':'';
         btn.onclick = function(){ setCCat(k); };
         ccEl.appendChild(btn);
       });
     }
+    var filterHint=$('culture-filter-hint');
+    if(filterHint)filterHint.textContent=cC==='civil'
+      ?"Événements non religieux qui concernent la vie commune : solstice, vacances scolaires et Nouvel An."
+      :cC==='lumiere'
+        ?"Thème transversal qui regroupe plusieurs fêtes liées à la lumière au cœur de l’hiver."
+        :'';
     
     var allEvs = getAllEvents();
-    var list = allEvs.filter(function(e){ return evMonth(e) === cM && (cC === 'all' || e.cat === cC); }).sort(function(a, b){ return span(a)[0] < span(b)[0] ? -1 : 1; });
-    var h = '';
+    var list = allEvs.filter(function(e){ return evMonth(e,cM) && eventMatchesCategory(e,cC); }).sort(function(a, b){ return span(a)[0] < span(b)[0] ? -1 : 1; });
+    var contextMessage=cM===12&&cC==='islam'
+      ?"Le calendrier musulman suit les phases de la Lune : son année compte environ 354 jours et avance d’environ 11 jours par rapport au calendrier civil. L’Aïd el-Fitr, l’Aïd al-Adha et le Mawlid ont déjà eu lieu plus tôt en 2026. Rajab est indiqué ici à titre prévisionnel ; son début dépend de l’observation lunaire."
+      :cM===12&&cC==='hindou'
+        ?"Diwali est tombé début novembre 2026. Certaines observances hindoues varient selon les régions et leur calendrier traditionnel (panchang) ; seules les dates établies sont indiquées ici."
+        :'';
+    var h=contextMessage?'<div class="culture-context sub" role="status">'+esc(contextMessage)+'</div>':'';
     if (cV === 'tl'){
-      if (!list.length) h = '<div class="card center sub">Aucun événement ou anniversaire pour ce mois de ' + MONTHS[cM] + '.</div>';
+      if (!list.length) h += '<div class="card center sub">Aucun événement ou anniversaire pour ce mois de ' + MONTHS[cM] + '.</div>';
       list.forEach(function(ev){
-        var s = span(ev), c = CC[ev.cat] || ['Autre', '#6366f1'], eventId=encodeURIComponent(ev.id).replace(/'/g,'%27');
+        var s = span(ev), eventId=encodeURIComponent(ev.id).replace(/'/g,'%27');
+        var tags=eventCategories(ev).map(function(key){var category=CC[key];return category?'<span class="tag" style="background:'+category[1]+'33;color:'+category[1]+'">'+category[0]+'</span>':'';}).join('');
         h += '<div class="tl"><div class="tl-d"><b>' + (+s[0].slice(8)) + '</b><small>' + MONTHS[cM].slice(0, 3) + '.</small></div>' +
           `<div class="ev" onclick="openEv('${esc(eventId)}')">${illus(ev, 110)}` +
-          '<div class="ev-b"><span class="tag" style="background:' + c[1] + '33;color:' + c[1] + '">' + c[0] + '</span>' +
-          '<h3>' + esc(ev.t) + ' <small class="sub">· ' + esc(ev.nl) + '</small></h3>' +
+          '<div class="ev-b"><div class="culture-event-tags">' + tags + '</div>' +
+          '<h3>' + esc(ev.t) + (ev.nl?' <small class="sub">· ' + esc(ev.nl) + '</small>':'') + '</h3>' +
           '<p class="sub" style="margin:0">📅 ' + dateTxt(ev) + '</p></div></div></div>';
       });
     } else {
       var first = (new Date(YEAR, cM - 1, 1).getDay() + 6) % 7, n = new Date(YEAR, cM, 0).getDate(), i, d;
-      h = '<div class="card"><h3 class="center">' + MONTHS[cM].toUpperCase() + ' ' + YEAR + '</h3><div class="cal">';
+      h += '<div class="card"><h3 class="center">' + MONTHS[cM].toUpperCase() + ' ' + YEAR + '</h3><div class="cal">';
       ['L','M','M','J','V','S','D'].forEach(function(x){ h += '<div class="cal-h">' + x + '</div>'; });
       for (i = 0; i < first; i++) h += '<div></div>';
-      for (d = 1; d <= n; d++){
-        var iso = YEAR + '-' + pad(cM) + '-' + pad(d);
-        var evs = allEvs.filter(function(e){ var s = span(e); return s && s[0] === iso && (cC === 'all' || e.cat === cC); });
-        h += '<div class="cal-c' + (evs.length ? ' has' : '') + '"><b>' + d + '</b>' + evs.map(function(e){
-          var eventId=encodeURIComponent(e.id).replace(/'/g,'%27');
-          return `<button class="cal-e" style="background:${CC[e.cat] ? CC[e.cat][1] : '#6366f1'}" onclick="openEv('${esc(eventId)}')" title="${esc(e.t)}">${esc(e.e)} <small>${esc(e.t)}</small></button>`;
-        }).join('') + '</div>';
+      for (d = 1; d <= n; d++) h += calendarDayMarkup(YEAR,cM,d,false,allEvs,cC);
+      if(cM===12){
+        var trailingDays=(7-((first+n)%7))%7;
+        for(d=1;d<=trailingDays;d++)h+=calendarDayMarkup(YEAR+1,1,d,true,allEvs,cC);
       }
       h += '</div><p class="sub center">Clique sur un événement ou un anniversaire pour voir les détails.</p></div>';
     }
     var culBody = $('cul-body'); if(culBody) culBody.innerHTML = h;
   } catch(e) {
-    console.error("Erreur renderCulture:", e);
+    console.error("[Zest] " + "Erreur renderCulture:" + " : " + ((e && e.code) || "unknown"));
   }
 }
 
 function openEv(id){
  try{id=decodeURIComponent(String(id||''));}catch(error){}
- var ev = evFind(id); if (!ev) return; var c = CC[ev.cat] || ['Autre', '#6366f1'];
+ var ev = evFind(id); if (!ev) return;
  var mbox = $('mbox');
  if(mbox){
+    var tags=eventCategories(ev).map(function(key){var category=CC[key];return category?'<span class="tag" style="background:'+category[1]+'33;color:'+category[1]+'">'+category[0]+'</span>':'';}).join(' ');
     mbox.innerHTML = '<div style="border-radius:16px;overflow:hidden;margin-bottom:12px">' + illus(ev, 200) + '</div>' +
-      '<span class="tag" style="background:' + c[1] + '33;color:' + c[1] + '">' + c[0] + '</span>' +
-      '<h2>' + esc(ev.t) + '</h2><p class="sub"><b>🇳🇱 ' + esc(ev.nl) + '</b></p>' +
-      '<div class="box">📅 <b>' + dateTxt(ev) + '</b>' + (ev.note ? '<br><span class="sub">' + esc(ev.note) + '</span>' : '') + '</div>' +
-      '<p>' + esc(ev.fr) + '</p><p class="sub"><i>🇳🇱 ' + esc(ev.txt) + '</i></p><div>' +
+      '<div class="culture-event-tags">' + tags + '</div>' +
+      '<h2>' + esc(ev.t) + '</h2>' + (ev.nl?'<p class="sub"><b>🇳🇱 ' + esc(ev.nl) + '</b></p>':'') +
+      '<div class="box">📅 <b>' + dateTxt(ev) + '</b>' + (ev.belgiumStatus?'<br><b>🇧🇪 Belgique :</b> '+esc(ev.belgiumStatus):'') + (ev.note ? '<br><span class="sub">' + esc(ev.note) + '</span>' : '') + '</div>' +
+      '<p>' + esc(ev.fr) + '</p>' + (ev.txt?'<p class="sub"><i>🇳🇱 ' + esc(ev.txt) + '</i></p>':'') + '<div>' +
       (ev.vocab ? '<button class="btn sm" onclick="openVocab(\'' + esc(encodeURIComponent(ev.vocab).replace(/\'/g,'%27')) + '\')">📚 Vocabulaire</button>' : '') +
       '<button class="btn sm" style="background:#64748b" onclick="closeEv()">Fermer</button></div>';
   }
@@ -7324,7 +7400,7 @@ function speak(t, rate, silent){
     u.pitch = 1.0;
     u.volume = 1.0;
     speechSynthesis.speak(u);
-  }catch(e){console.error('Erreur de synthèse vocale :',e);}
+  }catch(e){console.error("[Zest] " + 'Erreur de synthèse vocale :' + " : " + ((e && e.code) || "unknown"));}
  if(!silent)up(function(x){qinc(x,'listen',1,'listen:'+norm(t));});
 }
 window.speak=speak;
@@ -7412,7 +7488,7 @@ function award(u){
  });
 }
 function studentTotalXp(u){return Math.max(0,Number(u&&u.totalScore)||0);}
-function up(fn){if(!window.stu)return;try{saveMe(function(u){fn(u);award(u);});}catch(e){console.warn(e);}flush();refresh();}
+function up(fn){if(!window.stu)return;try{saveMe(function(u){fn(u);award(u);});}catch(e){console.warn("[Zest] " + "Erreur" + " : " + ((e && e.code) || "unknown"));}flush();refresh();}
 window.updateTrophyProgress=function(fn){if(typeof fn!=='function'){console.error('Mise à jour des trophées invalide.');return false;}if(!window.stu)return false;up(fn);return true;};
 window.refreshTrophyAwards=function(){if(window.stu)up(function(){});};
 function flush(){if(busy||!pops.length)return;busy=true;var p=pops.shift(),el=g('zp-pop');if(!el){busy=false;return;}
@@ -7487,7 +7563,7 @@ function hook(name,after){
  if(!isF(o)) return;
  window[name] = function(){
     var r = o.apply(this, arguments);
-    try{ after.apply(this, arguments); }catch(e){ console.warn('Zest+ hook '+name, e); }
+    try{ after.apply(this, arguments); }catch(e){ console.warn("[Zest] " + 'Zest+ hook ' + " : " + ((e && e.code) || "unknown")); }
     return r;
   };
 }
@@ -7638,7 +7714,7 @@ async function analyzeDutchSentence(){
   });
   up(function(user){user.aiPhraseAnalyses=(user.aiPhraseAnalyses||0)+1;});
  }catch(error){
-  console.error('Échec de la correction IA de la phrase :',error);
+  console.error("[Zest] " + 'Échec de la correction IA de la phrase :' + " : " + ((error && error.code) || "unknown"));
   renderAiWriterFeedback('error',error&&error.message?error.message:'Impossible de joindre le correcteur IA. Vérifie ta connexion puis réessaie.');
  }finally{
   button.disabled=false;
@@ -8145,7 +8221,7 @@ CAP_PALIERS.forEach(function(palier){
 var ALL=[],TI={};WORLDS.forEach(function(w){w.T.forEach(function(t){ALL.push({w:w,t:t});TI[t.id]={w:w,t:t};});});
 
 function U(){return window.stu?window.me():null;}
-function upMondes(fn){if(!window.stu)return;try{window.saveMe(fn);}catch(e){console.warn(e);}}
+function upMondes(fn){if(!window.stu)return;try{window.saveMe(fn);}catch(e){console.warn("[Zest] " + "Erreur" + " : " + ((e && e.code) || "unknown"));}}
 function weak(u){var a=[];ALL.forEach(function(x){var e=u&&u.we&&u.we[x.t.id];if(!e||!e.r||e.r.length<5)return;var ko=e.r.filter(function(v){return !v;}).length,rate=ko/e.r.length;if(rate>=0.4)a.push({w:x.w,t:x.t,rate:rate});});return a.sort(function(a,b){return b.rate-a.rate;});}
 function rec(q,good){
  var subject=mondesMistakeSubject(q),topic=q.topic||q.cat||'Programme secondaire',question=q.q||q.label||'Question du programme';
@@ -8510,7 +8586,7 @@ function mount(host,pid,users,title,first){
     box.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-cp]'):null;if(b&&box._t)copy(box._t);});}
   var r=report(users,title);box.innerHTML=r.html;box._t=r.text;
 }
-function hookM(name,after){var o=window[name];if(!F(o))return;window[name]=function(){var r=o.apply(this,arguments);try{after.apply(this,arguments);}catch(e){console.warn('Cap sur la 1ère / secondaire hook '+name,e);}return r;};}
+function hookM(name,after){var o=window[name];if(!F(o))return;window[name]=function(){var r=o.apply(this,arguments);try{after.apply(this,arguments);}catch(e){console.warn("[Zest] " + 'Cap sur la 1ère / secondaire hook ' + " : " + ((e && e.code) || "unknown"));}return r;};}
 hookM('renderTeacher',function(){var all=ld(K.users,{}),mine={};Object.keys(all).forEach(function(p){if(all[p].teacherCode===window.tch)mine[p]=all[p];});mount(g('t-tools'),'mn-teacher',mine,'classe '+window.tch,true);});
 hookM('renderDirection',function(){mount(g('portail-direction'),'mn-dir',ld(K.users,{}),'toute l\'école',false);});
 
@@ -8569,7 +8645,7 @@ try{
  if(location.protocol!=='file:')serviceWorkerContainer=navigator.serviceWorker;
 }catch(error){
  serviceWorkerUnavailable=true;
- console.info('Le mode hors ligne est désactivé dans ce contexte sandboxé.',error);
+ console.info("[Zest] " + 'Le mode hors ligne est désactivé dans ce contexte sandboxé.' + " : " + ((error && error.code) || "unknown"));
 }
 if(location.protocol==='file:'){
  if(offlineStatus){offlineStatus.textContent='Pour activer le mode hors ligne, ouvre Zest depuis son adresse habituelle, puis charge l’app une première fois avec Internet.';offlineStatus.classList.remove('hide');}
@@ -8586,7 +8662,7 @@ if(location.protocol==='file:'){
     if(offlineStatus){offlineStatus.textContent='✅ Mode hors ligne actif.';offlineStatus.classList.remove('hide');}
    },{once:true});
   }).catch(function(error){
-   console.error('Impossible d’activer le mode hors ligne :',error);
+   console.error("[Zest] " + 'Impossible d’activer le mode hors ligne :' + " : " + ((error && error.code) || "unknown"));
    if(offlineStatus){offlineStatus.textContent='Le mode hors ligne n’a pas pu être activé dans ce navigateur.';offlineStatus.classList.remove('hide');}
   });
  });
@@ -8776,7 +8852,7 @@ function speakStam(verb){
   utterance.lang='nl-NL';utterance.rate=0.82;
   window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
  }catch(error){
-  console.error('Erreur de synthèse vocale des stamtijden :',error);
+  console.error("[Zest] " + 'Erreur de synthèse vocale des stamtijden :' + " : " + ((error && error.code) || "unknown"));
   var feedback=document.getElementById('stam-status');if(feedback)feedback.textContent='Impossible de lancer la prononciation dans ce navigateur.';
  }
 }
@@ -9038,7 +9114,7 @@ if(trainingTab){
    try{
     var v = localStorage.getItem(prefix + oldKey);
     if(v !== null){ localStorage.setItem(prefix + newKey, v); localStorage.removeItem(prefix + oldKey); }
-   }catch(e){ console.error('[Zest] Migration de ' + prefix + oldKey + ' :', e); }
+   }catch(e){ console.error("[Zest] " + '[Zest] Migration de ' + " : " + ((e && e.code) || "unknown")); }
   });
  }
 
@@ -9104,8 +9180,8 @@ if(trainingTab){
    return true;
   }catch(error){
    try{localStorage.removeItem('zest_pending_role');localStorage.removeItem('zest_pending_role_email');}
-   catch(cleanupError){console.warn('[Zest] Nettoyage du rôle d’inscription incomplet :',cleanupError);}
-   console.error('[Zest] Enregistrement du rôle en attente :',error);
+   catch(cleanupError){console.warn("[Zest] " + '[Zest] Nettoyage du rôle d’inscription incomplet :' + " : " + ((cleanupError && cleanupError.code) || "unknown"));}
+   console.error("[Zest] " + '[Zest] Enregistrement du rôle en attente :' + " : " + ((error && error.code) || "unknown"));
    return false;
   }
  }
@@ -9117,12 +9193,12 @@ if(trainingTab){
    if(role==='student'||role==='eleve')return 'student';
    if(role==='direction')return 'direction';
    if(isTeacherRole(role))return 'teacher';
-  }catch(error){console.warn('[Zest] Lecture du rôle d’inscription en attente :',error);}
+  }catch(error){console.warn("[Zest] " + '[Zest] Lecture du rôle d’inscription en attente :' + " : " + ((error && error.code) || "unknown"));}
   return null;
  }
  function clearPendingRole(){
   try{localStorage.removeItem('zest_pending_role');localStorage.removeItem('zest_pending_role_email');}
-  catch(error){console.warn('[Zest] Suppression du rôle d’inscription en attente :',error);}
+  catch(error){console.warn("[Zest] " + '[Zest] Suppression du rôle d’inscription en attente :' + " : " + ((error && error.code) || "unknown"));}
  }
 
  /* ===== Interface : onglets Se connecter / Créer un compte, choix du rôle ===== */
@@ -9367,7 +9443,7 @@ if(trainingTab){
     markDirty(c.uid);
     c.schedule();
    }
-  }catch(e){ console.warn('[Zest] Planification de la synchronisation :', e); }
+  }catch(e){ console.warn("[Zest] " + '[Zest] Planification de la synchronisation :' + " : " + ((e && e.code) || "unknown")); }
  };
 
  /* ===== Session locale ===== */
@@ -9471,9 +9547,9 @@ if(trainingTab){
 
  window.zestLogout = async function(){
   try{ if(window.zestCloud) await window.zestCloud.flush(); }
-  catch(e){ console.error('[Zest] Synchronisation avant déconnexion :', e); }
+  catch(e){ console.error("[Zest] " + '[Zest] Synchronisation avant déconnexion :' + " : " + ((e && e.code) || "unknown")); }
   if(typeof window.zestFirebaseSignOut === 'function'){
-   try{ await window.zestFirebaseSignOut(); }catch(e){ console.error('[Zest] Déconnexion Firebase :', e); }
+   try{ await window.zestFirebaseSignOut(); }catch(e){ console.error("[Zest] " + '[Zest] Déconnexion Firebase :' + " : " + ((e && e.code) || "unknown")); }
   }
   clearSession();
   switchTab('connexion');
@@ -9493,7 +9569,7 @@ if(trainingTab){
   var nextPseudo=name.trim().slice(0,24),cloudError=null,cloudSynced=false;
   if(window.zestFirebaseUser&&typeof window.zestFirebaseSyncProfile==='function'){
    try{cloudSynced=await window.zestFirebaseSyncProfile(role,name,nextPseudo)===true;}
-   catch(syncError){cloudError=syncError;console.error('[Zest] Synchronisation du nom affiché :',syncError);}
+   catch(syncError){cloudError=syncError;console.error("[Zest] " + '[Zest] Synchronisation du nom affiché :' + " : " + ((syncError && syncError.code) || "unknown"));}
   }
   profile.displayName=name;
   if(role==='student')profile.pseudo=nextPseudo;
@@ -9540,7 +9616,7 @@ window.renderFriendCompetition = function(data){
    if(uid){
     try{
      if(localStorage.getItem("zest_dismissed_week_"+uid)===pending.weekId){show('weekly-results-modal',false);return;}
-    }catch(error){console.error('[Zest] Lecture des résultats hebdomadaires ignorés :',error);}
+    }catch(error){console.error("[Zest] " + '[Zest] Lecture des résultats hebdomadaires ignorés :' + " : " + ((error && error.code) || "unknown"));}
    }
    var copy=$('weekly-results-copy'),button=$('weekly-results-claim');
    if(copy)copy.textContent=pending.reward>0
@@ -9558,7 +9634,7 @@ window.refreshFriendCompetition = async function(){
    var data=await window.zestFirebaseGetFriendCompetition();
    window.renderFriendCompetition(data);
   }catch(error){
-   console.error('[Zest] Chargement du classement :',error);
+   console.error("[Zest] " + '[Zest] Chargement du classement :' + " : " + ((error && error.code) || "unknown"));
    say('friend-action-message','Le classement n’a pas pu être chargé. Réessaie dans un instant.');
   }
 };
@@ -9578,7 +9654,7 @@ if(friendAddButton)friendAddButton.addEventListener('click',async function(){
    if(friendCodeInput)friendCodeInput.value='';
    say('friend-action-message','Ton ami a été ajouté.',true);
    await window.refreshFriendCompetition();
-  }catch(error){say('friend-action-message',friendActionError(error));console.error('[Zest] Ajout d’un ami :',error);}
+  }catch(error){say('friend-action-message',friendActionError(error));console.error("[Zest] " + '[Zest] Ajout d’un ami :' + " : " + ((error && error.code) || "unknown"));}
   finally{friendAddButton.disabled=false;}
 });
 if(friendCodeInput)friendCodeInput.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();if(friendAddButton)friendAddButton.click();}});
@@ -9597,7 +9673,7 @@ if(weeklyClaimButton)weeklyClaimButton.addEventListener('click',async function()
    say('weekly-results-message',result.reward>0?'Tes pièces ont été ajoutées à ton compte.':'Les résultats de la semaine ont été enregistrés.',true);
    await window.refreshFriendCompetition();
   }catch(err){
-   console.error("Erreur résultats semaine:", err);
+   console.error("[Zest] " + "Erreur résultats semaine:" + " : " + ((err && err.code) || "unknown"));
    dismissWeeklyResultsModal(weeklyClaimButton.dataset.weekId);
   }
 });
@@ -9605,7 +9681,7 @@ function dismissWeeklyResultsModal(weekId){
  var uid=window.zestFirebaseUser&&window.zestFirebaseUser.uid;
  if(uid&&weekId){
   try{localStorage.setItem("zest_dismissed_week_"+uid,weekId);}
-  catch(error){console.error('[Zest] Mémorisation de la fermeture des résultats hebdomadaires :',error);}
+  catch(error){console.error("[Zest] " + '[Zest] Mémorisation de la fermeture des résultats hebdomadaires :' + " : " + ((error && error.code) || "unknown"));}
  }
  show('weekly-results-modal',false);
 }
@@ -9905,7 +9981,7 @@ setInterval(updateFriendRoundCountdown,60000);
     try {
       state = readEmailSendState();
     } catch (error) {
-      console.error("[Zest · diagnostic] La protection anti-spam des e-mails est indisponible :", error);
+      console.error("[Zest] " + "[Zest · diagnostic] La protection anti-spam des e-mails est indisponible :" + " : " + ((error && error.code) || "unknown"));
       emailSendButtons.forEach(function (button) { button.disabled = true; });
       setMsg("login-msg", "La protection anti-spam ne peut pas être activée dans ce navigateur. Autorise le stockage local puis recharge la page.", false);
       return;
@@ -9954,7 +10030,7 @@ setInterval(updateFriendRoundCountdown,60000);
     try {
       state = readEmailSendState();
     } catch (error) {
-      console.error("[Zest · diagnostic] Lecture de la limite d’e-mails impossible :", error);
+      console.error("[Zest] " + "[Zest · diagnostic] Lecture de la limite d’e-mails impossible :" + " : " + ((error && error.code) || "unknown"));
       setMsg(messageId, "La protection anti-spam ne peut pas être vérifiée. Autorise le stockage local puis réessaie.", false);
       return null;
     }
@@ -9988,7 +10064,7 @@ setInterval(updateFriendRoundCountdown,60000);
         return null;
       }
     } catch (error) {
-      console.error("[Zest · diagnostic] Réservation de l’envoi d’e-mail impossible :", error);
+      console.error("[Zest] " + "[Zest · diagnostic] Réservation de l’envoi d’e-mail impossible :" + " : " + ((error && error.code) || "unknown"));
       setMsg(messageId, "La protection anti-spam ne peut pas enregistrer cet envoi. Autorise le stockage local puis réessaie.", false);
       return null;
     }
@@ -10018,7 +10094,7 @@ setInterval(updateFriendRoundCountdown,60000);
       }
       writeEmailSendState(state);
     } catch (error) {
-      console.error("[Zest · diagnostic] Enregistrement de l’envoi d’e-mail impossible :", error);
+      console.error("[Zest] " + "[Zest · diagnostic] Enregistrement de l’envoi d’e-mail impossible :" + " : " + ((error && error.code) || "unknown"));
       setMsg("login-msg", sent
         ? "L’e-mail a été envoyé, mais la limite anti-spam n’a pas pu être sauvegardée. Réessaie plus tard."
         : "La limite anti-spam n’a pas pu être mise à jour. Réessaie plus tard.", false);
@@ -10042,7 +10118,7 @@ setInterval(updateFriendRoundCountdown,60000);
         body: JSON.stringify({ email: email })
       });
     } catch (networkError) {
-      console.error("[Zest · diagnostic] Le Worker de validation est injoignable :", networkError);
+      console.error("[Zest] " + "[Zest · diagnostic] Le Worker de validation est injoignable :" + " : " + ((networkError && networkError.code) || "unknown"));
       const error = new Error("Impossible de joindre le service d’e-mail. Vérifie ta connexion puis réessaie.");
       error.workerMessage = true;
       throw error;
@@ -10068,7 +10144,7 @@ setInterval(updateFriendRoundCountdown,60000);
       if (token && fromLink) sessionStorage.setItem(DELETE_LINK_STORAGE_KEY, "true");
       else sessionStorage.removeItem(DELETE_LINK_STORAGE_KEY);
     } catch (error) {
-      console.warn("[Zest] Conservation temporaire du lien de suppression impossible :", error);
+      console.warn("[Zest] " + "[Zest] Conservation temporaire du lien de suppression impossible :" + " : " + ((error && error.code) || "unknown"));
     }
   }
 
@@ -10078,7 +10154,7 @@ setInterval(updateFriendRoundCountdown,60000);
       deleteChallengeToken = sessionStorage.getItem(DELETE_CHALLENGE_STORAGE_KEY) || "";
       deleteChallengeFromLink = sessionStorage.getItem(DELETE_LINK_STORAGE_KEY) === "true";
     } catch (error) {
-      console.warn("[Zest] Lecture du lien de suppression impossible :", error);
+      console.warn("[Zest] " + "[Zest] Lecture du lien de suppression impossible :" + " : " + ((error && error.code) || "unknown"));
     }
     return deleteChallengeToken;
   }
@@ -10092,7 +10168,7 @@ setInterval(updateFriendRoundCountdown,60000);
         body: JSON.stringify(payload)
       });
     } catch (networkError) {
-      console.error("[Zest] Le service de suppression est injoignable :", networkError);
+      console.error("[Zest] " + "[Zest] Le service de suppression est injoignable :" + " : " + ((networkError && networkError.code) || "unknown"));
       throw new Error("Impossible de joindre le service de confirmation. Vérifie ta connexion puis réessaie.");
     }
     const data = await response.json().catch(function () { return null; });
@@ -10165,7 +10241,7 @@ setInterval(updateFriendRoundCountdown,60000);
     try {
       window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     } catch (error) {
-      console.error("[Zest · diagnostic] Impossible de nettoyer le lien de validation :", error);
+      console.error("[Zest] " + "[Zest · diagnostic] Impossible de nettoyer le lien de validation :" + " : " + ((error && error.code) || "unknown"));
     }
 
     try {
@@ -10190,48 +10266,15 @@ setInterval(updateFriendRoundCountdown,60000);
     try {
       window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     } catch (error) {
-      console.error("[Zest · diagnostic] Impossible de nettoyer le lien de suppression :", error);
+      console.error("[Zest] " + "[Zest · diagnostic] Impossible de nettoyer le lien de suppression :" + " : " + ((error && error.code) || "unknown"));
     }
   }
 
   applyEmailVerificationFromUrl();
   captureDeleteConfirmationFromUrl();
 
-  // Aide au diagnostic pour le développeur : uniquement dans la console du navigateur (F12), jamais à l’écran.
-  function developerHint(error) {
-    const code = (error && error.code) || "";
-    const host = window.location.hostname || window.location.protocol;
-    const hints = {
-      "auth/operation-not-allowed": "Console Firebase › Authentication › Méthode de connexion : activer « E-mail/Mot de passe ».",
-      "auth/configuration-not-found": "Console Firebase › Authentication : cliquer sur « Commencer » pour initialiser le service.",
-      "auth/invalid-api-key": "Clé API refusée : vérifier la clé et ses restrictions dans la console Google Cloud.",
-      "auth/api-key-not-valid": "Clé API refusée : vérifier la clé et ses restrictions dans la console Google Cloud.",
-      "auth/quota-exceeded": "Quota d’e-mails dépassé pour aujourd’hui.",
-      "permission-denied": "Règles Firestore : chaque utilisateur doit pouvoir lire/écrire (et supprimer après le délai) son propre document users/{uid}.",
-      "failed-precondition": "Console Firebase › Firestore Database : la base de données n’est pas encore créée.",
-      "auth/requires-recent-login": "Une nouvelle authentification est nécessaire avant cette opération sensible."
-    };
-    if (hints[code]) return hints[code];
-    if (code.indexOf("requests-from-referer") !== -1) return "Le référent « " + host + " » est bloqué par les restrictions de la clé API (console Google Cloud › Identifiants).";
-    return "";
-  }
-
-  function logFirebaseError(context, error, extra) {
-    console.error("[Zest · diagnostic] " + context + " a échoué", {
-      code: error && error.code,
-      message: error && error.message,
-      customData: error && error.customData,
-      conseil: developerHint(error),
-      page: {
-        href: window.location.href,
-        origin: window.location.origin,
-        hostname: window.location.hostname,
-        protocol: window.location.protocol
-      },
-      projet: { authDomain: firebaseConfig.authDomain, projectId: firebaseConfig.projectId },
-      extra: extra || null
-    });
-    console.error(error);
+  function logFirebaseError(context, error) {
+    console.error("[Zest] " + context + " : " + ((error && error.code) || "unknown"));
   }
 
   // ===== Dates et durées affichées à l’utilisateur =====
@@ -11143,7 +11186,7 @@ setInterval(updateFriendRoundCountdown,60000);
       const data = snapshot.data();
       let progress = {};
       try { progress = JSON.parse(data.progressJson || "{}"); } catch (error) {
-        console.warn("[Zest] Progression illisible pour l’élève " + snapshot.id, error);
+        console.warn("[Zest] " + "[Zest] Progression illisible pour l’élève " + " : " + ((error && error.code) || "unknown"));
       }
       return Object.assign({}, progress, {
         fbUid: snapshot.id,
@@ -11667,7 +11710,7 @@ setInterval(updateFriendRoundCountdown,60000);
     try {
       await setDoc(profileRef(user.uid), data);
     } catch (error) {
-      logFirebaseError("setDoc users/" + user.uid + " (profil manquant)", error);
+      logFirebaseError("profil manquant", error);
     }
     return data; // même si l’écriture a échoué, le profil fonctionne localement
   }
@@ -11776,7 +11819,7 @@ setInterval(updateFriendRoundCountdown,60000);
         window.zestLocal.markSynced(uid, ts);
         if (sessionMessage) sessionMessage.textContent = "";
       } catch (error) {
-        logFirebaseError("synchronisation de la progression (users/" + uid + ")", error);
+        logFirebaseError("synchronisation de la progression", error);
         if (sessionMessage) sessionMessage.textContent = "Ta progression n’a pas pu être enregistrée pour le moment. Elle sera renvoyée automatiquement.";
       } finally {
         this.running = false;
@@ -11969,7 +12012,7 @@ setInterval(updateFriendRoundCountdown,60000);
       try {
         await signOut(auth);
       } catch (signOutError) {
-        console.error("[Zest · diagnostic] Déconnexion avant la suppression différée :", signOutError);
+        console.error("[Zest] déconnexion avant la suppression différée : " + ((signOutError && signOutError.code) || "unknown"));
       }
       window.zestLocal.clearSession();
       window.switchTab("connexion");
@@ -11997,9 +12040,9 @@ setInterval(updateFriendRoundCountdown,60000);
         // Le compte existe encore : on remet son enregistrement pour pouvoir réessayer la prochaine fois.
         try {
           await setDoc(profileRef(uid), Object.assign({}, restoreData, { updatedAt: serverTimestamp() }));
-        } catch (restoreError) { logFirebaseError("restauration de users/" + uid, restoreError); }
+        } catch (restoreError) { logFirebaseError("restauration du profil", restoreError); }
       }
-      try { await signOut(auth); } catch (signOutError) { console.error("[Zest · diagnostic] signOut :", signOutError); }
+      try { await signOut(auth); } catch (signOutError) { console.error("[Zest] déconnexion : " + ((signOutError && signOutError.code) || "unknown")); }
       window.zestLocal.clearSession();
       window.switchTab("connexion");
       window.zestLocal.showInfoNotice("Suppression en attente", "La suppression définitive de ton compte n’a pas pu être terminée pour le moment. Reconnecte-toi un peu plus tard pour réessayer.");
@@ -12029,7 +12072,7 @@ setInterval(updateFriendRoundCountdown,60000);
         await signOut(auth);
       }
     } catch (error) {
-      logFirebaseError("récupération du compte (users/" + user.uid + ")", error);
+      logFirebaseError("récupération du compte", error);
       setMsg("account-lock-msg", "Impossible de récupérer ton compte pour le moment. Réessaie dans quelques instants.", false);
     } finally {
       authBusy = false;
@@ -12053,7 +12096,7 @@ setInterval(updateFriendRoundCountdown,60000);
       if (snapshot.exists()) data = snapshot.data();
     } catch (error) {
       readFailed = true;
-      logFirebaseError("getDoc users/" + user.uid, error);
+      logFirebaseError("lecture du profil", error);
     }
 
     if (data && data.scheduledDeletion === true) {
@@ -12089,7 +12132,7 @@ setInterval(updateFriendRoundCountdown,60000);
       try {
         ownedTeacherClasses = await window.zestFirebaseLoadOwnedClassesForSession();
       } catch (ownershipError) {
-        logFirebaseError("vérification des classes du compte " + user.uid, ownershipError);
+        logFirebaseError("vérification des classes du compte", ownershipError);
         if (sessionMessage) sessionMessage.textContent = "Le rôle de ton compte n’a pas pu être vérifié. Vérifie ta connexion puis réessaie.";
         return false;
       }
@@ -12122,7 +12165,7 @@ setInterval(updateFriendRoundCountdown,60000);
       try {
         data = await repairRolelessProfile(user, data);
       } catch (repairError) {
-        logFirebaseError("réparation du rôle dans users/" + user.uid, repairError);
+        logFirebaseError("réparation du rôle du compte", repairError);
         if (sessionMessage) sessionMessage.textContent = "Le rôle de ton compte n’a pas pu être restauré. Vérifie ta connexion puis réessaie.";
         return false;
       }
@@ -12305,7 +12348,7 @@ setInterval(updateFriendRoundCountdown,60000);
         window.zestLocal.dropPending(created.uid);
       } catch (firestoreError) {
         // Non bloquant : le profil sera recréé à la première connexion à partir des données gardées sur l’appareil.
-        logFirebaseError("setDoc users/" + created.uid, firestoreError);
+        logFirebaseError("création du profil", firestoreError);
       }
       await sendVerificationEmail(created);
       emailSent = true;
@@ -12322,7 +12365,7 @@ setInterval(updateFriendRoundCountdown,60000);
       }
     } catch (error) {
       if (created) {
-        logFirebaseError("sendEmailVerification via Worker", error, { email: data.email });
+        logFirebaseError("envoi de l’e-mail de confirmation", error);
         pendingVerification = { email: data.email, password: data.password };
         window.zestLocal.showVerifyNotice(data.email, teacherClassRecord && teacherClassRecord.code);
         setMsg("auth-notice-msg", error && error.workerMessage
@@ -12330,13 +12373,13 @@ setInterval(updateFriendRoundCountdown,60000);
           : "Ton compte Zest a été créé, mais l’e-mail de confirmation n’a pas pu être envoyé. Va dans « Se connecter » pour en demander un nouveau.", false);
       } else {
         window.zestLocal.clearPendingRole();
-        logFirebaseError("createUserWithEmailAndPassword", error, { email: data.email });
+        logFirebaseError("inscription", error);
         setMsg("signup-msg", userMessage(error, "La création du compte a échoué. Réessaie."), false);
       }
     } finally {
       if (created) {
         // L’utilisateur doit d’abord cliquer sur le lien reçu par e-mail : on le déconnecte tout de suite.
-        try { await signOut(auth); } catch (signOutError) { console.error("[Zest · diagnostic] signOut après inscription :", signOutError); }
+        try { await signOut(auth); } catch (signOutError) { console.error("[Zest] déconnexion après inscription : " + ((signOutError && signOutError.code) || "unknown")); }
       }
       allowUnverifiedVerificationFlow = false;
       authBusy = false;
@@ -12383,7 +12426,7 @@ setInterval(updateFriendRoundCountdown,60000);
       loginForm.reset();
       setMsg("login-msg", "", true);
     } catch (error) {
-      logFirebaseError("signInWithEmailAndPassword", error, { email: email });
+      logFirebaseError("connexion", error);
       setMsg("login-msg", userMessage(error, "La connexion a échoué. Réessaie."), false);
     } finally {
       authBusy = false;
@@ -12430,13 +12473,13 @@ setInterval(updateFriendRoundCountdown,60000);
       emailSent = true;
       setMsg(messageId, "E-mail renvoyé à " + credentials.email + ". Pense à vérifier tes courriers indésirables.", true);
     } catch (error) {
-      logFirebaseError("sendEmailVerification via Worker (renvoi)", error, { email: credentials.email });
+      logFirebaseError("renvoi de l’e-mail de confirmation", error);
       setMsg(messageId, error && error.workerMessage
         ? error.message
         : userMessage(error, "Impossible de renvoyer l’e-mail. Réessaie dans quelques minutes."), false);
     } finally {
       if (signedIn) {
-        try { await signOut(auth); } catch (signOutError) { console.error("[Zest · diagnostic] signOut après renvoi :", signOutError); }
+        try { await signOut(auth); } catch (signOutError) { console.error("[Zest] déconnexion après renvoi : " + ((signOutError && signOutError.code) || "unknown")); }
       }
       allowUnverifiedVerificationFlow = false;
       authBusy = false;
@@ -12482,7 +12525,7 @@ setInterval(updateFriendRoundCountdown,60000);
       if (error && error.code === "auth/user-not-found") {
         setMsg("login-msg", done, true);   // on ne révèle pas si l’adresse a un compte
       } else {
-        logFirebaseError("sendPasswordReset via Worker", error, { email: email });
+        logFirebaseError("réinitialisation du mot de passe", error);
         setMsg("login-msg", error && error.workerMessage
           ? error.message
           : userMessage(error, "Impossible d’envoyer l’e-mail de réinitialisation. Réessaie."), false);
@@ -12541,7 +12584,7 @@ setInterval(updateFriendRoundCountdown,60000);
       window.closeDeleteAccount();
       setMsg("firebase-session-message", "La suppression est programmée pour le " + formatDate(deletionTimestamp) + " et sera finalisée à ta prochaine connexion après cette date. Tu peux l’annuler depuis la bannière de ton profil.", true);
     } catch (error) {
-      logFirebaseError("programmation de la suppression (users/" + user.uid + ")", error);
+      logFirebaseError("programmation de la suppression", error);
       setMsg("delete-account-msg", "Impossible de programmer la suppression pour le moment. Réessaie dans quelques instants.", false);
     } finally {
       authBusy = false;
@@ -12700,7 +12743,7 @@ setInterval(updateFriendRoundCountdown,60000);
       await signOut(auth);
       if (sessionMessage) sessionMessage.textContent = "";
     } catch (error) {
-      console.error("[Zest · diagnostic] La déconnexion a échoué :", error);
+      console.error("[Zest] déconnexion : " + ((error && error.code) || "unknown"));
       if (sessionMessage) sessionMessage.textContent = "Impossible de te déconnecter. Réessaie.";
       throw error;
     }
@@ -12732,21 +12775,21 @@ setInterval(updateFriendRoundCountdown,60000);
           transaction.update(publicRef, { pseudo: nextPseudo, updatedAt: serverTimestamp() });
         });
       } catch (error) {
-        logFirebaseError("mise à jour du nom et du code personnel (users/" + user.uid + ")", error);
+        logFirebaseError("mise à jour du nom et du code personnel", error);
         throw error;
       }
     } else {
       try {
         await setDoc(profileRef(user.uid), { displayName: displayName, updatedAt: serverTimestamp() }, { merge: true });
       } catch (error) {
-        logFirebaseError("mise à jour du nom (users/" + user.uid + ")", error);
+        logFirebaseError("mise à jour du nom", error);
         throw error;
       }
     }
     try {
       await updateProfile(user, { displayName: displayName });
     } catch (error) {
-      console.warn("[Zest · diagnostic] Mise à jour du displayName impossible :", error);
+      console.warn("[Zest] mise à jour du nom impossible : " + ((error && error.code) || "unknown"));
       throw error;
     }
     return true;
@@ -12781,7 +12824,7 @@ setInterval(updateFriendRoundCountdown,60000);
     if (user && !verified) {
       // Une session non vérifiée n’est tolérée que le temps contrôlé d’envoyer le lien.
       if (!allowUnverifiedVerificationFlow) {
-        try { await signOut(auth); } catch (error) { console.error("[Zest · diagnostic] signOut (e-mail non confirmé) :", error); }
+        try { await signOut(auth); } catch (error) { console.error("[Zest] déconnexion (e-mail non confirmé) : " + ((error && error.code) || "unknown")); }
       }
       return;
     }
@@ -12812,9 +12855,9 @@ setInterval(updateFriendRoundCountdown,60000);
     const opened = await openSession(user, false);
     if (opened === "locked" || opened === "deleted") return;   // écran de récupération ou message déjà affiché
     if (opened !== true) {
-      console.error("[Zest · diagnostic] Impossible d’ouvrir la session de", user.uid);
+      console.error("[Zest] ouverture de session impossible");
       if (!authBusy) {
-        try { await signOut(auth); } catch (error) { console.error("[Zest · diagnostic] signOut (profil introuvable) :", error); }
+        try { await signOut(auth); } catch (error) { console.error("[Zest] déconnexion (profil introuvable) : " + ((error && error.code) || "unknown")); }
       }
       return;
     }
@@ -12832,7 +12875,7 @@ setInterval(updateFriendRoundCountdown,60000);
         : "Reprends la confirmation avec le code reçu par e-mail et ton mot de passe actuel.", true);
     }
   }, function (error) {
-    console.error("[Zest · diagnostic] La vérification de la session a échoué :", error);
+    console.error("[Zest] vérification de la session : " + ((error && error.code) || "unknown"));
     setMsg("login-msg", "Impossible de vérifier ta session. Recharge la page et réessaie.", false);
   });
 
@@ -12863,7 +12906,7 @@ setInterval(updateFriendRoundCountdown,60000);
   refreshEmailSendButtons();
   window.zestAuthReady = true;
   } catch (error) {
-    console.error("[Zest] L’initialisation de Firebase a échoué :", error);
+    console.error("[Zest] initialisation de Firebase : " + ((error && error.code) || "unknown"));
     const loginStatus = document.getElementById("login-msg");
     if (loginStatus) {
       loginStatus.textContent = "Le service de compte est momentanément indisponible. Réessaie plus tard.";
@@ -13556,7 +13599,7 @@ window.lookupDictionaryWithAI=async function(){
   });
   var headers=await geminiProxyHeaders(),response;
   try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});}
-  catch(networkError){console.error('Le service de dictionnaire IA est injoignable :',networkError);throw new Error('Impossible de lancer la recherche. Vérifie ta connexion et réessaie.');}
+  catch(networkError){console.error("[Zest] " + 'Le service de dictionnaire IA est injoignable :' + " : " + ((networkError && networkError.code) || "unknown"));throw new Error('Impossible de lancer la recherche. Vérifie ta connexion et réessaie.');}
   var result=await readGeminiProxyResponse(response);
   if(!response.ok)throw createGeminiProxyError(response,result);
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
@@ -13574,7 +13617,7 @@ window.lookupDictionaryWithAI=async function(){
   dictionaryAIState={query:query,loading:false,error:'',success:true,item:item};
   rebuildDictionaryIndex();renderVocab();
  }catch(error){
-  console.error('Échec de la recherche dans le dictionnaire IA :',error);
+  console.error("[Zest] " + 'Échec de la recherche dans le dictionnaire IA :' + " : " + ((error && error.code) || "unknown"));
   dictionaryAIState={query:query,loading:false,error:'La recherche IA a échoué : '+error.message,success:false};renderVocab();
  }
 };
@@ -15356,7 +15399,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  function ce1dPlayAudio(button){
   var status=document.getElementById('ce1d-audio-status'),text='',lang=button.getAttribute('data-audio-lang')||'nl-NL';
   try{text=decodeURIComponent(button.getAttribute('data-audio-nl')||'');}
-  catch(error){console.error('[CE1D] Texte audio invalide :',error);if(status)status.textContent='La prononciation n’a pas pu être chargée.';return;}
+  catch(error){console.error("[Zest] " + '[CE1D] Texte audio invalide :' + " : " + ((error && error.code) || "unknown"));if(status)status.textContent='La prononciation n’a pas pu être chargée.';return;}
   if(!text){if(status)status.textContent='Aucun texte à prononcer.';return;}
   if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
    if(status)status.textContent='La lecture audio n’est pas prise en charge par ce navigateur.';
@@ -15372,7 +15415,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    if(status)status.textContent='Lecture en cours…';
    window.speechSynthesis.speak(utterance);
   }catch(error){
-   console.error('[CE1D] Lecture audio impossible :',error);
+   console.error("[Zest] " + '[CE1D] Lecture audio impossible :' + " : " + ((error && error.code) || "unknown"));
    if(status)status.textContent='La prononciation n’a pas pu être lancée.';
   }
  }
@@ -15385,7 +15428,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    return parsed;
   }catch(error){
    progressError='La progression CE1D n’a pas pu être lue sur cet appareil.';
-   console.error('[CE1D] Impossible de lire la progression :',error);
+   console.error("[Zest] " + '[CE1D] Impossible de lire la progression :' + " : " + ((error && error.code) || "unknown"));
    return {};
   }
  }
@@ -15410,7 +15453,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    progressError='';
   }catch(error){
    progressError='Ton résultat est affiché, mais il n’a pas pu être enregistré sur cet appareil.';
-   console.error('[CE1D] Impossible d’enregistrer la progression :',error);
+   console.error("[Zest] " + '[CE1D] Impossible d’enregistrer la progression :' + " : " + ((error && error.code) || "unknown"));
   }
  }
  function ce1dRecord(themeId,level,progress){
@@ -15754,11 +15797,11 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  function parseRouteJson(serialized,source){
   if(!serialized)return null;
   try{return normalizeRoute(JSON.parse(serialized));}
-  catch(error){console.warn('La route Zest enregistrée est illisible ('+source+').',error);return null;}
+  catch(error){console.warn("[Zest] " + 'La route Zest enregistrée est illisible (' + " : " + ((error && error.code) || "unknown"));return null;}
  }
  function readSavedRoute(){
   try{return parseRouteJson(window.sessionStorage.getItem(STORAGE_KEY),'sessionStorage');}
-  catch(error){console.warn('La route Zest ne peut pas être lue dans cet onglet.',error);return null;}
+  catch(error){console.warn("[Zest] " + 'La route Zest ne peut pas être lue dans cet onglet.' + " : " + ((error && error.code) || "unknown"));return null;}
  }
  function persistRoute(route){
   if(!route)return;
@@ -15766,7 +15809,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   if(!normalized)return;
   var serialized=JSON.stringify(normalized);
   try{window.sessionStorage.setItem(STORAGE_KEY,serialized);}
-  catch(error){console.warn('La route Zest ne peut pas être mémorisée dans cet onglet.',error);}
+  catch(error){console.warn("[Zest] " + 'La route Zest ne peut pas être mémorisée dans cet onglet.' + " : " + ((error && error.code) || "unknown"));}
  }
  function saveCurrentRoute(){
   if(restoringRoute||temporaryDialogOpen())return false;
@@ -15839,7 +15882,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   restoringRoute=true;pendingSubTab=null;
   routeContext={view:'accueil',subTab:null};
   try{window.switchTab('accueil');}
-  catch(error){console.error('Impossible de revenir à l’accueil après la restauration de route.',error);}
+  catch(error){console.error("[Zest] " + 'Impossible de revenir à l’accueil après la restauration de route.' + " : " + ((error && error.code) || "unknown"));}
   restoringRoute=false;
   persistRoute({view:'accueil',themeId:null,level:null,subTab:null});
  }
@@ -15868,7 +15911,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
     window.switchTab(route.view);
     restored=activeView()===route.view&&restoreRouteState(route);
    }
-  }catch(error){console.error('La dernière vue Zest n’a pas pu être restaurée.',error);restored=false;}
+  }catch(error){console.error("[Zest] " + 'La dernière vue Zest n’a pas pu être restaurée.' + " : " + ((error && error.code) || "unknown"));restored=false;}
   finally{restoringRoute=false;}
   if(!restored){fallbackHome();return;}
   routeContext={view:route.view,subTab:route.subTab};
@@ -15982,7 +16025,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    var activity=liveActivitySnapshot();
    if(!activity)return;
    window.zestFirebaseSyncClassActivity(activity).catch(function(error){
-    console.warn('La synchronisation du suivi de révision a échoué.',error);
+    console.warn("[Zest] " + 'La synchronisation du suivi de révision a échoué.' + " : " + ((error && error.code) || "unknown"));
    });
   },20000);
  }
@@ -15993,7 +16036,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var activity=liveActivitySnapshot();
   if(!activity)return;
   window.zestFirebaseSyncClassActivity(activity).catch(function(error){
-   console.warn('La synchronisation du suivi de révision à la fermeture a échoué.',error);
+   console.warn("[Zest] " + 'La synchronisation du suivi de révision à la fermeture a échoué.' + " : " + ((error && error.code) || "unknown"));
   });
  }
  function mutateLiveActivity(change){
@@ -16147,7 +16190,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    subscribeLiveTeacherResponses();
    renderLiveTeacherHistory();
   },function(error){
-   console.error('Écoute des quiz de classe impossible :',error);
+   console.error("[Zest] " + 'Écoute des quiz de classe impossible :' + " : " + ((error && error.code) || "unknown"));
    liveTeacherError='Impossible de suivre les quiz en direct. Vérifie tes droits et ta connexion.';
    renderLiveTeacherHistory();
   }).then(function(unsubscribe){
@@ -16157,7 +16200,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   }).catch(function(error){
    if(generation!==liveTeacherGeneration)return;
    liveTeacherStartingClassId='';
-   console.error('Abonnement aux quiz de classe refusé :',error);
+   console.error("[Zest] " + 'Abonnement aux quiz de classe refusé :' + " : " + ((error && error.code) || "unknown"));
    liveTeacherError='Le suivi des quiz de cette classe a été refusé.';
    renderLiveTeacherHistory();
   });
@@ -16176,7 +16219,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
     renderLiveTeacherHistory();
     window.dispatchEvent(new CustomEvent('zest-class-live-results-updated',{detail:{classId:liveClassId}}));
    },function(error){
-    console.error('Impossible de charger les réponses du quiz '+quizId+'.',error);
+    console.error("[Zest] " + 'Impossible de charger les réponses du quiz ' + " : " + ((error && error.code) || "unknown"));
     liveTeacherResponses[quizId]=[];
     renderLiveTeacherHistory();
    }).then(function(unsubscribe){
@@ -16185,7 +16228,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
     liveTeacherResponseUnsubs[quizId]=unsubscribe;
    }).catch(function(error){
     delete liveTeacherResponseStarting[quizId];
-    console.error('Accès aux réponses du quiz refusé :',error);
+    console.error("[Zest] " + 'Accès aux réponses du quiz refusé :' + " : " + ((error && error.code) || "unknown"));
     liveTeacherError='Impossible de charger les réponses des élèves.';
     renderLiveTeacherHistory();
    });
@@ -16331,7 +16374,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   stopLiveStudentSubscriptions();liveClassId=classId;liveStudentStartingClassId=classId;
   var uid=window.zestFirebaseUser.uid,generation=++liveTeacherGeneration;
   window.zestFirebaseListenClassLiveQuizzes(classId,liveStudentQuizUpdate,function(error){
-   console.error('Écoute des quiz actifs impossible :',error);
+   console.error("[Zest] " + 'Écoute des quiz actifs impossible :' + " : " + ((error && error.code) || "unknown"));
    liveSetStatus('student-class-msg','Impossible de suivre les quiz de la classe. Réessaie plus tard.',false);
   }).then(function(unsubscribe){
    if(generation!==liveTeacherGeneration||liveClassId!==classId||!window.zestFirebaseUser||window.zestFirebaseUser.uid!==uid){unsubscribe();return;}
@@ -16339,7 +16382,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    liveStudentQuizUnsub=unsubscribe;
   }).catch(function(error){
    liveStudentStartingClassId='';
-   console.error('Abonnement aux quiz de la classe refusé :',error);
+   console.error("[Zest] " + 'Abonnement aux quiz de la classe refusé :' + " : " + ((error && error.code) || "unknown"));
    liveSetStatus('student-class-msg','Le suivi des quiz en direct a été refusé.',false);
   });
  };
@@ -16418,7 +16461,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    livePlayer.claiming=false;liveRenderPlayer();
    showYayaEnergyMessage('Je suis ravi de ma récompense ! — Je suis content de ma récompense !',4500);
   }catch(error){
-   console.error('La récompense du quiz n’a pas pu être attribuée :',error);
+   console.error("[Zest] " + 'La récompense du quiz n’a pas pu être attribuée :' + " : " + ((error && error.code) || "unknown"));
    livePlayer.claiming=false;
    liveSetStatus('class-live-reward-status','Impossible de valider la récompense. Vérifie la connexion puis réessaie.',false);
   }
@@ -16472,13 +16515,13 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    window.zestFirebaseListenMyClassLiveResponse(currentQuizId,function(response){
     liveHandleStudentResponse(response,currentQuizId);
    },function(error){
-    console.error('Le résultat personnel du quiz ne peut pas être suivi :',error);
+    console.error("[Zest] " + 'Le résultat personnel du quiz ne peut pas être suivi :' + " : " + ((error && error.code) || "unknown"));
     var status=$('class-live-player-status');if(status)status.textContent='Impossible de suivre ton résultat en direct.';
    }).then(function(unsubscribe){
     if(!livePlayer||livePlayer.quizId!==currentQuizId){unsubscribe();return;}
     livePlayer.responseUnsub=unsubscribe;
    }).catch(function(error){
-    console.error('Accès à ton résultat de quiz refusé :',error);
+    console.error("[Zest] " + 'Accès à ton résultat de quiz refusé :' + " : " + ((error && error.code) || "unknown"));
     var status=$('class-live-player-status');if(status)status.textContent='Impossible de charger ton résultat. Réessaie plus tard.';
    });
   }
@@ -16510,7 +16553,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    liveRecordQuizCompletion(quiz);
    liveRenderPlayer();
   }catch(error){
-   console.error('Envoi des réponses du quiz refusé :',error);
+   console.error("[Zest] " + 'Envoi des réponses du quiz refusé :' + " : " + ((error && error.code) || "unknown"));
    var status=$('class-live-player-status');
    if(status)status.textContent=error&&error.message?error.message:'Impossible d’envoyer tes réponses. Réessaie.';
    if(button)button.disabled=false;
@@ -16526,7 +16569,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    liveQuizById[id]=quiz;liveSetStatus('class-live-demo-status','Démo prête : réponds au quiz pour voir le calcul des points. Aucune donnée ne quitte cet appareil.',true);
    liveShowInvitation(quiz);
   }catch(error){
-   console.error('Impossible de préparer la démo du quiz :',error);
+   console.error("[Zest] " + 'Impossible de préparer la démo du quiz :' + " : " + ((error && error.code) || "unknown"));
    liveSetStatus('class-live-demo-status',error.message||'La démo n’a pas pu être créée.',false);
   }
  };
@@ -16546,7 +16589,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    updateClassLiveHeaderBadge([result]);
    liveSetStatus('class-live-teacher-status','Quiz lancé : '+result.questionCount+' questions envoyées à la classe.',true);
   }catch(error){
-   console.error('Impossible de publier le quiz de classe :',error);
+   console.error("[Zest] " + 'Impossible de publier le quiz de classe :' + " : " + ((error && error.code) || "unknown"));
    liveSetStatus('class-live-teacher-status',error.message||'Le quiz n’a pas pu être lancé. Vérifie ta connexion et tes droits.',false);
   }finally{if(button)button.disabled=false;}
  }
@@ -16557,7 +16600,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    var result=await window.zestFirebaseFinalizeClassLiveQuiz(quizId);
    liveSetStatus('class-live-teacher-status','Quiz clôturé : '+(result.participantCount||0)+' participant(s), scores et récompenses calculés.',true);
   }catch(error){
-   console.error('Clôture du quiz impossible :',error);
+   console.error("[Zest] " + 'Clôture du quiz impossible :' + " : " + ((error && error.code) || "unknown"));
    liveSetStatus('class-live-teacher-status',error.message||'Le quiz n’a pas pu être clôturé.',false);
   }finally{if(button)button.disabled=false;}
  }
@@ -16710,7 +16753,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
      if(!generated)throw new Error('Le service IA n’a pas retourné d’analyse.');
      summary=generated;source='Analyse IA fondée uniquement sur des statistiques de classe anonymisées.';
     }catch(error){
-     console.warn('Analyse IA professeur indisponible; utilisation du générateur local.',error);
+     console.warn("[Zest] analyse IA professeur : " + ((error && error.code) || "unknown"));
      aiErrorMessage=error.message||'Le service IA est indisponible.';
      source='Service IA indisponible — analyse locale en français utilisée.';
     }
@@ -16719,7 +16762,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    liveRenderTeacherReport(data,summary,source);
    liveSetStatus('class-live-report-status',aiErrorMessage?'Rapport local prêt. Service IA : '+aiErrorMessage:'Le rapport est prêt.',!aiErrorMessage);
   }catch(error){
-   console.error('Impossible de générer le rapport professeur :',error);
+   console.error("[Zest] " + 'Impossible de générer le rapport professeur :' + " : " + ((error && error.code) || "unknown"));
    liveSetStatus('class-live-report-status',error.message||'Le rapport n’a pas pu être généré.',false);
   }finally{if(button)button.disabled=false;}
  }
@@ -16730,7 +16773,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    await navigator.clipboard.writeText(report.innerText||report.textContent||'');
    liveSetStatus('class-live-report-status','Rapport copié dans le presse-papiers.',true);
   }catch(error){
-   console.error('Copie du rapport impossible :',error);
+   console.error("[Zest] " + 'Copie du rapport impossible :' + " : " + ((error && error.code) || "unknown"));
    liveSetStatus('class-live-report-status','La copie automatique est indisponible. Sélectionne le texte du rapport pour le copier.',false);
   }
  }
@@ -16898,7 +16941,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   try{
    var value=JSON.parse(localStorage.getItem(progressKey)||'{}');
    return value&&typeof value==='object'&&!Array.isArray(value)?value:{};
-  }catch(error){console.error('[Grammaire CE1D] Lecture de la progression impossible :',error);return {};}
+  }catch(error){console.error("[Zest] " + '[Grammaire CE1D] Lecture de la progression impossible :' + " : " + ((error && error.code) || "unknown"));return {};}
  }
  function audioMarkup(question){
   return '<button class="btn sm ce1d-audio-button" type="button" data-grammar-action="audio" data-audio-text="'+escape(encodeURIComponent(question.audioNl))+'" data-audio-lang="'+escape(question.lang)+'" aria-label="Écouter la prononciation en néerlandais">🔊 Écouter</button>';
@@ -16906,7 +16949,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  function playAudio(button){
   var status=document.getElementById('grammar-audio-status'),text='';
   try{text=decodeURIComponent(button.getAttribute('data-audio-text')||'');}
-  catch(error){console.error('[Grammaire CE1D] Texte audio invalide :',error);if(status)status.textContent='La prononciation n’a pas pu être chargée.';return;}
+  catch(error){console.error("[Zest] " + '[Grammaire CE1D] Texte audio invalide :' + " : " + ((error && error.code) || "unknown"));if(status)status.textContent='La prononciation n’a pas pu être chargée.';return;}
   if(!text){if(status)status.textContent='Aucun texte à prononcer.';return;}
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
    if(status)status.textContent='La lecture audio n’est pas prise en charge par ce navigateur.';
@@ -16921,7 +16964,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    utterance.onend=function(){if(status)status.textContent='Lecture terminée.';};
    if(status)status.textContent='Lecture en cours…';
    window.speechSynthesis.speak(utterance);
-  }catch(error){console.error('[Grammaire CE1D] Lecture audio impossible :',error);if(status)status.textContent='La prononciation n’a pas pu être lancée.';}
+  }catch(error){console.error("[Zest] " + '[Grammaire CE1D] Lecture audio impossible :' + " : " + ((error && error.code) || "unknown"));if(status)status.textContent='La prononciation n’a pas pu être lancée.';}
  }
  function overviewMarkup(){
   var progress=readProgress();
@@ -17011,7 +17054,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
      var progress=readProgress(),record=progress[state.themeId]||{best:0,attempts:0};
      progress[state.themeId]={best:Math.max(Number(record.best)||0,Math.round(state.score/state.questions.length*100)),attempts:(Number(record.attempts)||0)+1};
      localStorage.setItem(progressKey,JSON.stringify(progress));
-    }catch(error){console.error('[Grammaire CE1D] Enregistrement de la progression impossible :',error);}
+    }catch(error){console.error("[Zest] " + '[Grammaire CE1D] Enregistrement de la progression impossible :' + " : " + ((error && error.code) || "unknown"));}
    }
   }else return;
   render();saveRoute();
@@ -17123,7 +17166,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   var profile=activeProfile();
   if(profile)return copyState(profile.learningRewards);
   try{return copyState(JSON.parse(localStorage.getItem(guestKey)||'{}'));}
-  catch(error){console.error('[Récompenses CE1D] Lecture locale impossible :',error);return blankState();}
+  catch(error){console.error("[Zest] " + '[Récompenses CE1D] Lecture locale impossible :' + " : " + ((error && error.code) || "unknown"));return blankState();}
  }
  function persist(state){
   var profile=activeProfile();
@@ -17132,7 +17175,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    return;
   }
   try{localStorage.setItem(guestKey,JSON.stringify(state));}
-  catch(error){console.error('[Récompenses CE1D] Enregistrement local impossible :',error);}
+  catch(error){console.error("[Zest] " + '[Récompenses CE1D] Enregistrement local impossible :' + " : " + ((error && error.code) || "unknown"));}
  }
  function tierFor(score,total){
   if(score===total)return 3;
@@ -17297,7 +17340,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
      dispatch('zest-path-reward-synced',detail);
      refreshRoutes();
     }catch(error){
-     console.error('[Récompenses CE1D] Synchronisation en attente :',error);
+     console.error("[Zest] " + '[Récompenses CE1D] Synchronisation en attente :' + " : " + ((error && error.code) || "unknown"));
      dispatch('zest-path-reward-sync-error',{claimId:claim.id,message:'La récompense reste enregistrée sur cet appareil et sera renvoyée dès que possible.'});
      break;
     }
@@ -17437,7 +17480,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    await navigator.clipboard.writeText(code);
    if(button){button.classList.add('profile-copy-done');button.textContent='Copié ✓';window.setTimeout(function(){button.classList.remove('profile-copy-done');button.textContent='Copier';},1400);}
   }catch(error){
-   console.warn('[Zest] Copie du code personnel :',error);
+   console.warn("[Zest] " + '[Zest] Copie du code personnel :' + " : " + ((error && error.code) || "unknown"));
    window.prompt('Copie ce code personnel :',code);
   }
  };
@@ -17609,7 +17652,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    renderWorkspaceData(record.id,results[0],results[1]);
    setStatus('teacher-workspace-dashboard-msg','Données mises à jour.',true);
   }catch(error){
-   console.error('[Zest] Chargement du tableau de bord professeur :',error);
+   console.error("[Zest] " + '[Zest] Chargement du tableau de bord professeur :' + " : " + ((error && error.code) || "unknown"));
    setStatus('teacher-workspace-dashboard-msg','Les données Firestore n’ont pas pu être chargées. Vérifie ta connexion puis actualise.',false);
   }
  };
@@ -17646,7 +17689,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    }
    setStatus('teacher-workspace-dashboard-msg','Code '+record.code+' copié.',true);
   }catch(error){
-   console.warn('[Zest] Copie du code professeur :',error);
+   console.warn("[Zest] " + '[Zest] Copie du code professeur :' + " : " + ((error && error.code) || "unknown"));
    window.prompt('Copie ce code à partager avec tes élèves :',record.code);
   }
  };
@@ -17659,7 +17702,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    if(input)input.value=announcement&&announcement.text||'';
    setStatus('teacher-workspace-announcement-msg','Annonce enregistrée et visible par les élèves de cette classe.',true);
   }catch(error){
-   console.error('[Zest] Publication de l’annonce de classe :',error);
+   console.error("[Zest] " + '[Zest] Publication de l’annonce de classe :' + " : " + ((error && error.code) || "unknown"));
    setStatus('teacher-workspace-announcement-msg',error.message||'L’annonce n’a pas pu être enregistrée.',false);
   }
  };
@@ -17701,7 +17744,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    if(typeof window.renderClassLiveQuizPanel==='function')window.renderClassLiveQuizPanel(record.id);
    window.refreshTeacherWorkspace(true);
   }catch(error){
-   console.error('[Zest] Publication du quiz personnalisé :',error);
+   console.error("[Zest] " + '[Zest] Publication du quiz personnalisé :' + " : " + ((error && error.code) || "unknown"));
    setStatus(status,error.message||'Le quiz n’a pas pu être publié.',false);
   }finally{if(button)button.disabled=false;}
  };
@@ -17736,7 +17779,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    });
    setStatus('ai-cours-feedback','Quiz IA publié pour les élèves de '+record.name+'. Reviens dans l’espace professeur pour suivre les résultats.',true);
   }catch(error){
-   console.error('[Zest] Publication du quiz IA :',error);
+   console.error("[Zest] " + '[Zest] Publication du quiz IA :' + " : " + ((error && error.code) || "unknown"));
    setStatus('ai-cours-feedback',error.message||'Le quiz IA n’a pas pu être publié.',false);
   }
  };
@@ -17782,7 +17825,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    renderWorkspaceHeader();
    setStatus('teacher-workspace-profile-msg','Classe renommée.',true);
   }catch(error){
-   console.error('[Zest] Renommage de classe :',error);
+   console.error("[Zest] " + '[Zest] Renommage de classe :' + " : " + ((error && error.code) || "unknown"));
    setStatus('teacher-workspace-profile-msg',error.message||'Le nom de la classe n’a pas pu être modifié.',false);
   }
  };
