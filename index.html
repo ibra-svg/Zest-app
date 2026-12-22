@@ -5454,7 +5454,13 @@ function renderAll(){
     if (dir) renderDirection();
     if(typeof renderClassroom==='function')renderClassroom();
   } catch(e) {
-    console.error("[Zest] " + "Erreur renderAll:" + " : " + ((e && e.code) || "unknown"));
+    var errorLabel = (e && e.code) || (e && e.name) || "unknown";
+    var errorLocation = "";
+    if (e && typeof e.stack === "string") {
+      var frame = e.stack.match(/\bat ([A-Za-z_$][\w.$]*) \([^)\n]*index\.html:(\d+):\d+\)/);
+      if (frame) errorLocation = " (" + frame[1] + ":index.html:" + frame[2] + ")";
+    }
+    console.error("[Zest] Erreur renderAll : " + errorLabel + errorLocation);
   }
 }
 
@@ -10274,7 +10280,7 @@ setInterval(updateFriendRoundCountdown,60000);
   captureDeleteConfirmationFromUrl();
 
   function logFirebaseError(context, error) {
-    console.error("[Zest] " + context + " : " + ((error && error.code) || "unknown"));
+    console.error("[Zest] " + context + " : " + ((error && error.code) || (error && error.name) || "unknown"));
   }
 
   // ===== Dates et durées affichées à l’utilisateur =====
