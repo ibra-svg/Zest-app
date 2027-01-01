@@ -170,8 +170,9 @@ h2{margin:6px 0;font-size:clamp(1.25rem,5vw,1.75rem)}h3{margin:6px 0}
 .custom-select-trigger:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
 .custom-select-chevron{flex:0 0 auto;color:var(--sub);transition:transform .2s ease}
 .custom-select.is-open.opens-up .custom-select-chevron{transform:rotate(180deg)}
-.custom-select-options{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:30;display:none;max-height:min(320px,55vh);margin:0;padding:7px;overflow:auto;list-style:none;border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.custom-select-options{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:30;display:none;max-height:min(320px,55vh);margin:0;padding:7px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;touch-action:pan-y;list-style:none;border:1px solid color-mix(in srgb,var(--bd) 72%,transparent);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
 .custom-select.opens-up .custom-select-options{top:auto;bottom:calc(100% + 8px)}
+body.quiz-theme-select-open main{z-index:2}
 #tab-connexion .custom-select-options{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 .custom-select-options{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sub) 55%,transparent) transparent}
 .custom-select-options::-webkit-scrollbar{width:8px}
@@ -2731,17 +2732,23 @@ function syncCustomSelect(select){
 function closeCustomSelect(component,returnFocus){
  if(!component)return;
  component.classList.remove('is-open');
+ if(component.dataset.forSelect==='quiz-theme')document.body.classList.remove('quiz-theme-select-open');
  var trigger=component.querySelector('.custom-select-trigger');
  if(trigger)trigger.setAttribute('aria-expanded','false');
  if(returnFocus&&trigger)trigger.focus();
 }
-function positionSignupYearSelect(component){
- if(!component||component.dataset.forSelect!=='signup-class-year')return;
+function positionCustomSelectOptions(component){
+ if(!component||['signup-class-year','quiz-theme'].indexOf(component.dataset.forSelect)<0)return;
  var trigger=component.querySelector('.custom-select-trigger'),list=component.querySelector('.custom-select-options');
  if(!trigger||!list)return;
- var viewportHeight=window.visualViewport?window.visualViewport.height:window.innerHeight;
+ var viewportHeight=window.visualViewport?window.visualViewport.height:window.innerHeight,viewportTop=window.visualViewport?window.visualViewport.offsetTop:0;
  var bounds=trigger.getBoundingClientRect(),maxHeight=Math.min(320,viewportHeight*.55,list.scrollHeight||320);
- var spaceAbove=Math.max(0,bounds.top-12),spaceBelow=Math.max(0,viewportHeight-bounds.bottom-12);
+ var viewportBottom=viewportTop+viewportHeight,mobileNav=document.querySelector('.mobile-bottom-nav');
+ if(mobileNav&&getComputedStyle(mobileNav).display!=='none'){
+  var navBounds=mobileNav.getBoundingClientRect();
+  if(navBounds.top<viewportBottom&&navBounds.bottom>viewportTop)viewportBottom=Math.min(viewportBottom,navBounds.top);
+ }
+ var spaceAbove=Math.max(0,bounds.top-viewportTop-12),spaceBelow=Math.max(0,viewportBottom-bounds.bottom-12);
  var opensUp=spaceBelow<maxHeight&&spaceAbove>spaceBelow;
  component.classList.toggle('opens-up',opensUp);
  list.style.maxHeight=Math.max(0,Math.min(maxHeight,(opensUp?spaceAbove:spaceBelow)-8))+'px';
@@ -2749,9 +2756,10 @@ function positionSignupYearSelect(component){
 function openCustomSelect(component,focusSelected){
  document.querySelectorAll('.custom-select.is-open').forEach(function(open){if(open!==component)closeCustomSelect(open,false);});
  component.classList.add('is-open');
+ if(component.dataset.forSelect==='quiz-theme')document.body.classList.add('quiz-theme-select-open');
  var trigger=component.querySelector('.custom-select-trigger'),list=component.querySelector('.custom-select-options');
  if(trigger)trigger.setAttribute('aria-expanded','true');
- positionSignupYearSelect(component);
+ positionCustomSelectOptions(component);
  if(focusSelected&&list){
   var selected=list.querySelector('[aria-selected=true]:not([aria-disabled=true])')||list.querySelector('[role=option]:not([aria-disabled=true])');
   if(selected)selected.focus();
@@ -9256,7 +9264,7 @@ function speakStam(verb){
   return;
  }
  try{
-  var auxiliary=verb.aux.replace(/\s*\/\s*/g,' ou '),utterance=new SpeechSynthesisUtterance(verb.inf+'. OVT enkelvoud: '+verb.ovtSg+'. OVT meervoud: '+verb.ovtPl+'. '+auxiliary+' '+verb.vd+'.');
+  var auxiliary=verb.aux.replace(/\s*\/\s*/g,' ou '),utterance=new SpeechSynthesisUtterance(verb.inf+'. OVT enkelvoud: '+verb.ovtSg+'. OVT meervoud: '+verb.ovtPl+'. '+verb.vd+', '+auxiliary+'.');
   utterance.lang='nl-NL';utterance.rate=0.82;
   window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
  }catch(error){
@@ -13016,11 +13024,8 @@ setInterval(updateFriendRoundCountdown,60000);
       });
       if (!resetRes.ok) {
         const data = await resetRes.json().catch(() => null);
-        const workerMessage = data && data.error && typeof data.error.message === "string"
-          ? data.error.message.trim()
-          : "";
-        const error = new Error(workerMessage || "Impossible d’envoyer l’e-mail.");
-        error.workerMessage = true;
+        const error = new Error("Impossible d’envoyer le lien de réinitialisation pour le moment.");
+        error.code = data && data.error && typeof data.error.code === "string" ? data.error.code : "unknown";
         error.status = resetRes.status;
         throw error;
       }
@@ -13030,10 +13035,11 @@ setInterval(updateFriendRoundCountdown,60000);
       if (error && error.code === "auth/user-not-found") {
         setMsg("login-msg", done, true);   // on ne révèle pas si l’adresse a un compte
       } else {
+        const rateLimited = error && (error.status === 429 || error.code === "rate_limited");
         logFirebaseError("réinitialisation du mot de passe", error);
-        setMsg("login-msg", error && error.workerMessage
-          ? error.message
-          : userMessage(error, "Impossible d’envoyer l’e-mail de réinitialisation. Réessaie."), false);
+        setMsg("login-msg", rateLimited
+          ? "Trop de demandes. Réessaie dans quelques minutes."
+          : "Impossible d’envoyer le lien de réinitialisation pour le moment. Réessaie dans quelques instants.", false);
       }
     } finally {
       authBusy = false;
