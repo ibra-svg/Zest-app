@@ -303,6 +303,8 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 @keyframes zest-celebrate{0%,100%{transform:scale(1)}35%{transform:scale(1.035)}65%{transform:scale(.99)}}
 .mn-celebrate{animation:zest-celebrate .75s ease-in-out 2;border-color:#f59e0b!important;box-shadow:0 0 0 4px #f59e0b44,0 12px 36px #f59e0b33!important}
 .header-profile{position:fixed;top:15px;right:15px;z-index:9999;display:flex;align-items:center;gap:10px;min-width:0;max-width:calc(100vw - 30px);padding:8px 15px;border:1px solid var(--bd);border-radius:50px;background:var(--card);box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body.yaya-home .class-live-header-badge,body.yaya-home .yaya-motion-toggle{display:none!important}
+body.dictionary-view-active .header-profile{position:absolute}
 .class-live-header-badge{display:flex;flex:0 0 auto;align-items:center;gap:5px;min-height:36px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--card));color:var(--txt);text-align:left;cursor:pointer}
 .class-live-header-logo{display:grid;width:21px;height:21px;flex:0 0 21px;place-items:center;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;font-weight:900}
 .class-live-header-copy{display:grid;line-height:1.05}
@@ -544,6 +546,18 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .home-layout{width:100%;max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:20px}
 .home-layout>*{min-width:0}
 .home-welcome{display:grid;gap:12px}
+.home-daily-session{display:grid;gap:12px;padding:20px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--bd));border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 15%,var(--card)),var(--card));box-shadow:0 10px 28px #0002}
+.home-daily-session h2{margin:0;font-size:clamp(21px,3vw,28px)}
+.home-daily-session p{margin:0;color:var(--sub)}
+.home-daily-session .btn{width:max-content;max-width:100%;margin:0}
+.home-pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-pillar-link{display:flex;min-height:84px;flex-direction:column;justify-content:center;gap:5px;margin:0;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--txt);text-align:left}
+.home-pillar-link strong{font-size:16px}
+.home-pillar-link span{color:var(--sub);font-size:13px}
+.home-secondary{border:1px solid var(--bd);border-radius:16px;background:var(--card)}
+.home-secondary>summary{padding:14px 18px;font-weight:700;cursor:pointer}
+.home-secondary-content{display:grid;gap:16px;padding:0 16px 16px}
+.home-session-game{margin:0}
 .home-welcome-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0;padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card)}
 .home-welcome-copy{min-width:0}
 .home-date-line{margin:0 0 5px;color:var(--sub);font-size:13px;font-weight:650}
@@ -675,6 +689,7 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .category-select-row .inp{max-width:320px;margin:0}
 .category-select-row .custom-select{max-width:320px}
 .dictionary-category-review{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;padding:16px 20px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.dictionary-category-review{scroll-margin-top:calc(100px + env(safe-area-inset-top))}
 .dictionary-category-review h3{margin:0 0 4px}
 .dictionary-category-review p{margin:0}
 .dictionary-category-review .btn{flex:0 0 auto;min-width:180px}
@@ -708,6 +723,11 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .avatar-bubble{max-width:min(240px,calc(100vw - 20px))}
  body.yaya-home .header-profile .avatar-bubble{display:none!important}
  .home-layout{padding:16px 16px 90px;gap:16px}
+ .home-daily-session{padding:16px}
+ .home-daily-session .btn{width:100%}
+ .home-pillar-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .home-pillar-link{min-height:64px}
+ .home-secondary-content{gap:12px;padding:0 10px 12px}
  .home-welcome-panel{gap:14px;padding:15px}
  .home-welcome-panel .zest-weather-widget{align-self:stretch}
  .home-hero-intro{padding:15px}
@@ -1103,8 +1123,9 @@ body.dark .account-deletion-banner{background:linear-gradient(120deg,#4c0519,#43
 }
 .dictionary-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;align-items:stretch}
 .dictionary-word-card{min-width:0;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.045)}
-.dictionary-word-head{display:flex;align-items:flex-start;gap:10px}
+.dictionary-word-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .dictionary-word-heading{min-width:0;flex:1}
+.dictionary-word-head>.flashcard-favorite{width:auto;height:auto;min-width:64px;min-height:44px;flex:0 0 auto;padding:8px 10px;font-size:12px;line-height:1.2;white-space:nowrap}
 .dictionary-word-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dictionary-word-title .vocab-term-nl{overflow-wrap:anywhere}
 .dictionary-word-card .vocab-term-fr{overflow-wrap:anywhere}
@@ -1128,6 +1149,12 @@ body.dark .account-deletion-banner{background:linear-gradient(120deg,#4c0519,#43
 .dictionary-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dictionary-toolbar .inp{width:auto;min-width:130px;margin:0}
 .welcome-onboarding-modal{z-index:10000}
+@media(max-width:768px){
+ .dictionary-word-head{min-width:0;flex-wrap:wrap}
+ .dictionary-word-heading{min-width:0;flex:1 1 180px}
+ .dictionary-grammar-card>[data-dictionary-grammar]{display:block;width:max-content;max-width:100%;margin:0 0 6px;white-space:normal}
+ .dictionary-grammar-card>.tag{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
 .welcome-onboarding-modal .mbox{max-width:760px;padding:clamp(20px,4vw,32px)}
 .welcome-onboarding-heading{margin-bottom:20px}
 .welcome-onboarding-heading h2{margin:12px 0 5px}
@@ -1433,21 +1460,24 @@ if(window.location.hostname==='ibra-svg.github.io'){
  <div class="logo" onclick="resetZestRouteToHome()"><b>Z<span class="seasonal-santa-hat" aria-hidden="true"></span><span class="seasonal-santa-beard" aria-hidden="true"></span></b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
  <nav id="site-nav" class="mobile-collapsed">
-  <button class="nav on" id="nav-accueil" onclick="resetZestRouteToHome()">🏠 Accueil</button>
-  <button class="nav" id="nav-ma-classe" onclick="switchTab('ma-classe')">🏫 Ma Classe <span class="class-nav-badge hide" id="class-nav-badge" aria-label="Devoirs non consultés"></span></button>
-  <button class="nav" id="nav-flash" onclick="switchTab('flash')">⚡ Flashcards</button>
-  <button class="nav" id="nav-vocabulaire" onclick="switchTab('vocabulaire')">📚 Dictionnaire</button>
-  <button class="nav" id="nav-plus" type="button" aria-expanded="false" aria-controls="nav-extra" onclick="toggleMoreNav()">••• Plus...</button>
+  <button class="nav" id="nav-verbes" onclick="switchTab('verbes')">Verbes</button>
+  <button class="nav" id="nav-vocabulaire" onclick="switchTab('vocabulaire')">Vocabulaire</button>
+  <button class="nav" id="nav-cours-gram" onclick="switchTab('cours-gram')">Grammaire</button>
+  <button class="nav" id="nav-plus" type="button" aria-expanded="false" aria-controls="nav-extra" onclick="toggleMoreNav()">Autres activités</button>
   <div class="nav-extra" id="nav-extra" aria-label="Autres sections">
+   <button class="nav on" id="nav-accueil" onclick="resetZestRouteToHome()">Accueil</button>
+   <button class="nav" id="nav-ma-classe" onclick="switchTab('ma-classe')">Ma Classe <span class="class-nav-badge hide" id="class-nav-badge" aria-label="Devoirs non consultés"></span></button>
+   <button class="nav" id="nav-flash" onclick="switchTab('flash')">Flashcards</button>
+   <button class="nav" type="button" onclick="openClassLiveFromHeader()">Quiz de classe en direct</button>
+   <button class="nav" type="button" onclick="toggleYayaAnimations()">Animations de Miya</button>
    <button class="nav" id="nav-culture" onclick="switchTab('culture')">🎨 Culture</button>
    <button class="nav" id="nav-coach" onclick="switchTab('coach')">🧭 Coach</button>
    <button class="nav" id="nav-quiz" onclick="switchTab('quiz')">⚡ Entraînement</button>
    <button class="nav" id="nav-ai-cours" onclick="switchTab('ai-cours')">🪄 Quiz Cours IA</button>
-   <button class="nav" id="nav-cours-gram" onclick="switchTab('cours-gram')">📚 Grammaire 3e</button>
    <button class="nav" id="nav-labo" onclick="switchTab('labo')">🧪 Labo</button>
+   <button class="nav" id="nav-portail" onclick="switchTab('portail')">Profil & Paramètres <span id="badge"></span></button>
    <button class="nav" id="theme-toggle-button" type="button" onclick="toggleTheme()" title="Changer de thème"></button>
   </div>
-  <button class="nav" id="nav-portail" onclick="switchTab('portail')">👤 Profil & Paramètres <span id="badge"></span></button>
  </nav>
  <nav id="teacher-site-nav" class="teacher-site-nav hide" aria-label="Espace professeur">
   <button class="nav on" type="button" data-teacher-workspace-tab="dashboard" onclick="setTeacherWorkspaceTab('dashboard')">🏫 Ma Classe &amp; Élèves</button>
@@ -1457,10 +1487,13 @@ if(window.location.hostname==='ibra-svg.github.io'){
 </header>
  <div class="sidebar-edge-trigger" id="sidebar-edge-trigger" aria-hidden="true"></div>
  <nav class="mobile-bottom-nav" aria-label="Navigation principale">
-  <button type="button" id="mobile-nav-home" class="on" onclick="resetZestRouteToHome()"><span>🏠</span><span>Apprendre</span></button>
-  <button type="button" id="mobile-nav-class" onclick="switchTab('ma-classe')"><span>🏫</span><span>Ma Classe</span><span class="class-nav-badge hide" id="mobile-class-nav-badge" aria-label="Devoirs non consultés"></span></button>
-  <button type="button" id="mobile-nav-dictionary" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
+  <button type="button" id="mobile-nav-verbs" onclick="switchTab('verbes')"><span>Verbes</span></button>
+  <button type="button" id="mobile-nav-vocabulary" onclick="switchTab('vocabulaire')"><span>Vocabulaire</span></button>
+  <button type="button" id="mobile-nav-grammar" onclick="switchTab('cours-gram')"><span>Grammaire</span></button>
   <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Menu</span></button>
+  <button type="button" id="mobile-nav-home" class="mobile-nav-legacy hide on" onclick="resetZestRouteToHome()"><span>🏠</span><span>Accueil</span></button>
+  <button type="button" id="mobile-nav-class" class="mobile-nav-legacy hide" onclick="switchTab('ma-classe')"><span>🏫</span><span>Ma Classe</span><span class="class-nav-badge hide" id="mobile-class-nav-badge" aria-label="Devoirs non consultés"></span></button>
+  <button type="button" id="mobile-nav-dictionary" class="mobile-nav-legacy hide" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
  </nav>
  <nav id="teacher-bottom-nav" class="teacher-bottom-nav" aria-label="Navigation professeur">
   <button type="button" data-teacher-workspace-tab="dashboard" aria-current="page" onclick="setTeacherWorkspaceTab('dashboard')"><span>🏫</span><span>Classe</span></button>
@@ -1473,18 +1506,30 @@ if(window.location.hostname==='ibra-svg.github.io'){
  </div>
  <section id="mobile-more-page" class="mobile-more-page hide" role="dialog" aria-modal="true" aria-labelledby="mobile-more-title">
   <div class="mobile-more-header">
-   <h2 id="mobile-more-title">Plus d’options</h2>
+   <h2 id="mobile-more-title">Autres activités</h2>
    <button class="btn sm" type="button" id="mobile-more-close" aria-label="Fermer le menu">Fermer</button>
   </div>
   <div class="mobile-more-grid">
+   <button class="mobile-more-card" type="button" data-mobile-more-target="accueil">
+    <span class="mobile-more-icon" aria-hidden="true">⌂</span><span class="mobile-more-copy"><strong>Accueil</strong><small>Reviens à ta session du jour</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="ma-classe">
+    <span class="mobile-more-icon" aria-hidden="true">🏫</span><span class="mobile-more-copy"><strong>Ma Classe</strong><small>Retrouve tes devoirs et les activités de classe</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" onclick="closeMoreNav();openClassLiveFromHeader()">
+    <span class="mobile-more-icon" aria-hidden="true">▶</span><span class="mobile-more-copy"><strong>Quiz de classe en direct</strong><small>Rejoins une activité de ta classe</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" onclick="toggleYayaAnimations()">
+    <span class="mobile-more-icon" aria-hidden="true">✨</span><span class="mobile-more-copy"><strong>Animations de Miya</strong><small>Active ou mets en pause les animations</small></span>
+   </button>
+   <button class="mobile-more-card" type="button" data-mobile-more-target="flash">
+    <span class="mobile-more-icon" aria-hidden="true">⚡</span><span class="mobile-more-copy"><strong>Flashcards</strong><small>Révise ton vocabulaire</small></span>
+   </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="portail" data-mobile-more-action="friends">
     <span class="mobile-more-icon" aria-hidden="true">🏆</span><span class="mobile-more-copy"><strong>Top Amis &amp; Compétition</strong><small>Ton classement et tes codes amis</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="quiz">
     <span class="mobile-more-icon" aria-hidden="true">🎯</span><span class="mobile-more-copy"><strong>Quiz &amp; Entraînement</strong><small>Teste tes connaissances</small></span>
-   </button>
-   <button class="mobile-more-card" type="button" data-mobile-more-target="flash">
-    <span class="mobile-more-icon" aria-hidden="true">⚡</span><span class="mobile-more-copy"><strong>Flashcards</strong><small>Révise ton vocabulaire</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="culture">
     <span class="mobile-more-icon" aria-hidden="true">🎨</span><span class="mobile-more-copy"><strong>Culture</strong><small>Découvre la langue et les habitudes</small></span>
@@ -1494,9 +1539,6 @@ if(window.location.hostname==='ibra-svg.github.io'){
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="ai-cours">
     <span class="mobile-more-icon" aria-hidden="true">📝</span><span class="mobile-more-copy"><strong>Quiz de cours</strong><small>Crée un quiz à partir de tes notes</small></span>
-   </button>
-   <button class="mobile-more-card" type="button" data-mobile-more-target="cours-gram">
-    <span class="mobile-more-icon" aria-hidden="true">📖</span><span class="mobile-more-copy"><strong>Grammaire</strong><small>Revois les règles et les exemples</small></span>
    </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="labo">
     <span class="mobile-more-icon" aria-hidden="true">🧪</span><span class="mobile-more-copy"><strong>Labo</strong><small>Retrouve tes outils de révision</small></span>
@@ -1532,6 +1574,12 @@ if(window.location.hostname==='ibra-svg.github.io'){
  <p id="offline-status" class="sub offline-badge hide" role="status" aria-live="polite"></p>
  <div class="home-layout">
   <section class="home-welcome" id="home-cards" aria-label="Bienvenue et objectifs du jour">
+   <section class="home-daily-session" aria-labelledby="yaya-mix-title">
+    <h2 id="yaya-mix-title">Ta session du jour — 3 min</h2>
+    <p>Trois questions de vocabulaire pour réviser un peu chaque jour.</p>
+    <button class="btn grad" type="button" onclick="startYayaDailyMix()">Commencer ma session</button>
+    <div id="yaya-mix-game" class="home-session-game hide" aria-live="polite"></div>
+   </section>
    <div class="home-welcome-panel">
     <div class="home-welcome-copy">
      <p class="home-date-line">Aujourd’hui en Belgique : <strong id="current-date-banner">Jeudi 8 octobre 2026</strong></p>
@@ -1639,7 +1687,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    </div>
    <div class="home-hero-intro">
     <h2>Le néerlandais, à ton rythme</h2>
-    <p class="home-hero-copy">La plateforme gratuite pour maîtriser le vocabulaire et la grammaire néerlandaise : révise tes cours de classe, entraîne-toi avec des quiz adaptés à ton niveau et défie tes amis chaque semaine.</p>
+    <p class="home-hero-copy">Révise tes verbes, apprends de nouveaux mots et entraîne-toi en grammaire, à ton rythme.</p>
     <div class="home-help-actions">
      <button class="btn sm home-how-toggle" id="home-how-toggle" type="button" aria-expanded="false" aria-controls="home-how-panel" onclick="toggleHomeHowItWorks()">Comment ça marche ?</button>
      <button class="btn sm" type="button" onclick="openZestHelp()">Pas tout compris ? Réexpliquer Zest</button>
@@ -1655,7 +1703,16 @@ if(window.location.hostname==='ibra-svg.github.io'){
    </div>
   </section>
 
-  <section class="home-path-grid" aria-label="Mes parcours d’apprentissage">
+  <section class="home-pillar-grid" aria-label="Choisir une matière">
+   <button class="home-pillar-link" type="button" onclick="switchTab('verbes')"><strong>Verbes</strong><span>Apprends les formes et entraîne-toi</span></button>
+   <button class="home-pillar-link" type="button" onclick="switchTab('vocabulaire')"><strong>Vocabulaire</strong><span>Cherche un mot ou révise un thème</span></button>
+   <button class="home-pillar-link" type="button" onclick="switchTab('cours-gram')"><strong>Grammaire</strong><span>Revois les règles avec des exemples</span></button>
+  </section>
+
+  <details class="home-secondary">
+   <summary>Autres activités</summary>
+   <div class="home-secondary-content" id="home-secondary-content">
+  <section class="home-path-grid" aria-label="Autres parcours d’apprentissage">
    <article class="card home-action-card">
     <h2>Cap sur le vocabulaire</h2>
     <p class="sub">Prépare ton CE1D (2e secondaire) et maîtrise les bases du néerlandais : vocabulaire, structures et 3 niveaux progressifs par thème.</p>
@@ -1730,6 +1787,8 @@ if(window.location.hostname==='ibra-svg.github.io'){
     </div>
    </article>
   </section>
+   </div>
+  </details>
  </div>
 </section>
 <section id="tab-ma-classe" class="tab hide" style="max-width:900px;margin:0 auto">
@@ -2309,12 +2368,6 @@ if(window.location.hostname==='ibra-svg.github.io'){
    </div>
    <h4>🔁 Mots à revoir en priorité</h4>
    <div class="yaya-priority-list" id="yaya-priority-list"></div>
-  </section>
-  <section class="box" aria-labelledby="yaya-mix-title">
-   <span class="tag v">⚡ Coaching actif</span><h3 id="yaya-mix-title">Le Mix du Jour</h3>
-   <p class="sub">Sept questions mélangées parmi tes mots de plusieurs thèmes. Miya t’encourage à chaque étape.</p>
-   <button class="btn grad full" type="button" onclick="startYayaDailyMix()">Lancer le Mix du Jour 🚀</button>
-   <div id="yaya-mix-game" class="hide" aria-live="polite"></div>
   </section>
   <section class="box" aria-labelledby="yaya-translator-title">
    <span class="tag a">💬 Assistant de Miya</span><h3 id="yaya-translator-title">Traduire un mot</h3>
@@ -4370,7 +4423,10 @@ if(zestGuideModal){
 
 function switchTab(t){
  try {
+    var isVerbsRoute=t==='verbes';
+    if(isVerbsRoute)t='quiz';
     document.body.classList.toggle('yaya-home',t==='accueil');
+    document.body.classList.toggle('dictionary-view-active',t==='vocabulaire');
     document.body.classList.toggle('auth-tab-active',t==='connexion');
     if(t!=='cours-gram')$('tab-cours-gram').classList.remove('grammar-immersive');
     if(t!=='flash'&&typeof stopFlashcardAudio==='function')stopFlashcardAudio();
@@ -4378,17 +4434,17 @@ function switchTab(t){
     closeMoreNav();
     ['accueil','ma-classe','vocabulaire','flash','culture','coach','quiz','ai-cours','cours-gram','connexion','portail','labo','mondes','secondaire'].forEach(function(n){
       show('tab-' + n, n === t);
-      var nav = $('nav-' + n);
+      var nav = $(isVerbsRoute&&n==='quiz'?'nav-verbes':'nav-' + n);
       if(nav) nav.className = 'nav' + (n === t ? ' on' : '');
     });
-    var extraTabs=['culture','coach','quiz','ai-cours','cours-gram','labo','mondes','secondaire'];
-    var mobilePrimaryTabs=['accueil','ma-classe','vocabulaire'];
-    [['mobile-nav-home','accueil'],['mobile-nav-class','ma-classe'],['mobile-nav-flash','flash'],['mobile-nav-dictionary','vocabulaire'],['mobile-nav-profile','portail']].forEach(function(item){
-      var button=$(item[0]);if(button)button.classList.toggle('on',item[1]===t||(item[0]==='mobile-nav-profile'&&t==='connexion'));
+    var extraTabs=['culture','coach','quiz','ai-cours','labo','mondes','secondaire'];
+    var mobilePrimaryTabs=['accueil','verbes','vocabulaire','cours-gram'];
+    [['mobile-nav-verbs','verbes'],['mobile-nav-vocabulary','vocabulaire'],['mobile-nav-grammar','cours-gram'],['mobile-nav-home','accueil'],['mobile-nav-class','ma-classe'],['mobile-nav-flash','flash'],['mobile-nav-dictionary','vocabulaire'],['mobile-nav-profile','portail']].forEach(function(item){
+      var button=$(item[0]);if(button)button.classList.toggle('on',(item[0]==='mobile-nav-verbs'&&isVerbsRoute)||item[1]===t||(item[0]==='mobile-nav-profile'&&t==='connexion'));
     });
     var plus=$('nav-plus'),mobilePlus=$('mobile-nav-plus');
-    if(plus)plus.classList.toggle('on',extraTabs.indexOf(t)>=0);
-    if(mobilePlus)mobilePlus.classList.toggle('on',mobilePrimaryTabs.indexOf(t)<0);
+    if(plus)plus.classList.toggle('on',!isVerbsRoute&&extraTabs.indexOf(t)>=0);
+    if(mobilePlus)mobilePlus.classList.toggle('on',mobilePrimaryTabs.indexOf(isVerbsRoute?'verbes':t)<0);
     var breadcrumb=$('page-breadcrumb'),current=$('breadcrumb-current'),pageLabels={accueil:'Accueil','ma-classe':'Ma Classe',vocabulaire:'Dictionnaire',flash:'Flashcards','cours-gram':'Cours',quiz:'Quiz',culture:'Culture',coach:'Coach','ai-cours':'Labo IA',labo:'Labo',portail:'Profil',connexion:'Profil'};
     if(breadcrumb)breadcrumb.classList.toggle('is-dictionary',t==='vocabulaire');
     if(current)current.textContent=t==='vocabulaire'?(cat==='all'?'Tous les thèmes':cat):(pageLabels[t]||'Accueil');
@@ -4398,9 +4454,13 @@ function switchTab(t){
     if (t === 'culture') renderCulture();
     if (t === 'labo' && typeof renderLabo === 'function') renderLabo();
     renderAll();
+    if(isVerbsRoute){
+      var verbModuleButton=document.querySelector('#tab-quiz [data-stam-action="open"]');
+      if(verbModuleButton)verbModuleButton.click();
+    }
     if(t==='ma-classe'&&typeof window.refreshClassroom==='function')window.refreshClassroom(true);
   } catch(e) {
-    console.error("[Zest] " + "Erreur switchTab:" + " : " + ((e && e.code) || "unknown"));
+    console.error("[Zest] Erreur switchTab : échec inattendu");
   }
 }
 function closeMoreNav(){
@@ -4410,7 +4470,7 @@ function closeMoreNav(){
   document.body.classList.remove('mobile-more-open');
   if(desktop)desktop.setAttribute('aria-expanded','false');
   if(mobile)mobile.setAttribute('aria-expanded','false');
-  var moreSectionActive=['nav-culture','nav-coach','nav-quiz','nav-ai-cours','nav-cours-gram','nav-labo','nav-mondes','nav-secondaire','nav-ce1d','nav-grammar-ce1d'].some(function(id){
+  var moreSectionActive=['nav-culture','nav-coach','nav-quiz','nav-ai-cours','nav-labo','nav-mondes','nav-secondaire','nav-ce1d','nav-grammar-ce1d'].some(function(id){
     var button=$(id);return button&&button.classList.contains('on');
   });
   if(desktop)desktop.classList.toggle('on',moreSectionActive);
@@ -5312,7 +5372,7 @@ function shuffleYayaItems(items){
 function startYayaDailyMix(){
  var eligible=allFlashcardsList.filter(function(card){return card.nl&&card.fr;});
  if(!eligible.length){showAvatarBubble('Je n’ai pas encore assez de mots pour créer ton mix.',3500);return;}
- yayaMixState={questions:shuffleYayaItems(eligible).slice(0,Math.min(7,eligible.length)),index:0,score:0,answered:false};
+ yayaMixState={questions:shuffleYayaItems(eligible).slice(0,Math.min(3,eligible.length)),index:0,score:0,answered:false};
  var panel=$('yaya-mix-game');if(panel)panel.classList.remove('hide');
  renderYayaDailyMixQuestion();
  if(panel)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -5322,8 +5382,8 @@ function renderYayaDailyMixQuestion(){
  panel.textContent='';
  if(state.index>=state.questions.length){
   var result=document.createElement('div'),title=document.createElement('h4'),copy=document.createElement('p'),again=document.createElement('button');
-  result.className='yaya-translator-result center';title.textContent='🎉 Mix terminé !';copy.className='sub';copy.textContent='Tu as réussi '+state.score+' question'+(state.score===1?'':'s')+' sur '+state.questions.length+'. '+(state.score>=Math.ceil(state.questions.length/2)?'Bravo, tu progresses !':'Chaque essai t’aide à mémoriser.');
-  again.className='btn grad';again.textContent='Rejouer le Mix';again.onclick=startYayaDailyMix;result.appendChild(title);result.appendChild(copy);result.appendChild(again);panel.appendChild(result);
+  result.className='yaya-translator-result center';title.textContent='Session terminée';copy.className='sub';copy.textContent='Tu as réussi '+state.score+' question'+(state.score===1?'':'s')+' sur '+state.questions.length+'. '+(state.score>=Math.ceil(state.questions.length/2)?'Bravo, tu progresses !':'Chaque essai t’aide à mémoriser.');
+  again.className='btn grad';again.textContent='Recommencer';again.onclick=startYayaDailyMix;result.appendChild(title);result.appendChild(copy);result.appendChild(again);panel.appendChild(result);
   showAvatarBubble(state.score>=Math.ceil(state.questions.length/2)?'Super travail ! Tu peux être fier de toi !':'On continue ensemble, chaque essai compte !',4500);return;
  }
  var question=state.questions[state.index],title=document.createElement('h4'),prompt=document.createElement('p'),choices=document.createElement('div'),feedback=document.createElement('p');
@@ -5394,37 +5454,41 @@ function renderYayaScanHistory(){
 
 function renderAll(){
  try {
+    var getElement=typeof $==='function'?$:null;
     var isConnected = !!(window.zestFirebaseUser || stu || tch || dir);
-    var badge = $('badge'); if(badge) badge.textContent = isConnected ? '🟢' : '';
-    renderHeaderProfile();
+    var badge = getElement?getElement('badge'):null; if(badge) badge.textContent = isConnected ? '🟢' : '';
+    if(typeof renderHeaderProfile==='function')renderHeaderProfile();
 
-    show('portail-student', !!stu);
-    show('portail-teacher', !!tch);
-    show('portail-direction', !!dir);
+    if(typeof show==='function'){
+      show('portail-student', !!stu);
+      show('portail-teacher', !!tch);
+      show('portail-direction', !!dir);
+    }
 
-    renderClanQuest();
-    renderAnnouncement();
+    if(typeof renderClanQuest==='function')renderClanQuest();
+    if(typeof renderAnnouncement==='function')renderAnnouncement();
 
-    var s = me();
+    var s = typeof me==='function'?me():null;
     if (s){
-      renderStudentTitle(s);
-      if($('st-games')) $('st-games').textContent = s.gamesPlayed || 0;
-      if($('st-score')) $('st-score').textContent = (s.totalScore || 0) + ' XP';
-      if($('e-title')) $('e-title').textContent = 'Mon profil & paramètres';
-    if($('e-code')) $('e-code').textContent = s.classId ? ('Classe : ' + (s.className || '')) : 'Aucune classe';
-    renderStudentClassAssignment(s);
-      renderYayaNotebook(s);
-      renderYayaScanHistory();
+      if(typeof renderStudentTitle==='function')renderStudentTitle(s);
+      var games=getElement?getElement('st-games'):null,score=getElement?getElement('st-score'):null,title=getElement?getElement('e-title'):null,code=getElement?getElement('e-code'):null;
+      if(games)games.textContent=s.gamesPlayed||0;
+      if(score)score.textContent=(s.totalScore||0)+' XP';
+      if(title)title.textContent='Mon profil & paramètres';
+      if(code)code.textContent=s.classId?('Classe : '+(s.className||'')):'Aucune classe';
+      if(typeof renderStudentClassAssignment==='function')renderStudentClassAssignment(s);
+      if(typeof renderYayaNotebook==='function')renderYayaNotebook(s);
+      if(typeof renderYayaScanHistory==='function')renderYayaScanHistory();
       
-      renderPortalShop(s);
+      if(typeof renderPortalShop==='function')renderPortalShop(s);
 
-      renderMistakesDashboard();
+      if(typeof renderMistakesDashboard==='function')renderMistakesDashboard();
 
-      var sk = $('skins');
+      var sk = getElement?getElement('skins'):null;
       if (sk){
         sk.innerHTML = '';
         var freeAnimeAvatars = ['🦊','🌸','⚡','🍥','🐱','🍀','🔥'];
-        var userOwned = s.owned || [];
+        var userOwned = Array.isArray(s.owned)?s.owned:[];
         var allAvatars = freeAnimeAvatars.concat(userOwned.filter(function(x){return x==='GAARA'}));
         
         allAvatars.forEach(function(k){
@@ -5435,7 +5499,7 @@ function renderAll(){
           } else {
             b.textContent = k;
           }
-          b.onclick = function(){ saveMe(function(u){ u.skin = k; }); renderAll(); };
+          b.onclick = function(){ if(typeof saveMe==='function')saveMe(function(u){ u.skin = k; }); renderAll(); };
           sk.appendChild(b);
         });
       }
@@ -5443,24 +5507,26 @@ function renderAll(){
 
     if (tch){
       var admin = tch === 'ADMIN';
-      var tObj = ld(K.teachers, {})[tch];
+      var teacherRecords=typeof ld==='function'?ld(K.teachers, {}):null;
+      var tObj=teacherRecords&&typeof teacherRecords==='object'?teacherRecords[tch]:null;
       var tEmail = (typeof tObj === 'object' && tObj !== null) ? (tObj.email || '—') : 'Admin';
-      if($('t-name')) $('t-name').textContent = admin ? '👑 Super admin' : (tObj && tObj.displayName ? 'Espace professeur · ' + tObj.displayName : 'Espace professeur');
-      if($('t-dash-email')) $('t-dash-email').textContent = '✉ ' + tEmail;
-      show('t-tools', !admin); show('t-admin', admin);
-      if (admin) renderAdmin(); else renderTeacher();
+      var teacherName=getElement?getElement('t-name'):null,teacherEmail=getElement?getElement('t-dash-email'):null;
+      if(teacherName)teacherName.textContent=admin?'👑 Super admin':(tObj&&tObj.displayName?'Espace professeur · '+tObj.displayName:'Espace professeur');
+      if(teacherEmail)teacherEmail.textContent='✉ '+tEmail;
+      if(typeof show==='function'){show('t-tools',!admin);show('t-admin',admin);}
+      if(admin&&typeof renderAdmin==='function')renderAdmin();
+      else if(!admin&&typeof renderTeacher==='function')renderTeacher();
     }
 
-    if (dir) renderDirection();
+    if(dir&&typeof renderDirection==='function')renderDirection();
     if(typeof renderClassroom==='function')renderClassroom();
   } catch(e) {
-    var errorLabel = (e && e.code) || (e && e.name) || "unknown";
     var errorLocation = "";
     if (e && typeof e.stack === "string") {
       var frame = e.stack.match(/\bat ([A-Za-z_$][\w.$]*) \([^)\n]*index\.html:(\d+):\d+\)/);
       if (frame) errorLocation = " (" + frame[1] + ":index.html:" + frame[2] + ")";
     }
-    console.error("[Zest] Erreur renderAll : " + errorLabel + errorLocation);
+    console.error("[Zest] Erreur renderAll : échec inattendu" + errorLocation);
   }
 }
 
@@ -7507,7 +7573,7 @@ function refresh(){var s=window.me?window.me():null,pt=g('zp-xp');if(pt&&s)pt.te
 
 function renderQuest(){
  var card=g('zp-quest');
- if(!card){var section=g('home-cards');if(!section)return;card=document.createElement('div');card.id='zp-quest';card.className='card';section.appendChild(card);}
+ if(!card){var section=g('home-secondary-content')||g('home-cards');if(!section)return;card=document.createElement('div');card.id='zp-quest';card.className='card';section.appendChild(card);}
  var daily=dayQuests(),s=window.me?window.me():null,q=s?qget(s):null;
  var completed=q?q.done.length:0;
  card.className='card card-objectives quest-compact';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Ouvrir les objectifs du jour, '+completed+' sur 3 réussis');
