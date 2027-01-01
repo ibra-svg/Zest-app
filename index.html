@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://ibra-svg.github.io; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.workers.dev https://api.open-meteo.com https://ibra-svg.github.io; upgrade-insecure-requests">
+<script>
+(function(){
+ var params=new URLSearchParams(window.location.search),mode=params.get('mode'),code=params.get('resetCode')||'';
+ if(!code&&(mode==='resetPassword'||!mode))code=params.get('oobCode')||'';
+ window.zestPasswordResetCode=code;
+ if(code)document.documentElement.classList.add('zest-password-reset-active');
+})();
+</script>
 <title id="page-title">Zest - Apprends le néerlandais sans stress</title>
 <meta name="theme-color" content="#020617">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -148,6 +156,9 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .auth-role-choice:hover,.auth-role-choice:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent)}
 .auth-role-choice small{color:var(--sub);font-size:12px;font-weight:600}
 .auth-role-back{display:block;margin:0 0 16px;text-align:left}
+.auth-role-access-info{margin:18px 0 8px;padding:16px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--card) 90%,transparent);text-align:left}
+.auth-role-access-info p{margin:8px 0}
+.auth-role-access-info a{color:var(--accent);font-weight:700}
 main{position:relative;z-index:1;flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,24px) 16px}
 body.auth-tab-active main{z-index:2}
 footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top:1px solid var(--bd);background:var(--card)}
@@ -253,6 +264,12 @@ td{padding:12px;border-top:1px solid var(--bd)}
 .culture-event-tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 .culture-context{margin:12px 0;padding:11px 13px;border-left:3px solid var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 8%,var(--card));line-height:1.5}
 .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(2,6,23,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.password-reset-gate{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html.zest-password-reset-active .password-reset-gate{display:flex}
+.password-reset-panel{width:min(460px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid var(--bd);border-radius:20px;background:color-mix(in srgb,var(--card) 96%,transparent);color:var(--txt);box-shadow:0 24px 80px #0008}
+.password-reset-panel .auth-field{display:block;width:100%;min-height:48px;margin:0 0 14px;padding:12px 14px;border:1px solid #475569;border-radius:10px;background:var(--inp);color:var(--txt);font-size:16px}
+.password-reset-actions{display:grid;gap:8px;margin-top:12px}
+html.zest-password-reset-active,html.zest-password-reset-active body{overflow:hidden}
 .mbox{background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--txt);border-radius:16px;padding:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
 .success-confetti{position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:none}
 .success-confetti-piece{position:absolute;top:-16px;left:var(--confetti-left);width:var(--confetti-size);height:calc(var(--confetti-size)*1.45);border-radius:2px;background:var(--confetti-color);opacity:0;animation:confettiFall var(--confetti-duration) cubic-bezier(.2,.7,.4,1) var(--confetti-delay) forwards}
@@ -1342,6 +1359,30 @@ if(window.location.hostname==='ibra-svg.github.io'){
 </head>
 <body class="dark yaya-home">
 
+<div id="password-reset-modal" class="password-reset-gate" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="password-reset-title" aria-describedby="password-reset-copy">
+ <section class="password-reset-panel">
+  <h2 id="password-reset-title">Choisir un nouveau mot de passe</h2>
+  <p class="sub" id="password-reset-copy">Choisis un nouveau mot de passe d’au moins 6 caractères pour retrouver ton compte.</p>
+  <form id="password-reset-form" method="post" action="#" novalidate>
+   <label class="auth-label" for="password-reset-new">Nouveau mot de passe</label>
+   <input class="inp auth-field" id="password-reset-new" type="password" autocomplete="new-password" minlength="6">
+   <label class="auth-label" for="password-reset-confirm">Confirmer le nouveau mot de passe</label>
+   <input class="inp auth-field" id="password-reset-confirm" type="password" autocomplete="new-password" minlength="6">
+   <p class="msg" id="password-reset-message" role="alert" aria-live="assertive">Vérification du lien…</p>
+   <div class="password-reset-actions">
+    <button class="btn grad full" id="password-reset-submit" type="submit">Enregistrer le mot de passe</button>
+    <button class="link" id="password-reset-back" type="button">Retour à la connexion</button>
+   </div>
+  </form>
+ </section>
+</div>
+<script>
+if(window.zestPasswordResetCode){
+ var resetDialog=document.getElementById('password-reset-modal');
+ if(resetDialog)resetDialog.setAttribute('aria-hidden','false');
+}
+</script>
+
 <div class="zest-splash is-animating" id="zest-splash" role="dialog" aria-label="Animation de bienvenue Zest">
  <div class="zest-splash-content">
   <div class="zest-splash-mark" role="img" aria-label="Zest">
@@ -2217,7 +2258,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <!-- Message affiché après l'inscription -->
    <div id="auth-verify-notice" class="auth-notice hide" role="status" aria-live="polite">
     <p class="auth-notice-title">✅ Ton compte Zest a bien été créé !</p>
-    <p class="auth-notice-text">Un e-mail de confirmation vient d’être envoyé à <strong id="auth-notice-email"></strong>. Clique sur le lien dans le mail pour activer ton compte avant de te connecter.</p>
+    <p class="auth-notice-text"><span id="auth-notice-email-copy">Un e-mail de confirmation vient d’être envoyé à </span><strong id="auth-notice-email"></strong><span id="auth-notice-instructions">. Clique sur le lien dans le mail pour activer ton compte avant de te connecter.</span></p>
     <p class="sub hide" id="auth-notice-class-code">Ton code de classe sera ajouté à ton compte après la confirmation de ton adresse e-mail.<span class="hide" id="auth-notice-class-code-value"></span></p>
     <p class="msg" id="auth-notice-msg" role="status" aria-live="polite"></p>
     <div class="auth-notice-actions">
@@ -2250,13 +2291,21 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <!-- Créer un compte -->
    <form id="auth-signup-form" class="auth-form hide" role="tabpanel" aria-labelledby="auth-tab-signup" method="post" action="#" novalidate>
     <div id="signup-role-step" class="auth-role-step">
-     <h3>Qui es-tu&nbsp;?</h3>
-     <p class="sub">Choisis ton espace pour continuer.</p>
-     <div class="auth-role-choices">
-      <button class="auth-role-choice" type="button" onclick="selectSignupRole('student')">Élève<small>Je révise et progresse</small></button>
-      <button class="auth-role-choice" type="button" onclick="selectSignupRole('teacher')">Professeur<small>Je prépare le travail de ma classe</small></button>
+     <div id="signup-role-choices">
+      <h3>Qui es-tu&nbsp;?</h3>
+      <p class="sub">Choisis ton espace pour continuer.</p>
+      <div class="auth-role-choices">
+       <button class="auth-role-choice" type="button" onclick="selectSignupRole('student')">Élève<small>Je révise et progresse</small></button>
+       <button class="auth-role-choice" type="button" onclick="selectSignupRole('teacher')">Professeur<small>Je prépare le travail de ma classe</small></button>
+      </div>
+      <button class="link" type="button" onclick="selectSignupRole('direction')">Inscription pour une direction</button>
      </div>
-     <button class="link" type="button" onclick="selectSignupRole('direction')">Inscription pour une direction</button>
+     <div id="signup-role-access-info" class="auth-role-access-info hide" role="status" aria-live="polite">
+      <h3>Accès Professeur et Direction</h3>
+      <p>Ces accès sont activés après vérification. Pour en faire la demande, écris-nous à :</p>
+      <p><a href="mailto:zest.app.contact@gmail.com">zest.app.contact@gmail.com</a></p>
+      <button class="link auth-role-back" type="button" onclick="returnToSignupRoleStep()">← Changer de rôle</button>
+     </div>
     </div>
     <div id="signup-fields" class="hide">
      <button class="link auth-role-back" type="button" onclick="returnToSignupRoleStep()">← Changer de rôle</button>
@@ -9292,28 +9341,12 @@ if(trainingTab){
   if(isTeacherRole(role))return 'teacher';
   return null;
  }
- function savePendingRole(role,email){
-  var storedRole=role==='teacher'?'professeur':role==='direction'?'direction':role==='student'?'student':'';
-  if(!storedRole)return false;
-  try{
-   localStorage.setItem('zest_pending_role',storedRole);
-   localStorage.setItem('zest_pending_role_email',String(email||'').trim().toLowerCase());
-   return true;
-  }catch(error){
-   try{localStorage.removeItem('zest_pending_role');localStorage.removeItem('zest_pending_role_email');}
-   catch(cleanupError){console.warn("[Zest] " + '[Zest] Nettoyage du rôle d’inscription incomplet :' + " : " + ((cleanupError && cleanupError.code) || "unknown"));}
-   console.error("[Zest] " + '[Zest] Enregistrement du rôle en attente :' + " : " + ((error && error.code) || "unknown"));
-   return false;
-  }
- }
  function readPendingRole(user){
   try{
    var role=String(localStorage.getItem('zest_pending_role')||'').trim().toLowerCase();
    var email=String(localStorage.getItem('zest_pending_role_email')||'').trim().toLowerCase();
    if(email&&user&&String(user.email||'').trim().toLowerCase()!==email)return null;
-   if(role==='student'||role==='eleve')return 'student';
-   if(role==='direction')return 'direction';
-   if(isTeacherRole(role))return 'teacher';
+   if(role==='student')return 'student';
   }catch(error){console.warn("[Zest] " + '[Zest] Lecture du rôle d’inscription en attente :' + " : " + ((error && error.code) || "unknown"));}
   return null;
  }
@@ -9323,43 +9356,67 @@ if(trainingTab){
  }
 
  /* ===== Interface : onglets Se connecter / Créer un compte, choix du rôle ===== */
+ function resetSignupRoleFields(){
+  var code=$('signup-code'),classYear=$('signup-class-year'),password=$('signup-pass'),passwordConfirm=$('signup-pass2');
+  if(code)code.value='';
+  if(classYear)classYear.value='';
+  if(password)password.value='';
+  if(passwordConfirm)passwordConfirm.value='';
+  clearPendingRole();
+ }
  window.setAuthRole = function(role){
-  if(!has(ROLES, role)) return;
-  signupRole = role;
-  var cfg = ROLES[role];
+  if(role!=='student')return false;
+  signupRole = 'student';
+  resetSignupRoleFields();
+  var cfg = ROLES.student;
   Object.keys(ROLES).forEach(function(r){
    var tab = $('auth-role-tab-' + r);
-   if(tab){ tab.classList.toggle('on', r === role); tab.setAttribute('aria-checked', String(r === role)); }
+   if(tab){ tab.classList.toggle('on', r === 'student'); tab.setAttribute('aria-checked', String(r === 'student')); }
   });
   var hint = $('signup-role-hint'); if(hint) hint.textContent = cfg.hint;
   var lab = $('signup-code-label'); if(lab) lab.textContent = cfg.codeLabel;
   var inp = $('signup-code');
   if(inp){ inp.placeholder = cfg.codePlaceholder; inp.maxLength = cfg.codeMax; inp.setAttribute('autocapitalize', cfg.codeCaps); }
-  show('signup-class-code-help',role==='teacher');
-  show('signup-class-year-label',role==='teacher');
-  show('signup-class-year',role==='teacher');
-  var classYear=$('signup-class-year');
-  if(classYear&&role!=='teacher')classYear.value='';
+  show('signup-class-code-help',false);
+  show('signup-class-year-label',false);
+  show('signup-class-year',false);
   say('signup-msg', '');
+  return true;
  };
  window.selectSignupRole=function(role){
-  if(role!=='student'&&role!=='teacher'&&role!=='direction')return;
-  window.setAuthRole(role);
+  if(role==='teacher'||role==='direction'){
+   window.setAuthRole('student');
+   show('signup-role-choices',false);
+   show('signup-role-access-info',true);
+   show('signup-role-step',true);
+   show('signup-fields',false);
+   return;
+  }
+  if(role!=='student')return;
+  window.setAuthRole('student');
+  show('signup-role-choices',false);
+  show('signup-role-access-info',false);
   show('signup-role-step',false);
   show('signup-fields',true);
   var name=$('signup-name');if(name)name.focus();
  };
  window.returnToSignupRoleStep=function(){
+  window.setAuthRole('student');
   show('signup-fields',false);
   show('signup-role-step',true);
+  show('signup-role-choices',true);
+  show('signup-role-access-info',false);
   var chooser=$('signup-role-step'),first=chooser&&chooser.querySelector('.auth-role-choice');
   if(first)first.focus();
  };
  window.setAuthMode = function(mode){
   var login = mode !== 'signup';
+  if(!login)window.setAuthRole('student');
   show('auth-login-form', login);
   show('auth-signup-form', !login);
   show('signup-role-step',!login);
+  show('signup-role-choices',!login);
+  show('signup-role-access-info',false);
   show('signup-fields',false);
   show('auth-verify-notice', false);
   show('auth-info-notice', false);
@@ -9370,8 +9427,12 @@ if(trainingTab){
   });
   say('login-msg', ''); say('signup-msg', ''); say('auth-notice-msg', '');
  };
- function showVerifyNotice(email, classCode){
+ function showVerifyNotice(email, classCode, emailSent){
+  var sent=emailSent!==false,copy=$('auth-notice-email-copy'),instructions=$('auth-notice-instructions');
   var e = $('auth-notice-email'); if(e) e.textContent = email || '';
+  if(copy)copy.textContent=sent?'Un e-mail de confirmation vient d’être envoyé à ':'Ton compte est créé, mais l’e-mail de confirmation n’a pas pu être envoyé. Réessaie dans un instant.';
+  show('auth-notice-email',sent);
+  show('auth-notice-instructions',sent);
   var codeNotice=$('auth-notice-class-code'),codeValue=$('auth-notice-class-code-value');
   if(codeValue)codeValue.textContent=classCode||'';
   if(codeNotice)codeNotice.classList.toggle('hide',!classCode);
@@ -9392,16 +9453,6 @@ if(trainingTab){
  }
 
  /* ===== Inscription : lecture et validation du formulaire ===== */
- function generateClassCode(name){
-  var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', store = ld(K.teachers, {}), code, tries = 0;
-  var base = name.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'CLASSE';
-  do{
-   var suffix = '';
-   for(var i = 0; i < 3; i++) suffix += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-   code = base + '-' + suffix; tries++;
-  }while(findKey(store, code) && tries < 20);
-  return code;
- }
  function classDegree(year){ return year <= 2 ? 1 : year <= 4 ? 2 : 3; }
  function defaultChaptersForYear(year){
   var worlds = window.ZestMondes && window.ZestMondes.WORLDS;
@@ -9437,26 +9488,6 @@ if(trainingTab){
   profile.classes = Array.isArray(classes) ? classes : [];
   sv(K.teachers, teachers);
  }
- function createSignupTeacherClass(teacherKey, teacherUid, teacherName, className, year){
-  var teachers=ld(K.teachers,{}),profile=teachers[teacherKey]&&typeof teachers[teacherKey]==='object'?teachers[teacherKey]:{};
-  var normalizedName=String(className||'').trim().replace(/\s+/g,' '),schoolYear=Number(year);
-  if(!teacherKey||!teacherUid||normalizedName.length<2||normalizedName.length>20||!Number.isInteger(schoolYear)||schoolYear<1||schoolYear>6){
-   throw new Error('Les informations de la première classe sont incomplètes.');
-  }
-  var chapters=defaultChaptersForYear(schoolYear);
-  var record={
-   id:makeSchoolId('class'),name:normalizedName,code:makeInviteCode(normalizedName),annee:schoolYear,
-   degre:classDegree(schoolYear),teacherId:teacherUid,teacherCode:teacherKey,studentIds:[],
-   chapters:chapters,activeChapterIds:chapters.map(function(chapter){return chapter.id;}),
-   createdAt:Date.now(),announcement:null,_isNew:true,_syncPending:true
-  };
-  profile.displayName=teacherName;
-  profile.fbUid=teacherUid;
-  profile.classes=(Array.isArray(profile.classes)?profile.classes:[]).concat([record]);
-  teachers[teacherKey]=profile;
-  rawSv(K.teachers,teachers);
-  return record;
- }
  function applyStudentClass(membership){
   if(!stu || !membership || !membership.id) return false;
   var users = ld(K.users, {}), profile = users[stu];
@@ -9484,7 +9515,7 @@ if(trainingTab){
   return profile && profile.classId ? cache[profile.classId] || localClassById(profile.classId) : null;
  }
  function readSignup(){
-  var role = signupRole;
+  if(signupRole!=='student')return {error:'Choisis le parcours Élève pour créer un compte.'};
   var name = val('signup-name'), email = val('signup-email').toLowerCase();
   var p1 = raw('signup-pass'), p2 = raw('signup-pass2'), extra = val('signup-code');
   var err = validateName(name);
@@ -9493,30 +9524,16 @@ if(trainingTab){
   if(!EMAIL_RE.test(email)) return {error: 'Cette adresse e-mail n’est pas valide.'};
   if(p1.length < MIN_PASSWORD) return {error: 'Le mot de passe doit contenir au moins ' + MIN_PASSWORD + ' caractères.'};
   if(p1 !== p2) return {error: 'Les deux mots de passe ne correspondent pas.'};
-  var classCode = '', inviteCode = '', classInfo = null, teacherClass = null;
-  if(role === 'student'){
-   if(extra){
-    var ce = validateClassCode(extra.toUpperCase());
-    if(ce) return {error: ce.replace('Le code de classe', 'Le code de classe saisi')};
-    classInfo = localClassByCode(extra);
-    if(classInfo){ classCode = classInfo.teacherCode; inviteCode = classInfo.code; }
-    else classCode = findKey(ld(K.teachers, {}), extra) || '';
-    if(!classCode) inviteCode = extra.toUpperCase();
-   }
-  }else if(role === 'teacher'){
-   classCode = generateClassCode(name);
-   if(extra){
-    if(extra.length<2||extra.length>20||! /^[\p{L}\p{N}_.\- ]+$/u.test(extra))return {error:'Le nom de la classe doit contenir 2 à 20 caractères (lettres, chiffres, espaces, « . », « - » ou « _ »).'};
-    var year=Number(raw('signup-class-year'));
-    if(!Number.isInteger(year)||year<1||year>6)return {error:'Choisis l’année de ta première classe.'};
-    teacherClass={name:extra,annee:year};
-   }
-  }else{
-   classCode = extra || name;
-   var se = validateSchoolName(classCode);
-   if(se) return {error: se};
+  var classCode = '', inviteCode = '', classInfo = null;
+  if(extra){
+   var ce = validateClassCode(extra.toUpperCase());
+   if(ce) return {error: ce.replace('Le code de classe', 'Le code de classe saisi')};
+   classInfo = localClassByCode(extra);
+   if(classInfo){ classCode = classInfo.teacherCode; inviteCode = classInfo.code; }
+   else classCode = findKey(ld(K.teachers, {}), extra) || '';
+   if(!classCode) inviteCode = extra.toUpperCase();
   }
-  return {role: role, name: name, email: email, password: p1, classCode: classCode, inviteCode: inviteCode, classInfo: classInfo, teacherClass: teacherClass};
+  return {role: 'student', name: name, email: email, password: p1, classCode: classCode, inviteCode: inviteCode, classInfo: classInfo};
  }
  function initialProgress(role, email, classCode, classInfo, inviteCode){
   if(role !== 'student') return {};
@@ -9530,9 +9547,12 @@ if(trainingTab){
  function dropPending(uid){ var p = ld(PENDING_KEY, {}); if(has(p, uid)){ delete p[uid]; rawSv(PENDING_KEY, p); } }
  function defaultProfileFor(user, pending){
   var local=localRoleForUid(user&&user.uid);
-  var pendingRole=pending&&has(ROLES,pending.r)?pending.r:readPendingRole(user)||local&&local.role;
-  if(pendingRole&&has(ROLES,pendingRole)){
-   return {role: pendingRole, name: clean(pending&&pending.n||local&&local.profile&&local.profile.displayName||(user&&user.displayName)||String((user&&user.email)||'').split('@')[0]) || ROLES[pendingRole].fallbackName, classCode: String(pending&&pending.c || local&&local.role==='teacher'&&local.key || ''), inviteCode: String(pending&&pending.i || ''), classInfo: pending&&pending.m || null};
+  var pendingStudentData=Boolean(pending&&pending.r==='student');
+  var pendingStudent=pendingStudentData||readPendingRole(user)==='student';
+  var localStudent=local&&local.role==='student';
+  if(pendingStudent||localStudent){
+   var studentProfile=localStudent?local.profile:null;
+   return {role:'student',name:clean(pendingStudentData&&pending.n||studentProfile&&studentProfile.displayName||(user&&user.displayName)||String((user&&user.email)||'').split('@')[0])||ROLES.student.fallbackName,classCode:String(pendingStudentData&&pending.c||''),inviteCode:String(pendingStudentData&&pending.i||''),classInfo:pendingStudentData&&pending.m||null};
   }
   return null;
  }
@@ -9673,12 +9693,10 @@ if(trainingTab){
 
  /* Rouvre le profil local associé au compte après un échec de connexion. */
  function attachLocalOnly(uid){
-  var roles = Object.keys(ROLES);
-  for(var i = 0; i < roles.length; i++){
-   var key = findKeyByUid(ld(ROLES[roles[i]].store, {}), uid);
-   if(key){ setSession(roles[i], key); return {role: roles[i], key: key, keepLocal: false}; }
-  }
-  return null;
+  var key=findKeyByUid(ld(ROLES.student.store,{}),uid);
+  if(!key)return null;
+  setSession('student',key);
+  return {role:'student',key:key,keepLocal:false};
  }
 
  window.zestLogout = async function(){
@@ -9883,11 +9901,11 @@ setInterval(updateFriendRoundCountdown,60000);
  window.zestLocal = {
   readSignup: readSignup, initialProgress: initialProgress,
   savePending: savePending, readPending: readPending, dropPending: dropPending, defaultProfileFor: defaultProfileFor,
-  savePendingRole: savePendingRole, readPendingRole: readPendingRole, clearPendingRole: clearPendingRole, localRoleForUid: localRoleForUid,
+  readPendingRole: readPendingRole, clearPendingRole: clearPendingRole, localRoleForUid: localRoleForUid,
   applyCloudProfile: applyCloudProfile, attachLocalOnly: attachLocalOnly,
   collectProgress: collectProgress, markSynced: markSynced, readMeta: readMeta,
   defaultChaptersForYear: defaultChaptersForYear, localClassByCode: localClassByCode, localClassById: localClassById,
-  setTeacherClasses: saveTeacherClasses, createSignupTeacherClass: createSignupTeacherClass, getTeacherClasses: function(teacherKey){
+  setTeacherClasses: saveTeacherClasses, getTeacherClasses: function(teacherKey){
    var profile = ld(K.teachers, {})[teacherKey];
    return profile && Array.isArray(profile.classes) ? profile.classes : [];
   }, getStudentMembership: getStudentMembership, getStudentClass: getStudentClass, applyStudentClass: applyStudentClass,
@@ -9906,12 +9924,18 @@ setInterval(updateFriendRoundCountdown,60000);
 
  /* ===== Branchements ===== */
  /* Garde-fou : si le module Firebase n’a pas pu se charger, on évite l’envoi natif du formulaire (e-mail/mot de passe dans l’URL). */
- [['auth-login-form', 'login-msg'], ['auth-signup-form', 'signup-msg'], ['delete-account-form', 'delete-account-msg']].forEach(function(pair){
+ [['auth-login-form', 'login-msg'], ['auth-signup-form', 'signup-msg'], ['delete-account-form', 'delete-account-msg'], ['password-reset-form', 'password-reset-message']].forEach(function(pair){
   var f = $(pair[0]);
   if(f) f.addEventListener('submit', function(e){
    e.preventDefault();
    if(!window.zestAuthReady) say(pair[1], 'Le service de connexion n’a pas pu se charger. Vérifie ta connexion Internet puis recharge la page.');
   });
+ });
+ window.addEventListener('DOMContentLoaded', function(){
+  if(window.zestPasswordResetCode && !window.zestAuthReady){
+   var resetMessage=$('password-reset-message');
+   if(resetMessage)resetMessage.textContent='Impossible de vérifier ce lien pour le moment. Vérifie ta connexion et réessaie.';
+  }
  });
  window.setAuthRole('student');
  window.addEventListener('load', renderAll);
@@ -9924,6 +9948,8 @@ setInterval(updateFriendRoundCountdown,60000);
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     applyActionCode,
+    verifyPasswordResetCode,
+    confirmPasswordReset,
     EmailAuthProvider,
     reauthenticateWithCredential,
     deleteUser,
@@ -10040,6 +10066,17 @@ setInterval(updateFriendRoundCountdown,60000);
   const loginButton = byId("login-btn");
   const signupButton = byId("signup-btn");
   const forgotButton = byId("auth-forgot-btn");
+  const passwordResetForm = byId("password-reset-form");
+  const passwordResetModal = byId("password-reset-modal");
+  const passwordResetMessage = byId("password-reset-message");
+  const passwordResetNewInput = byId("password-reset-new");
+  const passwordResetConfirmInput = byId("password-reset-confirm");
+  const passwordResetSubmit = byId("password-reset-submit");
+  const passwordResetBack = byId("password-reset-back");
+  let passwordResetCode = String(window.zestPasswordResetCode || "");
+  let passwordResetEmail = "";
+  let passwordResetCheckComplete = false;
+  let passwordResetCodeValid = false;
   const resendButton = byId("auth-resend-btn");
   const noticeResendButton = byId("auth-notice-resend-btn");
   const deleteConfirmButton = byId("delete-account-schedule-confirm");
@@ -10253,19 +10290,16 @@ setInterval(updateFriendRoundCountdown,60000);
         headers: await window.zestGeminiProxyHeaders(),
         body: JSON.stringify({ email: email })
       });
-    } catch (networkError) {
-      console.error("[Zest] " + "[Zest · diagnostic] Le Worker de validation est injoignable :" + " : " + ((networkError && networkError.code) || "unknown"));
-      const error = new Error("Impossible de joindre le service d’e-mail. Vérifie ta connexion puis réessaie.");
-      error.workerMessage = true;
-      throw error;
+    } catch (error) {
+      const networkError = new Error("Impossible d'envoyer l'e-mail de confirmation pour le moment. Réessaie dans un instant.");
+      networkError.code = "network-request-failed";
+      throw networkError;
     }
     const data = await response.json().catch(function () { return null; });
     if (!response.ok) {
-      const workerMessage = data && data.error && typeof data.error.message === "string"
-        ? data.error.message.trim()
-        : "";
-      const error = new Error(workerMessage || "Impossible de renvoyer l’e-mail. Réessaie dans quelques minutes.");
-      error.workerMessage = true;
+      const serviceCode = data && data.error && typeof data.error.code === "string" ? data.error.code : "";
+      const error = new Error("Impossible d'envoyer l'e-mail de confirmation pour le moment. Réessaie dans un instant.");
+      error.code = /^[a-z0-9_-]{1,48}$/i.test(serviceCode) ? serviceCode : "unknown";
       error.status = response.status;
       throw error;
     }
@@ -10392,6 +10426,131 @@ setInterval(updateFriendRoundCountdown,60000);
     }
   }
 
+  function setPasswordResetMessage(message, isSuccess) {
+    if (!passwordResetMessage) return;
+    passwordResetMessage.textContent = message;
+    passwordResetMessage.className = "msg" + (isSuccess ? " ok" : "");
+  }
+
+  function cleanPasswordResetUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("resetCode");
+    if (url.searchParams.get("mode") === "resetPassword") {
+      url.searchParams.delete("oobCode");
+      url.searchParams.delete("mode");
+    } else if (url.searchParams.get("oobCode") === passwordResetCode) {
+      url.searchParams.delete("oobCode");
+    }
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }
+
+  function passwordResetErrorCode(error) {
+    const rawCode = error && typeof error.code === "string" ? error.code : "";
+    return /^[a-z0-9_/-]{1,64}$/i.test(rawCode) ? rawCode : "unknown";
+  }
+
+  function passwordResetErrorMessage(error) {
+    const code = passwordResetErrorCode(error);
+    if (code === "auth/network-request-failed" || code === "unavailable") {
+      return "Impossible de vérifier ce lien pour le moment. Vérifie ta connexion et réessaie.";
+    }
+    if (code === "auth/weak-password") {
+      return "Le nouveau mot de passe doit contenir au moins 6 caractères.";
+    }
+    if (code === "auth/invalid-action-code" || code === "auth/expired-action-code" || code === "auth/user-not-found") {
+      return "Ce lien est invalide ou a expiré. Demande un nouvel e-mail de réinitialisation.";
+    }
+    return "Impossible de modifier le mot de passe pour le moment. Réessaie dans un instant.";
+  }
+
+  async function initializePasswordReset() {
+    if (!passwordResetCode || !passwordResetModal) return;
+    passwordResetModal.setAttribute("aria-hidden", "false");
+    if (passwordResetNewInput) passwordResetNewInput.focus();
+    try {
+      passwordResetEmail = await verifyPasswordResetCode(auth, passwordResetCode);
+      passwordResetCodeValid = true;
+      setPasswordResetMessage("Lien vérifié. Choisis ton nouveau mot de passe.", true);
+    } catch (error) {
+      const code = passwordResetErrorCode(error);
+      if (code !== "auth/invalid-action-code" && code !== "auth/expired-action-code") {
+        console.warn("[Zest] Vérification du lien de réinitialisation : " + code);
+      }
+      setPasswordResetMessage(passwordResetErrorMessage(error), false);
+    } finally {
+      passwordResetCheckComplete = true;
+    }
+  }
+
+  function leavePasswordReset(message, isSuccess) {
+    try {
+      cleanPasswordResetUrl();
+    } catch (error) {
+      console.warn("[Zest] Nettoyage du lien de réinitialisation : " + passwordResetErrorCode(error));
+    }
+    passwordResetCode = "";
+    window.zestPasswordResetCode = "";
+    passwordResetCodeValid = false;
+    passwordResetCheckComplete = false;
+    document.documentElement.classList.remove("zest-password-reset-active");
+    if (passwordResetModal) passwordResetModal.setAttribute("aria-hidden", "true");
+    if (passwordResetForm) passwordResetForm.reset();
+    if (typeof window.switchTab === "function") window.switchTab("connexion");
+    if (typeof window.setAuthMode === "function") window.setAuthMode("login");
+    const loginEmail = byId("login-email");
+    if (loginEmail && passwordResetEmail) loginEmail.value = passwordResetEmail;
+    passwordResetEmail = "";
+    setMsg("login-msg", message, isSuccess);
+  }
+
+  async function handlePasswordResetSubmit(event) {
+    event.preventDefault();
+    if (authBusy) return;
+    if (!passwordResetCheckComplete) {
+      setPasswordResetMessage("Vérification du lien en cours. Patiente un instant.", false);
+      return;
+    }
+    if (!passwordResetCodeValid || !passwordResetCode) {
+      setPasswordResetMessage("Ce lien est invalide ou a expiré. Demande un nouvel e-mail de réinitialisation.", false);
+      return;
+    }
+    const password = passwordResetNewInput ? passwordResetNewInput.value : "";
+    const confirmation = passwordResetConfirmInput ? passwordResetConfirmInput.value : "";
+    if (password.length < 6) {
+      setPasswordResetMessage("Le nouveau mot de passe doit contenir au moins 6 caractères.", false);
+      return;
+    }
+    if (password !== confirmation) {
+      setPasswordResetMessage("Les deux mots de passe ne correspondent pas.", false);
+      return;
+    }
+
+    authBusy = true;
+    if (passwordResetSubmit) passwordResetSubmit.disabled = true;
+    setPasswordResetMessage("Enregistrement du nouveau mot de passe…", true);
+    try {
+      await confirmPasswordReset(auth, passwordResetCode, password);
+      try {
+        await signOut(auth);
+      } catch (signOutError) {
+        console.warn("[Zest] Déconnexion après réinitialisation : " + passwordResetErrorCode(signOutError));
+      }
+      leavePasswordReset("Ton mot de passe a été modifié. Tu peux te connecter.", true);
+    } catch (error) {
+      const code = passwordResetErrorCode(error);
+      if (code === "auth/invalid-action-code" || code === "auth/expired-action-code" || code === "auth/user-not-found") passwordResetCodeValid = false;
+      else console.warn("[Zest] Réinitialisation du mot de passe : " + code);
+      setPasswordResetMessage(passwordResetErrorMessage(error), false);
+    } finally {
+      authBusy = false;
+      if (passwordResetSubmit) passwordResetSubmit.disabled = false;
+    }
+  }
+
+  function cancelPasswordReset() {
+    leavePasswordReset("Tu peux demander un nouvel e-mail depuis la page de connexion.", false);
+  }
+
   function captureDeleteConfirmationFromUrl() {
     const url = new URL(window.location.href);
     const token = url.searchParams.get("confirmDeleteCode");
@@ -10406,11 +10565,14 @@ setInterval(updateFriendRoundCountdown,60000);
     }
   }
 
+  initializePasswordReset();
   applyEmailVerificationFromUrl();
   captureDeleteConfirmationFromUrl();
 
   function logFirebaseError(context, error) {
-    console.error("[Zest] " + context + " : " + ((error && error.code) || (error && error.name) || "unknown"));
+    const rawCode = error && typeof error.code === "string" ? error.code : "";
+    const code = /^[a-z0-9_-]{1,48}$/i.test(rawCode) ? rawCode : "unknown";
+    console.error("[Zest] " + context + " : " + code);
   }
 
   // ===== Dates et durées affichées à l’utilisateur =====
@@ -11833,15 +11995,9 @@ setInterval(updateFriendRoundCountdown,60000);
   }
 
   // Le document users/{uid} n’existe pas (écriture refusée à l’inscription, compte ancien…) : on le crée.
-  async function createMissingProfile(user, roleOverride) {
+  async function createMissingProfile(user) {
     let base = window.zestLocal.defaultProfileFor(user, window.zestLocal.readPending(user.uid));
-    if (roleOverride === "teacher") {
-      base = Object.assign({}, base || {}, {
-        role: "teacher",
-        name: String(base && base.name || user.displayName || user.email || "Professeur").trim()
-      });
-    }
-    if (!base) throw new Error("Le rôle d’origine n’est pas disponible pour ce profil.");
+     if (!base || base.role !== "student") throw new Error("Le rôle d’origine n’est pas disponible pour ce profil.");
     const data = buildProfileDoc(user, base.role, base.name, base.classCode, base.classInfo, base.inviteCode);
     try {
       await setDoc(profileRef(user.uid), data);
@@ -11853,13 +12009,15 @@ setInterval(updateFriendRoundCountdown,60000);
 
   async function repairRolelessProfile(user, existingData) {
     const pending = window.zestLocal.readPending(user.uid);
-    const pendingRole = pending && ["student", "teacher", "direction"].includes(pending.r)
-      ? pending.r
-      : window.zestLocal.readPendingRole(user);
-    if (!pendingRole && !window.zestLocal.localRoleForUid(user.uid)) {
+    const localRole = window.zestLocal.localRoleForUid(user.uid);
+    const hasStudentSource = Boolean(pending && pending.r === "student")
+      || window.zestLocal.readPendingRole(user) === "student"
+      || Boolean(localRole && localRole.role === "student");
+    if (!hasStudentSource) {
       throw new Error("Le rôle d’origine n’est pas disponible pour ce profil.");
     }
     const base = window.zestLocal.defaultProfileFor(user, window.zestLocal.readPending(user.uid));
+    if (!base || base.role !== "student") throw new Error("Le rôle d’origine n’est pas disponible pour ce profil.");
     const defaults = buildProfileDoc(user, base.role, base.name, base.classCode, base.classInfo, base.inviteCode);
     const patch = { role: defaults.role };
     const defaultFields = [
@@ -12272,20 +12430,9 @@ setInterval(updateFriendRoundCountdown,60000);
         if (sessionMessage) sessionMessage.textContent = "Le rôle de ton compte n’a pas pu être vérifié. Vérifie ta connexion puis réessaie.";
         return false;
       }
-      const pendingRole = window.zestLocal.readPendingRole(user);
-      const localRole = window.zestLocal.localRoleForUid(user.uid);
-      const knownTeacher = pendingRole === "teacher" || Boolean(localRole && localRole.role === "teacher");
-      if (ownedTeacherClasses.length || knownTeacher) {
-        if (data) data = Object.assign({}, data, { role: "professeur" });
-        else {
-          try {
-            data = await createMissingProfile(user, "teacher");
-          } catch (createError) {
-            logFirebaseError("création du profil professeur manquant", createError);
-            if (sessionMessage) sessionMessage.textContent = "Le profil professeur n’a pas pu être initialisé. Réessaie dans quelques instants.";
-            return false;
-          }
-        }
+      if (ownedTeacherClasses.length && (!data || !storedRole)) {
+        if (sessionMessage) sessionMessage.textContent = "Le profil de ton espace professeur doit être vérifié. Contacte l’assistance.";
+        return false;
       }
     }
 
@@ -12429,13 +12576,9 @@ setInterval(updateFriendRoundCountdown,60000);
     if (authBusy) return;
     const data = window.zestLocal.readSignup();
     if (data.error) { setMsg("signup-msg", data.error, false); return; }
+    if (data.role !== "student") { setMsg("signup-msg", "L’inscription en ligne est réservée aux élèves.", false); return; }
     const sendToken = reserveEmailSend("signup-msg");
     if (!sendToken) return;
-    if (!window.zestLocal.savePendingRole(data.role, data.email)) {
-      finishEmailSend(sendToken, false);
-      setMsg("signup-msg", "Le rôle choisi n’a pas pu être mémorisé sur cet appareil. Vérifie les paramètres de stockage puis réessaie.", false);
-      return;
-    }
     authBusy = true;
     refreshEmailSendButtons();
     setMsg("signup-msg", "Création du compte en cours…", true);
@@ -12444,22 +12587,12 @@ setInterval(updateFriendRoundCountdown,60000);
     let membership = data.classInfo || null;
     let inviteCode = data.inviteCode || "";
     let classCode = data.classCode || "";
-    let teacherClassRecord = null;
     let inviteWarning = false;
     allowUnverifiedVerificationFlow = true;
     try {
       const credential = await createUserWithEmailAndPassword(auth, data.email, data.password);
       created = credential.user;
-      if (data.role === "teacher" && data.teacherClass) {
-        teacherClassRecord = window.zestLocal.createSignupTeacherClass(
-          classCode,
-          created.uid,
-          data.name,
-          data.teacherClass.name,
-          data.teacherClass.annee
-        );
-      }
-      if (data.role === "student" && inviteCode) {
+      if (inviteCode) {
         try {
           membership = await window.zestFirebaseResolveInvite(inviteCode);
           if (membership) classCode = membership.teacherCode || "";
@@ -12495,7 +12628,7 @@ setInterval(updateFriendRoundCountdown,60000);
       signupForm.reset();
       window.setAuthRole("student");
       setMsg("signup-msg", "", true);
-      window.zestLocal.showVerifyNotice(data.email, teacherClassRecord && teacherClassRecord.code);
+      window.zestLocal.showVerifyNotice(data.email, null);
       if (inviteWarning) {
         setMsg("auth-notice-msg", "Le compte est créé, mais le code de classe n’a pas pu être vérifié. Tu pourras le saisir depuis ton profil après confirmation de ton e-mail.", false);
       }
@@ -12503,10 +12636,7 @@ setInterval(updateFriendRoundCountdown,60000);
       if (created) {
         logFirebaseError("envoi de l’e-mail de confirmation", error);
         pendingVerification = { email: data.email, password: data.password };
-        window.zestLocal.showVerifyNotice(data.email, teacherClassRecord && teacherClassRecord.code);
-        setMsg("auth-notice-msg", error && error.workerMessage
-          ? error.message
-          : "Ton compte Zest a été créé, mais l’e-mail de confirmation n’a pas pu être envoyé. Va dans « Se connecter » pour en demander un nouveau.", false);
+        window.zestLocal.showVerifyNotice(data.email, null, false);
       } else {
         window.zestLocal.clearPendingRole();
         logFirebaseError("inscription", error);
@@ -12624,7 +12754,8 @@ setInterval(updateFriendRoundCountdown,60000);
   }
 
   // ===== Mot de passe oublié =====
-  async function handleForgot() {
+  async function handleForgot(event) {
+    if (event && typeof event.preventDefault === "function") event.preventDefault();
     if (authBusy) return;
     const emailInput = byId("login-email");
     const email = (emailInput.value || "").trim().toLowerCase();
@@ -13025,7 +13156,9 @@ setInterval(updateFriendRoundCountdown,60000);
   if (loginForm) loginForm.addEventListener("submit", handleLogin);
   if (signupForm) signupForm.addEventListener("submit", handleSignup);
   if (deleteForm) deleteForm.addEventListener("submit", handleDeleteAccount);
+  if (passwordResetForm) passwordResetForm.addEventListener("submit", handlePasswordResetSubmit);
   if (forgotButton) forgotButton.addEventListener("click", handleForgot);
+  if (passwordResetBack) passwordResetBack.addEventListener("click", cancelPasswordReset);
   if (deleteEmailButton) deleteEmailButton.addEventListener("click", handleSendDeleteAccountEmail);
   if (deleteNowButton) deleteNowButton.addEventListener("click", handleImmediateDeleteAccount);
   if (resendButton) resendButton.addEventListener("click", function () { handleResend("login"); });
