@@ -332,8 +332,8 @@ body.dark .class-live-header-badge.is-live .class-live-header-status,:root[data-
 .yaya-elf-hat::after{position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:#facc15;box-shadow:0 0 0 1px #fff,0 1px 3px #0f172a55;content:""}
 .yaya-elf-collar{bottom:-4px;left:2px;z-index:2;width:42px;height:13px;border:1px solid #bbf7d0;background:#15803d;clip-path:polygon(0 4%,15% 0,25% 35%,39% 2%,51% 37%,65% 0,78% 35%,100% 3%,90% 100%,10% 100%)}
 .yaya-elf-collar::after{position:absolute;top:6px;left:19px;width:5px;height:5px;border-radius:50%;background:#facc15;content:""}
-.header-avatar.is-online{border-color:#4caf50;box-shadow:0 0 0 2px #4caf5033,0 4px 14px rgba(236,72,153,.25)}
-.header-avatar.is-offline{border-color:#64748b;box-shadow:0 0 0 2px #64748b33,0 4px 14px rgba(236,72,153,.25)}
+.header-avatar.is-connected{border-color:#4caf50;box-shadow:0 0 0 2px #4caf5033,0 4px 14px rgba(236,72,153,.25)}
+.header-avatar.is-guest{border-color:#64748b;box-shadow:0 0 0 2px #64748b33,0 4px 14px rgba(236,72,153,.25)}
 .zest-weather-widget{display:grid;flex:1 1 100%;gap:10px;width:100%;min-width:0}
 .weather-window{position:relative;width:100%;height:clamp(220px,32vw,360px);overflow:hidden;border:1px solid #ffffff55;border-radius:16px;background:linear-gradient(180deg,#7dd3fc,#dbeafe 76%,#bbf7d0);isolation:isolate;box-shadow:0 5px 14px #0f172a22;--weather-rain-fall:118px;--weather-snow-fall:300px;--weather-rain-angle:13deg;--weather-wind-duration:6s}
 .weather-sky{position:absolute;inset:0 0 27%;z-index:3;overflow:hidden;background:linear-gradient(180deg,#7dd3fc 0%,#bfdbfe 100%);transition:background .35s ease}
@@ -542,7 +542,6 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .avatar-bubble::before{content:"";position:absolute;top:-6px;left:15px;width:11px;height:11px;transform:rotate(45deg);border-top:1px solid var(--bd);border-left:1px solid var(--bd);border-radius:2px 0 0;background:var(--card)}
 .avatar-bubble.is-visible,.header-profile:hover .avatar-bubble,.header-profile:focus-within .avatar-bubble{opacity:1;visibility:visible;transform:translateY(0)}
 .header-greeting{max-width:300px;color:var(--sub);font-size:13px;font-weight:650}
-.offline-badge{width:max-content;max-width:100%;margin:8px 0 12px;padding:6px 10px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--box) 76%,transparent);color:var(--sub);font-size:12px}
 .home-layout{width:100%;max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:20px}
 .home-layout>*{min-width:0}
 .home-welcome{display:grid;gap:12px}
@@ -1125,7 +1124,7 @@ body.dark .account-deletion-banner{background:linear-gradient(120deg,#4c0519,#43
 .dictionary-word-card{min-width:0;padding:16px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.045)}
 .dictionary-word-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .dictionary-word-heading{min-width:0;flex:1}
-.dictionary-word-head>.flashcard-favorite{width:auto;height:auto;min-width:64px;min-height:44px;flex:0 0 auto;padding:8px 10px;font-size:12px;line-height:1.2;white-space:nowrap}
+.dictionary-word-head>.flashcard-favorite{width:auto;height:auto;max-width:100%;min-width:64px;min-height:44px;flex:0 0 auto;padding:8px 10px;font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .dictionary-word-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dictionary-word-title .vocab-term-nl{overflow-wrap:anywhere}
 .dictionary-word-card .vocab-term-fr{overflow-wrap:anywhere}
@@ -1571,7 +1570,6 @@ if(window.location.hostname==='ibra-svg.github.io'){
 </nav>
 <section id="tab-accueil" class="tab">
  <div id="announcement-banner" class="box announcement-banner hide" role="status" aria-live="polite"></div>
- <p id="offline-status" class="sub offline-badge hide" role="status" aria-live="polite"></p>
  <div class="home-layout">
   <section class="home-welcome" id="home-cards" aria-label="Bienvenue et objectifs du jour">
    <section class="home-daily-session" aria-labelledby="yaya-mix-title">
@@ -1798,7 +1796,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
   <button class="btn sm" type="button" onclick="toggleClassLiveTeacherDemo()">Tester le mode professeur (démo locale)</button>
   <div id="classroom-demo-teacher" class="box hide" style="margin-top:14px">
    <h3>Démo professeur · Quiz en direct</h3>
-   <p class="class-demo-note">Simulation locale uniquement : aucun quiz ni résultat n’est envoyé dans Firestore.</p>
+   <p class="class-demo-note">Démo sur cet appareil : aucun quiz ni résultat n’est envoyé à ta classe.</p>
    <div class="class-live-form">
     <label>Thème CE1D<select id="class-live-demo-theme" class="inp"></select></label>
     <label>Questions<input id="class-live-demo-count" class="inp" type="number" min="3" max="30" value="9"></label>
@@ -1903,7 +1901,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
 <!-- DICTIONNAIRE & GRAMMAIRE -->
 <section id="tab-vocabulaire" class="tab hide">
  <div class="card row">
-  <div><h2>Dictionnaire & Grammaire</h2><span class="sub">Recherche hors ligne, exemples et prononciation néerlandaise</span></div>
+  <div><h2>Dictionnaire & Grammaire</h2><span class="sub">Recherche de mots, exemples et prononciation néerlandaise</span></div>
   <input class="inp" style="max-width:320px;margin:0" id="search" placeholder="Rechercher un mot ou une règle..." oninput="renderVocab()">
   <button class="btn sm" id="favorites-filter" type="button" onclick="toggleFavoritesOnly()">Mes favoris</button>
   <button class="btn sm" id="dictionary-review-filter" type="button" onclick="toggleDictionaryReviews()">À réviser</button>
@@ -2201,7 +2199,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <div id="auth-verify-notice" class="auth-notice hide" role="status" aria-live="polite">
     <p class="auth-notice-title">✅ Ton compte Zest a bien été créé !</p>
     <p class="auth-notice-text">Un e-mail de confirmation vient d’être envoyé à <strong id="auth-notice-email"></strong>. Clique sur le lien dans le mail pour activer ton compte avant de te connecter.</p>
-    <p class="sub hide" id="auth-notice-class-code">Ton code de classe : <strong id="auth-notice-class-code-value"></strong>. Il sera synchronisé dans Firestore après la confirmation de ton compte.</p>
+    <p class="sub hide" id="auth-notice-class-code">Ton code de classe sera ajouté à ton compte après la confirmation de ton adresse e-mail.<span class="hide" id="auth-notice-class-code-value"></span></p>
     <p class="msg" id="auth-notice-msg" role="status" aria-live="polite"></p>
     <div class="auth-notice-actions">
      <button class="btn" id="auth-notice-resend-btn" type="button">Renvoyer l’e-mail</button>
@@ -3980,8 +3978,8 @@ function renderHeaderProfile(){
  updateStudentStreak();
  if(greeting)updateYayaGreeting();
  if(auth)auth.classList.toggle('hide',!!session);
- if(avatar){avatar.classList.toggle('is-online',!!session);avatar.classList.toggle('is-offline',!session);avatar.setAttribute('aria-label','Miya, la mascotte de Zest, '+(session?'en ligne':'hors ligne'));avatar.title=session?'Miya est en ligne':'Miya est hors ligne';}
- if(homePresence){homePresence.textContent=session?'🟢 En ligne':'🌙 Hors ligne';homePresence.className='tag '+(session?'g':'v');}
+ if(avatar){avatar.classList.toggle('is-connected',!!session);avatar.classList.toggle('is-guest',!session);avatar.setAttribute('aria-label','Miya, la mascotte de Zest');avatar.title=session?'Compte connecté':'Mode invité';}
+ if(homePresence){homePresence.textContent=session?'🟢 Connecté':'🌙 Invité';homePresence.className='tag '+(session?'g':'v');}
  var homeTitle=$('home-profile-title'),homeCopy=$('home-profile-copy');
  if(homeTitle)homeTitle.textContent=stu?'Mon profil & paramètres':tch?'Espace professeur':dir?'Espace direction':firebaseUser?'Mon compte':'Connexion et profil';
  if(homeCopy)homeCopy.textContent=stu?'Bienvenue, '+stu+' ! Consulte ton profil, tes XP et tes paramètres.':tch?'Connecté à l’espace professeur (classe '+tch+').':dir?'Connecté à l’espace direction ('+dir+').':firebaseUser?'Connecté en tant que '+(firebaseUser.displayName||firebaseUser.email||'utilisateur')+'.':'Connecte-toi pour accéder à ton profil et à tes paramètres.';
@@ -4428,7 +4426,8 @@ function switchTab(t){
     document.body.classList.toggle('yaya-home',t==='accueil');
     document.body.classList.toggle('dictionary-view-active',t==='vocabulaire');
     document.body.classList.toggle('auth-tab-active',t==='connexion');
-    if(t!=='cours-gram')$('tab-cours-gram').classList.remove('grammar-immersive');
+    var grammarTab=$('tab-cours-gram');
+    if(t!=='cours-gram'&&grammarTab)grammarTab.classList.remove('grammar-immersive');
     if(t!=='flash'&&typeof stopFlashcardAudio==='function')stopFlashcardAudio();
     setMobileNavOpen(false);
     closeMoreNav();
@@ -4846,26 +4845,23 @@ async function readGeminiProxyResponse(response){
  try{return JSON.parse(body);}catch(error){return {message:body};}
 }
 
-function geminiProxyWorkerMessage(payload){
- if(typeof payload==='string')return payload.trim().slice(0,500);
- if(!payload||typeof payload!=='object')return '';
- var error=payload.error;
- var message=typeof error==='string'?error:error&&typeof error.message==='string'?error.message:
-  typeof payload.message==='string'?payload.message:typeof payload.detail==='string'?payload.detail:
-  typeof payload.error_description==='string'?payload.error_description:'';
- return message.trim().slice(0,500);
+function safeLoggedErrorCode(error){
+ var code=error&&typeof error.code==='string'?error.code:'';
+ var match=/^(?:[a-z-]+\/)?(cancelled|unknown|invalid-argument|deadline-exceeded|not-found|already-exists|permission-denied|resource-exhausted|failed-precondition|aborted|out-of-range|unimplemented|internal|unavailable|data-loss|unauthenticated)$/.exec(code);
+ return match?match[1]:'unknown';
 }
 
-function describeGeminiProxyError(status,payload){
- if(status===401||status===403||status===429){
-  var workerMessage=geminiProxyWorkerMessage(payload);
-  if(workerMessage)return workerMessage;
- }
+function safeHTTPStatus(error){
+ var status=error&&error.status;
+ return typeof status==='number'&&status>=100&&status<=599&&Math.floor(status)===status?status:'unknown';
+}
+
+function describeGeminiProxyError(status){
  if(status===401)return 'Connecte-toi pour utiliser le service IA.';
  if(status===400)return 'Impossible d’analyser ce document. Essaie une autre photo ou un texte différent.';
  if(status===403)return 'L’analyse n’est pas disponible depuis cette page.';
  if(status===413)return 'Le document est trop volumineux. Utilise une photo plus légère ou un texte plus court.';
- if(status===429)return 'L’analyse est très demandée en ce moment. Réessaie dans quelques minutes.';
+ if(status===429)return 'Il y a trop de demandes en ce moment. Réessaie dans un instant.';
  if(status===404||status===500)return 'L’analyse n’est pas disponible pour le moment. Réessaie plus tard.';
  if(status>=500)return 'L’analyse est momentanément indisponible. Réessaie dans quelques instants.';
  return 'L’analyse a rencontré un problème. Réessaie dans quelques instants.';
@@ -5398,7 +5394,11 @@ function renderYayaDailyMixQuestion(){
    choices.querySelectorAll('button').forEach(function(choice){choice.disabled=true;if(choice.textContent===question.fr)choice.classList.add('correct');else if(choice===button)choice.classList.add('wrong');});
    feedback.textContent=correct?'🥳 Oui, bien joué ! — Miya':'😬 Presque : « '+question.nl+' » veut dire « '+question.fr+' ».';
    showAvatarBubble(correct?'Yeah ! Tu assures !':'Pas grave, on apprend en se trompant !',2600);
-   var next=document.createElement('button');next.className='btn grad';next.textContent=state.index+1===state.questions.length?'Voir mon résultat':'Question suivante →';next.onclick=function(){state.index++;state.answered=false;renderYayaDailyMixQuestion();};panel.appendChild(next);
+   var questionIndex=state.index;
+   var next=document.createElement('button');next.className='btn grad';next.textContent=state.index+1===state.questions.length?'Voir mon résultat':'Question suivante →';next.onclick=function(){
+    if(yayaMixState!==state||state.index!==questionIndex||!state.answered)return;
+    next.disabled=true;state.index++;state.answered=false;renderYayaDailyMixQuestion();
+   };panel.appendChild(next);
   };
   choices.appendChild(button);
  });
@@ -6584,29 +6584,26 @@ function resetLive(){ pendingQuiz = null; clearInterval(timerInterval);document.
 
 /* Dictionnaire & Grammaire */
 var W = [
- ['Zijn (Être)', 'Conjugaison complète au présent', 'Grammaire', 'Clique sur la ligne pour ouvrir / fermer', [
+ ['Zijn (Être)', 'Conjugaison complète au présent', 'Grammaire', '', [
     'ik ben — je suis',
     'jij / je bent — tu es',
-    'hij / zij / het is — il / elle / on est',
+    'hij is — il est ; zij is — elle est ; het is — c’est / il est selon le contexte',
     'wij / we zijn — nous sommes',
     'jullie zijn — vous êtes',
     'zij / ze zijn — ils / elles sont'
   ]],
- ['Hebben (Avoir)', 'Conjugaison complète au présent', 'Grammaire', 'Clique sur la ligne pour ouvrir / fermer', [
+ ['Hebben (Avoir)', 'Conjugaison complète au présent', 'Grammaire', '', [
     'ik heb — j\'ai',
     'jij / je hebt — tu as',
-    'hij / zij / het heeft — il / elle / on a',
+    'hij heeft — il a ; zij heeft — elle a ; het heeft — il/elle a selon le nom français',
     'wij / we hebben — nous avons',
     'jullie hebben — vous avez',
     'zij / ze hebben — ils / elles ont'
   ]],
- ["'t Kofschip (Soft Ketchup)", "Règle d'accord des verbes au passé", "Grammaire", "Astuce magique pour ne plus se tromper", [
-    "Consonnes clés de Soft Ketchup : t, k, f, s, ch, p",
-    "Règle 1 : Si le radical du verbe se termine par l'une de ces consonnes -> terminaison en -te(n) ou -t au passé.",
-    "Règle 2 : Sinon (le reste de l'alphabet) -> terminaison en -de(n) ou -d au passé.",
-    "Exemple : maken (radical mak-) -> 'k' est dans Soft Ketchup -> maakte / gemaakt."
+ ["'t Kofschip (Soft Ketchup)", "Règle d'accord des verbes au passé", "Grammaire", '', [
+    "Pour un verbe régulier, regarde la dernière consonne de l’infinitif sans -en : t, k, f, s, ch, p ou x donnent -te/-ten à l’imparfait et -t au participe passé. Pour les autres finales : -de/-den à l’imparfait et -d au participe passé. Exemple : maken → maakte / gemaakt."
   ]],
- ['Kunnen','Pouvoir (capacité/possibilité)','Grammaire','Présent : ik kan/kunt, hij kan, wij kunnen.'],
+ ['Kunnen','Pouvoir (capacité/possibilité)','Grammaire','Présent : ik kan ; jij kunt (aussi jij kan) ; hij/zij/het kan ; wij/jullie/zij kunnen.'],
  ['Mogen','Pouvoir (permission)','Grammaire','Présent : ik mag, wij mogen. Ik mag naar de bioscoop gaan.'],
  ['Moeten','Devoir (obligation)','Grammaire','Présent : ik moet, wij moeten. We moeten zelf koken.'],
  ['Willen','Vouloir (volonté)','Grammaire','Présent : ik wil, wij willen. Mijn broer wil ook gaan.'],
@@ -7412,7 +7409,7 @@ function renderCulture(){
     }
     var culBody = $('cul-body'); if(culBody) culBody.innerHTML = h;
   } catch(e) {
-    console.error("[Zest] " + "Erreur renderCulture:" + " : " + ((e && e.code) || "unknown"));
+    console.error("[Zest] Erreur renderCulture : " + safeLoggedErrorCode(e));
   }
 }
 
@@ -8381,7 +8378,7 @@ function renderSecondaryProgram(){
   if(!user){bodySecondary('<div class="card center"><h2>Mon programme secondaire</h2><p class="sub">Connecte-toi avec ton compte élève pour consulter ton programme.</p><button class="btn grad" type="button" onclick="switchTab(\'connexion\')">Aller à la connexion 🔑</button></div>');return;}
   if(!user.classId){bodySecondary('<div class="card center"><span class="tag v">🏫 Programme du secondaire</span><h2>Rejoins ta classe</h2><p class="sub">Le programme du secondaire regroupe les chapitres publiés par ton professeur. Entre le code fourni dans ton profil pour rejoindre une classe.</p><button class="btn grad" type="button" onclick="switchTab(\'portail\')">Saisir un code de classe</button></div>');return;}
   var classroom=window.zestLocal&&window.zestLocal.getStudentClass(window.stu);
-  if(!classroom){bodySecondary('<div class="card center"><h2>Chargement du programme…</h2><p class="sub">La classe n’est pas encore disponible hors ligne. Reconnecte-toi pour la charger.</p></div>');return;}
+  if(!classroom){bodySecondary('<div class="card center"><h2>Chargement du programme…</h2><p class="sub">La classe n’est pas encore disponible. Reconnecte-toi pour la charger.</p></div>');return;}
   renderClassProgramMap(user,classroom);
 }
 function renderCapLevels(palierId){
@@ -8711,37 +8708,20 @@ window.switchTab=function(t){
   return _sw.apply(this,arguments);
 };
 })();
-var offlineStatus=$('offline-status');
-var serviceWorkerContainer=null,serviceWorkerUnavailable=false;
-try{
- if(location.protocol!=='file:')serviceWorkerContainer=navigator.serviceWorker;
-}catch(error){
- serviceWorkerUnavailable=true;
- console.info("[Zest] " + 'Le mode hors ligne est désactivé dans ce contexte sandboxé.' + " : " + ((error && error.code) || "unknown"));
-}
-if(location.protocol==='file:'){
- if(offlineStatus){offlineStatus.textContent='Pour activer le mode hors ligne, ouvre Zest depuis son adresse habituelle, puis charge l’app une première fois avec Internet.';offlineStatus.classList.remove('hide');}
-}else if(serviceWorkerContainer){
- window.addEventListener('load',function(){
-  if(offlineStatus){offlineStatus.textContent='Préparation de Zest pour une utilisation hors ligne… Le mode sera actif après la première visite complète.';offlineStatus.classList.remove('hide');}
-  serviceWorkerContainer.register('./sw.js').then(function(registration){
-   if(serviceWorkerContainer.controller){
-    if(offlineStatus){offlineStatus.textContent='✅ Mode hors ligne actif.';offlineStatus.classList.remove('hide');}
-    return;
-   }
-   if(offlineStatus){offlineStatus.textContent='Préparation de Zest pour une utilisation hors ligne… Le mode sera actif après la première visite complète.';offlineStatus.classList.remove('hide');}
-   serviceWorkerContainer.addEventListener('controllerchange',function(){
-    if(offlineStatus){offlineStatus.textContent='✅ Mode hors ligne actif.';offlineStatus.classList.remove('hide');}
-   },{once:true});
-  }).catch(function(error){
-   console.error("[Zest] " + 'Impossible d’activer le mode hors ligne :' + " : " + ((error && error.code) || "unknown"));
-   if(offlineStatus){offlineStatus.textContent='Le mode hors ligne n’a pas pu être activé dans ce navigateur.';offlineStatus.classList.remove('hide');}
-  });
- });
-}else if(offlineStatus){
- offlineStatus.textContent=serviceWorkerUnavailable?'Le mode hors ligne ne fonctionne pas dans cette fenêtre. Ouvre Zest dans un onglet de ton navigateur.':'Ce navigateur ne prend pas en charge le mode hors ligne.';
- offlineStatus.classList.remove('hide');
-}
+(function(){
+ try{
+  if(navigator.serviceWorker&&typeof navigator.serviceWorker.getRegistrations==='function'){
+   navigator.serviceWorker.getRegistrations().then(function(registrations){
+    return Promise.all(registrations.map(function(registration){return registration.unregister();}));
+   }).catch(function(){});
+  }
+  if(window.caches&&typeof window.caches.keys==='function'){
+   window.caches.keys().then(function(names){
+    return Promise.all(names.map(function(name){return window.caches.delete(name);}));
+   }).catch(function(){});
+  }
+ }catch(error){}
+})();
 </script>
 <script>
 (function(){
@@ -9547,7 +9527,7 @@ if(trainingTab){
   if(!role) return null;
   var cfg = ROLES[role], store = ld(cfg.store, {}), key = findKeyByUid(store, uid);
   var meta = readMeta(uid), cloudTs = Number(d.progressTs) || 0;
-  /* Modifications faites hors ligne et plus récentes que la sauvegarde cloud : on les garde et on les enverra. */
+  /* Modifications locales plus récentes que la sauvegarde distante : on les garde et on les enverra. */
   var keepLocal = role === 'student' && !!key && !!meta.dirty && Number(meta.ts) > cloudTs;
 
   var wanted = cfg.normalize(clean(role === 'student' ? d.displayName : (d.classCode || d.displayName)));
@@ -9607,7 +9587,7 @@ if(trainingTab){
   return {role: role, key: key, keepLocal: keepLocal};
  }
 
- /* Secours hors ligne : rouvre le profil déjà présent sur cet appareil pour ce compte. */
+ /* Rouvre le profil local associé au compte après un échec de connexion. */
  function attachLocalOnly(uid){
   var roles = Object.keys(ROLES);
   for(var i = 0; i < roles.length; i++){
@@ -12245,7 +12225,7 @@ setInterval(updateFriendRoundCountdown,60000);
 
     let result = null;
     if (data) result = window.zestLocal.applyCloudProfile(user.uid, user.email || "", data);
-    else result = window.zestLocal.attachLocalOnly(user.uid);   // secours hors ligne
+    else result = window.zestLocal.attachLocalOnly(user.uid);   // profil local associé
     if (!result) return false;
     updateDeletionBanners(data);
 
@@ -12287,7 +12267,7 @@ setInterval(updateFriendRoundCountdown,60000);
           if (classroom) window.zestLocal.applyStudentClass(classroom);
         } catch (classError) {
           logFirebaseError("chargement du programme de classe", classError);
-          if (sessionMessage) sessionMessage.textContent = "Le programme de classe n’a pas pu être actualisé. Les données disponibles hors ligne restent affichées.";
+          if (sessionMessage) sessionMessage.textContent = "Le programme de classe n’a pas pu être actualisé. Les données déjà disponibles sur cet appareil restent affichées.";
         }
       }
       try {
@@ -12635,7 +12615,7 @@ setInterval(updateFriendRoundCountdown,60000);
 
       await cloud.flush();                                           // la dernière progression est enregistrée avant de programmer la suppression
       const current = await getDoc(profileRef(user.uid));
-      if (!current.exists()) throw new Error("Le profil Firestore est introuvable.");
+      if (!current.exists()) throw new Error("Le profil est introuvable.");
       const currentData = current.data();
       const deletionTimestamp = Number(currentData.deletionTimestamp) || Date.now() + DELETION_DELAY_MS;
       if (currentData.scheduledDeletion !== true) {
@@ -12697,7 +12677,7 @@ setInterval(updateFriendRoundCountdown,60000);
 
   async function finalizeImmediateDeletion(user) {
     const snapshot = await getDoc(profileRef(user.uid));
-    if (!snapshot.exists()) throw new Error("Le profil Firestore est introuvable.");
+    if (!snapshot.exists()) throw new Error("Le profil est introuvable.");
     let profile = snapshot.data();
     if (profile.scheduledDeletion !== true) {
       await setDoc(profileRef(user.uid), {
@@ -13608,11 +13588,11 @@ window.renderVocab=function(){
  var html='';
  if(dictionaryAIState.success&&dictionaryAIState.query===query&&dictionaryAIState.item){
   var aiItem=dictionaryAIState.item;
-  html+='<div class="dictionary-ai-result" role="status"><b>Résultat ajouté à ton dictionnaire hors ligne</b><div><span class="dictionary-article '+(aiItem.article==='de'?'de':aiItem.article==='het'?'het':'none')+'">'+esc(aiItem.article)+'</span> <b>'+esc(aiItem.nl)+'</b> — '+esc(aiItem.fr)+'</div><div><b>Pluriel :</b> '+esc(aiItem.pluriel)+'</div><div class="dictionary-example"><span class="vocab-example-nl">« '+esc(aiItem.exempleNl)+' »</span><span class="vocab-example-fr">'+esc(aiItem.exempleFr)+'</span></div></div>';
+  html+='<div class="dictionary-ai-result" role="status"><b>Résultat ajouté à ton dictionnaire</b><div><span class="dictionary-article '+(aiItem.article==='de'?'de':aiItem.article==='het'?'het':'none')+'">'+esc(aiItem.article)+'</span> <b>'+esc(aiItem.nl)+'</b> — '+esc(aiItem.fr)+'</div><div><b>Pluriel :</b> '+esc(aiItem.pluriel)+'</div><div class="dictionary-example"><span class="vocab-example-nl">« '+esc(aiItem.exempleNl)+' »</span><span class="vocab-example-fr">'+esc(aiItem.exempleFr)+'</span></div></div>';
  }
  if(!filtered.length){
   if(normalizedQuery.length>=2&&!hasGlobalSearchMatch){
-   html+='<div class="dictionary-ai-offer"><b>Aucun résultat hors ligne pour « '+esc(query)+' ».</b><p class="sub">Tu peux demander une traduction au dictionnaire IA. Le nouveau mot sera conservé sur cet appareil.</p>'+
+   html+='<div class="dictionary-ai-offer"><b>Aucun résultat dans le dictionnaire pour « '+esc(query)+' ».</b><p class="sub">Tu peux demander une traduction au dictionnaire IA. Le nouveau mot sera conservé sur cet appareil.</p>'+
     '<button class="btn grad" type="button" '+(dictionaryAIState.loading?'disabled':'')+' onclick="lookupDictionaryWithAI()">Chercher ce mot avec l’assistant IA</button>'+
     '<div id="dictionary-ai-feedback" class="msg" role="status">'+esc(dictionaryAIState.loading?'Recherche en cours…':dictionaryAIState.error)+'</div></div>';
   }else html+='<div class="dictionary-ai-offer sub">'+(dictionaryReviewsOnly?'Aucun mot dans cette liste pour les filtres choisis.':'Aucun résultat avec les filtres choisis.')+'</div>';
@@ -13629,7 +13609,7 @@ window.renderVocab=function(){
    '<div class="dictionary-word-head"><div class="dictionary-word-heading"><div class="dictionary-word-title">'+
    '<span class="dictionary-article '+classes+'">'+esc(article)+'</span><span class="vocab-term-nl">'+esc(term)+'</span></div>'+
    '<span class="vocab-term-fr">'+esc(word[1])+'</span></div>'+
-   '<button class="flashcard-favorite'+(favorite?' is-favorite':'')+'" type="button" data-dictionary-favorite="'+esc(encodeURIComponent(word[0]))+'" aria-label="'+(favorite?'Retirer des favoris':'Ajouter aux favoris')+'">'+(favorite?'Favori':'Ajouter')+'</button></div>'+
+   '<button class="flashcard-favorite'+(favorite?' is-favorite':'')+'" type="button" data-dictionary-favorite="'+esc(encodeURIComponent(word[0]))+'" aria-label="'+(favorite?'Retirer des favoris':'Ajouter aux favoris')+'">'+(favorite?'Retirer des favoris':'Ajouter aux favoris')+'</button></div>'+
    (metadata.pluriel&&metadata.pluriel!=='—'?'<p class="dictionary-word-meta"><b>'+((metadata.categories||[]).indexOf('Temps primitifs')>=0?'Formes verbales':'Pluriel / formes')+':</b> '+esc(metadata.pluriel)+'</p>':'')+
    (word[3]||typeof word[4]==='string'&&word[4].trim()?'<div class="dictionary-example">'+(word[3]?'<span class="vocab-example-nl">« '+esc(word[3])+' »</span>':'')+(typeof word[4]==='string'&&word[4].trim()?'<span class="vocab-example-fr">'+esc(word[4])+'</span>':'')+'</div>':'')+
    (isGrammar?'<button class="link" type="button" data-dictionary-grammar="'+originalIndex+'">'+(expandedGrammar[originalIndex]?'Masquer les détails':'Afficher les détails de grammaire')+'</button>'+(expandedGrammar[originalIndex]?'<div class="dictionary-grammar-details"><ul>'+details.map(function(line){return '<li>'+esc(line)+'</li>';}).join('')+'</ul></div>':''):'')+
@@ -13671,7 +13651,7 @@ window.lookupDictionaryWithAI=async function(){
   });
   var headers=await geminiProxyHeaders(),response;
   try{response=await fetch(GEMINI_PROXY_URL,{method:'POST',headers:headers,body:requestBody});}
-  catch(networkError){console.error("[Zest] " + 'Le service de dictionnaire IA est injoignable :' + " : " + ((networkError && networkError.code) || "unknown"));throw new Error('Impossible de lancer la recherche. Vérifie ta connexion et réessaie.');}
+  catch(networkError){console.warn("[Zest] Connexion au dictionnaire indisponible : network");throw new Error('Impossible de lancer la recherche. Vérifie ta connexion et réessaie.');}
   var result=await readGeminiProxyResponse(response);
   if(!response.ok)throw createGeminiProxyError(response,result);
   var text=result&&result.candidates&&result.candidates[0]&&result.candidates[0].content&&result.candidates[0].content.parts&&result.candidates[0].content.parts.map(function(part){return part.text||'';}).join('').trim();
@@ -13689,8 +13669,13 @@ window.lookupDictionaryWithAI=async function(){
   dictionaryAIState={query:query,loading:false,error:'',success:true,item:item};
   rebuildDictionaryIndex();renderVocab();
  }catch(error){
-  console.error("[Zest] " + 'Échec de la recherche dans le dictionnaire IA :' + " : " + ((error && error.code) || "unknown"));
-  dictionaryAIState={query:query,loading:false,error:'La recherche IA a échoué : '+error.message,success:false};renderVocab();
+  var status=safeHTTPStatus(error);
+  console.warn("[Zest] Recherche dictionnaire indisponible (HTTP " + status + ")");
+  var message=status===429?'Il y a trop de demandes en ce moment. Réessaie dans un instant.':
+   status===401?'Connecte-toi pour utiliser le dictionnaire.':
+   status===400||status===404?'Impossible de trouver ce terme. Essaie une autre recherche.':
+   'La recherche est momentanément indisponible. Vérifie ta connexion et réessaie.';
+  dictionaryAIState={query:query,loading:false,error:message,success:false};renderVocab();
  }
 };
 rebuildDictionaryIndex();
@@ -16625,9 +16610,9 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    liveRecordQuizCompletion(quiz);
    liveRenderPlayer();
   }catch(error){
-   console.error("[Zest] " + 'Envoi des réponses du quiz refusé :' + " : " + ((error && error.code) || "unknown"));
+   console.error("[Zest] Envoi des réponses du quiz refusé : " + safeLoggedErrorCode(error));
    var status=$('class-live-player-status');
-   if(status)status.textContent=error&&error.message?error.message:'Impossible d’envoyer tes réponses. Réessaie.';
+   if(status)status.textContent='Impossible d’envoyer tes réponses pour le moment. Vérifie ta connexion et réessaie.';
    if(button)button.disabled=false;
   }
  }
@@ -17725,7 +17710,7 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
    setStatus('teacher-workspace-dashboard-msg','Données mises à jour.',true);
   }catch(error){
    console.error("[Zest] " + '[Zest] Chargement du tableau de bord professeur :' + " : " + ((error && error.code) || "unknown"));
-   setStatus('teacher-workspace-dashboard-msg','Les données Firestore n’ont pas pu être chargées. Vérifie ta connexion puis actualise.',false);
+   setStatus('teacher-workspace-dashboard-msg','Les données de la classe n’ont pas pu être chargées. Vérifie ta connexion puis actualise.',false);
   }
  };
  window.setTeacherWorkspaceTab=function(tab){
