@@ -5552,7 +5552,7 @@ var ZEST_WARMUP_QUESTIONS=[
  {id:'dank-je',prompt:'Hoe zeg je « merci » in het Nederlands?',answer:'Dank je',options:['Dank je','Alsjeblieft','Tot ziens','Goedemorgen'],explanation:'« Dank je » signifie « merci ».'},
  {id:'goedemorgen',prompt:'Wat betekent « goedemorgen »?',answer:'Bonjour (le matin)',options:['Bonjour (le matin)','Bonsoir','Bonne nuit','À bientôt'],explanation:'« Goedemorgen » est la salutation utilisée le matin.'},
  {id:'ik-heb',prompt:'Vul aan: « Ik ___ een boek. »',answer:'heb',options:['heb','ben','is','zijn'],explanation:'« Ik heb een boek » signifie « J’ai un livre ».'},
- {id:'tot-ziens',prompt:'Wat betekent « tot ziens »?',answer:'Au revoir',options:['À bientôt','Au revoir','Bonjour','Merci'],explanation:'« Tot ziens » signifie « au revoir ».'}
+ {id:'tot-morgen',prompt:'Wat betekent « tot morgen »?',answer:'À demain',options:['À demain','Au revoir','Bonjour','Merci'],explanation:'« Tot morgen » signifie « à demain ».'}
 ];
 function warmupIdentityList(){
  var identities=[],user=me(),firebaseUser=window.zestFirebaseUser||null,uid=user&&user.fbUid||firebaseUser&&firebaseUser.uid;
@@ -5722,7 +5722,7 @@ function renderHomeMistakeReview(){
  if(state.index>=state.entries.length){
   var result=document.createElement('div'),title=document.createElement('h4'),copy=document.createElement('p'),close=document.createElement('button'),remaining=loadMistakeHistory().filter(function(entry){return entry.active;}).length;
   title.textContent='Révision terminée';
-  copy.textContent=state.correctCount+' question'+(state.correctCount===1?' corrigée':'s corrigées')+' ; '+remaining+' erreur'+(remaining===1?' reste':'s restent')+' à reprendre. '+(remaining?'Continue à les reprendre, tu progresses.':'Tout est revu, continue comme ça !');
+  copy.textContent=state.correctCount+' réponse'+(state.correctCount===1?' correcte':'s correctes')+' ; '+remaining+' erreur'+(remaining===1?' reste':'s restent')+' à reprendre. '+(remaining?'Continue à les reprendre, tu progresses.':'Tout est revu, continue comme ça !');
   close.type='button';close.className='btn sm';close.textContent='Fermer';close.onclick=closeHomeMistakeReview;
   result.appendChild(title);result.appendChild(copy);result.appendChild(close);game.appendChild(result);return;
  }
@@ -5743,7 +5743,8 @@ function renderHomeMistakeReview(){
   if(!answer){feedback.textContent='Écris une réponse avant de vérifier.';return;}
   state.processing=true;submit.disabled=true;input.disabled=true;
   var isOpenWriting=entry.correctAnswer==='Texte répondant à au moins 4 critères sur 5';
-  var correct=isOpenWriting&&typeof window.zestCheckWrite==='function'?window.zestCheckWrite(answer):mistakeAnswerMatches(answer,entry.correctAnswer);
+  var isLegacyTotZiensWarmup=entry.subject==='Échauffement — Néerlandais'&&entry.topic==='Bases du néerlandais'&&entry.question==='Wat betekent « tot ziens »?'&&entry.correctAnswer==='Au revoir';
+  var correct=isOpenWriting&&typeof window.zestCheckWrite==='function'?window.zestCheckWrite(answer):(mistakeAnswerMatches(answer,entry.correctAnswer)||(isLegacyTotZiensWarmup&&mistakeAnswerMatches(answer,'À bientôt')));
   if(correct){
    resolveUserMistake(entry.subject,entry.topic,entry.question);state.correctCount++;
    feedback.textContent='Bonne réponse. Cette question est retirée de ta liste.';
