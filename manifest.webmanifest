@@ -4,13 +4,13 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f9f9a",
-  "theme_color": "#0f9f9a",
+  "background_color": "#1767f5",
+  "theme_color": "#1767f5",
   "icons": [
     {
-      "src": "./favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./zest-logo.png?v=2",
+      "sizes": "768x768",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
