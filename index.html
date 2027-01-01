@@ -136,6 +136,18 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .nav{padding:8px 12px;border-radius:12px;background:transparent;color:var(--txt);font-size:14px;font-weight:600}
 .nav:hover{background:var(--bd)}
 .nav.on{background:var(--accent);color:#fff}
+.nav-account-controls{display:flex;flex:1 0 100%;align-items:center;gap:6px;padding-top:8px;border-top:1px solid var(--bd)}
+.nav-account-controls .nav{min-height:40px}
+.nav-route-shortcuts{display:none!important}
+.pillar-choice-options{display:grid;gap:10px;margin-top:16px}
+.pillar-choice-options .btn{min-height:48px}
+.auth-role-step{text-align:center;padding:8px 0 16px}
+.auth-role-step h3{margin:0 0 6px;font-size:22px}
+.auth-role-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.auth-role-choice{display:grid;min-height:112px;place-items:center;gap:5px;padding:18px 12px;border:1px solid var(--bd);border-radius:18px;background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--txt);font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #00000012;backdrop-filter:blur(10px)}
+.auth-role-choice:hover,.auth-role-choice:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.auth-role-choice small{color:var(--sub);font-size:12px;font-weight:600}
+.auth-role-back{display:block;margin:0 0 16px;text-align:left}
 main{position:relative;z-index:1;flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,24px) 16px}
 body.auth-tab-active main{z-index:2}
 footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top:1px solid var(--bd);background:var(--card)}
@@ -742,7 +754,7 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .home-theme-swatches{gap:12px}
  .dictionary-category-review{align-items:stretch;flex-direction:column}
  .dictionary-category-review .btn{width:100%}
- main{padding:clamp(12px,3vw,16px) 12px calc(82px + env(safe-area-inset-bottom))}
+ main{padding:clamp(12px,3vw,16px) 12px calc(132px + env(safe-area-inset-bottom))}
  .card{padding:clamp(12px,3.5vw,18px);border-radius:16px}
  header,.tab,.card,.box,.modal,.mbox{max-width:100%;min-width:0}
  .grid2,.grid3,.opts{grid-template-columns:minmax(0,1fr)}
@@ -764,18 +776,24 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .flashcard-swipe-hint{display:block}
  .playlist-player{right:10px;bottom:calc(76px + env(safe-area-inset-bottom))}
  .yaya-flashcard-coach{left:10px;right:10px;bottom:calc(140px + env(safe-area-inset-bottom));width:auto;max-width:none}
- footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
- .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ footer{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+ .mobile-bottom-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
  .mobile-bottom-nav button{position:relative;display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;border:0;border-radius:10px;background:transparent;color:var(--sub);font-size:clamp(10px,2.8vw,12px);font-weight:700;line-height:1.1;cursor:pointer}
  .mobile-bottom-nav button span:first-child{font-size:18px;line-height:1}
+ .mobile-bottom-nav #mobile-nav-verbs span:first-child,.mobile-bottom-nav #mobile-nav-vocabulary span:first-child,.mobile-bottom-nav #mobile-nav-grammar span:first-child{font-size:clamp(10px,2.7vw,12px);line-height:1.1}
  .mobile-bottom-nav button.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+ .mobile-account-controls{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 2px 0;border-top:1px solid var(--bd)}
+ .mobile-account-controls button{min-height:34px;padding:5px 10px;border:0;border-radius:9px;background:transparent;color:var(--txt);font-size:12px;font-weight:700}
+ .mobile-account-controls button:hover{background:var(--bd)}
+ .mobile-account-controls #mobile-theme-toggle-button{color:var(--accent)}
  .nav-extra{position:fixed;inset:auto 8px calc(66px + env(safe-area-inset-bottom)) auto;z-index:45;display:none;width:min(280px,calc(100vw - 16px));max-height:min(65vh,480px);overflow:auto;flex-direction:column;gap:5px;padding:10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 32px #0003}
  .nav-extra.is-open{display:flex}
  .nav-extra .nav{width:100%;min-height:44px;text-align:left}
+ .nav-account-controls{display:none}
  #site-nav{display:none!important}
  body.mobile-more-open{overflow:hidden}
  body.mobile-more-open .header-profile{display:none!important}
- .mobile-more-page{position:fixed;top:0;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9000;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;background:var(--bg);color:var(--txt)}
+ .mobile-more-page{position:fixed;top:0;left:0;right:0;bottom:calc(104px + env(safe-area-inset-bottom));z-index:9000;overflow-y:auto;overscroll-behavior:contain;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;background:var(--bg);color:var(--txt)}
  .mobile-more-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 18px;max-width:720px}
  .mobile-more-header h2{margin:0;color:var(--txt);font-size:24px}
  .mobile-more-header .btn{flex:0 0 auto;margin:0}
@@ -834,6 +852,7 @@ header nav{position:relative}
 header nav .nav-extra{position:absolute;top:calc(100% + 8px);left:0;z-index:45;display:none;min-width:220px;max-height:min(72vh,560px);overflow:auto;flex-direction:column;gap:5px;padding:10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 12px 32px #0003}
 header nav .nav-extra.is-open{display:flex}
 header nav .nav-extra .nav{width:100%;text-align:left}
+header nav .nav-account-controls{flex-wrap:wrap}
 .class-nav-badge{display:inline-flex;min-width:17px;height:17px;align-items:center;justify-content:center;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;line-height:1}
 .class-nav-badge.hide{display:none}
 .teacher-mode-setting{margin-top:22px;padding-top:14px;border-top:1px solid var(--bd);color:var(--sub);font-size:13px}
@@ -888,7 +907,7 @@ header nav .nav-extra .nav{width:100%;text-align:left}
  .opts .opt{width:100%;min-height:48px}
 }
 @media(max-width:420px){
- main{padding:clamp(10px,3vw,12px) 10px calc(82px + env(safe-area-inset-bottom))}
+ main{padding:clamp(10px,3vw,12px) 10px calc(132px + env(safe-area-inset-bottom))}
  .card{padding:clamp(12px,3.5vw,15px);border-radius:16px}
  .opts{grid-template-columns:minmax(0,1fr);gap:10px}
  .opts .opt{min-height:48px}
@@ -946,6 +965,8 @@ header nav .nav-extra .nav{width:100%;text-align:left}
   text-align:left;
   line-height:1.35;
  }
+ .nav-account-controls{width:100%;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:5px;margin-top:auto;padding-top:12px}
+ .nav-account-controls>.nav{width:100%;min-height:42px;padding:10px 12px;text-align:left;line-height:1.35}
  .sidebar-edge-trigger{
   display:block;
   position:fixed;
@@ -1070,7 +1091,7 @@ header nav .nav-extra .nav{width:100%;text-align:left}
 body.dark .auth-card{background:color-mix(in srgb,#0f172a 96%,transparent)}
 body.dark .auth-form .msg:not(.ok):not(:empty){border-color:#7f1d1d;border-left-color:#f87171;background:#450a0a;color:#fecaca}
 body.dark .auth-form .msg.ok{border-color:#166534;background:#052e16;color:#bbf7d0}
-@media(max-width:420px){.auth-card{padding:20px 16px}.auth-role-switch{gap:6px}.auth-role-pill{padding:8px 5px;font-size:12px}}
+@media(max-width:420px){.auth-card{padding:20px 16px}.auth-role-switch{gap:6px}.auth-role-pill{padding:8px 5px;font-size:12px}.auth-role-choices{gap:8px}.auth-role-choice{min-height:96px;padding:14px 8px;font-size:16px}}
 .auth-label{display:block;margin:0 0 6px;color:var(--txt);font-size:14px;font-weight:700}
 .auth-hint{margin:-6px 0 14px;color:var(--sub);font-size:12px;line-height:1.4}
 #tab-connexion .auth-field,#delete-account-modal .auth-field{display:block;width:100%;min-height:48px;margin:0 0 14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:var(--card);color:var(--txt);font-size:16px;line-height:1.3;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1459,12 +1480,12 @@ if(window.location.hostname==='ibra-svg.github.io'){
  <div class="logo" onclick="resetZestRouteToHome()"><b>Z<span class="seasonal-santa-hat" aria-hidden="true"></span><span class="seasonal-santa-beard" aria-hidden="true"></span></b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
  <nav id="site-nav" class="mobile-collapsed">
+  <button class="nav on" id="nav-accueil" onclick="resetZestRouteToHome()">Accueil</button>
   <button class="nav" id="nav-verbes" onclick="switchTab('verbes')">Verbes</button>
-  <button class="nav" id="nav-vocabulaire" onclick="switchTab('vocabulaire')">Vocabulaire</button>
-  <button class="nav" id="nav-cours-gram" onclick="switchTab('cours-gram')">Grammaire</button>
+  <button class="nav" id="nav-vocabulaire" aria-haspopup="dialog" onclick="openPillarChoices('vocabulaire')">Vocabulaire</button>
+  <button class="nav" id="nav-cours-gram" aria-haspopup="dialog" onclick="openPillarChoices('grammaire')">Grammaire</button>
   <button class="nav" id="nav-plus" type="button" aria-expanded="false" aria-controls="nav-extra" onclick="toggleMoreNav()">Autres activités</button>
   <div class="nav-extra" id="nav-extra" aria-label="Autres sections">
-   <button class="nav on" id="nav-accueil" onclick="resetZestRouteToHome()">Accueil</button>
    <button class="nav" id="nav-ma-classe" onclick="switchTab('ma-classe')">Ma Classe <span class="class-nav-badge hide" id="class-nav-badge" aria-label="Devoirs non consultés"></span></button>
    <button class="nav" id="nav-flash" onclick="switchTab('flash')">Flashcards</button>
    <button class="nav" type="button" onclick="openClassLiveFromHeader()">Quiz de classe en direct</button>
@@ -1474,10 +1495,14 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <button class="nav" id="nav-quiz" onclick="switchTab('quiz')">⚡ Entraînement</button>
    <button class="nav" id="nav-ai-cours" onclick="switchTab('ai-cours')">🪄 Quiz Cours IA</button>
    <button class="nav" id="nav-labo" onclick="switchTab('labo')">🧪 Labo</button>
-   <button class="nav" id="nav-portail" onclick="switchTab('portail')">Profil & Paramètres <span id="badge"></span></button>
-   <button class="nav" id="theme-toggle-button" type="button" onclick="toggleTheme()" title="Changer de thème"></button>
   </div>
+  <div class="nav-route-shortcuts" id="nav-route-shortcuts" aria-hidden="true"></div>
  </nav>
+ <div class="nav-account-controls" id="nav-account-controls" aria-label="Profil et paramètres">
+  <button class="nav" id="nav-portail" onclick="switchTab('portail')">Profil <span id="badge"></span></button>
+  <button class="nav" id="nav-account-settings" type="button" onclick="openAccountSettings()">Paramètres</button>
+  <button class="nav" id="theme-toggle-button" type="button" onclick="toggleTheme()" title="Changer de thème"></button>
+ </div>
  <nav id="teacher-site-nav" class="teacher-site-nav hide" aria-label="Espace professeur">
   <button class="nav on" type="button" data-teacher-workspace-tab="dashboard" onclick="setTeacherWorkspaceTab('dashboard')">🏫 Ma Classe &amp; Élèves</button>
   <button class="nav" type="button" data-teacher-workspace-tab="assignments" onclick="setTeacherWorkspaceTab('assignments')">📝 Devoirs &amp; Quiz</button>
@@ -1486,11 +1511,16 @@ if(window.location.hostname==='ibra-svg.github.io'){
 </header>
  <div class="sidebar-edge-trigger" id="sidebar-edge-trigger" aria-hidden="true"></div>
  <nav class="mobile-bottom-nav" aria-label="Navigation principale">
+  <button type="button" id="mobile-nav-home" class="on" onclick="resetZestRouteToHome()"><span>⌂</span><span>Accueil</span></button>
   <button type="button" id="mobile-nav-verbs" onclick="switchTab('verbes')"><span>Verbes</span></button>
-  <button type="button" id="mobile-nav-vocabulary" onclick="switchTab('vocabulaire')"><span>Vocabulaire</span></button>
-  <button type="button" id="mobile-nav-grammar" onclick="switchTab('cours-gram')"><span>Grammaire</span></button>
+  <button type="button" id="mobile-nav-vocabulary" aria-haspopup="dialog" onclick="openPillarChoices('vocabulaire')"><span>Vocabulaire</span></button>
+  <button type="button" id="mobile-nav-grammar" aria-haspopup="dialog" onclick="openPillarChoices('grammaire')"><span>Grammaire</span></button>
   <button type="button" id="mobile-nav-plus" aria-expanded="false" aria-controls="mobile-more-page" onclick="toggleMoreNav()"><span>•••</span><span>Menu</span></button>
-  <button type="button" id="mobile-nav-home" class="mobile-nav-legacy hide on" onclick="resetZestRouteToHome()"><span>🏠</span><span>Accueil</span></button>
+  <div class="mobile-account-controls" aria-label="Profil et paramètres">
+   <button type="button" id="mobile-nav-profile" onclick="switchTab('portail')">Profil</button>
+   <button type="button" id="mobile-nav-settings" onclick="openAccountSettings()">Paramètres</button>
+   <button type="button" id="mobile-theme-toggle-button" onclick="toggleTheme()" aria-label="Changer le thème"></button>
+  </div>
   <button type="button" id="mobile-nav-class" class="mobile-nav-legacy hide" onclick="switchTab('ma-classe')"><span>🏫</span><span>Ma Classe</span><span class="class-nav-badge hide" id="mobile-class-nav-badge" aria-label="Devoirs non consultés"></span></button>
   <button type="button" id="mobile-nav-dictionary" class="mobile-nav-legacy hide" onclick="switchTab('vocabulaire')"><span>📖</span><span>Dictionnaire</span></button>
  </nav>
@@ -1509,9 +1539,6 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <button class="btn sm" type="button" id="mobile-more-close" aria-label="Fermer le menu">Fermer</button>
   </div>
   <div class="mobile-more-grid">
-   <button class="mobile-more-card" type="button" data-mobile-more-target="accueil">
-    <span class="mobile-more-icon" aria-hidden="true">⌂</span><span class="mobile-more-copy"><strong>Accueil</strong><small>Reviens à ta session du jour</small></span>
-   </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="ma-classe">
     <span class="mobile-more-icon" aria-hidden="true">🏫</span><span class="mobile-more-copy"><strong>Ma Classe</strong><small>Retrouve tes devoirs et les activités de classe</small></span>
    </button>
@@ -1542,12 +1569,6 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <button class="mobile-more-card" type="button" data-mobile-more-target="labo">
     <span class="mobile-more-icon" aria-hidden="true">🧪</span><span class="mobile-more-copy"><strong>Labo</strong><small>Retrouve tes outils de révision</small></span>
    </button>
-   <button class="mobile-more-card" type="button" data-mobile-more-target="ce1d">
-    <span class="mobile-more-icon" aria-hidden="true">🚀</span><span class="mobile-more-copy"><strong>Cap sur le vocabulaire</strong><small>Prépare ton CE1D en néerlandais</small></span>
-   </button>
-   <button class="mobile-more-card" type="button" data-mobile-more-target="grammar-ce1d">
-    <span class="mobile-more-icon" aria-hidden="true">🚀</span><span class="mobile-more-copy"><strong>Cap vers la grammaire</strong><small>Les règles de néerlandais du CE1D</small></span>
-   </button>
    <button class="mobile-more-card" type="button" data-mobile-more-target="secondaire">
     <span class="mobile-more-icon" aria-hidden="true">📚</span><span class="mobile-more-copy"><strong>Mon secondaire</strong><small>Ouvre les chapitres de ta classe</small></span>
    </button>
@@ -1557,9 +1578,17 @@ if(window.location.hostname==='ibra-svg.github.io'){
    <button class="mobile-more-card" type="button" data-mobile-more-target="portail" data-mobile-more-action="avatars">
     <span class="mobile-more-icon" aria-hidden="true">🦊</span><span class="mobile-more-copy"><strong>Avatars</strong><small>Choisis l’apparence de Miya</small></span>
    </button>
-   <button class="mobile-more-card" type="button" data-mobile-more-target="portail">
-    <span class="mobile-more-icon" aria-hidden="true">👤</span><span class="mobile-more-copy"><strong>Profil &amp; Paramètres</strong><small>Gère tes préférences et ton compte</small></span>
-   </button>
+  </div>
+ </section>
+ <section id="pillar-choice-modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="pillar-choice-title">
+  <div class="mbox">
+   <h2 id="pillar-choice-title"></h2>
+   <p class="sub" id="pillar-choice-copy"></p>
+   <div class="pillar-choice-options">
+    <button class="btn grad" id="pillar-choice-main" type="button"></button>
+    <button class="btn" id="pillar-choice-path" type="button"></button>
+   </div>
+   <button class="link" type="button" onclick="closePillarChoices()">Fermer</button>
   </div>
  </section>
 
@@ -1703,24 +1732,14 @@ if(window.location.hostname==='ibra-svg.github.io'){
 
   <section class="home-pillar-grid" aria-label="Choisir une matière">
    <button class="home-pillar-link" type="button" onclick="switchTab('verbes')"><strong>Verbes</strong><span>Apprends les formes et entraîne-toi</span></button>
-   <button class="home-pillar-link" type="button" onclick="switchTab('vocabulaire')"><strong>Vocabulaire</strong><span>Cherche un mot ou révise un thème</span></button>
-   <button class="home-pillar-link" type="button" onclick="switchTab('cours-gram')"><strong>Grammaire</strong><span>Revois les règles avec des exemples</span></button>
+   <button class="home-pillar-link" type="button" onclick="openPillarChoices('vocabulaire')"><strong>Vocabulaire</strong><span>Cherche un mot ou révise un thème</span></button>
+   <button class="home-pillar-link" type="button" onclick="openPillarChoices('grammaire')"><strong>Grammaire</strong><span>Revois les règles avec des exemples</span></button>
   </section>
 
   <details class="home-secondary">
    <summary>Autres activités</summary>
    <div class="home-secondary-content" id="home-secondary-content">
   <section class="home-path-grid" aria-label="Autres parcours d’apprentissage">
-   <article class="card home-action-card">
-    <h2>Cap sur le vocabulaire</h2>
-    <p class="sub">Prépare ton CE1D (2e secondaire) et maîtrise les bases du néerlandais : vocabulaire, structures et 3 niveaux progressifs par thème.</p>
-    <button class="btn grad" type="button" onclick="switchTab('ce1d')">Commencer le parcours</button>
-   </article>
-   <article class="card home-action-card">
-    <h2>Cap vers la grammaire 🚀</h2>
-    <p class="sub">Comprends et pratique les règles essentielles de grammaire néerlandaise pour le CE1D, en 22 thèmes progressifs.</p>
-    <button class="btn grad" type="button" onclick="switchTab('grammar-ce1d')">Commencer le parcours</button>
-   </article>
    <article class="card home-action-card">
     <h2>Mes Badges / Trophées 🏅</h2>
     <p class="sub">Retrouve tes réussites, tes paliers et les défis qu’il te reste à débloquer.</p>
@@ -2230,11 +2249,22 @@ if(window.location.hostname==='ibra-svg.github.io'){
 
    <!-- Créer un compte -->
    <form id="auth-signup-form" class="auth-form hide" role="tabpanel" aria-labelledby="auth-tab-signup" method="post" action="#" novalidate>
+    <div id="signup-role-step" class="auth-role-step">
+     <h3>Qui es-tu&nbsp;?</h3>
+     <p class="sub">Choisis ton espace pour continuer.</p>
+     <div class="auth-role-choices">
+      <button class="auth-role-choice" type="button" onclick="selectSignupRole('student')">Élève<small>Je révise et progresse</small></button>
+      <button class="auth-role-choice" type="button" onclick="selectSignupRole('teacher')">Professeur<small>Je prépare le travail de ma classe</small></button>
+     </div>
+     <button class="link" type="button" onclick="selectSignupRole('direction')">Inscription pour une direction</button>
+    </div>
+    <div id="signup-fields" class="hide">
+     <button class="link auth-role-back" type="button" onclick="returnToSignupRoleStep()">← Changer de rôle</button>
     <label class="auth-label" for="signup-name">Prénom et Nom</label>
     <input class="inp auth-field" id="signup-name" type="text" placeholder="Ex. Thomas Augier" autocomplete="name" maxlength="40" autocorrect="off" spellcheck="false">
 
-    <p class="auth-label" id="signup-role-label">Rôle</p>
-    <div class="auth-role-switch" id="auth-role-switch" role="radiogroup" aria-labelledby="signup-role-label">
+     <p class="auth-label hide" id="signup-role-label">Rôle</p>
+     <div class="auth-role-switch hide" id="auth-role-switch" role="radiogroup" aria-labelledby="signup-role-label">
      <button class="auth-role-pill on" type="button" role="radio" aria-checked="true" id="auth-role-tab-student" onclick="setAuthRole('student')">🎓 Élève</button>
      <button class="auth-role-pill" type="button" role="radio" aria-checked="false" id="auth-role-tab-teacher" onclick="setAuthRole('teacher')">👨‍🏫 Professeur</button>
      <button class="auth-role-pill" type="button" role="radio" aria-checked="false" id="auth-role-tab-direction" onclick="setAuthRole('direction')">🏛️ Direction</button>
@@ -2260,6 +2290,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
 
     <p class="msg" id="signup-msg" role="alert" aria-live="assertive"></p>
     <button class="btn grad full auth-submit tw-w-full" id="signup-btn" type="submit">Créer mon compte</button>
+   </div>
    </form>
   </div>
 
@@ -2317,7 +2348,7 @@ if(window.location.hostname==='ibra-svg.github.io'){
    </div>
   </section>
   <div class="box"><b style="font-size:14px">🎨 Ton avatar</b><div id="skins" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"></div></div>
-  <div class="box"><b>⚙️ Préférences</b><div class="row" style="margin-top:8px">
+  <div class="box" id="student-preferences"><b>⚙️ Préférences</b><div class="row" style="margin-top:8px">
    <button class="btn sm" id="theme-toggle-settings" type="button" onclick="toggleTheme()" aria-label="Changer le thème"></button>
    <button class="btn sm" id="ui-sounds-toggle" type="button" onclick="toggleUISounds()">🔈 Sons doux : désactivés</button>
   </div>
@@ -4082,7 +4113,7 @@ function getSavedTheme(){
 }
 function updateThemeButtons(theme){
  var label='Thème : '+ZEST_THEME_LABELS[theme];
- ['theme-toggle-button','theme-toggle-settings'].forEach(function(id){
+ ['theme-toggle-button','theme-toggle-settings','mobile-theme-toggle-button'].forEach(function(id){
   var button=$(id);if(!button)return;
   button.textContent=label;
   button.title='Changer de thème';
@@ -4475,6 +4506,44 @@ function closeMoreNav(){
   if(desktop)desktop.classList.toggle('on',moreSectionActive);
   if(mobile)mobile.classList.toggle('on',moreSectionActive);
 }
+window.openPillarChoices=function(pillar){
+ var modal=$('pillar-choice-modal'),title=$('pillar-choice-title'),copy=$('pillar-choice-copy'),main=$('pillar-choice-main'),path=$('pillar-choice-path');
+ if(!modal||!title||!copy||!main||!path)return;
+ var vocabulary=pillar==='vocabulaire';
+ title.textContent=vocabulary?'Choisir un parcours de vocabulaire':'Choisir un parcours de grammaire';
+ copy.textContent=vocabulary?'Ouvre le dictionnaire ou le parcours de préparation.':'Ouvre les fiches de grammaire ou le parcours de préparation.';
+ main.textContent=vocabulary?'Tout le vocabulaire':'Toute la grammaire';
+ path.textContent=vocabulary?'Cap sur le vocabulaire':'Cap vers la grammaire';
+ main.onclick=function(){window.choosePillarRoute(vocabulary?'vocabulaire':'cours-gram');};
+ path.onclick=function(){window.choosePillarRoute(vocabulary?'ce1d':'grammar-ce1d');};
+ modal.classList.remove('hide');
+ var first=modal.querySelector('#pillar-choice-main');if(first)first.focus();
+};
+window.closePillarChoices=function(){
+ var modal=$('pillar-choice-modal');if(modal)modal.classList.add('hide');
+};
+window.choosePillarRoute=function(route){
+ window.closePillarChoices();
+ window.switchTab(route);
+};
+window.openAccountSettings=function(){
+ if(typeof tch!=='undefined'&&tch&&typeof window.setTeacherWorkspaceTab==='function'){
+  window.switchTab('teacher-space');window.setTeacherWorkspaceTab('profile');return;
+ }
+ window.switchTab('portail');
+ window.setTimeout(function(){
+  var preferences=$('student-preferences');
+  if(preferences)preferences.scrollIntoView({behavior:'smooth',block:'start'});
+ },120);
+};
+var pillarChoiceModal=$('pillar-choice-modal');
+if(pillarChoiceModal)pillarChoiceModal.addEventListener('click',function(event){
+ if(event.target===pillarChoiceModal)window.closePillarChoices();
+});
+document.addEventListener('keydown',function(event){
+ var modal=$('pillar-choice-modal');
+ if(event.key==='Escape'&&modal&&!modal.classList.contains('hide'))window.closePillarChoices();
+});
 window.toggleMoreNav=function(){
   var list=$('nav-extra'),desktop=$('nav-plus'),mobile=$('mobile-nav-plus');
   if(window.matchMedia('(max-width: 768px)').matches){
@@ -7906,7 +7975,7 @@ function itIsFreeOrOwned(v, u){
     if(t.classList&&t.classList.contains('cj-in')){chkOne(t);var n=t.parentNode.nextElementSibling,ni=n?n.querySelector('input'):null;if(ni)ni.focus();}
     else if(t.id==='dk-in')act('dkcheck');});
  var db=document.createElement('button');db.className='nav';db.id='dys-btn';db.textContent='Aa';db.title='Police adaptée dyslexie';db.setAttribute('aria-label','Police adaptée dyslexie');
- var extra=nav.querySelector('#nav-extra')||nav,last=extra.lastElementChild;extra.insertBefore(db,last);
+ var extra=document.querySelector('#nav-account-controls')||nav;extra.appendChild(db);
  function setDys(on){document.body.classList.toggle('dys',on);db.classList.toggle('dys-on',on);try{localStorage.setItem('zest-dys',on?'1':'0');}catch(e){}}
  db.onclick=function(){setDys(!document.body.classList.contains('dys'));};
  try{if(localStorage.getItem('zest-dys')==='1')setDys(true);}catch(e){}
@@ -9273,10 +9342,25 @@ if(trainingTab){
   if(classYear&&role!=='teacher')classYear.value='';
   say('signup-msg', '');
  };
+ window.selectSignupRole=function(role){
+  if(role!=='student'&&role!=='teacher'&&role!=='direction')return;
+  window.setAuthRole(role);
+  show('signup-role-step',false);
+  show('signup-fields',true);
+  var name=$('signup-name');if(name)name.focus();
+ };
+ window.returnToSignupRoleStep=function(){
+  show('signup-fields',false);
+  show('signup-role-step',true);
+  var chooser=$('signup-role-step'),first=chooser&&chooser.querySelector('.auth-role-choice');
+  if(first)first.focus();
+ };
  window.setAuthMode = function(mode){
   var login = mode !== 'signup';
   show('auth-login-form', login);
   show('auth-signup-form', !login);
+  show('signup-role-step',!login);
+  show('signup-fields',false);
   show('auth-verify-notice', false);
   show('auth-info-notice', false);
   show('auth-resend-btn', false);
@@ -15744,8 +15828,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   }
  });
  var navButton=document.createElement('button');navButton.type='button';navButton.className='nav';navButton.id='nav-ce1d';navButton.textContent='🚀 Cap sur le vocabulaire';navButton.addEventListener('click',function(){window.switchTab('ce1d');});
- var anchor=document.getElementById('nav-secondaire')||document.getElementById('nav-mondes')||document.getElementById('nav-quiz');
- if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(navButton,anchor.nextSibling);else nav.appendChild(navButton);
+ var routeShortcuts=nav.querySelector('#nav-route-shortcuts');
+ if(routeShortcuts)routeShortcuts.appendChild(navButton);else nav.appendChild(navButton);
 
  var previousSwitch=window.switchTab;
  window.switchTab=function(tabName){
@@ -17139,8 +17223,8 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
  var navButton=document.createElement('button');
  navButton.type='button';navButton.className='nav';navButton.id='nav-grammar-ce1d';navButton.textContent='🚀 Cap vers la grammaire';
  navButton.addEventListener('click',function(){window.switchTab('grammar-ce1d');});
- var anchor=document.getElementById('nav-ce1d')||document.getElementById('nav-cours-gram');
- if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(navButton,anchor.nextSibling);else nav.appendChild(navButton);
+ var routeShortcuts=nav.querySelector('#nav-route-shortcuts');
+ if(routeShortcuts)routeShortcuts.appendChild(navButton);else nav.appendChild(navButton);
  var previousSwitch=window.switchTab;
  window.switchTab=function(tabName){
   if(tabName!=='grammar-ce1d'){
