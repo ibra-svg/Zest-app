@@ -15,7 +15,7 @@
 <title id="page-title">Zest - Apprends le néerlandais sans stress</title>
 <meta name="theme-color" content="#020617">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./zest-logo.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,12 +31,9 @@ body.theme-light{--bg:#fffaf0;--card:#fff;--box:#fff7e8;--txt:#172033;--sub:#4b5
 .zest-splash{--splash-ease:cubic-bezier(.22,1,.36,1);position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--accent) 6%,var(--bg)),var(--bg) 64%);color:var(--txt);isolation:isolate;opacity:1}
 .zest-splash::before{position:absolute;top:50%;left:50%;width:min(72vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%);content:"";pointer-events:none;transform:translate(-50%,-50%)}
 .zest-splash-content{position:relative;z-index:1;display:grid;justify-items:center;gap:4px}
-.zest-splash-mark{position:relative;display:flex;align-items:center;justify-content:center;min-height:116px;padding:0 28px}
-.zest-splash-z,.zest-splash-letters{position:relative;z-index:2;font-family:var(--app-font);font-size:clamp(64px,10vw,82px);font-weight:800;letter-spacing:-.065em;line-height:1}
-.zest-splash-z{color:var(--accent)}
-.zest-splash-letters{display:flex;align-items:center;color:var(--txt)}
-.zest-splash-letter{display:inline-block}
-.zest-splash-cube{position:absolute;top:50%;left:54%;z-index:1;width:150px;height:150px;overflow:visible;opacity:.22;transform:translate(-38%,-53%) scale(1) rotate(-8deg);filter:drop-shadow(0 10px 20px color-mix(in srgb,var(--accent) 22%,transparent))}
+.zest-splash-mark{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;min-height:132px;padding:0 24px}
+.zest-splash-logo{display:block;width:112px;height:112px;flex:0 0 112px;object-fit:contain;border-radius:26px;box-shadow:0 12px 30px #1d4ed855}
+.zest-splash-wordmark{position:relative;z-index:2;color:var(--txt);font-family:var(--app-font);font-size:clamp(48px,8vw,68px);font-weight:800;letter-spacing:-.065em;line-height:1}
 .zest-splash-domain{margin:0;color:var(--sub);font-size:12px;font-weight:500;letter-spacing:.2em;line-height:1.5}
 .zest-splash-shine{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
 .zest-splash-shine::before{position:absolute;top:-25%;left:-12%;width:18%;height:150%;transform:translateX(-170%) rotate(18deg);background:linear-gradient(90deg,transparent,#fff0,#ffffff70,#fff0,transparent);content:""}
@@ -44,19 +41,15 @@ body.theme-light{--bg:#fffaf0;--card:#fff;--box:#fff7e8;--txt:#172033;--sub:#4b5
 .zest-splash-pass:hover{border-color:var(--accent);color:var(--txt)}
 .zest-splash-pass:focus-visible,.zest-splash-replay:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .zest-splash.is-exiting{opacity:0;pointer-events:none;transition:opacity .3s var(--splash-ease)}
-.zest-splash.is-animating .zest-splash-z{animation:zestSplashRoll .55s var(--splash-ease) both}
-.zest-splash.is-animating .zest-splash-letter--e{animation:zestSplashLetter .18s var(--splash-ease) .45s both}
-.zest-splash.is-animating .zest-splash-letter--s{animation:zestSplashLetter .18s var(--splash-ease) .57s both}
-.zest-splash.is-animating .zest-splash-letter--t{animation:zestSplashLetter .18s var(--splash-ease) .69s both}
-.zest-splash.is-animating .zest-splash-cube{animation:zestSplashCube .5s var(--splash-ease) .8s both}
+.zest-splash.is-animating .zest-splash-logo{animation:zestSplashRoll .55s var(--splash-ease) both}
+.zest-splash.is-animating .zest-splash-wordmark{animation:zestSplashLetter .4s var(--splash-ease) .35s both}
 .zest-splash.is-animating .zest-splash-domain{animation:zestSplashSignature .5s var(--splash-ease) 1.15s both}
 .zest-splash.is-animating .zest-splash-shine::before{animation:zestSplashShine .5s var(--splash-ease) 1.15s both}
 @keyframes zestSplashRoll{from{opacity:0;transform:translate3d(-72vw,0,0) rotate(-360deg)}to{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
 @keyframes zestSplashLetter{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes zestSplashCube{from{opacity:0;transform:translate(-38%,-53%) scale(.85) rotate(-8deg)}to{opacity:.22;transform:translate(-38%,-53%) scale(1) rotate(-8deg)}}
 @keyframes zestSplashSignature{from{opacity:0;transform:translateY(5px);letter-spacing:.24em}to{opacity:1;transform:translateY(0);letter-spacing:.2em}}
 @keyframes zestSplashShine{to{transform:translateX(650%) rotate(18deg)}}
-@media(max-width:480px){.zest-splash-mark{min-height:104px;padding:0 16px}.zest-splash-z,.zest-splash-letters{font-size:clamp(58px,15vw,72px)}.zest-splash-cube{width:124px;height:124px}.zest-splash-domain{font-size:11px}}
+@media(max-width:480px){.zest-splash-mark{min-height:96px;gap:12px;padding:0 12px}.zest-splash-logo{width:84px;height:84px;flex-basis:84px;border-radius:20px}.zest-splash-wordmark{font-size:clamp(40px,11vw,50px)}.zest-splash-domain{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.zest-splash.is-exiting{transition:opacity .18s ease}}
 .zest-splash-replay{display:inline-block;margin-top:8px;padding:2px 4px;border:0;background:transparent;color:var(--sub);font:inherit;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;cursor:pointer}
 .zest-splash-replay:hover{color:var(--accent);text-decoration-color:currentColor}
@@ -77,16 +70,9 @@ body{margin:0;background-color:var(--bg);color:var(--txt);min-height:100vh;min-h
 header{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;padding:78px 16px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;transition:padding .22s ease,background .22s ease}
 body.header-compact header{padding-bottom:8px;padding-top:72px}
 .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
-.logo b{position:relative;overflow:visible;background:var(--accent-grad);color:#fff;font-size:22px;padding:4px 14px;border-radius:14px}
+.logo-icon{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:12px;box-shadow:0 5px 16px #2563eb40}
 .logo h1{margin:0;font-size:20px;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{display:block;color:var(--sub);font-size:11px}
-.seasonal-santa-hat,.seasonal-santa-beard{display:none}
-.seasonal-winter .logo b{background:linear-gradient(135deg,#0f9f9a,#22c5b7)}
-.seasonal-winter .logo h1{background-image:linear-gradient(90deg,#0f766e,#22b8ad)}
-.seasonal-winter .logo small::after{content:"";display:block;width:min(140px,100%);height:8px;margin:2px 0 0;border-top:1px solid #0f766e55;background:radial-gradient(circle at 8% 65%,#ef4444 0 2px,transparent 2.5px),radial-gradient(circle at 25% 35%,#fbbf24 0 2px,transparent 2.5px),radial-gradient(circle at 42% 65%,#16a34a 0 2px,transparent 2.5px),radial-gradient(circle at 59% 35%,#3b82f6 0 2px,transparent 2.5px),radial-gradient(circle at 76% 65%,#ef4444 0 2px,transparent 2.5px),radial-gradient(circle at 93% 35%,#fbbf24 0 2px,transparent 2.5px)}
-.seasonal-winter .seasonal-santa-hat{position:absolute;top:-13px;left:-4px;display:block;width:24px;height:18px;border-radius:13px 13px 3px 3px;background:linear-gradient(145deg,#f87171 0%,#dc2626 65%);transform:rotate(-25deg);box-shadow:0 4px 0 -1px #fff}
-.seasonal-winter .seasonal-santa-hat::before{content:"";position:absolute;top:-3px;right:-5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0f172a44}
-.seasonal-winter .seasonal-santa-beard{position:absolute;bottom:-10px;left:50%;display:block;width:24px;height:12px;transform:translateX(-50%);border:1px solid #dbeafe;border-radius:4px 4px 10px 10px;background:#fff;clip-path:polygon(0 0,100% 0,94% 52%,78% 45%,68% 100%,50% 73%,32% 100%,22% 45%,6% 52%)}
 .seasonal-effects{position:fixed;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none}
 body.yaya-home.seasonal-winter .seasonal-effects,body.yaya-home.weather-snowy .seasonal-effects{display:block}
 .seasonal-snow-layer{position:absolute;inset:0;display:none;pointer-events:none}
@@ -578,6 +564,20 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .home-daily-session h2{margin:0;font-size:clamp(21px,3vw,28px)}
 .home-daily-session p{margin:0;color:var(--sub)}
 .home-daily-session .btn{width:max-content;max-width:100%;margin:0}
+.home-warmup-card,.home-error-review-card{display:grid;min-width:0;gap:12px;padding:18px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 8px 22px #0002}
+.home-warmup-heading,.home-error-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+.home-warmup-heading h3,.home-error-review-heading h3{margin:0;font-size:18px}
+.home-warmup-card p,.home-error-review-card p{margin:0;color:var(--sub)}
+.home-warmup-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.home-warmup-actions .btn,.home-error-review-card>.btn{max-width:100%;width:max-content}
+.home-warmup-game,.home-error-review-game{display:grid;min-width:0;gap:10px}
+.home-warmup-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-warmup-option{min-width:0;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--txt);text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.home-warmup-option:disabled{cursor:default}
+.home-warmup-option.correct{border-color:#10b981;background:#10b98122}
+.home-warmup-option.wrong{border-color:#ef4444;background:#ef444422}
+.home-review-answer-form{display:grid;min-width:0;gap:10px}
+.home-review-answer-form .inp{width:100%;min-width:0}
 .home-pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .home-pillar-link{display:flex;min-height:84px;flex-direction:column;justify-content:center;gap:5px;margin:0;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--txt);text-align:left}
 .home-pillar-link strong{font-size:16px}
@@ -753,6 +753,9 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
  .home-layout{padding:16px 16px 90px;gap:16px}
  .home-daily-session{padding:16px}
  .home-daily-session .btn{width:100%}
+ .home-warmup-card,.home-error-review-card{padding:14px}
+ .home-warmup-options{grid-template-columns:minmax(0,1fr)}
+ .home-warmup-heading,.home-error-review-heading{flex-direction:column;gap:6px}
  .home-pillar-grid{grid-template-columns:minmax(0,1fr);gap:8px}
  .home-pillar-link{min-height:64px}
  .home-secondary-content{gap:12px;padding:0 10px 12px}
@@ -956,7 +959,7 @@ header nav .nav-account-controls{flex-wrap:wrap}
  }
  body.sidebar-peek header{transform:translateX(0)}
  header .logo{flex:0 0 auto;padding:0 6px}
- header .logo b{font-size:21px;padding:5px 12px}
+ header .logo-icon{width:38px;height:38px;flex-basis:38px}
  header .logo h1{font-size:19px}
  header .logo small{font-size:10px}
  .mobile-menu-toggle{display:none}
@@ -1386,18 +1389,8 @@ if(window.zestPasswordResetCode){
 <div class="zest-splash is-animating" id="zest-splash" role="dialog" aria-label="Animation de bienvenue Zest">
  <div class="zest-splash-content">
   <div class="zest-splash-mark" role="img" aria-label="Zest">
-   <svg class="zest-splash-cube" viewBox="0 0 100 100" aria-hidden="true">
-    <defs>
-     <linearGradient id="zest-splash-cube-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".8"/></linearGradient>
-     <linearGradient id="zest-splash-cube-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".78"/><stop offset="1" stop-color="var(--txt)" stop-opacity=".32"/></linearGradient>
-    </defs>
-    <path d="M50 8 88 30 50 52 12 30Z" fill="url(#zest-splash-cube-top)"/>
-    <path d="M12 30 50 52v40L12 70Z" fill="url(#zest-splash-cube-side)"/>
-    <path d="M88 30 50 52v40l38-22Z" fill="var(--accent)" fill-opacity=".56"/>
-    <path d="M50 8 88 30v40L50 92 12 70V30Z" fill="none" stroke="var(--txt)" stroke-opacity=".3" stroke-width="1.4"/>
-   </svg>
-   <span class="zest-splash-z" aria-hidden="true">Z</span>
-   <span class="zest-splash-letters" aria-hidden="true"><span class="zest-splash-letter zest-splash-letter--e">e</span><span class="zest-splash-letter zest-splash-letter--s">s</span><span class="zest-splash-letter zest-splash-letter--t">t</span></span>
+   <img class="zest-splash-logo" src="./zest-logo.png" alt="" width="112" height="112" aria-hidden="true">
+   <span class="zest-splash-wordmark" aria-hidden="true">Zest</span>
    <span class="zest-splash-shine" aria-hidden="true"></span>
   </div>
   <p class="zest-splash-domain">zesttaal.com</p>
@@ -1518,7 +1511,7 @@ if(window.zestPasswordResetCode){
  <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Miya" aria-pressed="true" title="Désactiver les animations de Miya">Animations</button>
 </div>
 <header>
- <div class="logo" onclick="resetZestRouteToHome()"><b>Z<span class="seasonal-santa-hat" aria-hidden="true"></span><span class="seasonal-santa-beard" aria-hidden="true"></span></b><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
+ <div class="logo" onclick="resetZestRouteToHome()"><img class="logo-icon" src="./zest-logo.png" alt="" width="40" height="40"><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
  <nav id="site-nav" class="mobile-collapsed">
   <button class="nav on" id="nav-accueil" onclick="resetZestRouteToHome()">Accueil</button>
@@ -1648,6 +1641,21 @@ if(window.zestPasswordResetCode){
     <button class="btn grad" type="button" onclick="startYayaDailyMix()">Commencer ma session</button>
     <div id="yaya-mix-game" class="home-session-game hide" aria-live="polite"></div>
    </section>
+   <section id="home-warmup-card" class="home-warmup-card hide" aria-labelledby="home-warmup-title">
+    <div class="home-warmup-heading">
+     <div><h3 id="home-warmup-title">Échauffement rapide — 5 questions</h3><p>Quelques bases de néerlandais pour commencer. Tu peux passer et continuer à utiliser Zest.</p></div>
+     <button class="btn sm" type="button" onclick="skipZestWarmup()">Passer pour l’instant</button>
+    </div>
+    <div class="home-warmup-actions"><button class="btn grad" type="button" onclick="startZestWarmup()">Commencer l’échauffement</button></div>
+    <div id="home-warmup-game" class="home-warmup-game hide" aria-live="polite"></div>
+   </section>
+   <section id="home-error-review-card" class="home-error-review-card hide" aria-labelledby="home-error-review-title">
+    <div class="home-error-review-heading">
+     <div><h3 id="home-error-review-title">Un petit rappel ?</h3><p>Reprends les questions déjà rencontrées et retire-les de ta liste en les maîtrisant.</p></div>
+    </div>
+    <button id="home-error-review-start" class="btn grad" type="button" onclick="startHomeMistakeReview()">Revoir mes erreurs (0)</button>
+   </section>
+   <div id="home-error-review-game" class="home-error-review-game hide" aria-live="polite"></div>
    <div class="home-welcome-panel">
     <div class="home-welcome-copy">
      <p class="home-date-line">Aujourd’hui en Belgique : <strong id="current-date-banner">Jeudi 8 octobre 2026</strong></p>
@@ -3152,6 +3160,7 @@ function saveMe(fn){
  }
 }
 var MISTAKES_HISTORY_PREFIX='zest-mistakes-history-',mistakePracticeState=null;
+var MAX_MISTAKE_HISTORY=120;
 function mistakeText(value){return String(value==null?'':value).replace(/\s+/g,' ').trim();}
 function mistakeIdentity(subject,topic,question){
  return JSON.stringify([subject,topic,question].map(function(value){return mistakeText(value).toLocaleLowerCase();}));
@@ -3179,7 +3188,12 @@ function mergeMistakeHistory(groups){
    }
   });
  });
- return Object.keys(byId).map(function(id){return byId[id];}).sort(function(a,b){return Number(a.lastSeenAt||0)-Number(b.lastSeenAt||0);});
+ return Object.keys(byId).map(function(id){return byId[id];})
+  .sort(function(a,b){
+   if(!!a.active!==!!b.active)return a.active?-1:1;
+   return Number(b.lastSeenAt||0)-Number(a.lastSeenAt||0);
+  }).slice(0,MAX_MISTAKE_HISTORY)
+  .sort(function(a,b){return Number(a.lastSeenAt||0)-Number(b.lastSeenAt||0);});
 }
 function loadMistakeHistory(){
  var user=me(),local=ld(mistakeHistoryKey(stu),[]),profile=user&&user.mistakesHistory,groups=[local,profile];
@@ -3187,6 +3201,7 @@ function loadMistakeHistory(){
  return mergeMistakeHistory(groups);
 }
 function persistMistakeHistory(history,legacyEntry){
+ history=mergeMistakeHistory([history]);
  sv(mistakeHistoryKey(stu),history);
  if(!stu)return;
  saveMe(function(user){
@@ -3216,6 +3231,7 @@ function recordUserMistake(data){
  entry.lastSeenAt=now;entry.updatedAt=now;entry.active=true;entry.resolvedAt=null;
  persistMistakeHistory(history,entry);
  renderMistakesDashboard();
+ if(typeof renderHomeLearningBoosts==='function')renderHomeLearningBoosts();
  return Object.assign({},entry);
 }
 function resolveUserMistake(subject,topic,question){
@@ -3227,6 +3243,7 @@ function resolveUserMistake(subject,topic,question){
  var now=Date.now();entry.active=false;entry.resolutionCount=(Number(entry.resolutionCount)||0)+1;entry.resolvedAt=now;entry.updatedAt=now;
  persistMistakeHistory(history,null);
  renderMistakesDashboard();
+ if(typeof renderHomeLearningBoosts==='function')renderHomeLearningBoosts();
  return true;
 }
 window.recordUserMistake=recordUserMistake;
@@ -5333,11 +5350,12 @@ function renderClanQuest(){
 function renderPortalShop(s){
  var box = $('portal-shop-grid');
  var badge = $('st-coins-badge');
- if(!box || !s) return;
+ var catalog=window.zestSkinCatalog;
+ if(!box || !s || !Array.isArray(catalog)) return;
  var own = s.owned || ['🦊','🌸'], coins = yayaCoinsBalance;
  if(badge) badge.textContent = '🪙 '+coins+' Pièces';
 
- box.innerHTML = SK.map(function(it){
+ box.innerHTML = catalog.map(function(it){
   var has = own.indexOf(it.e) > -1, eq = s.skin === it.e;
   var iconDisp = (it.e === 'GAARA') ? GAARA_SVG : it.e;
   return '<div class="box center"><div style="font-size:36px;display:flex;justify-content:center;align-items:center;min-height:40px;">'+iconDisp+'</div>'+
@@ -5528,6 +5546,222 @@ function eligibleTranslations(current){
   seen[card.fr]=true;return true;
  }).map(function(card){return card.fr;});
 }
+var ZEST_WARMUP_COMPLETION_KEY='zest-warmup-completions-v1',zestWarmupState=null,zestWarmupDismissed={},homeMistakeReviewState=null;
+var ZEST_WARMUP_QUESTIONS=[
+ {id:'hallo',prompt:'Wat betekent « hallo »?',answer:'Bonjour',options:['Bonjour','Merci','Au revoir','Bonsoir'],explanation:'« Hallo » est une salutation.'},
+ {id:'dank-je',prompt:'Hoe zeg je « merci » in het Nederlands?',answer:'Dank je',options:['Dank je','Alsjeblieft','Tot ziens','Goedemorgen'],explanation:'« Dank je » signifie « merci ».'},
+ {id:'goedemorgen',prompt:'Wat betekent « goedemorgen »?',answer:'Bonjour (le matin)',options:['Bonjour (le matin)','Bonsoir','Bonne nuit','À bientôt'],explanation:'« Goedemorgen » est la salutation utilisée le matin.'},
+ {id:'ik-heb',prompt:'Vul aan: « Ik ___ een boek. »',answer:'heb',options:['heb','ben','is','zijn'],explanation:'« Ik heb een boek » signifie « J’ai un livre ».'},
+ {id:'tot-ziens',prompt:'Wat betekent « tot ziens »?',answer:'Au revoir',options:['À bientôt','Au revoir','Bonjour','Merci'],explanation:'« Tot ziens » signifie « au revoir ».'}
+];
+function warmupIdentityList(){
+ var identities=[],user=me(),firebaseUser=window.zestFirebaseUser||null,uid=user&&user.fbUid||firebaseUser&&firebaseUser.uid;
+ if(uid)identities.push('uid:'+String(uid));
+ if(stu)identities.push('profile:'+String(stu));
+ return identities;
+}
+function readWarmupCompletions(){
+ var saved=ld(ZEST_WARMUP_COMPLETION_KEY,{});
+ return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};
+}
+function warmupWasCompleted(identities){
+ var saved=readWarmupCompletions();
+ return identities.some(function(identity){return saved[identity]===true||!!(saved[identity]&&saved[identity].completed===true);});
+}
+function writeWarmupCompletion(identities,xp){
+ if(!identities.length)return false;
+ try{
+  var saved=readWarmupCompletions(),record={completed:true,completedAt:Date.now(),earnedXp:xp};
+  identities.forEach(function(identity){saved[identity]=record;});
+  localStorage.setItem(ZEST_WARMUP_COMPLETION_KEY,JSON.stringify(saved));
+  return true;
+ }catch(error){return false;}
+}
+function clearWarmupCompletion(identities){
+ try{
+  var saved=readWarmupCompletions();
+  identities.forEach(function(identity){delete saved[identity];});
+  localStorage.setItem(ZEST_WARMUP_COMPLETION_KEY,JSON.stringify(saved));
+ }catch(error){}
+}
+function studentHasPriorLearningData(user,key){
+ if(!user)return false;
+ var numericFields=['totalScore','gamesPlayed','exercisesCompleted','conjExercises','dicteeOK','studyTimeSeconds'];
+ if(numericFields.some(function(field){return Number(user[field])>0;}))return true;
+ if(Number(user.applesCount)>0||Number(user.coins)>0||(Array.isArray(user.owned)&&user.owned.length>0))return true;
+ if(user.lastCompletedClassLiveQuizId||user.lastQuizErrorsQuizId)return true;
+ var savedFields=['chapterProgress','mistakes','mistakesHistory','lastQuizErrors','reviewedThemes','quizHistory','completedExercises','favorites','savedWords','savedFlashcards','notes','yayaNotebook'];
+ if(savedFields.some(function(field){
+  var value=user[field];
+  return Array.isArray(value)?value.length>0:!!(value&&typeof value==='object'&&Object.keys(value).length);
+ }))return true;
+ var srs=ld('zest-srs-cards-'+key,{}),scans=ld('zest-scan-history-'+key,[]);
+ return !!(srs&&typeof srs==='object'&&Object.keys(srs).length)||(Array.isArray(scans)&&scans.length>0);
+}
+function warmupIdentityMatches(identities,state){
+ return !!(state&&state.identities&&state.identities.some(function(identity){return identities.indexOf(identity)>=0;}));
+}
+function canShowZestWarmup(){
+ if(!stu||tch||dir||!me())return false;
+ var identities=warmupIdentityList(),identity=identities[0]||'';
+ if(!identities.length)return false;
+ if(warmupIdentityMatches(identities,zestWarmupState))return true;
+ if(zestWarmupDismissed[identity]||warmupWasCompleted(identities))return false;
+ return !studentHasPriorLearningData(me(),stu);
+}
+function renderHomeLearningBoosts(){
+ var warmupCard=$('home-warmup-card'),reviewCard=$('home-error-review-card'),reviewButton=$('home-error-review-start');
+ if(warmupCard)warmupCard.classList.toggle('hide',!canShowZestWarmup());
+ var active=loadMistakeHistory().filter(function(entry){return entry.active;});
+ if(reviewCard)reviewCard.classList.toggle('hide',active.length===0);
+ if(reviewButton)reviewButton.textContent='Revoir mes erreurs ('+active.length+')';
+}
+function startZestWarmup(){
+ var identities=warmupIdentityList();
+ if(!canShowZestWarmup())return;
+ if(warmupIdentityMatches(identities,zestWarmupState))return;
+ zestWarmupState={identities:identities.slice(),index:0,correctCount:0,answered:false,finished:false,rewarded:false,rewardError:false,earnedXp:0};
+ var game=$('home-warmup-game');if(game)game.classList.remove('hide');
+ renderZestWarmupQuestion();
+ if(game)game.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function skipZestWarmup(){
+ var identities=warmupIdentityList(),identity=identities[0]||'';
+ if(identity)zestWarmupDismissed[identity]=true;
+ zestWarmupState=null;
+ var game=$('home-warmup-game');if(game){game.textContent='';game.classList.add('hide');}
+ renderHomeLearningBoosts();
+}
+function awardZestWarmupXp(state){
+ if(!state||state.rewarded)return true;
+ if(warmupWasCompleted(state.identities)){state.rewarded=true;state.earnedXp=0;return true;}
+ var user=me(),oldScore=Number(user&&user.totalScore)||0,xp=10+state.correctCount*2;
+ if(!user||!writeWarmupCompletion(state.identities,xp)){state.rewardError=true;return false;}
+ saveMe(function(current){current.totalScore=(Number(current.totalScore)||0)+xp;});
+ var updated=me();
+ if(!updated||Number(updated.totalScore)!==oldScore+xp){
+  clearWarmupCompletion(state.identities);state.rewardError=true;return false;
+ }
+ state.rewarded=true;state.rewardError=false;state.earnedXp=xp;
+ return true;
+}
+function renderZestWarmupQuestion(){
+ var game=$('home-warmup-game'),state=zestWarmupState;
+ if(!game||!state)return;
+ game.textContent='';game.classList.remove('hide');
+ if(state.index>=ZEST_WARMUP_QUESTIONS.length){
+  state.finished=true;
+  if(!state.rewarded&&!state.rewardError)awardZestWarmupXp(state);
+  var result=document.createElement('div'),title=document.createElement('h4'),copy=document.createElement('p'),close=document.createElement('button');
+  title.textContent='Échauffement terminé';
+  copy.className='sub';
+  if(state.rewardError)copy.textContent='Tu as terminé les cinq questions, mais les XP n’ont pas pu être enregistrés. Tu peux réessayer.';
+  else if(state.earnedXp>0)copy.textContent='Tu as gagné +'+state.earnedXp+' XP. Ton total est maintenant de '+(Number((me()||{}).totalScore)||0)+' XP.';
+  else copy.textContent='Cet échauffement a déjà été validé. Aucun XP n’a été ajouté une seconde fois.';
+  result.appendChild(title);result.appendChild(copy);
+  if(state.rewardError){
+   var retry=document.createElement('button');retry.type='button';retry.className='btn grad';retry.textContent='Réessayer';retry.onclick=function(){
+    if(zestWarmupState!==state||state.rewarded)return;
+    state.rewardError=false;awardZestWarmupXp(state);renderZestWarmupQuestion();
+   };result.appendChild(retry);
+  }else{
+   close.type='button';close.className='btn sm';close.textContent='Terminer';close.onclick=function(){
+    if(zestWarmupState!==state)return;
+    zestWarmupState=null;game.textContent='';game.classList.add('hide');renderHomeLearningBoosts();
+   };result.appendChild(close);
+  }
+  game.appendChild(result);
+  if(state.earnedXp>0&&typeof showAvatarBubble==='function')showAvatarBubble('Bravo, tu as gagné '+state.earnedXp+' XP !',3500);
+  renderHomeLearningBoosts();return;
+ }
+ var question=ZEST_WARMUP_QUESTIONS[state.index],title=document.createElement('h4'),prompt=document.createElement('p'),options=document.createElement('div'),feedback=document.createElement('p');
+ title.textContent='Question '+(state.index+1)+' / '+ZEST_WARMUP_QUESTIONS.length;
+ prompt.textContent=question.prompt;options.className='home-warmup-options';feedback.className='sub';feedback.setAttribute('role','status');
+ shuffleYayaItems(question.options).forEach(function(option){
+  var button=document.createElement('button');button.type='button';button.className='home-warmup-option';button.textContent=option;
+  button.onclick=function(){
+   if(zestWarmupState!==state||state.index>=ZEST_WARMUP_QUESTIONS.length||state.answered)return;
+   state.answered=true;
+   var correct=option===question.answer,subject='Échauffement — Néerlandais',topic='Bases du néerlandais';
+   if(correct){state.correctCount++;resolveUserMistake(subject,topic,question.prompt);}
+   else recordUserMistake({subject:subject,topic:topic,question:question.prompt,userAnswer:option,correctAnswer:question.answer,ruleExplanation:question.explanation});
+   options.querySelectorAll('button').forEach(function(choice){
+    choice.disabled=true;
+    if(choice.textContent===question.answer)choice.classList.add('correct');
+    else if(choice===button)choice.classList.add('wrong');
+   });
+   feedback.textContent=correct?'Bonne réponse : '+question.answer+'. '+question.explanation:'Presque. La bonne réponse est « '+question.answer+' ». '+question.explanation;
+   if(typeof showAvatarBubble==='function')showAvatarBubble(correct?'Miya : bien joué, tu as trouvé !':'Miya : pas de souci, on apprend aussi en se trompant.',2600);
+   var questionIndex=state.index,next=document.createElement('button');next.type='button';next.id='home-warmup-next';next.className='btn grad';next.textContent=questionIndex+1===ZEST_WARMUP_QUESTIONS.length?'Voir mon résultat':'Question suivante';
+   next.onclick=function(){
+    if(zestWarmupState!==state||state.index!==questionIndex||!state.answered)return;
+    next.disabled=true;state.index++;state.answered=false;renderZestWarmupQuestion();
+   };
+   game.appendChild(next);
+  };
+  options.appendChild(button);
+ });
+ game.appendChild(title);game.appendChild(prompt);game.appendChild(options);game.appendChild(feedback);
+}
+function startHomeMistakeReview(){
+ var entries=loadMistakeHistory().filter(function(entry){return entry.active;}).sort(function(a,b){return Number(b.lastSeenAt||0)-Number(a.lastSeenAt||0);});
+ if(!entries.length){renderHomeLearningBoosts();return;}
+ homeMistakeReviewState={entries:entries.map(function(entry){return Object.assign({},entry);}),index:0,correctCount:0,wrongCount:0,answered:false,processing:false};
+ var game=$('home-error-review-game');if(game)game.classList.remove('hide');
+ renderHomeMistakeReview();
+ if(game)game.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeHomeMistakeReview(){
+ homeMistakeReviewState=null;
+ var game=$('home-error-review-game');if(game){game.textContent='';game.classList.add('hide');}
+}
+function renderHomeMistakeReview(){
+ var game=$('home-error-review-game'),state=homeMistakeReviewState;
+ if(!game||!state)return;
+ game.textContent='';game.classList.remove('hide');
+ if(state.index>=state.entries.length){
+  var result=document.createElement('div'),title=document.createElement('h4'),copy=document.createElement('p'),close=document.createElement('button'),remaining=loadMistakeHistory().filter(function(entry){return entry.active;}).length;
+  title.textContent='Révision terminée';
+  copy.textContent=state.correctCount+' question'+(state.correctCount===1?' corrigée':'s corrigées')+' ; '+remaining+' erreur'+(remaining===1?' reste':'s restent')+' à reprendre. '+(remaining?'Continue à les reprendre, tu progresses.':'Tout est revu, continue comme ça !');
+  close.type='button';close.className='btn sm';close.textContent='Fermer';close.onclick=closeHomeMistakeReview;
+  result.appendChild(title);result.appendChild(copy);result.appendChild(close);game.appendChild(result);return;
+ }
+ var entry=state.entries[state.index],index=state.index,titleNode=document.createElement('h4'),questionNode=document.createElement('p'),lastAnswer=document.createElement('p'),form=document.createElement('form'),input=document.createElement('input'),feedback=document.createElement('p'),submit=document.createElement('button'),finish=document.createElement('button');
+ titleNode.textContent='Question '+(index+1)+' / '+state.entries.length+' · '+entry.subject;
+ questionNode.textContent=entry.question;
+ lastAnswer.className='sub';lastAnswer.textContent='Lors du dernier essai : '+(entry.userAnswer||'Aucune réponse');
+ form.className='home-review-answer-form';
+ input.type='text';input.id='home-error-review-answer';input.className='inp';input.autocomplete='off';input.autocapitalize='none';input.spellcheck=false;input.setAttribute('aria-label','Ta nouvelle réponse');
+ feedback.className='msg';feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+ submit.type='submit';submit.className='btn grad';submit.textContent='Vérifier';
+ finish.type='button';finish.className='btn sm';finish.textContent='Terminer';finish.onclick=closeHomeMistakeReview;
+ form.appendChild(input);form.appendChild(feedback);form.appendChild(submit);form.appendChild(finish);
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(homeMistakeReviewState!==state||state.index!==index||state.answered||state.processing)return;
+  var answer=input.value.trim();
+  if(!answer){feedback.textContent='Écris une réponse avant de vérifier.';return;}
+  state.processing=true;submit.disabled=true;input.disabled=true;
+  var isOpenWriting=entry.correctAnswer==='Texte répondant à au moins 4 critères sur 5';
+  var correct=isOpenWriting&&typeof window.zestCheckWrite==='function'?window.zestCheckWrite(answer):mistakeAnswerMatches(answer,entry.correctAnswer);
+  if(correct){
+   resolveUserMistake(entry.subject,entry.topic,entry.question);state.correctCount++;
+   feedback.textContent='Bonne réponse. Cette question est retirée de ta liste.';
+  }else{
+   recordUserMistake({subject:entry.subject,topic:entry.topic,question:entry.question,userAnswer:answer,correctAnswer:entry.correctAnswer,ruleExplanation:entry.ruleExplanation});
+   state.wrongCount++;
+   feedback.textContent='Pas encore. La bonne réponse est : '+entry.correctAnswer+'. '+entry.ruleExplanation;
+  }
+  state.answered=true;state.processing=false;
+  var next=document.createElement('button');next.type='button';next.className='btn grad';next.textContent=index+1===state.entries.length?'Voir le bilan':'Question suivante';
+  next.onclick=function(){
+   if(homeMistakeReviewState!==state||state.index!==index||!state.answered)return;
+   next.disabled=true;state.index++;state.answered=false;renderHomeMistakeReview();
+  };
+  form.appendChild(next);
+ });
+ game.appendChild(titleNode);game.appendChild(questionNode);game.appendChild(lastAnswer);game.appendChild(form);
+}
 function translateWithYaya(){
  var input=$('yaya-translate-input'),output=$('yaya-translator-result');
  if(!input||!output)return;
@@ -5576,6 +5810,7 @@ function renderAll(){
     var isConnected = !!(window.zestFirebaseUser || stu || tch || dir);
     var badge = getElement?getElement('badge'):null; if(badge) badge.textContent = isConnected ? '🟢' : '';
     if(typeof renderHeaderProfile==='function')renderHeaderProfile();
+    if(typeof renderHomeLearningBoosts==='function')renderHomeLearningBoosts();
 
     if(typeof show==='function'){
       show('portail-student', !!stu);
@@ -7790,6 +8025,8 @@ var SK=[
   {e:'💎',p:4500},
   {e:'🚀',p:4500}
 ];
+window.zestSkinCatalog=SK;
+if(typeof renderPortalShop==='function'&&typeof me==='function')renderPortalShop(me());
 
 var sub='conj',cv='zijn',dk={w:null,fb:''};
 
@@ -16713,15 +16950,23 @@ var CE1D_VOCAB_THEMES = CE1D_VOCAB_THEMES_PART1.concat(CE1D_VOCAB_THEMES_PART2);
   if(!changed)return;
  }
  function liveRecordQuizErrors(quiz,response){
-  if(!stu||!response||!Array.isArray(response.errors))return;
+  if(!stu||!quiz||!response||!Array.isArray(response.errors))return;
   var user=me();
   if(user&&user.lastQuizErrorsQuizId===quiz.quizId)return;
+  var errors=response.errors.slice(0,30).map(function(error){
+   error=error&&typeof error==='object'?error:{};
+   return {question:String(error.question||'').slice(0,500),answerGiven:String(error.answerGiven||'').slice(0,300),
+    correctAnswer:String(error.correctAnswer||'').slice(0,300),theme:String(error.theme||quiz.themeLabel||'').slice(0,120),level:String(error.level||'').slice(0,20)};
+  });
   mutateLiveActivity(function(profile){
-   profile.lastQuizErrors=response.errors.slice(0,30).map(function(error){
-    return {question:String(error.question||'').slice(0,500),answerGiven:String(error.answerGiven||'').slice(0,300),
-     correctAnswer:String(error.correctAnswer||'').slice(0,300),theme:String(error.theme||quiz.themeLabel||'').slice(0,120),level:String(error.level||'').slice(0,20)};
-   });
+   profile.lastQuizErrors=errors;
    profile.lastQuizErrorsQuizId=quiz.quizId;
+  });
+  errors.forEach(function(error){
+   if(!mistakeText(error.question))return;
+   var topic=mistakeText(error.theme)||'Quiz de classe';
+   recordUserMistake({subject:'Quiz de classe — '+topic,topic:topic,question:error.question,userAnswer:error.answerGiven||'Aucune réponse',
+    correctAnswer:error.correctAnswer||'Réponse attendue non fournie',ruleExplanation:'Compare les deux réponses et repère ce qui change dans le mot ou la règle.'});
   });
  }
  async function liveTryClaimReward(){
