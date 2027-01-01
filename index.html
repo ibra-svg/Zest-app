@@ -1651,7 +1651,7 @@ if(window.zestPasswordResetCode){
    </section>
    <section id="home-error-review-card" class="home-error-review-card hide" aria-labelledby="home-error-review-title">
     <div class="home-error-review-heading">
-     <div><h3 id="home-error-review-title">Un petit rappel ?</h3><p>Reprends les questions déjà rencontrées et retire-les de ta liste en les maîtrisant.</p></div>
+     <div><h3 id="home-error-review-title">Un petit rappel ?</h3><p>Réponds correctement aux questions pour les retirer de ta liste.</p></div>
     </div>
     <button id="home-error-review-start" class="btn grad" type="button" onclick="startHomeMistakeReview()">Revoir mes erreurs (0)</button>
    </section>
@@ -2266,7 +2266,7 @@ if(window.zestPasswordResetCode){
    <!-- Message affiché après l'inscription -->
    <div id="auth-verify-notice" class="auth-notice hide" role="status" aria-live="polite">
     <p class="auth-notice-title">✅ Ton compte Zest a bien été créé !</p>
-    <p class="auth-notice-text"><span id="auth-notice-email-copy">Un e-mail de confirmation vient d’être envoyé à </span><strong id="auth-notice-email"></strong><span id="auth-notice-instructions">. Clique sur le lien dans le mail pour activer ton compte avant de te connecter.</span></p>
+    <p class="auth-notice-text"><span id="auth-notice-email-copy">Un e-mail de confirmation vient d’être envoyé à </span><strong id="auth-notice-email"></strong><span id="auth-notice-instructions">. Clique sur le lien dans l’e-mail pour activer ton compte avant de te connecter.</span></p>
     <p class="sub hide" id="auth-notice-class-code">Ton code de classe sera ajouté à ton compte après la confirmation de ton adresse e-mail.<span class="hide" id="auth-notice-class-code-value"></span></p>
     <p class="msg" id="auth-notice-msg" role="status" aria-live="polite"></p>
     <div class="auth-notice-actions">
@@ -2306,7 +2306,7 @@ if(window.zestPasswordResetCode){
        <button class="auth-role-choice" type="button" onclick="selectSignupRole('student')">Élève<small>Je révise et progresse</small></button>
        <button class="auth-role-choice" type="button" onclick="selectSignupRole('teacher')">Professeur<small>Je prépare le travail de ma classe</small></button>
       </div>
-      <button class="link" type="button" onclick="selectSignupRole('direction')">Inscription pour une direction</button>
+      <button class="link" type="button" onclick="selectSignupRole('direction')">Demander un accès direction</button>
      </div>
      <div id="signup-role-access-info" class="auth-role-access-info hide" role="status" aria-live="polite">
       <h3>Accès Professeur et Direction</h3>
@@ -5552,7 +5552,7 @@ var ZEST_WARMUP_QUESTIONS=[
  {id:'dank-je',prompt:'Hoe zeg je « merci » in het Nederlands?',answer:'Dank je',options:['Dank je','Alsjeblieft','Tot ziens','Goedemorgen'],explanation:'« Dank je » signifie « merci ».'},
  {id:'goedemorgen',prompt:'Wat betekent « goedemorgen »?',answer:'Bonjour (le matin)',options:['Bonjour (le matin)','Bonsoir','Bonne nuit','À bientôt'],explanation:'« Goedemorgen » est la salutation utilisée le matin.'},
  {id:'ik-heb',prompt:'Vul aan: « Ik ___ een boek. »',answer:'heb',options:['heb','ben','is','zijn'],explanation:'« Ik heb een boek » signifie « J’ai un livre ».'},
- {id:'tot-morgen',prompt:'Wat betekent « tot morgen »?',answer:'À demain',options:['À demain','Au revoir','Bonjour','Merci'],explanation:'« Tot morgen » signifie « à demain ».'}
+ {id:'tot-morgen',prompt:'Wat betekent « tot morgen »?',answer:'À demain',options:['À demain','S’il te plaît','Bonjour','Merci'],explanation:'« Tot morgen » signifie « à demain ».'}
 ];
 function warmupIdentityList(){
  var identities=[],user=me(),firebaseUser=window.zestFirebaseUser||null,uid=user&&user.fbUid||firebaseUser&&firebaseUser.uid;
@@ -7018,7 +7018,7 @@ var W = [
  ['De sjaal',"L'écharpe",'Vêtements','Een warme sjaal.'],
  ['De broek','Le pantalon','Vêtements','Een comfortabele broek.'],
  ['De schoenen','Les chaussures','Vêtements','Nieuwe schoenen kopen.'],
- ['Het t-shirt','Le t-shirt','Vêtements','Ik draag een wit t-shirt.'],
+ ['Het T-shirt','Le t-shirt','Vêtements','Ik draag een wit T-shirt.'],
  ['De kousen','Les chaussettes','Vêtements','Warme kousen in de winter.'],
  ['Het huis','La maison','Maison','Ons huis is groot.'],
  ['De deur','La porte','Maison','Sluit de deur alstublieft.'],
@@ -7087,7 +7087,7 @@ var W = [
  ['Het voetbal','Le football','Loisirs','Wij spelen graag voetbal na school.'],
  ['Het boek','Le livre','Loisirs','Ik lees een spannend boek.'],
  ['De muziek','La musique','Loisirs','Luisteren naar muziek in de bus.'],
- ['De film','Le film','Loisirs','Vanavond kijken we naar une leuke film.'],
+ ['De film','Le film','Loisirs','Vanavond kijken we naar een leuke film.'],
  ['Het spel','Le jeu','Loisirs','Dit videospel is echt tof.'],
  ['De fiets','Le vélo','Loisirs','Ik ga met de fiets naar school.'],
  ['Halloween','Halloween (31 octobre)','Fêtes religieuses','Met Halloween verkleden kinderen zich.'],
@@ -7161,7 +7161,7 @@ var W = [
  ['Steunen','Soutenir','Vocabulaire','De ideale leerkracht steunt Miya en luistert naar haar.'],
  ['Uitdagen','Mettre au défi','Vocabulaire','Een goede leerkracht daagt Miya uit en motiveert haar.'],
  // === L’ÉCOLE DE RÊVE : ZOUDEN (Fiche 7) ===
- ['Zouden','Conditionnel (Seraient/Voudraient)','Grammaire','In de droomschool van Miya, zouden de lessen om 10 uur beginnen.'],
+ ['Zouden','Conditionnel (Seraient/Voudraient)','Grammaire','In de droomschool van Miya zouden de lessen om 10 uur beginnen.'],
  ['Vrij hebben','Avoir congé / Être libre','Vocabulaire','We zouden elke namiddag vrij hebben.'],
  // === LA MALADIE (Ziekte) ===
  ['Zich niet goed voelen','Ne pas se sentir bien','Maladie','Miya voelt zich vandaag niet goed.'],
@@ -8290,7 +8290,7 @@ function generate(){
 }
 function cell(v){var s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function exportCsv(){
- var users=ld(K.users,{}),rows=[['Prénom et Nom','Email','Anniversaire','Parties','XP total','Erreurs','Questions les plus ratées']];
+ var users=ld(K.users,{}),rows=[['Prénom et Nom','E-mail','Anniversaire','Parties','XP total','Erreurs','Questions les plus ratées']];
  Object.keys(users).forEach(function(p){var u=users[p];if(u.teacherCode!==window.tch)return;var m=u.mistakes||{},tot=0;
     Object.keys(m).forEach(function(k){
       var val = m[k];
@@ -10330,7 +10330,7 @@ setInterval(updateFriendRoundCountdown,60000);
   const headerUserLabel = byId("firebase-header-user");
   const accountLock = byId("account-lock");
 
-  const MSG_UNVERIFIED = "Ton adresse e-mail n’est pas encore confirmée. Le lien a déjà été envoyé : clique dessus dans ta boîte mail ou utilise le bouton « Renvoyer l’e-mail ».";
+  const MSG_UNVERIFIED = "Ton adresse e-mail n’est pas encore confirmée. Le lien a déjà été envoyé : clique dessus dans ta boîte e-mail ou utilise le bouton « Renvoyer l’e-mail ».";
   const MSG_NO_PROFILE = "Impossible de charger ton profil. Vérifie ta connexion Internet et réessaie.";
   const MSG_TECHNICAL = "Impossible de terminer cette action. Réessaie dans quelques instants.";
   const DELETION_DELAY_MS = 7 * 24 * 60 * 60 * 1000;
@@ -13967,8 +13967,9 @@ function speakDictionaryEntry(encodedTerm){
  var term=decodeURIComponent(encodedTerm),word=W.filter(function(item){return dictionaryKey(dictionaryItemMeta(item).nl||item[0])===dictionaryKey(term);})[0];
  if(!('speechSynthesis'in window)){alert('La synthèse vocale n’est pas disponible sur cet appareil.');return;}
  if(!word)return;
- var metadata=dictionaryItemMeta(word),termText=(metadata.article==='de'||metadata.article==='het'?metadata.article+' ':'')+(metadata.nl||word[0]);
- var text=termText+(word[3]?'. '+word[3]:'');
+ var metadata=dictionaryItemMeta(word),termNl=String(metadata.nl||word[0]).replace(/\s*\([^)]*\)\s*$/,'').trim();
+ // word[3] can contain French explanations, so only speak the Dutch headword.
+ var text=(metadata.article==='de'||metadata.article==='het'?metadata.article+' ':'')+termNl;
  window.speechSynthesis.cancel();
  var utterance=new SpeechSynthesisUtterance(text);utterance.lang='nl-NL';window.speechSynthesis.speak(utterance);
 }
