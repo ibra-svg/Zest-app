@@ -149,7 +149,15 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .auth-role-back{display:block;margin:0 0 16px;text-align:left}
 .auth-role-access-info{margin:18px 0 8px;padding:16px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--card) 90%,transparent);text-align:left}
 .auth-role-access-info p{margin:8px 0}
-.auth-role-access-info a{color:var(--accent);font-weight:700}
+.auth-role-access-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin:14px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--box)}
+.auth-role-access-email{min-width:0;overflow-wrap:anywhere;color:var(--txt);font-weight:700}
+.auth-role-copy-button,.auth-role-back-button{min-height:40px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--txt);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.auth-role-copy-button:hover,.auth-role-back-button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.auth-role-copy-feedback{min-height:20px;margin:0 0 8px;color:var(--sub);font-size:13px;font-weight:700}
+.auth-role-copy-feedback:empty{display:none}
+.auth-role-access-info .auth-role-send-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:14px 0 10px;border-radius:12px;color:#fff;font-weight:700;text-align:center;text-decoration:none}
+.auth-role-back-button{display:block;margin:0;text-align:left}
+@media(max-width:420px){.auth-role-access-info{padding:14px}.auth-role-access-copy{flex-wrap:wrap}.auth-role-access-email{flex:1 1 100%}.auth-role-copy-button{flex:1 1 auto}}
 main{position:relative;z-index:1;flex:1;width:100%;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,24px) 16px}
 body.auth-tab-active main{z-index:2}
 footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sub);padding:20px;border-top:1px solid var(--bd);background:var(--card)}
@@ -2357,9 +2365,14 @@ if(window.zestPasswordResetCode){
      </div>
      <div id="signup-role-access-info" class="auth-role-access-info hide" role="status" aria-live="polite">
       <h3>Accès Professeur et Direction</h3>
-      <p>Ces accès sont activés après vérification. Pour en faire la demande, écris-nous à :</p>
-      <p><a href="mailto:zest.app.contact@gmail.com">zest.app.contact@gmail.com</a></p>
-      <button class="link auth-role-back" type="button" onclick="returnToSignupRoleStep()">← Changer de rôle</button>
+      <p>Pour demander un accès, indiquez le nom de votre établissement et votre fonction (Professeur ou Direction).</p>
+      <div class="auth-role-access-copy">
+       <span class="auth-role-access-email" id="auth-role-contact-email">[CHOIX_EMAIL]</span>
+       <button class="auth-role-copy-button" id="auth-role-copy-email" type="button" onclick="copyRoleContactEmail()">Copier</button>
+      </div>
+      <p class="auth-role-copy-feedback" id="auth-role-copy-feedback" aria-live="polite"></p>
+      <a class="btn grad auth-role-send-button" href="mailto:[CHOIX_EMAIL]?subject=Demande%20d'acc%C3%A8s%20Zest%20(Professeur%20%2F%20Direction)">Envoyer une demande</a>
+      <button class="auth-role-back-button" type="button" onclick="returnToSignupRoleStep()">← Changer de rôle</button>
      </div>
     </div>
     <div id="signup-fields" class="hide">
@@ -2584,7 +2597,7 @@ if(window.zestPasswordResetCode){
 </section>
 </main>
 
-<footer>Zest © 2026 — Plateforme pédagogique connectée<br><a class="zest-splash-replay" href="#zest-splash" data-zest-splash-replay>Revoir l’intro</a></footer>
+<footer>Zest © 2027 — Plateforme pédagogique connectée<br><a class="zest-splash-replay" href="#zest-splash" data-zest-splash-replay>Revoir l’intro</a></footer>
 
 <div id="modal" class="modal hide" onclick="if(event.target===this)closeEv()"><div class="mbox" id="mbox"></div></div>
 <div id="daily-quest-modal" class="modal fullscreen-modal hide" role="dialog" aria-modal="true" aria-labelledby="daily-quest-title">
@@ -9743,6 +9756,27 @@ if(trainingTab){
   show('signup-class-year',false);
   say('signup-msg', '');
   return true;
+ };
+ window.copyRoleContactEmail=async function(){
+  var email=$('auth-role-contact-email'),feedback=$('auth-role-copy-feedback');
+  if(!email||!feedback)return;
+  var value=email.textContent.trim(),copied=false;
+  try{
+   if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    await navigator.clipboard.writeText(value);
+    copied=true;
+   }
+  }catch(error){}
+  if(!copied){
+   var field=document.createElement('textarea'),active=document.activeElement;
+   field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';
+   document.body.appendChild(field);field.select();
+   try{copied=document.execCommand('copy');}
+   catch(error){copied=false;}
+   finally{field.remove();if(active&&typeof active.focus==='function')active.focus();}
+  }
+  feedback.textContent=copied?'Copié !':'La copie automatique a échoué. Sélectionnez l’adresse pour la copier.';
+  if(copied)setTimeout(function(){if(feedback.textContent==='Copié !')feedback.textContent='';},2200);
  };
  window.selectSignupRole=function(role){
   if(role==='teacher'||role==='direction'){
