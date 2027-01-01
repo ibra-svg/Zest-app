@@ -70,6 +70,11 @@ body{margin:0;background-color:var(--bg);color:var(--txt);min-height:100vh;min-h
 header{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10;padding:78px 16px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;transition:padding .22s ease,background .22s ease}
 body.header-compact header{padding-bottom:8px;padding-top:72px}
 .logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-mobile-toggle{position:relative;display:grid;flex:0 0 40px;place-items:center;margin:0;padding:0;border:0;border-radius:12px;background:transparent;color:inherit;cursor:pointer}
+.logo-mobile-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.logo-mobile-toggle::after{display:none;content:"";position:absolute;right:2px;bottom:2px;width:6px;height:6px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .2s ease}
+.logo-mobile-toggle[aria-expanded="true"]::after{transform:rotate(225deg)}
+.logo-copy{min-width:0}
 .logo-icon{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;border-radius:12px;box-shadow:0 5px 16px #2563eb40}
 .logo h1{margin:0;font-size:20px;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo small{display:block;color:var(--sub);font-size:11px}
@@ -319,6 +324,8 @@ body.dys,body.dys *{font-family:"OpenDyslexic","Comic Sans MS","Verdana",sans-se
 @keyframes zest-celebrate{0%,100%{transform:scale(1)}35%{transform:scale(1.035)}65%{transform:scale(.99)}}
 .mn-celebrate{animation:zest-celebrate .75s ease-in-out 2;border-color:#f59e0b!important;box-shadow:0 0 0 4px #f59e0b44,0 12px 36px #f59e0b33!important}
 .header-profile{position:fixed;top:15px;right:15px;z-index:9999;display:flex;align-items:center;gap:10px;min-width:0;max-width:calc(100vw - 30px);padding:8px 15px;border:1px solid var(--bd);border-radius:50px;background:var(--card);box-shadow:0 4px 15px rgba(0,0,0,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.header-profile-content{display:contents}
+.mobile-header-profile-button,.mobile-header-info-heading{display:none}
 body.yaya-home .class-live-header-badge,body.yaya-home .yaya-motion-toggle{display:none!important}
 body.dictionary-view-active .header-profile{position:absolute}
 .class-live-header-badge{display:flex;flex:0 0 auto;align-items:center;gap:5px;min-height:36px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--bd));border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--card));color:var(--txt);text-align:left;cursor:pointer}
@@ -732,25 +739,39 @@ body.yaya-home:not(.yaya-animations-disabled) .yaya-eat-smile{animation:yayaEat 
 .fullscreen-modal .mbox{max-width:none;width:100%;height:100%;max-height:none;border-radius:0;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow:auto}
 .avatar-options{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}
 @media(max-width:768px){
- header{position:sticky;top:0;padding:78px 10px 8px;padding-top:max(78px,calc(8px + env(safe-area-inset-top)));display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
- .logo{min-width:0;flex:1 1 auto}
+ header{box-sizing:border-box;width:100%;min-width:0;position:static;top:auto;padding:max(8px,calc(8px + env(safe-area-inset-top))) 10px 8px;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important;display:flex;flex-wrap:nowrap;gap:8px;justify-content:space-between;align-items:center}
+ body.header-compact header{padding:max(8px,calc(8px + env(safe-area-inset-top))) 10px 8px}
+ .logo{box-sizing:border-box;width:auto;min-width:0;flex:0 1 auto;gap:8px}
+ .logo-mobile-toggle{flex-basis:40px;width:40px;height:40px}
+ .logo-mobile-toggle::after{display:block;right:1px;bottom:1px}
+ .logo-copy{min-width:0}
+ #brand-sub{display:none}
  .logo h1{font-size:18px}
  header nav{order:3;flex:0 0 100%;flex-direction:column;gap:6px}
  header nav.mobile-collapsed{display:flex;position:static;flex:0 0 0;width:0;height:0;overflow:visible}
  header nav.mobile-collapsed>.nav{display:none}
  .nav{min-height:46px;width:100%;text-align:left}
- .header-profile{gap:6px;max-width:calc(100vw - 20px);padding:6px 10px}
+ .header-profile{box-sizing:border-box;top:calc(max(8px,calc(8px + env(safe-area-inset-top))) + 6px);right:10px;gap:0;max-width:calc(100vw - 20px);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+ body.dictionary-view-active .header-profile{position:fixed}
+ .mobile-header-profile-button{box-sizing:border-box;display:flex;align-items:center;gap:6px;max-width:calc(50vw - 14px);min-width:0;padding:6px 9px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--txt);box-shadow:0 3px 12px rgba(0,0,0,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+ .mobile-header-profile-button .profile-label{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .header-profile-content{position:fixed;top:var(--mobile-header-panel-top,64px);left:var(--mobile-header-panel-left,10px);z-index:9998;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:min(280px,calc(100vw - 20px));max-height:0;overflow:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 12px;border:1px solid transparent;border-radius:18px;background:color-mix(in srgb,var(--card) 95%,transparent);color:var(--txt);box-shadow:0 12px 34px rgba(0,0,0,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;pointer-events:none;transform:scale(.12);transform-origin:left top;transition:transform .22s ease,opacity .18s ease,max-height .22s ease,padding .22s ease,border-color .22s ease,visibility .22s}
+ .header-profile-content.is-open{max-height:min(220px,max(120px,calc(100dvh - var(--mobile-header-panel-top,64px) - 150px)));overflow-y:auto;padding:12px;border-color:var(--bd);opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
+ .mobile-header-info-heading{display:block;flex:0 0 auto;margin:0;color:var(--sub);font-size:11px;line-height:1.35}
+ .mobile-header-info-heading{white-space:nowrap}
+ body.mobile-header-info-open main{padding-top:calc(16px + var(--mobile-header-info-space,110px))}
+ .header-profile-content .yaya-elf-costume{flex:0 0 42px}
+ .header-profile-content .header-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
+ .header-profile-content .yaya-energy-widget{gap:4px;padding:4px 6px}
+ .header-profile-content .yaya-energy-widget progress{width:44px}
+ .header-profile-content .yaya-energy-value{min-width:42px;font-size:11px}
+ .header-profile-content .yaya-motion-toggle{padding:0 8px;font-size:11px}
  .class-live-header-badge{min-height:34px;padding:4px 6px}
- .header-avatar{width:42px;height:42px;flex-basis:42px;font-size:25px}
- .yaya-elf-costume{width:42px;height:42px;flex-basis:42px}
  .yaya-elf-hat{left:4px;width:32px;height:23px}
  .yaya-elf-collar{left:2px;width:38px}
  .yaya-elf-collar::after{left:17px}
- .yaya-energy-widget{gap:4px;padding:4px 6px}
- .yaya-energy-widget progress{width:44px}
- .yaya-energy-value{min-width:42px;font-size:11px}
  .avatar-bubble{max-width:min(240px,calc(100vw - 20px))}
- body.yaya-home .header-profile .avatar-bubble{display:none!important}
+ body.yaya-home .header-profile-content .avatar-bubble{display:none!important}
  .home-layout{padding:16px 16px 90px;gap:16px}
  .home-daily-session{padding:16px}
  .home-daily-session .btn{width:100%}
@@ -960,6 +981,7 @@ header nav .nav-account-controls{flex-wrap:wrap}
  }
  body.sidebar-peek header{transform:translateX(0)}
  header .logo{flex:0 0 auto;padding:0 6px}
+ header .logo-mobile-toggle{width:38px;height:38px;flex-basis:38px}
  header .logo-icon{width:38px;height:38px;flex-basis:38px}
  header .logo h1{font-size:19px}
  header .logo small{font-size:10px}
@@ -1001,11 +1023,11 @@ header nav .nav-account-controls{flex-wrap:wrap}
  footer{width:100%}
 }
 @media(max-width:420px){
- .header-profile{gap:4px;padding:6px 5px}
- .yaya-energy-widget{gap:3px;padding:3px 4px}
- .yaya-energy-widget progress{width:36px}
- .yaya-energy-value{min-width:35px;font-size:10px}
- .yaya-motion-toggle{padding:0 6px;font-size:11px}
+ .header-profile{gap:4px;padding:0}
+ .header-profile-content .yaya-energy-widget{gap:3px;padding:3px 4px}
+ .header-profile-content .yaya-energy-widget progress{width:36px}
+ .header-profile-content .yaya-energy-value{min-width:35px;font-size:10px}
+ .header-profile-content .yaya-motion-toggle{padding:0 6px;font-size:11px}
  .class-live-header-status{display:none}
  .class-live-header-badge{gap:3px;padding:3px 4px}
  .class-live-header-logo{width:19px;height:19px;flex-basis:19px}
@@ -1014,6 +1036,7 @@ header nav .nav-account-controls{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
  body,header,main,button,.tab:not(.hide){transition:none!important;animation:none!important}
+ .header-profile-content{transition:none!important}
  .success-confetti{display:none}
  .btn.ripple::after,.skeleton-line,.modal .mbox,.flashcard-slide-in{animation:none!important}
  .class-live-header-badge.is-live{animation:none}
@@ -1492,27 +1515,33 @@ if(window.zestPasswordResetCode){
  </span>
 </div>
 <div class="header-profile">
- <span class="yaya-elf-costume">
-  <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Miya">😃</span>
-  <span class="yaya-elf-ear yaya-elf-ear-left" aria-hidden="true"></span>
-  <span class="yaya-elf-ear yaya-elf-ear-right" aria-hidden="true"></span>
-  <span class="yaya-elf-hat" aria-hidden="true"></span>
-  <span class="yaya-elf-collar" aria-hidden="true"></span>
- </span>
- <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
- <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Miya">
- <progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Miya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
+ <button class="mobile-header-profile-button" type="button" onclick="switchTab('portail')" aria-label="Ouvrir mon profil">
+  <span class="profile-label" id="mobile-header-profile-label">Profil</span>
  </button>
- <button class="class-live-header-badge" id="class-live-header-badge" type="button" onclick="openClassLiveFromHeader()" aria-label="Accéder au Quiz de Classe en Direct">
-  <span class="class-live-header-logo" aria-hidden="true">Z</span>
-  <span class="class-live-header-copy"><strong>Quiz</strong><small class="class-live-header-status" id="class-live-header-status" aria-live="polite">Ma Classe</small></span>
-  <span class="class-live-header-pointer" aria-hidden="true">👉</span>
- </button>
- <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours connectés"></span>
- <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Miya" aria-pressed="true" title="Désactiver les animations de Miya">Animations</button>
+ <div class="header-profile-content" id="mobile-header-info">
+  <div class="mobile-header-info-heading">Vocabulaire et grammaire néerlandaise</div>
+  <span class="yaya-elf-costume">
+   <span class="header-avatar" id="header-avatar" role="button" tabindex="0" aria-label="Caresser Miya">😃</span>
+   <span class="yaya-elf-ear yaya-elf-ear-left" aria-hidden="true"></span>
+   <span class="yaya-elf-ear yaya-elf-ear-right" aria-hidden="true"></span>
+   <span class="yaya-elf-hat" aria-hidden="true"></span>
+   <span class="yaya-elf-collar" aria-hidden="true"></span>
+  </span>
+  <span class="avatar-bubble" id="avatar-bubble" role="status" aria-live="polite"></span>
+  <button class="yaya-energy-widget" id="yaya-energy-widget" type="button" onclick="openYayaShop()" aria-label="Ouvrir la boutique de Miya">
+   <progress id="yaya-energy-progress" max="200" value="100" aria-label="Énergie de Miya"></progress><span class="yaya-energy-value" id="yaya-energy-value">100/200</span>
+  </button>
+  <button class="class-live-header-badge" id="class-live-header-badge" type="button" onclick="openClassLiveFromHeader()" aria-label="Accéder au Quiz de Classe en Direct">
+   <span class="class-live-header-logo" aria-hidden="true">Z</span>
+   <span class="class-live-header-copy"><strong>Quiz</strong><small class="class-live-header-status" id="class-live-header-status" aria-live="polite">Ma Classe</small></span>
+   <span class="class-live-header-pointer" aria-hidden="true">👉</span>
+  </button>
+  <span class="yaya-streak-badge hide" id="yaya-streak-badge" aria-label="Série de jours connectés"></span>
+  <button class="yaya-motion-toggle" id="yaya-motion-toggle" type="button" onclick="toggleYayaAnimations()" aria-label="Animations de Miya" aria-pressed="true" title="Désactiver les animations de Miya">Animations</button>
+ </div>
 </div>
 <header>
- <div class="logo" onclick="resetZestRouteToHome()"><img class="logo-icon" src="./zest-logo.png?v=2" alt="" width="40" height="40"><div><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
+ <div class="logo" onclick="resetZestRouteToHome()"><button class="logo-mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-header-info" aria-label="Afficher les informations et le statut de Miya" onclick="toggleMobileHeaderInfo(event)"><img class="logo-icon" src="./zest-logo.png?v=2" alt="" width="40" height="40"></button><div class="logo-copy"><h1 id="brand-title">Zest</h1><small id="brand-sub">Vocabulaire et grammaire néerlandaise</small></div></div>
  <span class="sub hide" id="firebase-header-user" aria-live="polite"></span>
  <nav id="site-nav" class="mobile-collapsed">
   <button class="nav on" id="nav-accueil" onclick="resetZestRouteToHome()">Accueil</button>
@@ -4077,6 +4106,47 @@ function hideAvatarBubble(){
  if(avatarBubbleTimer)return;
  bubble.classList.remove('is-visible');
 }
+function positionMobileHeaderInfo(){
+ var panel=$('mobile-header-info'),toggle=document.querySelector('.logo-mobile-toggle'),header=document.querySelector('header');
+ if(!panel||!toggle||!header||!window.matchMedia('(max-width: 768px)').matches)return;
+ var toggleRect=toggle.getBoundingClientRect(),headerRect=header.getBoundingClientRect(),panelWidth=Math.min(380,window.innerWidth-20);
+ var left=Math.max(10,Math.min(toggleRect.left,window.innerWidth-panelWidth-10));
+ panel.style.setProperty('--mobile-header-panel-left',Math.round(left)+'px');
+ panel.style.setProperty('--mobile-header-panel-top',Math.round(Math.max(toggleRect.bottom,headerRect.bottom)+8)+'px');
+}
+function closeMobileHeaderInfo(){
+ var panel=$('mobile-header-info'),toggle=document.querySelector('.logo-mobile-toggle');
+ if(panel)panel.classList.remove('is-open');
+ document.body.classList.remove('mobile-header-info-open');
+ document.body.style.removeProperty('--mobile-header-info-space');
+ if(toggle)toggle.setAttribute('aria-expanded','false');
+}
+function toggleMobileHeaderInfo(event){
+ if(event){event.preventDefault();event.stopPropagation();}
+ if(!window.matchMedia('(max-width: 768px)').matches){resetZestRouteToHome();return;}
+ var panel=$('mobile-header-info'),toggle=document.querySelector('.logo-mobile-toggle');
+ if(!panel||!toggle)return;
+ if(panel.classList.contains('is-open')){closeMobileHeaderInfo();return;}
+ positionMobileHeaderInfo();
+ panel.classList.add('is-open');
+ document.body.classList.add('mobile-header-info-open');
+ toggle.setAttribute('aria-expanded','true');
+ window.requestAnimationFrame(function(){
+  if(!panel.classList.contains('is-open'))return;
+  document.body.style.setProperty('--mobile-header-info-space',Math.ceil(panel.scrollHeight+24)+'px');
+ });
+}
+document.addEventListener('click',function(event){
+ var panel=$('mobile-header-info');
+ if(!panel||!panel.classList.contains('is-open'))return;
+ var target=event.target;
+ if(target&&target.closest&&(target.closest('.logo-mobile-toggle')||target.closest('#mobile-header-info')))return;
+ closeMobileHeaderInfo();
+});
+document.addEventListener('keydown',function(event){
+ if(event.key==='Escape')closeMobileHeaderInfo();
+});
+window.addEventListener('resize',positionMobileHeaderInfo);
 function renderHeaderProfile(){
  var user=me(),greeting=$('header-greeting'),auth=$('header-auth');
  var firebaseUser=window.zestFirebaseUser||null,session=stu||tch||dir||(firebaseUser&&firebaseUser.uid)||null,avatar=$('header-avatar'),homePresence=$('home-profile-presence');
@@ -4088,6 +4158,8 @@ function renderHeaderProfile(){
  var homeTitle=$('home-profile-title'),homeCopy=$('home-profile-copy');
  if(homeTitle)homeTitle.textContent=stu?'Mon profil & paramètres':tch?'Espace professeur':dir?'Espace direction':firebaseUser?'Mon compte':'Connexion et profil';
  if(homeCopy)homeCopy.textContent=stu?'Bienvenue, '+stu+' ! Consulte ton profil, tes XP et tes paramètres.':tch?'Connecté à l’espace professeur (classe '+tch+').':dir?'Connecté à l’espace direction ('+dir+').':firebaseUser?'Connecté en tant que '+(firebaseUser.displayName||firebaseUser.email||'utilisateur')+'.':'Connecte-toi pour accéder à ton profil et à tes paramètres.';
+ var mobileProfileLabel=$('mobile-header-profile-label');
+ if(mobileProfileLabel)mobileProfileLabel.textContent=String(user&&(user.pseudo||user.displayName)||stu||tch||dir||firebaseUser&&firebaseUser.displayName||'Profil').trim()||'Profil';
  if(session&&session!==avatarBubbleSession)showAvatarBubble(getAvatarGreeting(),4000);
  avatarBubbleSession=session;
 }
@@ -4246,6 +4318,7 @@ document.addEventListener('click',function(event){
 });
 window.addEventListener('scroll',function(){
  document.body.classList.toggle('header-compact',window.scrollY>60);
+ if(window.matchMedia('(max-width: 768px)').matches)closeMobileHeaderInfo();
  var button=$('scroll-to-top');if(button)button.classList.toggle('is-visible',window.scrollY>500);
 },{passive:true});
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
